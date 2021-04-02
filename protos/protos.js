@@ -62968,8 +62968,6 @@
                      * @property {number} NVIDIA_TESLA_V100=3 NVIDIA_TESLA_V100 value
                      * @property {number} NVIDIA_TESLA_P4=4 NVIDIA_TESLA_P4 value
                      * @property {number} NVIDIA_TESLA_T4=5 NVIDIA_TESLA_T4 value
-                     * @property {number} TPU_V2=6 TPU_V2 value
-                     * @property {number} TPU_V3=7 TPU_V3 value
                      */
                     v1beta1.AcceleratorType = (function() {
                         var valuesById = {}, values = Object.create(valuesById);
@@ -62979,8 +62977,6 @@
                         values[valuesById[3] = "NVIDIA_TESLA_V100"] = 3;
                         values[valuesById[4] = "NVIDIA_TESLA_P4"] = 4;
                         values[valuesById[5] = "NVIDIA_TESLA_T4"] = 5;
-                        values[valuesById[6] = "TPU_V2"] = 6;
-                        values[valuesById[7] = "TPU_V3"] = 7;
                         return values;
                     })();
     
@@ -64433,6 +64429,7 @@
                                 case 6:
                                 case 7:
                                 case 8:
+                                case 9:
                                     break;
                                 }
                             if (message.error != null && message.hasOwnProperty("error")) {
@@ -64586,6 +64583,10 @@
                             case "JOB_STATE_PAUSED":
                             case 8:
                                 message.state = 8;
+                                break;
+                            case "JOB_STATE_EXPIRED":
+                            case 9:
+                                message.state = 9;
                                 break;
                             }
                             if (object.error != null) {
@@ -72096,6 +72097,7 @@
                      * @property {number} JOB_STATE_CANCELLING=6 JOB_STATE_CANCELLING value
                      * @property {number} JOB_STATE_CANCELLED=7 JOB_STATE_CANCELLED value
                      * @property {number} JOB_STATE_PAUSED=8 JOB_STATE_PAUSED value
+                     * @property {number} JOB_STATE_EXPIRED=9 JOB_STATE_EXPIRED value
                      */
                     v1beta1.JobState = (function() {
                         var valuesById = {}, values = Object.create(valuesById);
@@ -72108,6 +72110,7 @@
                         values[valuesById[6] = "JOB_STATE_CANCELLING"] = 6;
                         values[valuesById[7] = "JOB_STATE_CANCELLED"] = 7;
                         values[valuesById[8] = "JOB_STATE_PAUSED"] = 8;
+                        values[valuesById[9] = "JOB_STATE_EXPIRED"] = 9;
                         return values;
                     })();
     
@@ -72282,8 +72285,6 @@
                                 case 3:
                                 case 4:
                                 case 5:
-                                case 6:
-                                case 7:
                                     break;
                                 }
                             if (message.acceleratorCount != null && message.hasOwnProperty("acceleratorCount"))
@@ -72330,14 +72331,6 @@
                             case "NVIDIA_TESLA_T4":
                             case 5:
                                 message.acceleratorType = 5;
-                                break;
-                            case "TPU_V2":
-                            case 6:
-                                message.acceleratorType = 6;
-                                break;
-                            case "TPU_V3":
-                            case 7:
-                                message.acceleratorType = 7;
                                 break;
                             }
                             if (object.acceleratorCount != null)
@@ -72395,6 +72388,7 @@
                          * @property {google.cloud.aiplatform.v1beta1.IMachineSpec|null} [machineSpec] DedicatedResources machineSpec
                          * @property {number|null} [minReplicaCount] DedicatedResources minReplicaCount
                          * @property {number|null} [maxReplicaCount] DedicatedResources maxReplicaCount
+                         * @property {Array.<google.cloud.aiplatform.v1beta1.IAutoscalingMetricSpec>|null} [autoscalingMetricSpecs] DedicatedResources autoscalingMetricSpecs
                          */
     
                         /**
@@ -72406,6 +72400,7 @@
                          * @param {google.cloud.aiplatform.v1beta1.IDedicatedResources=} [properties] Properties to set
                          */
                         function DedicatedResources(properties) {
+                            this.autoscalingMetricSpecs = [];
                             if (properties)
                                 for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
                                     if (properties[keys[i]] != null)
@@ -72437,6 +72432,14 @@
                         DedicatedResources.prototype.maxReplicaCount = 0;
     
                         /**
+                         * DedicatedResources autoscalingMetricSpecs.
+                         * @member {Array.<google.cloud.aiplatform.v1beta1.IAutoscalingMetricSpec>} autoscalingMetricSpecs
+                         * @memberof google.cloud.aiplatform.v1beta1.DedicatedResources
+                         * @instance
+                         */
+                        DedicatedResources.prototype.autoscalingMetricSpecs = $util.emptyArray;
+    
+                        /**
                          * Creates a new DedicatedResources instance using the specified properties.
                          * @function create
                          * @memberof google.cloud.aiplatform.v1beta1.DedicatedResources
@@ -72466,6 +72469,9 @@
                                 writer.uint32(/* id 2, wireType 0 =*/16).int32(message.minReplicaCount);
                             if (message.maxReplicaCount != null && Object.hasOwnProperty.call(message, "maxReplicaCount"))
                                 writer.uint32(/* id 3, wireType 0 =*/24).int32(message.maxReplicaCount);
+                            if (message.autoscalingMetricSpecs != null && message.autoscalingMetricSpecs.length)
+                                for (var i = 0; i < message.autoscalingMetricSpecs.length; ++i)
+                                    $root.google.cloud.aiplatform.v1beta1.AutoscalingMetricSpec.encode(message.autoscalingMetricSpecs[i], writer.uint32(/* id 4, wireType 2 =*/34).fork()).ldelim();
                             return writer;
                         };
     
@@ -72508,6 +72514,11 @@
                                     break;
                                 case 3:
                                     message.maxReplicaCount = reader.int32();
+                                    break;
+                                case 4:
+                                    if (!(message.autoscalingMetricSpecs && message.autoscalingMetricSpecs.length))
+                                        message.autoscalingMetricSpecs = [];
+                                    message.autoscalingMetricSpecs.push($root.google.cloud.aiplatform.v1beta1.AutoscalingMetricSpec.decode(reader, reader.uint32()));
                                     break;
                                 default:
                                     reader.skipType(tag & 7);
@@ -72555,6 +72566,15 @@
                             if (message.maxReplicaCount != null && message.hasOwnProperty("maxReplicaCount"))
                                 if (!$util.isInteger(message.maxReplicaCount))
                                     return "maxReplicaCount: integer expected";
+                            if (message.autoscalingMetricSpecs != null && message.hasOwnProperty("autoscalingMetricSpecs")) {
+                                if (!Array.isArray(message.autoscalingMetricSpecs))
+                                    return "autoscalingMetricSpecs: array expected";
+                                for (var i = 0; i < message.autoscalingMetricSpecs.length; ++i) {
+                                    var error = $root.google.cloud.aiplatform.v1beta1.AutoscalingMetricSpec.verify(message.autoscalingMetricSpecs[i]);
+                                    if (error)
+                                        return "autoscalingMetricSpecs." + error;
+                                }
+                            }
                             return null;
                         };
     
@@ -72579,6 +72599,16 @@
                                 message.minReplicaCount = object.minReplicaCount | 0;
                             if (object.maxReplicaCount != null)
                                 message.maxReplicaCount = object.maxReplicaCount | 0;
+                            if (object.autoscalingMetricSpecs) {
+                                if (!Array.isArray(object.autoscalingMetricSpecs))
+                                    throw TypeError(".google.cloud.aiplatform.v1beta1.DedicatedResources.autoscalingMetricSpecs: array expected");
+                                message.autoscalingMetricSpecs = [];
+                                for (var i = 0; i < object.autoscalingMetricSpecs.length; ++i) {
+                                    if (typeof object.autoscalingMetricSpecs[i] !== "object")
+                                        throw TypeError(".google.cloud.aiplatform.v1beta1.DedicatedResources.autoscalingMetricSpecs: object expected");
+                                    message.autoscalingMetricSpecs[i] = $root.google.cloud.aiplatform.v1beta1.AutoscalingMetricSpec.fromObject(object.autoscalingMetricSpecs[i]);
+                                }
+                            }
                             return message;
                         };
     
@@ -72595,6 +72625,8 @@
                             if (!options)
                                 options = {};
                             var object = {};
+                            if (options.arrays || options.defaults)
+                                object.autoscalingMetricSpecs = [];
                             if (options.defaults) {
                                 object.machineSpec = null;
                                 object.minReplicaCount = 0;
@@ -72606,6 +72638,11 @@
                                 object.minReplicaCount = message.minReplicaCount;
                             if (message.maxReplicaCount != null && message.hasOwnProperty("maxReplicaCount"))
                                 object.maxReplicaCount = message.maxReplicaCount;
+                            if (message.autoscalingMetricSpecs && message.autoscalingMetricSpecs.length) {
+                                object.autoscalingMetricSpecs = [];
+                                for (var j = 0; j < message.autoscalingMetricSpecs.length; ++j)
+                                    object.autoscalingMetricSpecs[j] = $root.google.cloud.aiplatform.v1beta1.AutoscalingMetricSpec.toObject(message.autoscalingMetricSpecs[j], options);
+                            }
                             return object;
                         };
     
@@ -73467,6 +73504,216 @@
                         return DiskSpec;
                     })();
     
+                    v1beta1.AutoscalingMetricSpec = (function() {
+    
+                        /**
+                         * Properties of an AutoscalingMetricSpec.
+                         * @memberof google.cloud.aiplatform.v1beta1
+                         * @interface IAutoscalingMetricSpec
+                         * @property {string|null} [metricName] AutoscalingMetricSpec metricName
+                         * @property {number|null} [target] AutoscalingMetricSpec target
+                         */
+    
+                        /**
+                         * Constructs a new AutoscalingMetricSpec.
+                         * @memberof google.cloud.aiplatform.v1beta1
+                         * @classdesc Represents an AutoscalingMetricSpec.
+                         * @implements IAutoscalingMetricSpec
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1beta1.IAutoscalingMetricSpec=} [properties] Properties to set
+                         */
+                        function AutoscalingMetricSpec(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * AutoscalingMetricSpec metricName.
+                         * @member {string} metricName
+                         * @memberof google.cloud.aiplatform.v1beta1.AutoscalingMetricSpec
+                         * @instance
+                         */
+                        AutoscalingMetricSpec.prototype.metricName = "";
+    
+                        /**
+                         * AutoscalingMetricSpec target.
+                         * @member {number} target
+                         * @memberof google.cloud.aiplatform.v1beta1.AutoscalingMetricSpec
+                         * @instance
+                         */
+                        AutoscalingMetricSpec.prototype.target = 0;
+    
+                        /**
+                         * Creates a new AutoscalingMetricSpec instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1beta1.AutoscalingMetricSpec
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.IAutoscalingMetricSpec=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1beta1.AutoscalingMetricSpec} AutoscalingMetricSpec instance
+                         */
+                        AutoscalingMetricSpec.create = function create(properties) {
+                            return new AutoscalingMetricSpec(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified AutoscalingMetricSpec message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.AutoscalingMetricSpec.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1beta1.AutoscalingMetricSpec
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.IAutoscalingMetricSpec} message AutoscalingMetricSpec message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        AutoscalingMetricSpec.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.metricName != null && Object.hasOwnProperty.call(message, "metricName"))
+                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.metricName);
+                            if (message.target != null && Object.hasOwnProperty.call(message, "target"))
+                                writer.uint32(/* id 2, wireType 0 =*/16).int32(message.target);
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified AutoscalingMetricSpec message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.AutoscalingMetricSpec.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1beta1.AutoscalingMetricSpec
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.IAutoscalingMetricSpec} message AutoscalingMetricSpec message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        AutoscalingMetricSpec.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes an AutoscalingMetricSpec message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1beta1.AutoscalingMetricSpec
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1beta1.AutoscalingMetricSpec} AutoscalingMetricSpec
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        AutoscalingMetricSpec.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1beta1.AutoscalingMetricSpec();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.metricName = reader.string();
+                                    break;
+                                case 2:
+                                    message.target = reader.int32();
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes an AutoscalingMetricSpec message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1beta1.AutoscalingMetricSpec
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1beta1.AutoscalingMetricSpec} AutoscalingMetricSpec
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        AutoscalingMetricSpec.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies an AutoscalingMetricSpec message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1beta1.AutoscalingMetricSpec
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        AutoscalingMetricSpec.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.metricName != null && message.hasOwnProperty("metricName"))
+                                if (!$util.isString(message.metricName))
+                                    return "metricName: string expected";
+                            if (message.target != null && message.hasOwnProperty("target"))
+                                if (!$util.isInteger(message.target))
+                                    return "target: integer expected";
+                            return null;
+                        };
+    
+                        /**
+                         * Creates an AutoscalingMetricSpec message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1beta1.AutoscalingMetricSpec
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1beta1.AutoscalingMetricSpec} AutoscalingMetricSpec
+                         */
+                        AutoscalingMetricSpec.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1beta1.AutoscalingMetricSpec)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1beta1.AutoscalingMetricSpec();
+                            if (object.metricName != null)
+                                message.metricName = String(object.metricName);
+                            if (object.target != null)
+                                message.target = object.target | 0;
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from an AutoscalingMetricSpec message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1beta1.AutoscalingMetricSpec
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.AutoscalingMetricSpec} message AutoscalingMetricSpec
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        AutoscalingMetricSpec.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults) {
+                                object.metricName = "";
+                                object.target = 0;
+                            }
+                            if (message.metricName != null && message.hasOwnProperty("metricName"))
+                                object.metricName = message.metricName;
+                            if (message.target != null && message.hasOwnProperty("target"))
+                                object.target = message.target;
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this AutoscalingMetricSpec to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1beta1.AutoscalingMetricSpec
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        AutoscalingMetricSpec.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return AutoscalingMetricSpec;
+                    })();
+    
                     v1beta1.ManualBatchTuningParameters = (function() {
     
                         /**
@@ -73969,6 +74216,7 @@
                                 case 6:
                                 case 7:
                                 case 8:
+                                case 9:
                                     break;
                                 }
                             if (message.createTime != null && message.hasOwnProperty("createTime")) {
@@ -74069,6 +74317,10 @@
                             case "JOB_STATE_PAUSED":
                             case 8:
                                 message.state = 8;
+                                break;
+                            case "JOB_STATE_EXPIRED":
+                            case 9:
+                                message.state = 9;
                                 break;
                             }
                             if (object.createTime != null) {
@@ -76619,6 +76871,7 @@
                                 case 6:
                                 case 7:
                                 case 8:
+                                case 9:
                                     break;
                                 }
                             if (message.labelingProgress != null && message.hasOwnProperty("labelingProgress"))
@@ -76749,6 +77002,10 @@
                             case "JOB_STATE_PAUSED":
                             case 8:
                                 message.state = 8;
+                                break;
+                            case "JOB_STATE_EXPIRED":
+                            case 9:
+                                message.state = 9;
                                 break;
                             }
                             if (object.labelingProgress != null)
@@ -92358,6 +92615,7 @@
                                 case 6:
                                 case 7:
                                 case 8:
+                                case 9:
                                     break;
                                 }
                             if (message.createTime != null && message.hasOwnProperty("createTime")) {
@@ -92479,6 +92737,10 @@
                             case "JOB_STATE_PAUSED":
                             case 8:
                                 message.state = 8;
+                                break;
+                            case "JOB_STATE_EXPIRED":
+                            case 9:
+                                message.state = 9;
                                 break;
                             }
                             if (object.createTime != null) {
@@ -92610,12 +92872,362 @@
                         return HyperparameterTuningJob;
                     })();
     
+                    v1beta1.Study = (function() {
+    
+                        /**
+                         * Properties of a Study.
+                         * @memberof google.cloud.aiplatform.v1beta1
+                         * @interface IStudy
+                         * @property {string|null} [name] Study name
+                         * @property {string|null} [displayName] Study displayName
+                         * @property {google.cloud.aiplatform.v1beta1.IStudySpec|null} [studySpec] Study studySpec
+                         * @property {google.cloud.aiplatform.v1beta1.Study.State|null} [state] Study state
+                         * @property {google.protobuf.ITimestamp|null} [createTime] Study createTime
+                         * @property {string|null} [inactiveReason] Study inactiveReason
+                         */
+    
+                        /**
+                         * Constructs a new Study.
+                         * @memberof google.cloud.aiplatform.v1beta1
+                         * @classdesc Represents a Study.
+                         * @implements IStudy
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1beta1.IStudy=} [properties] Properties to set
+                         */
+                        function Study(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * Study name.
+                         * @member {string} name
+                         * @memberof google.cloud.aiplatform.v1beta1.Study
+                         * @instance
+                         */
+                        Study.prototype.name = "";
+    
+                        /**
+                         * Study displayName.
+                         * @member {string} displayName
+                         * @memberof google.cloud.aiplatform.v1beta1.Study
+                         * @instance
+                         */
+                        Study.prototype.displayName = "";
+    
+                        /**
+                         * Study studySpec.
+                         * @member {google.cloud.aiplatform.v1beta1.IStudySpec|null|undefined} studySpec
+                         * @memberof google.cloud.aiplatform.v1beta1.Study
+                         * @instance
+                         */
+                        Study.prototype.studySpec = null;
+    
+                        /**
+                         * Study state.
+                         * @member {google.cloud.aiplatform.v1beta1.Study.State} state
+                         * @memberof google.cloud.aiplatform.v1beta1.Study
+                         * @instance
+                         */
+                        Study.prototype.state = 0;
+    
+                        /**
+                         * Study createTime.
+                         * @member {google.protobuf.ITimestamp|null|undefined} createTime
+                         * @memberof google.cloud.aiplatform.v1beta1.Study
+                         * @instance
+                         */
+                        Study.prototype.createTime = null;
+    
+                        /**
+                         * Study inactiveReason.
+                         * @member {string} inactiveReason
+                         * @memberof google.cloud.aiplatform.v1beta1.Study
+                         * @instance
+                         */
+                        Study.prototype.inactiveReason = "";
+    
+                        /**
+                         * Creates a new Study instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1beta1.Study
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.IStudy=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1beta1.Study} Study instance
+                         */
+                        Study.create = function create(properties) {
+                            return new Study(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified Study message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.Study.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1beta1.Study
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.IStudy} message Study message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        Study.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.name != null && Object.hasOwnProperty.call(message, "name"))
+                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.name);
+                            if (message.displayName != null && Object.hasOwnProperty.call(message, "displayName"))
+                                writer.uint32(/* id 2, wireType 2 =*/18).string(message.displayName);
+                            if (message.studySpec != null && Object.hasOwnProperty.call(message, "studySpec"))
+                                $root.google.cloud.aiplatform.v1beta1.StudySpec.encode(message.studySpec, writer.uint32(/* id 3, wireType 2 =*/26).fork()).ldelim();
+                            if (message.state != null && Object.hasOwnProperty.call(message, "state"))
+                                writer.uint32(/* id 4, wireType 0 =*/32).int32(message.state);
+                            if (message.createTime != null && Object.hasOwnProperty.call(message, "createTime"))
+                                $root.google.protobuf.Timestamp.encode(message.createTime, writer.uint32(/* id 5, wireType 2 =*/42).fork()).ldelim();
+                            if (message.inactiveReason != null && Object.hasOwnProperty.call(message, "inactiveReason"))
+                                writer.uint32(/* id 6, wireType 2 =*/50).string(message.inactiveReason);
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified Study message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.Study.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1beta1.Study
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.IStudy} message Study message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        Study.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a Study message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1beta1.Study
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1beta1.Study} Study
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        Study.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1beta1.Study();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.name = reader.string();
+                                    break;
+                                case 2:
+                                    message.displayName = reader.string();
+                                    break;
+                                case 3:
+                                    message.studySpec = $root.google.cloud.aiplatform.v1beta1.StudySpec.decode(reader, reader.uint32());
+                                    break;
+                                case 4:
+                                    message.state = reader.int32();
+                                    break;
+                                case 5:
+                                    message.createTime = $root.google.protobuf.Timestamp.decode(reader, reader.uint32());
+                                    break;
+                                case 6:
+                                    message.inactiveReason = reader.string();
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a Study message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1beta1.Study
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1beta1.Study} Study
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        Study.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a Study message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1beta1.Study
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        Study.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.name != null && message.hasOwnProperty("name"))
+                                if (!$util.isString(message.name))
+                                    return "name: string expected";
+                            if (message.displayName != null && message.hasOwnProperty("displayName"))
+                                if (!$util.isString(message.displayName))
+                                    return "displayName: string expected";
+                            if (message.studySpec != null && message.hasOwnProperty("studySpec")) {
+                                var error = $root.google.cloud.aiplatform.v1beta1.StudySpec.verify(message.studySpec);
+                                if (error)
+                                    return "studySpec." + error;
+                            }
+                            if (message.state != null && message.hasOwnProperty("state"))
+                                switch (message.state) {
+                                default:
+                                    return "state: enum value expected";
+                                case 0:
+                                case 1:
+                                case 2:
+                                case 3:
+                                    break;
+                                }
+                            if (message.createTime != null && message.hasOwnProperty("createTime")) {
+                                var error = $root.google.protobuf.Timestamp.verify(message.createTime);
+                                if (error)
+                                    return "createTime." + error;
+                            }
+                            if (message.inactiveReason != null && message.hasOwnProperty("inactiveReason"))
+                                if (!$util.isString(message.inactiveReason))
+                                    return "inactiveReason: string expected";
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a Study message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1beta1.Study
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1beta1.Study} Study
+                         */
+                        Study.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1beta1.Study)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1beta1.Study();
+                            if (object.name != null)
+                                message.name = String(object.name);
+                            if (object.displayName != null)
+                                message.displayName = String(object.displayName);
+                            if (object.studySpec != null) {
+                                if (typeof object.studySpec !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1beta1.Study.studySpec: object expected");
+                                message.studySpec = $root.google.cloud.aiplatform.v1beta1.StudySpec.fromObject(object.studySpec);
+                            }
+                            switch (object.state) {
+                            case "STATE_UNSPECIFIED":
+                            case 0:
+                                message.state = 0;
+                                break;
+                            case "ACTIVE":
+                            case 1:
+                                message.state = 1;
+                                break;
+                            case "INACTIVE":
+                            case 2:
+                                message.state = 2;
+                                break;
+                            case "COMPLETED":
+                            case 3:
+                                message.state = 3;
+                                break;
+                            }
+                            if (object.createTime != null) {
+                                if (typeof object.createTime !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1beta1.Study.createTime: object expected");
+                                message.createTime = $root.google.protobuf.Timestamp.fromObject(object.createTime);
+                            }
+                            if (object.inactiveReason != null)
+                                message.inactiveReason = String(object.inactiveReason);
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a Study message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1beta1.Study
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.Study} message Study
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        Study.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults) {
+                                object.name = "";
+                                object.displayName = "";
+                                object.studySpec = null;
+                                object.state = options.enums === String ? "STATE_UNSPECIFIED" : 0;
+                                object.createTime = null;
+                                object.inactiveReason = "";
+                            }
+                            if (message.name != null && message.hasOwnProperty("name"))
+                                object.name = message.name;
+                            if (message.displayName != null && message.hasOwnProperty("displayName"))
+                                object.displayName = message.displayName;
+                            if (message.studySpec != null && message.hasOwnProperty("studySpec"))
+                                object.studySpec = $root.google.cloud.aiplatform.v1beta1.StudySpec.toObject(message.studySpec, options);
+                            if (message.state != null && message.hasOwnProperty("state"))
+                                object.state = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.Study.State[message.state] : message.state;
+                            if (message.createTime != null && message.hasOwnProperty("createTime"))
+                                object.createTime = $root.google.protobuf.Timestamp.toObject(message.createTime, options);
+                            if (message.inactiveReason != null && message.hasOwnProperty("inactiveReason"))
+                                object.inactiveReason = message.inactiveReason;
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this Study to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1beta1.Study
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        Study.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        /**
+                         * State enum.
+                         * @name google.cloud.aiplatform.v1beta1.Study.State
+                         * @enum {number}
+                         * @property {number} STATE_UNSPECIFIED=0 STATE_UNSPECIFIED value
+                         * @property {number} ACTIVE=1 ACTIVE value
+                         * @property {number} INACTIVE=2 INACTIVE value
+                         * @property {number} COMPLETED=3 COMPLETED value
+                         */
+                        Study.State = (function() {
+                            var valuesById = {}, values = Object.create(valuesById);
+                            values[valuesById[0] = "STATE_UNSPECIFIED"] = 0;
+                            values[valuesById[1] = "ACTIVE"] = 1;
+                            values[valuesById[2] = "INACTIVE"] = 2;
+                            values[valuesById[3] = "COMPLETED"] = 3;
+                            return values;
+                        })();
+    
+                        return Study;
+                    })();
+    
                     v1beta1.Trial = (function() {
     
                         /**
                          * Properties of a Trial.
                          * @memberof google.cloud.aiplatform.v1beta1
                          * @interface ITrial
+                         * @property {string|null} [name] Trial name
                          * @property {string|null} [id] Trial id
                          * @property {google.cloud.aiplatform.v1beta1.Trial.State|null} [state] Trial state
                          * @property {Array.<google.cloud.aiplatform.v1beta1.Trial.IParameter>|null} [parameters] Trial parameters
@@ -92640,6 +93252,14 @@
                                     if (properties[keys[i]] != null)
                                         this[keys[i]] = properties[keys[i]];
                         }
+    
+                        /**
+                         * Trial name.
+                         * @member {string} name
+                         * @memberof google.cloud.aiplatform.v1beta1.Trial
+                         * @instance
+                         */
+                        Trial.prototype.name = "";
     
                         /**
                          * Trial id.
@@ -92721,6 +93341,8 @@
                         Trial.encode = function encode(message, writer) {
                             if (!writer)
                                 writer = $Writer.create();
+                            if (message.name != null && Object.hasOwnProperty.call(message, "name"))
+                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.name);
                             if (message.id != null && Object.hasOwnProperty.call(message, "id"))
                                 writer.uint32(/* id 2, wireType 2 =*/18).string(message.id);
                             if (message.state != null && Object.hasOwnProperty.call(message, "state"))
@@ -92770,6 +93392,9 @@
                             while (reader.pos < end) {
                                 var tag = reader.uint32();
                                 switch (tag >>> 3) {
+                                case 1:
+                                    message.name = reader.string();
+                                    break;
                                 case 2:
                                     message.id = reader.string();
                                     break;
@@ -92828,6 +93453,9 @@
                         Trial.verify = function verify(message) {
                             if (typeof message !== "object" || message === null)
                                 return "object expected";
+                            if (message.name != null && message.hasOwnProperty("name"))
+                                if (!$util.isString(message.name))
+                                    return "name: string expected";
                             if (message.id != null && message.hasOwnProperty("id"))
                                 if (!$util.isString(message.id))
                                     return "id: string expected";
@@ -92885,6 +93513,8 @@
                             if (object instanceof $root.google.cloud.aiplatform.v1beta1.Trial)
                                 return object;
                             var message = new $root.google.cloud.aiplatform.v1beta1.Trial();
+                            if (object.name != null)
+                                message.name = String(object.name);
                             if (object.id != null)
                                 message.id = String(object.id);
                             switch (object.state) {
@@ -92959,6 +93589,7 @@
                             if (options.arrays || options.defaults)
                                 object.parameters = [];
                             if (options.defaults) {
+                                object.name = "";
                                 object.id = "";
                                 object.state = options.enums === String ? "STATE_UNSPECIFIED" : 0;
                                 object.finalMeasurement = null;
@@ -92966,6 +93597,8 @@
                                 object.endTime = null;
                                 object.customJob = "";
                             }
+                            if (message.name != null && message.hasOwnProperty("name"))
+                                object.name = message.name;
                             if (message.id != null && message.hasOwnProperty("id"))
                                 object.id = message.id;
                             if (message.state != null && message.hasOwnProperty("state"))
@@ -93243,6 +93876,9 @@
                          * Properties of a StudySpec.
                          * @memberof google.cloud.aiplatform.v1beta1
                          * @interface IStudySpec
+                         * @property {google.cloud.aiplatform.v1beta1.StudySpec.IDecayCurveAutomatedStoppingSpec|null} [decayCurveStoppingSpec] StudySpec decayCurveStoppingSpec
+                         * @property {google.cloud.aiplatform.v1beta1.StudySpec.IMedianAutomatedStoppingSpec|null} [medianAutomatedStoppingSpec] StudySpec medianAutomatedStoppingSpec
+                         * @property {google.cloud.aiplatform.v1beta1.StudySpec.IConvexStopConfig|null} [convexStopConfig] StudySpec convexStopConfig
                          * @property {Array.<google.cloud.aiplatform.v1beta1.StudySpec.IMetricSpec>|null} [metrics] StudySpec metrics
                          * @property {Array.<google.cloud.aiplatform.v1beta1.StudySpec.IParameterSpec>|null} [parameters] StudySpec parameters
                          * @property {google.cloud.aiplatform.v1beta1.StudySpec.Algorithm|null} [algorithm] StudySpec algorithm
@@ -93266,6 +93902,30 @@
                                     if (properties[keys[i]] != null)
                                         this[keys[i]] = properties[keys[i]];
                         }
+    
+                        /**
+                         * StudySpec decayCurveStoppingSpec.
+                         * @member {google.cloud.aiplatform.v1beta1.StudySpec.IDecayCurveAutomatedStoppingSpec|null|undefined} decayCurveStoppingSpec
+                         * @memberof google.cloud.aiplatform.v1beta1.StudySpec
+                         * @instance
+                         */
+                        StudySpec.prototype.decayCurveStoppingSpec = null;
+    
+                        /**
+                         * StudySpec medianAutomatedStoppingSpec.
+                         * @member {google.cloud.aiplatform.v1beta1.StudySpec.IMedianAutomatedStoppingSpec|null|undefined} medianAutomatedStoppingSpec
+                         * @memberof google.cloud.aiplatform.v1beta1.StudySpec
+                         * @instance
+                         */
+                        StudySpec.prototype.medianAutomatedStoppingSpec = null;
+    
+                        /**
+                         * StudySpec convexStopConfig.
+                         * @member {google.cloud.aiplatform.v1beta1.StudySpec.IConvexStopConfig|null|undefined} convexStopConfig
+                         * @memberof google.cloud.aiplatform.v1beta1.StudySpec
+                         * @instance
+                         */
+                        StudySpec.prototype.convexStopConfig = null;
     
                         /**
                          * StudySpec metrics.
@@ -93307,6 +93967,20 @@
                          */
                         StudySpec.prototype.measurementSelectionType = 0;
     
+                        // OneOf field names bound to virtual getters and setters
+                        var $oneOfFields;
+    
+                        /**
+                         * StudySpec automatedStoppingSpec.
+                         * @member {"decayCurveStoppingSpec"|"medianAutomatedStoppingSpec"|"convexStopConfig"|undefined} automatedStoppingSpec
+                         * @memberof google.cloud.aiplatform.v1beta1.StudySpec
+                         * @instance
+                         */
+                        Object.defineProperty(StudySpec.prototype, "automatedStoppingSpec", {
+                            get: $util.oneOfGetter($oneOfFields = ["decayCurveStoppingSpec", "medianAutomatedStoppingSpec", "convexStopConfig"]),
+                            set: $util.oneOfSetter($oneOfFields)
+                        });
+    
                         /**
                          * Creates a new StudySpec instance using the specified properties.
                          * @function create
@@ -93339,10 +94013,16 @@
                                     $root.google.cloud.aiplatform.v1beta1.StudySpec.ParameterSpec.encode(message.parameters[i], writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim();
                             if (message.algorithm != null && Object.hasOwnProperty.call(message, "algorithm"))
                                 writer.uint32(/* id 3, wireType 0 =*/24).int32(message.algorithm);
+                            if (message.decayCurveStoppingSpec != null && Object.hasOwnProperty.call(message, "decayCurveStoppingSpec"))
+                                $root.google.cloud.aiplatform.v1beta1.StudySpec.DecayCurveAutomatedStoppingSpec.encode(message.decayCurveStoppingSpec, writer.uint32(/* id 4, wireType 2 =*/34).fork()).ldelim();
+                            if (message.medianAutomatedStoppingSpec != null && Object.hasOwnProperty.call(message, "medianAutomatedStoppingSpec"))
+                                $root.google.cloud.aiplatform.v1beta1.StudySpec.MedianAutomatedStoppingSpec.encode(message.medianAutomatedStoppingSpec, writer.uint32(/* id 5, wireType 2 =*/42).fork()).ldelim();
                             if (message.observationNoise != null && Object.hasOwnProperty.call(message, "observationNoise"))
                                 writer.uint32(/* id 6, wireType 0 =*/48).int32(message.observationNoise);
                             if (message.measurementSelectionType != null && Object.hasOwnProperty.call(message, "measurementSelectionType"))
                                 writer.uint32(/* id 7, wireType 0 =*/56).int32(message.measurementSelectionType);
+                            if (message.convexStopConfig != null && Object.hasOwnProperty.call(message, "convexStopConfig"))
+                                $root.google.cloud.aiplatform.v1beta1.StudySpec.ConvexStopConfig.encode(message.convexStopConfig, writer.uint32(/* id 8, wireType 2 =*/66).fork()).ldelim();
                             return writer;
                         };
     
@@ -93377,6 +94057,15 @@
                             while (reader.pos < end) {
                                 var tag = reader.uint32();
                                 switch (tag >>> 3) {
+                                case 4:
+                                    message.decayCurveStoppingSpec = $root.google.cloud.aiplatform.v1beta1.StudySpec.DecayCurveAutomatedStoppingSpec.decode(reader, reader.uint32());
+                                    break;
+                                case 5:
+                                    message.medianAutomatedStoppingSpec = $root.google.cloud.aiplatform.v1beta1.StudySpec.MedianAutomatedStoppingSpec.decode(reader, reader.uint32());
+                                    break;
+                                case 8:
+                                    message.convexStopConfig = $root.google.cloud.aiplatform.v1beta1.StudySpec.ConvexStopConfig.decode(reader, reader.uint32());
+                                    break;
                                 case 1:
                                     if (!(message.metrics && message.metrics.length))
                                         message.metrics = [];
@@ -93431,6 +94120,35 @@
                         StudySpec.verify = function verify(message) {
                             if (typeof message !== "object" || message === null)
                                 return "object expected";
+                            var properties = {};
+                            if (message.decayCurveStoppingSpec != null && message.hasOwnProperty("decayCurveStoppingSpec")) {
+                                properties.automatedStoppingSpec = 1;
+                                {
+                                    var error = $root.google.cloud.aiplatform.v1beta1.StudySpec.DecayCurveAutomatedStoppingSpec.verify(message.decayCurveStoppingSpec);
+                                    if (error)
+                                        return "decayCurveStoppingSpec." + error;
+                                }
+                            }
+                            if (message.medianAutomatedStoppingSpec != null && message.hasOwnProperty("medianAutomatedStoppingSpec")) {
+                                if (properties.automatedStoppingSpec === 1)
+                                    return "automatedStoppingSpec: multiple values";
+                                properties.automatedStoppingSpec = 1;
+                                {
+                                    var error = $root.google.cloud.aiplatform.v1beta1.StudySpec.MedianAutomatedStoppingSpec.verify(message.medianAutomatedStoppingSpec);
+                                    if (error)
+                                        return "medianAutomatedStoppingSpec." + error;
+                                }
+                            }
+                            if (message.convexStopConfig != null && message.hasOwnProperty("convexStopConfig")) {
+                                if (properties.automatedStoppingSpec === 1)
+                                    return "automatedStoppingSpec: multiple values";
+                                properties.automatedStoppingSpec = 1;
+                                {
+                                    var error = $root.google.cloud.aiplatform.v1beta1.StudySpec.ConvexStopConfig.verify(message.convexStopConfig);
+                                    if (error)
+                                        return "convexStopConfig." + error;
+                                }
+                            }
                             if (message.metrics != null && message.hasOwnProperty("metrics")) {
                                 if (!Array.isArray(message.metrics))
                                     return "metrics: array expected";
@@ -93491,6 +94209,21 @@
                             if (object instanceof $root.google.cloud.aiplatform.v1beta1.StudySpec)
                                 return object;
                             var message = new $root.google.cloud.aiplatform.v1beta1.StudySpec();
+                            if (object.decayCurveStoppingSpec != null) {
+                                if (typeof object.decayCurveStoppingSpec !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1beta1.StudySpec.decayCurveStoppingSpec: object expected");
+                                message.decayCurveStoppingSpec = $root.google.cloud.aiplatform.v1beta1.StudySpec.DecayCurveAutomatedStoppingSpec.fromObject(object.decayCurveStoppingSpec);
+                            }
+                            if (object.medianAutomatedStoppingSpec != null) {
+                                if (typeof object.medianAutomatedStoppingSpec !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1beta1.StudySpec.medianAutomatedStoppingSpec: object expected");
+                                message.medianAutomatedStoppingSpec = $root.google.cloud.aiplatform.v1beta1.StudySpec.MedianAutomatedStoppingSpec.fromObject(object.medianAutomatedStoppingSpec);
+                            }
+                            if (object.convexStopConfig != null) {
+                                if (typeof object.convexStopConfig !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1beta1.StudySpec.convexStopConfig: object expected");
+                                message.convexStopConfig = $root.google.cloud.aiplatform.v1beta1.StudySpec.ConvexStopConfig.fromObject(object.convexStopConfig);
+                            }
                             if (object.metrics) {
                                 if (!Array.isArray(object.metrics))
                                     throw TypeError(".google.cloud.aiplatform.v1beta1.StudySpec.metrics: array expected");
@@ -93590,10 +94323,25 @@
                             }
                             if (message.algorithm != null && message.hasOwnProperty("algorithm"))
                                 object.algorithm = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.StudySpec.Algorithm[message.algorithm] : message.algorithm;
+                            if (message.decayCurveStoppingSpec != null && message.hasOwnProperty("decayCurveStoppingSpec")) {
+                                object.decayCurveStoppingSpec = $root.google.cloud.aiplatform.v1beta1.StudySpec.DecayCurveAutomatedStoppingSpec.toObject(message.decayCurveStoppingSpec, options);
+                                if (options.oneofs)
+                                    object.automatedStoppingSpec = "decayCurveStoppingSpec";
+                            }
+                            if (message.medianAutomatedStoppingSpec != null && message.hasOwnProperty("medianAutomatedStoppingSpec")) {
+                                object.medianAutomatedStoppingSpec = $root.google.cloud.aiplatform.v1beta1.StudySpec.MedianAutomatedStoppingSpec.toObject(message.medianAutomatedStoppingSpec, options);
+                                if (options.oneofs)
+                                    object.automatedStoppingSpec = "medianAutomatedStoppingSpec";
+                            }
                             if (message.observationNoise != null && message.hasOwnProperty("observationNoise"))
                                 object.observationNoise = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.StudySpec.ObservationNoise[message.observationNoise] : message.observationNoise;
                             if (message.measurementSelectionType != null && message.hasOwnProperty("measurementSelectionType"))
                                 object.measurementSelectionType = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.StudySpec.MeasurementSelectionType[message.measurementSelectionType] : message.measurementSelectionType;
+                            if (message.convexStopConfig != null && message.hasOwnProperty("convexStopConfig")) {
+                                object.convexStopConfig = $root.google.cloud.aiplatform.v1beta1.StudySpec.ConvexStopConfig.toObject(message.convexStopConfig, options);
+                                if (options.oneofs)
+                                    object.automatedStoppingSpec = "convexStopConfig";
+                            }
                             return object;
                         };
     
@@ -96098,6 +96846,698 @@
                             })();
     
                             return ParameterSpec;
+                        })();
+    
+                        StudySpec.DecayCurveAutomatedStoppingSpec = (function() {
+    
+                            /**
+                             * Properties of a DecayCurveAutomatedStoppingSpec.
+                             * @memberof google.cloud.aiplatform.v1beta1.StudySpec
+                             * @interface IDecayCurveAutomatedStoppingSpec
+                             * @property {boolean|null} [useElapsedDuration] DecayCurveAutomatedStoppingSpec useElapsedDuration
+                             */
+    
+                            /**
+                             * Constructs a new DecayCurveAutomatedStoppingSpec.
+                             * @memberof google.cloud.aiplatform.v1beta1.StudySpec
+                             * @classdesc Represents a DecayCurveAutomatedStoppingSpec.
+                             * @implements IDecayCurveAutomatedStoppingSpec
+                             * @constructor
+                             * @param {google.cloud.aiplatform.v1beta1.StudySpec.IDecayCurveAutomatedStoppingSpec=} [properties] Properties to set
+                             */
+                            function DecayCurveAutomatedStoppingSpec(properties) {
+                                if (properties)
+                                    for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                        if (properties[keys[i]] != null)
+                                            this[keys[i]] = properties[keys[i]];
+                            }
+    
+                            /**
+                             * DecayCurveAutomatedStoppingSpec useElapsedDuration.
+                             * @member {boolean} useElapsedDuration
+                             * @memberof google.cloud.aiplatform.v1beta1.StudySpec.DecayCurveAutomatedStoppingSpec
+                             * @instance
+                             */
+                            DecayCurveAutomatedStoppingSpec.prototype.useElapsedDuration = false;
+    
+                            /**
+                             * Creates a new DecayCurveAutomatedStoppingSpec instance using the specified properties.
+                             * @function create
+                             * @memberof google.cloud.aiplatform.v1beta1.StudySpec.DecayCurveAutomatedStoppingSpec
+                             * @static
+                             * @param {google.cloud.aiplatform.v1beta1.StudySpec.IDecayCurveAutomatedStoppingSpec=} [properties] Properties to set
+                             * @returns {google.cloud.aiplatform.v1beta1.StudySpec.DecayCurveAutomatedStoppingSpec} DecayCurveAutomatedStoppingSpec instance
+                             */
+                            DecayCurveAutomatedStoppingSpec.create = function create(properties) {
+                                return new DecayCurveAutomatedStoppingSpec(properties);
+                            };
+    
+                            /**
+                             * Encodes the specified DecayCurveAutomatedStoppingSpec message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.StudySpec.DecayCurveAutomatedStoppingSpec.verify|verify} messages.
+                             * @function encode
+                             * @memberof google.cloud.aiplatform.v1beta1.StudySpec.DecayCurveAutomatedStoppingSpec
+                             * @static
+                             * @param {google.cloud.aiplatform.v1beta1.StudySpec.IDecayCurveAutomatedStoppingSpec} message DecayCurveAutomatedStoppingSpec message or plain object to encode
+                             * @param {$protobuf.Writer} [writer] Writer to encode to
+                             * @returns {$protobuf.Writer} Writer
+                             */
+                            DecayCurveAutomatedStoppingSpec.encode = function encode(message, writer) {
+                                if (!writer)
+                                    writer = $Writer.create();
+                                if (message.useElapsedDuration != null && Object.hasOwnProperty.call(message, "useElapsedDuration"))
+                                    writer.uint32(/* id 1, wireType 0 =*/8).bool(message.useElapsedDuration);
+                                return writer;
+                            };
+    
+                            /**
+                             * Encodes the specified DecayCurveAutomatedStoppingSpec message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.StudySpec.DecayCurveAutomatedStoppingSpec.verify|verify} messages.
+                             * @function encodeDelimited
+                             * @memberof google.cloud.aiplatform.v1beta1.StudySpec.DecayCurveAutomatedStoppingSpec
+                             * @static
+                             * @param {google.cloud.aiplatform.v1beta1.StudySpec.IDecayCurveAutomatedStoppingSpec} message DecayCurveAutomatedStoppingSpec message or plain object to encode
+                             * @param {$protobuf.Writer} [writer] Writer to encode to
+                             * @returns {$protobuf.Writer} Writer
+                             */
+                            DecayCurveAutomatedStoppingSpec.encodeDelimited = function encodeDelimited(message, writer) {
+                                return this.encode(message, writer).ldelim();
+                            };
+    
+                            /**
+                             * Decodes a DecayCurveAutomatedStoppingSpec message from the specified reader or buffer.
+                             * @function decode
+                             * @memberof google.cloud.aiplatform.v1beta1.StudySpec.DecayCurveAutomatedStoppingSpec
+                             * @static
+                             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                             * @param {number} [length] Message length if known beforehand
+                             * @returns {google.cloud.aiplatform.v1beta1.StudySpec.DecayCurveAutomatedStoppingSpec} DecayCurveAutomatedStoppingSpec
+                             * @throws {Error} If the payload is not a reader or valid buffer
+                             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                             */
+                            DecayCurveAutomatedStoppingSpec.decode = function decode(reader, length) {
+                                if (!(reader instanceof $Reader))
+                                    reader = $Reader.create(reader);
+                                var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1beta1.StudySpec.DecayCurveAutomatedStoppingSpec();
+                                while (reader.pos < end) {
+                                    var tag = reader.uint32();
+                                    switch (tag >>> 3) {
+                                    case 1:
+                                        message.useElapsedDuration = reader.bool();
+                                        break;
+                                    default:
+                                        reader.skipType(tag & 7);
+                                        break;
+                                    }
+                                }
+                                return message;
+                            };
+    
+                            /**
+                             * Decodes a DecayCurveAutomatedStoppingSpec message from the specified reader or buffer, length delimited.
+                             * @function decodeDelimited
+                             * @memberof google.cloud.aiplatform.v1beta1.StudySpec.DecayCurveAutomatedStoppingSpec
+                             * @static
+                             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                             * @returns {google.cloud.aiplatform.v1beta1.StudySpec.DecayCurveAutomatedStoppingSpec} DecayCurveAutomatedStoppingSpec
+                             * @throws {Error} If the payload is not a reader or valid buffer
+                             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                             */
+                            DecayCurveAutomatedStoppingSpec.decodeDelimited = function decodeDelimited(reader) {
+                                if (!(reader instanceof $Reader))
+                                    reader = new $Reader(reader);
+                                return this.decode(reader, reader.uint32());
+                            };
+    
+                            /**
+                             * Verifies a DecayCurveAutomatedStoppingSpec message.
+                             * @function verify
+                             * @memberof google.cloud.aiplatform.v1beta1.StudySpec.DecayCurveAutomatedStoppingSpec
+                             * @static
+                             * @param {Object.<string,*>} message Plain object to verify
+                             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                             */
+                            DecayCurveAutomatedStoppingSpec.verify = function verify(message) {
+                                if (typeof message !== "object" || message === null)
+                                    return "object expected";
+                                if (message.useElapsedDuration != null && message.hasOwnProperty("useElapsedDuration"))
+                                    if (typeof message.useElapsedDuration !== "boolean")
+                                        return "useElapsedDuration: boolean expected";
+                                return null;
+                            };
+    
+                            /**
+                             * Creates a DecayCurveAutomatedStoppingSpec message from a plain object. Also converts values to their respective internal types.
+                             * @function fromObject
+                             * @memberof google.cloud.aiplatform.v1beta1.StudySpec.DecayCurveAutomatedStoppingSpec
+                             * @static
+                             * @param {Object.<string,*>} object Plain object
+                             * @returns {google.cloud.aiplatform.v1beta1.StudySpec.DecayCurveAutomatedStoppingSpec} DecayCurveAutomatedStoppingSpec
+                             */
+                            DecayCurveAutomatedStoppingSpec.fromObject = function fromObject(object) {
+                                if (object instanceof $root.google.cloud.aiplatform.v1beta1.StudySpec.DecayCurveAutomatedStoppingSpec)
+                                    return object;
+                                var message = new $root.google.cloud.aiplatform.v1beta1.StudySpec.DecayCurveAutomatedStoppingSpec();
+                                if (object.useElapsedDuration != null)
+                                    message.useElapsedDuration = Boolean(object.useElapsedDuration);
+                                return message;
+                            };
+    
+                            /**
+                             * Creates a plain object from a DecayCurveAutomatedStoppingSpec message. Also converts values to other types if specified.
+                             * @function toObject
+                             * @memberof google.cloud.aiplatform.v1beta1.StudySpec.DecayCurveAutomatedStoppingSpec
+                             * @static
+                             * @param {google.cloud.aiplatform.v1beta1.StudySpec.DecayCurveAutomatedStoppingSpec} message DecayCurveAutomatedStoppingSpec
+                             * @param {$protobuf.IConversionOptions} [options] Conversion options
+                             * @returns {Object.<string,*>} Plain object
+                             */
+                            DecayCurveAutomatedStoppingSpec.toObject = function toObject(message, options) {
+                                if (!options)
+                                    options = {};
+                                var object = {};
+                                if (options.defaults)
+                                    object.useElapsedDuration = false;
+                                if (message.useElapsedDuration != null && message.hasOwnProperty("useElapsedDuration"))
+                                    object.useElapsedDuration = message.useElapsedDuration;
+                                return object;
+                            };
+    
+                            /**
+                             * Converts this DecayCurveAutomatedStoppingSpec to JSON.
+                             * @function toJSON
+                             * @memberof google.cloud.aiplatform.v1beta1.StudySpec.DecayCurveAutomatedStoppingSpec
+                             * @instance
+                             * @returns {Object.<string,*>} JSON object
+                             */
+                            DecayCurveAutomatedStoppingSpec.prototype.toJSON = function toJSON() {
+                                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                            };
+    
+                            return DecayCurveAutomatedStoppingSpec;
+                        })();
+    
+                        StudySpec.MedianAutomatedStoppingSpec = (function() {
+    
+                            /**
+                             * Properties of a MedianAutomatedStoppingSpec.
+                             * @memberof google.cloud.aiplatform.v1beta1.StudySpec
+                             * @interface IMedianAutomatedStoppingSpec
+                             * @property {boolean|null} [useElapsedDuration] MedianAutomatedStoppingSpec useElapsedDuration
+                             */
+    
+                            /**
+                             * Constructs a new MedianAutomatedStoppingSpec.
+                             * @memberof google.cloud.aiplatform.v1beta1.StudySpec
+                             * @classdesc Represents a MedianAutomatedStoppingSpec.
+                             * @implements IMedianAutomatedStoppingSpec
+                             * @constructor
+                             * @param {google.cloud.aiplatform.v1beta1.StudySpec.IMedianAutomatedStoppingSpec=} [properties] Properties to set
+                             */
+                            function MedianAutomatedStoppingSpec(properties) {
+                                if (properties)
+                                    for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                        if (properties[keys[i]] != null)
+                                            this[keys[i]] = properties[keys[i]];
+                            }
+    
+                            /**
+                             * MedianAutomatedStoppingSpec useElapsedDuration.
+                             * @member {boolean} useElapsedDuration
+                             * @memberof google.cloud.aiplatform.v1beta1.StudySpec.MedianAutomatedStoppingSpec
+                             * @instance
+                             */
+                            MedianAutomatedStoppingSpec.prototype.useElapsedDuration = false;
+    
+                            /**
+                             * Creates a new MedianAutomatedStoppingSpec instance using the specified properties.
+                             * @function create
+                             * @memberof google.cloud.aiplatform.v1beta1.StudySpec.MedianAutomatedStoppingSpec
+                             * @static
+                             * @param {google.cloud.aiplatform.v1beta1.StudySpec.IMedianAutomatedStoppingSpec=} [properties] Properties to set
+                             * @returns {google.cloud.aiplatform.v1beta1.StudySpec.MedianAutomatedStoppingSpec} MedianAutomatedStoppingSpec instance
+                             */
+                            MedianAutomatedStoppingSpec.create = function create(properties) {
+                                return new MedianAutomatedStoppingSpec(properties);
+                            };
+    
+                            /**
+                             * Encodes the specified MedianAutomatedStoppingSpec message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.StudySpec.MedianAutomatedStoppingSpec.verify|verify} messages.
+                             * @function encode
+                             * @memberof google.cloud.aiplatform.v1beta1.StudySpec.MedianAutomatedStoppingSpec
+                             * @static
+                             * @param {google.cloud.aiplatform.v1beta1.StudySpec.IMedianAutomatedStoppingSpec} message MedianAutomatedStoppingSpec message or plain object to encode
+                             * @param {$protobuf.Writer} [writer] Writer to encode to
+                             * @returns {$protobuf.Writer} Writer
+                             */
+                            MedianAutomatedStoppingSpec.encode = function encode(message, writer) {
+                                if (!writer)
+                                    writer = $Writer.create();
+                                if (message.useElapsedDuration != null && Object.hasOwnProperty.call(message, "useElapsedDuration"))
+                                    writer.uint32(/* id 1, wireType 0 =*/8).bool(message.useElapsedDuration);
+                                return writer;
+                            };
+    
+                            /**
+                             * Encodes the specified MedianAutomatedStoppingSpec message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.StudySpec.MedianAutomatedStoppingSpec.verify|verify} messages.
+                             * @function encodeDelimited
+                             * @memberof google.cloud.aiplatform.v1beta1.StudySpec.MedianAutomatedStoppingSpec
+                             * @static
+                             * @param {google.cloud.aiplatform.v1beta1.StudySpec.IMedianAutomatedStoppingSpec} message MedianAutomatedStoppingSpec message or plain object to encode
+                             * @param {$protobuf.Writer} [writer] Writer to encode to
+                             * @returns {$protobuf.Writer} Writer
+                             */
+                            MedianAutomatedStoppingSpec.encodeDelimited = function encodeDelimited(message, writer) {
+                                return this.encode(message, writer).ldelim();
+                            };
+    
+                            /**
+                             * Decodes a MedianAutomatedStoppingSpec message from the specified reader or buffer.
+                             * @function decode
+                             * @memberof google.cloud.aiplatform.v1beta1.StudySpec.MedianAutomatedStoppingSpec
+                             * @static
+                             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                             * @param {number} [length] Message length if known beforehand
+                             * @returns {google.cloud.aiplatform.v1beta1.StudySpec.MedianAutomatedStoppingSpec} MedianAutomatedStoppingSpec
+                             * @throws {Error} If the payload is not a reader or valid buffer
+                             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                             */
+                            MedianAutomatedStoppingSpec.decode = function decode(reader, length) {
+                                if (!(reader instanceof $Reader))
+                                    reader = $Reader.create(reader);
+                                var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1beta1.StudySpec.MedianAutomatedStoppingSpec();
+                                while (reader.pos < end) {
+                                    var tag = reader.uint32();
+                                    switch (tag >>> 3) {
+                                    case 1:
+                                        message.useElapsedDuration = reader.bool();
+                                        break;
+                                    default:
+                                        reader.skipType(tag & 7);
+                                        break;
+                                    }
+                                }
+                                return message;
+                            };
+    
+                            /**
+                             * Decodes a MedianAutomatedStoppingSpec message from the specified reader or buffer, length delimited.
+                             * @function decodeDelimited
+                             * @memberof google.cloud.aiplatform.v1beta1.StudySpec.MedianAutomatedStoppingSpec
+                             * @static
+                             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                             * @returns {google.cloud.aiplatform.v1beta1.StudySpec.MedianAutomatedStoppingSpec} MedianAutomatedStoppingSpec
+                             * @throws {Error} If the payload is not a reader or valid buffer
+                             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                             */
+                            MedianAutomatedStoppingSpec.decodeDelimited = function decodeDelimited(reader) {
+                                if (!(reader instanceof $Reader))
+                                    reader = new $Reader(reader);
+                                return this.decode(reader, reader.uint32());
+                            };
+    
+                            /**
+                             * Verifies a MedianAutomatedStoppingSpec message.
+                             * @function verify
+                             * @memberof google.cloud.aiplatform.v1beta1.StudySpec.MedianAutomatedStoppingSpec
+                             * @static
+                             * @param {Object.<string,*>} message Plain object to verify
+                             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                             */
+                            MedianAutomatedStoppingSpec.verify = function verify(message) {
+                                if (typeof message !== "object" || message === null)
+                                    return "object expected";
+                                if (message.useElapsedDuration != null && message.hasOwnProperty("useElapsedDuration"))
+                                    if (typeof message.useElapsedDuration !== "boolean")
+                                        return "useElapsedDuration: boolean expected";
+                                return null;
+                            };
+    
+                            /**
+                             * Creates a MedianAutomatedStoppingSpec message from a plain object. Also converts values to their respective internal types.
+                             * @function fromObject
+                             * @memberof google.cloud.aiplatform.v1beta1.StudySpec.MedianAutomatedStoppingSpec
+                             * @static
+                             * @param {Object.<string,*>} object Plain object
+                             * @returns {google.cloud.aiplatform.v1beta1.StudySpec.MedianAutomatedStoppingSpec} MedianAutomatedStoppingSpec
+                             */
+                            MedianAutomatedStoppingSpec.fromObject = function fromObject(object) {
+                                if (object instanceof $root.google.cloud.aiplatform.v1beta1.StudySpec.MedianAutomatedStoppingSpec)
+                                    return object;
+                                var message = new $root.google.cloud.aiplatform.v1beta1.StudySpec.MedianAutomatedStoppingSpec();
+                                if (object.useElapsedDuration != null)
+                                    message.useElapsedDuration = Boolean(object.useElapsedDuration);
+                                return message;
+                            };
+    
+                            /**
+                             * Creates a plain object from a MedianAutomatedStoppingSpec message. Also converts values to other types if specified.
+                             * @function toObject
+                             * @memberof google.cloud.aiplatform.v1beta1.StudySpec.MedianAutomatedStoppingSpec
+                             * @static
+                             * @param {google.cloud.aiplatform.v1beta1.StudySpec.MedianAutomatedStoppingSpec} message MedianAutomatedStoppingSpec
+                             * @param {$protobuf.IConversionOptions} [options] Conversion options
+                             * @returns {Object.<string,*>} Plain object
+                             */
+                            MedianAutomatedStoppingSpec.toObject = function toObject(message, options) {
+                                if (!options)
+                                    options = {};
+                                var object = {};
+                                if (options.defaults)
+                                    object.useElapsedDuration = false;
+                                if (message.useElapsedDuration != null && message.hasOwnProperty("useElapsedDuration"))
+                                    object.useElapsedDuration = message.useElapsedDuration;
+                                return object;
+                            };
+    
+                            /**
+                             * Converts this MedianAutomatedStoppingSpec to JSON.
+                             * @function toJSON
+                             * @memberof google.cloud.aiplatform.v1beta1.StudySpec.MedianAutomatedStoppingSpec
+                             * @instance
+                             * @returns {Object.<string,*>} JSON object
+                             */
+                            MedianAutomatedStoppingSpec.prototype.toJSON = function toJSON() {
+                                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                            };
+    
+                            return MedianAutomatedStoppingSpec;
+                        })();
+    
+                        StudySpec.ConvexStopConfig = (function() {
+    
+                            /**
+                             * Properties of a ConvexStopConfig.
+                             * @memberof google.cloud.aiplatform.v1beta1.StudySpec
+                             * @interface IConvexStopConfig
+                             * @property {number|Long|null} [maxNumSteps] ConvexStopConfig maxNumSteps
+                             * @property {number|Long|null} [minNumSteps] ConvexStopConfig minNumSteps
+                             * @property {number|Long|null} [autoregressiveOrder] ConvexStopConfig autoregressiveOrder
+                             * @property {string|null} [learningRateParameterName] ConvexStopConfig learningRateParameterName
+                             * @property {boolean|null} [useSeconds] ConvexStopConfig useSeconds
+                             */
+    
+                            /**
+                             * Constructs a new ConvexStopConfig.
+                             * @memberof google.cloud.aiplatform.v1beta1.StudySpec
+                             * @classdesc Represents a ConvexStopConfig.
+                             * @implements IConvexStopConfig
+                             * @constructor
+                             * @param {google.cloud.aiplatform.v1beta1.StudySpec.IConvexStopConfig=} [properties] Properties to set
+                             */
+                            function ConvexStopConfig(properties) {
+                                if (properties)
+                                    for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                        if (properties[keys[i]] != null)
+                                            this[keys[i]] = properties[keys[i]];
+                            }
+    
+                            /**
+                             * ConvexStopConfig maxNumSteps.
+                             * @member {number|Long} maxNumSteps
+                             * @memberof google.cloud.aiplatform.v1beta1.StudySpec.ConvexStopConfig
+                             * @instance
+                             */
+                            ConvexStopConfig.prototype.maxNumSteps = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+    
+                            /**
+                             * ConvexStopConfig minNumSteps.
+                             * @member {number|Long} minNumSteps
+                             * @memberof google.cloud.aiplatform.v1beta1.StudySpec.ConvexStopConfig
+                             * @instance
+                             */
+                            ConvexStopConfig.prototype.minNumSteps = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+    
+                            /**
+                             * ConvexStopConfig autoregressiveOrder.
+                             * @member {number|Long} autoregressiveOrder
+                             * @memberof google.cloud.aiplatform.v1beta1.StudySpec.ConvexStopConfig
+                             * @instance
+                             */
+                            ConvexStopConfig.prototype.autoregressiveOrder = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+    
+                            /**
+                             * ConvexStopConfig learningRateParameterName.
+                             * @member {string} learningRateParameterName
+                             * @memberof google.cloud.aiplatform.v1beta1.StudySpec.ConvexStopConfig
+                             * @instance
+                             */
+                            ConvexStopConfig.prototype.learningRateParameterName = "";
+    
+                            /**
+                             * ConvexStopConfig useSeconds.
+                             * @member {boolean} useSeconds
+                             * @memberof google.cloud.aiplatform.v1beta1.StudySpec.ConvexStopConfig
+                             * @instance
+                             */
+                            ConvexStopConfig.prototype.useSeconds = false;
+    
+                            /**
+                             * Creates a new ConvexStopConfig instance using the specified properties.
+                             * @function create
+                             * @memberof google.cloud.aiplatform.v1beta1.StudySpec.ConvexStopConfig
+                             * @static
+                             * @param {google.cloud.aiplatform.v1beta1.StudySpec.IConvexStopConfig=} [properties] Properties to set
+                             * @returns {google.cloud.aiplatform.v1beta1.StudySpec.ConvexStopConfig} ConvexStopConfig instance
+                             */
+                            ConvexStopConfig.create = function create(properties) {
+                                return new ConvexStopConfig(properties);
+                            };
+    
+                            /**
+                             * Encodes the specified ConvexStopConfig message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.StudySpec.ConvexStopConfig.verify|verify} messages.
+                             * @function encode
+                             * @memberof google.cloud.aiplatform.v1beta1.StudySpec.ConvexStopConfig
+                             * @static
+                             * @param {google.cloud.aiplatform.v1beta1.StudySpec.IConvexStopConfig} message ConvexStopConfig message or plain object to encode
+                             * @param {$protobuf.Writer} [writer] Writer to encode to
+                             * @returns {$protobuf.Writer} Writer
+                             */
+                            ConvexStopConfig.encode = function encode(message, writer) {
+                                if (!writer)
+                                    writer = $Writer.create();
+                                if (message.maxNumSteps != null && Object.hasOwnProperty.call(message, "maxNumSteps"))
+                                    writer.uint32(/* id 1, wireType 0 =*/8).int64(message.maxNumSteps);
+                                if (message.minNumSteps != null && Object.hasOwnProperty.call(message, "minNumSteps"))
+                                    writer.uint32(/* id 2, wireType 0 =*/16).int64(message.minNumSteps);
+                                if (message.autoregressiveOrder != null && Object.hasOwnProperty.call(message, "autoregressiveOrder"))
+                                    writer.uint32(/* id 3, wireType 0 =*/24).int64(message.autoregressiveOrder);
+                                if (message.learningRateParameterName != null && Object.hasOwnProperty.call(message, "learningRateParameterName"))
+                                    writer.uint32(/* id 4, wireType 2 =*/34).string(message.learningRateParameterName);
+                                if (message.useSeconds != null && Object.hasOwnProperty.call(message, "useSeconds"))
+                                    writer.uint32(/* id 5, wireType 0 =*/40).bool(message.useSeconds);
+                                return writer;
+                            };
+    
+                            /**
+                             * Encodes the specified ConvexStopConfig message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.StudySpec.ConvexStopConfig.verify|verify} messages.
+                             * @function encodeDelimited
+                             * @memberof google.cloud.aiplatform.v1beta1.StudySpec.ConvexStopConfig
+                             * @static
+                             * @param {google.cloud.aiplatform.v1beta1.StudySpec.IConvexStopConfig} message ConvexStopConfig message or plain object to encode
+                             * @param {$protobuf.Writer} [writer] Writer to encode to
+                             * @returns {$protobuf.Writer} Writer
+                             */
+                            ConvexStopConfig.encodeDelimited = function encodeDelimited(message, writer) {
+                                return this.encode(message, writer).ldelim();
+                            };
+    
+                            /**
+                             * Decodes a ConvexStopConfig message from the specified reader or buffer.
+                             * @function decode
+                             * @memberof google.cloud.aiplatform.v1beta1.StudySpec.ConvexStopConfig
+                             * @static
+                             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                             * @param {number} [length] Message length if known beforehand
+                             * @returns {google.cloud.aiplatform.v1beta1.StudySpec.ConvexStopConfig} ConvexStopConfig
+                             * @throws {Error} If the payload is not a reader or valid buffer
+                             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                             */
+                            ConvexStopConfig.decode = function decode(reader, length) {
+                                if (!(reader instanceof $Reader))
+                                    reader = $Reader.create(reader);
+                                var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1beta1.StudySpec.ConvexStopConfig();
+                                while (reader.pos < end) {
+                                    var tag = reader.uint32();
+                                    switch (tag >>> 3) {
+                                    case 1:
+                                        message.maxNumSteps = reader.int64();
+                                        break;
+                                    case 2:
+                                        message.minNumSteps = reader.int64();
+                                        break;
+                                    case 3:
+                                        message.autoregressiveOrder = reader.int64();
+                                        break;
+                                    case 4:
+                                        message.learningRateParameterName = reader.string();
+                                        break;
+                                    case 5:
+                                        message.useSeconds = reader.bool();
+                                        break;
+                                    default:
+                                        reader.skipType(tag & 7);
+                                        break;
+                                    }
+                                }
+                                return message;
+                            };
+    
+                            /**
+                             * Decodes a ConvexStopConfig message from the specified reader or buffer, length delimited.
+                             * @function decodeDelimited
+                             * @memberof google.cloud.aiplatform.v1beta1.StudySpec.ConvexStopConfig
+                             * @static
+                             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                             * @returns {google.cloud.aiplatform.v1beta1.StudySpec.ConvexStopConfig} ConvexStopConfig
+                             * @throws {Error} If the payload is not a reader or valid buffer
+                             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                             */
+                            ConvexStopConfig.decodeDelimited = function decodeDelimited(reader) {
+                                if (!(reader instanceof $Reader))
+                                    reader = new $Reader(reader);
+                                return this.decode(reader, reader.uint32());
+                            };
+    
+                            /**
+                             * Verifies a ConvexStopConfig message.
+                             * @function verify
+                             * @memberof google.cloud.aiplatform.v1beta1.StudySpec.ConvexStopConfig
+                             * @static
+                             * @param {Object.<string,*>} message Plain object to verify
+                             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                             */
+                            ConvexStopConfig.verify = function verify(message) {
+                                if (typeof message !== "object" || message === null)
+                                    return "object expected";
+                                if (message.maxNumSteps != null && message.hasOwnProperty("maxNumSteps"))
+                                    if (!$util.isInteger(message.maxNumSteps) && !(message.maxNumSteps && $util.isInteger(message.maxNumSteps.low) && $util.isInteger(message.maxNumSteps.high)))
+                                        return "maxNumSteps: integer|Long expected";
+                                if (message.minNumSteps != null && message.hasOwnProperty("minNumSteps"))
+                                    if (!$util.isInteger(message.minNumSteps) && !(message.minNumSteps && $util.isInteger(message.minNumSteps.low) && $util.isInteger(message.minNumSteps.high)))
+                                        return "minNumSteps: integer|Long expected";
+                                if (message.autoregressiveOrder != null && message.hasOwnProperty("autoregressiveOrder"))
+                                    if (!$util.isInteger(message.autoregressiveOrder) && !(message.autoregressiveOrder && $util.isInteger(message.autoregressiveOrder.low) && $util.isInteger(message.autoregressiveOrder.high)))
+                                        return "autoregressiveOrder: integer|Long expected";
+                                if (message.learningRateParameterName != null && message.hasOwnProperty("learningRateParameterName"))
+                                    if (!$util.isString(message.learningRateParameterName))
+                                        return "learningRateParameterName: string expected";
+                                if (message.useSeconds != null && message.hasOwnProperty("useSeconds"))
+                                    if (typeof message.useSeconds !== "boolean")
+                                        return "useSeconds: boolean expected";
+                                return null;
+                            };
+    
+                            /**
+                             * Creates a ConvexStopConfig message from a plain object. Also converts values to their respective internal types.
+                             * @function fromObject
+                             * @memberof google.cloud.aiplatform.v1beta1.StudySpec.ConvexStopConfig
+                             * @static
+                             * @param {Object.<string,*>} object Plain object
+                             * @returns {google.cloud.aiplatform.v1beta1.StudySpec.ConvexStopConfig} ConvexStopConfig
+                             */
+                            ConvexStopConfig.fromObject = function fromObject(object) {
+                                if (object instanceof $root.google.cloud.aiplatform.v1beta1.StudySpec.ConvexStopConfig)
+                                    return object;
+                                var message = new $root.google.cloud.aiplatform.v1beta1.StudySpec.ConvexStopConfig();
+                                if (object.maxNumSteps != null)
+                                    if ($util.Long)
+                                        (message.maxNumSteps = $util.Long.fromValue(object.maxNumSteps)).unsigned = false;
+                                    else if (typeof object.maxNumSteps === "string")
+                                        message.maxNumSteps = parseInt(object.maxNumSteps, 10);
+                                    else if (typeof object.maxNumSteps === "number")
+                                        message.maxNumSteps = object.maxNumSteps;
+                                    else if (typeof object.maxNumSteps === "object")
+                                        message.maxNumSteps = new $util.LongBits(object.maxNumSteps.low >>> 0, object.maxNumSteps.high >>> 0).toNumber();
+                                if (object.minNumSteps != null)
+                                    if ($util.Long)
+                                        (message.minNumSteps = $util.Long.fromValue(object.minNumSteps)).unsigned = false;
+                                    else if (typeof object.minNumSteps === "string")
+                                        message.minNumSteps = parseInt(object.minNumSteps, 10);
+                                    else if (typeof object.minNumSteps === "number")
+                                        message.minNumSteps = object.minNumSteps;
+                                    else if (typeof object.minNumSteps === "object")
+                                        message.minNumSteps = new $util.LongBits(object.minNumSteps.low >>> 0, object.minNumSteps.high >>> 0).toNumber();
+                                if (object.autoregressiveOrder != null)
+                                    if ($util.Long)
+                                        (message.autoregressiveOrder = $util.Long.fromValue(object.autoregressiveOrder)).unsigned = false;
+                                    else if (typeof object.autoregressiveOrder === "string")
+                                        message.autoregressiveOrder = parseInt(object.autoregressiveOrder, 10);
+                                    else if (typeof object.autoregressiveOrder === "number")
+                                        message.autoregressiveOrder = object.autoregressiveOrder;
+                                    else if (typeof object.autoregressiveOrder === "object")
+                                        message.autoregressiveOrder = new $util.LongBits(object.autoregressiveOrder.low >>> 0, object.autoregressiveOrder.high >>> 0).toNumber();
+                                if (object.learningRateParameterName != null)
+                                    message.learningRateParameterName = String(object.learningRateParameterName);
+                                if (object.useSeconds != null)
+                                    message.useSeconds = Boolean(object.useSeconds);
+                                return message;
+                            };
+    
+                            /**
+                             * Creates a plain object from a ConvexStopConfig message. Also converts values to other types if specified.
+                             * @function toObject
+                             * @memberof google.cloud.aiplatform.v1beta1.StudySpec.ConvexStopConfig
+                             * @static
+                             * @param {google.cloud.aiplatform.v1beta1.StudySpec.ConvexStopConfig} message ConvexStopConfig
+                             * @param {$protobuf.IConversionOptions} [options] Conversion options
+                             * @returns {Object.<string,*>} Plain object
+                             */
+                            ConvexStopConfig.toObject = function toObject(message, options) {
+                                if (!options)
+                                    options = {};
+                                var object = {};
+                                if (options.defaults) {
+                                    if ($util.Long) {
+                                        var long = new $util.Long(0, 0, false);
+                                        object.maxNumSteps = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                                    } else
+                                        object.maxNumSteps = options.longs === String ? "0" : 0;
+                                    if ($util.Long) {
+                                        var long = new $util.Long(0, 0, false);
+                                        object.minNumSteps = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                                    } else
+                                        object.minNumSteps = options.longs === String ? "0" : 0;
+                                    if ($util.Long) {
+                                        var long = new $util.Long(0, 0, false);
+                                        object.autoregressiveOrder = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                                    } else
+                                        object.autoregressiveOrder = options.longs === String ? "0" : 0;
+                                    object.learningRateParameterName = "";
+                                    object.useSeconds = false;
+                                }
+                                if (message.maxNumSteps != null && message.hasOwnProperty("maxNumSteps"))
+                                    if (typeof message.maxNumSteps === "number")
+                                        object.maxNumSteps = options.longs === String ? String(message.maxNumSteps) : message.maxNumSteps;
+                                    else
+                                        object.maxNumSteps = options.longs === String ? $util.Long.prototype.toString.call(message.maxNumSteps) : options.longs === Number ? new $util.LongBits(message.maxNumSteps.low >>> 0, message.maxNumSteps.high >>> 0).toNumber() : message.maxNumSteps;
+                                if (message.minNumSteps != null && message.hasOwnProperty("minNumSteps"))
+                                    if (typeof message.minNumSteps === "number")
+                                        object.minNumSteps = options.longs === String ? String(message.minNumSteps) : message.minNumSteps;
+                                    else
+                                        object.minNumSteps = options.longs === String ? $util.Long.prototype.toString.call(message.minNumSteps) : options.longs === Number ? new $util.LongBits(message.minNumSteps.low >>> 0, message.minNumSteps.high >>> 0).toNumber() : message.minNumSteps;
+                                if (message.autoregressiveOrder != null && message.hasOwnProperty("autoregressiveOrder"))
+                                    if (typeof message.autoregressiveOrder === "number")
+                                        object.autoregressiveOrder = options.longs === String ? String(message.autoregressiveOrder) : message.autoregressiveOrder;
+                                    else
+                                        object.autoregressiveOrder = options.longs === String ? $util.Long.prototype.toString.call(message.autoregressiveOrder) : options.longs === Number ? new $util.LongBits(message.autoregressiveOrder.low >>> 0, message.autoregressiveOrder.high >>> 0).toNumber() : message.autoregressiveOrder;
+                                if (message.learningRateParameterName != null && message.hasOwnProperty("learningRateParameterName"))
+                                    object.learningRateParameterName = message.learningRateParameterName;
+                                if (message.useSeconds != null && message.hasOwnProperty("useSeconds"))
+                                    object.useSeconds = message.useSeconds;
+                                return object;
+                            };
+    
+                            /**
+                             * Converts this ConvexStopConfig to JSON.
+                             * @function toJSON
+                             * @memberof google.cloud.aiplatform.v1beta1.StudySpec.ConvexStopConfig
+                             * @instance
+                             * @returns {Object.<string,*>} JSON object
+                             */
+                            ConvexStopConfig.prototype.toJSON = function toJSON() {
+                                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                            };
+    
+                            return ConvexStopConfig;
                         })();
     
                         /**
@@ -138783,6 +140223,5273 @@
                         };
     
                         return UpdateSpecialistPoolOperationMetadata;
+                    })();
+    
+                    v1beta1.VizierService = (function() {
+    
+                        /**
+                         * Constructs a new VizierService service.
+                         * @memberof google.cloud.aiplatform.v1beta1
+                         * @classdesc Represents a VizierService
+                         * @extends $protobuf.rpc.Service
+                         * @constructor
+                         * @param {$protobuf.RPCImpl} rpcImpl RPC implementation
+                         * @param {boolean} [requestDelimited=false] Whether requests are length-delimited
+                         * @param {boolean} [responseDelimited=false] Whether responses are length-delimited
+                         */
+                        function VizierService(rpcImpl, requestDelimited, responseDelimited) {
+                            $protobuf.rpc.Service.call(this, rpcImpl, requestDelimited, responseDelimited);
+                        }
+    
+                        (VizierService.prototype = Object.create($protobuf.rpc.Service.prototype)).constructor = VizierService;
+    
+                        /**
+                         * Creates new VizierService service using the specified rpc implementation.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1beta1.VizierService
+                         * @static
+                         * @param {$protobuf.RPCImpl} rpcImpl RPC implementation
+                         * @param {boolean} [requestDelimited=false] Whether requests are length-delimited
+                         * @param {boolean} [responseDelimited=false] Whether responses are length-delimited
+                         * @returns {VizierService} RPC service. Useful where requests and/or responses are streamed.
+                         */
+                        VizierService.create = function create(rpcImpl, requestDelimited, responseDelimited) {
+                            return new this(rpcImpl, requestDelimited, responseDelimited);
+                        };
+    
+                        /**
+                         * Callback as used by {@link google.cloud.aiplatform.v1beta1.VizierService#createStudy}.
+                         * @memberof google.cloud.aiplatform.v1beta1.VizierService
+                         * @typedef CreateStudyCallback
+                         * @type {function}
+                         * @param {Error|null} error Error, if any
+                         * @param {google.cloud.aiplatform.v1beta1.Study} [response] Study
+                         */
+    
+                        /**
+                         * Calls CreateStudy.
+                         * @function createStudy
+                         * @memberof google.cloud.aiplatform.v1beta1.VizierService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1beta1.ICreateStudyRequest} request CreateStudyRequest message or plain object
+                         * @param {google.cloud.aiplatform.v1beta1.VizierService.CreateStudyCallback} callback Node-style callback called with the error, if any, and Study
+                         * @returns {undefined}
+                         * @variation 1
+                         */
+                        Object.defineProperty(VizierService.prototype.createStudy = function createStudy(request, callback) {
+                            return this.rpcCall(createStudy, $root.google.cloud.aiplatform.v1beta1.CreateStudyRequest, $root.google.cloud.aiplatform.v1beta1.Study, request, callback);
+                        }, "name", { value: "CreateStudy" });
+    
+                        /**
+                         * Calls CreateStudy.
+                         * @function createStudy
+                         * @memberof google.cloud.aiplatform.v1beta1.VizierService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1beta1.ICreateStudyRequest} request CreateStudyRequest message or plain object
+                         * @returns {Promise<google.cloud.aiplatform.v1beta1.Study>} Promise
+                         * @variation 2
+                         */
+    
+                        /**
+                         * Callback as used by {@link google.cloud.aiplatform.v1beta1.VizierService#getStudy}.
+                         * @memberof google.cloud.aiplatform.v1beta1.VizierService
+                         * @typedef GetStudyCallback
+                         * @type {function}
+                         * @param {Error|null} error Error, if any
+                         * @param {google.cloud.aiplatform.v1beta1.Study} [response] Study
+                         */
+    
+                        /**
+                         * Calls GetStudy.
+                         * @function getStudy
+                         * @memberof google.cloud.aiplatform.v1beta1.VizierService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1beta1.IGetStudyRequest} request GetStudyRequest message or plain object
+                         * @param {google.cloud.aiplatform.v1beta1.VizierService.GetStudyCallback} callback Node-style callback called with the error, if any, and Study
+                         * @returns {undefined}
+                         * @variation 1
+                         */
+                        Object.defineProperty(VizierService.prototype.getStudy = function getStudy(request, callback) {
+                            return this.rpcCall(getStudy, $root.google.cloud.aiplatform.v1beta1.GetStudyRequest, $root.google.cloud.aiplatform.v1beta1.Study, request, callback);
+                        }, "name", { value: "GetStudy" });
+    
+                        /**
+                         * Calls GetStudy.
+                         * @function getStudy
+                         * @memberof google.cloud.aiplatform.v1beta1.VizierService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1beta1.IGetStudyRequest} request GetStudyRequest message or plain object
+                         * @returns {Promise<google.cloud.aiplatform.v1beta1.Study>} Promise
+                         * @variation 2
+                         */
+    
+                        /**
+                         * Callback as used by {@link google.cloud.aiplatform.v1beta1.VizierService#listStudies}.
+                         * @memberof google.cloud.aiplatform.v1beta1.VizierService
+                         * @typedef ListStudiesCallback
+                         * @type {function}
+                         * @param {Error|null} error Error, if any
+                         * @param {google.cloud.aiplatform.v1beta1.ListStudiesResponse} [response] ListStudiesResponse
+                         */
+    
+                        /**
+                         * Calls ListStudies.
+                         * @function listStudies
+                         * @memberof google.cloud.aiplatform.v1beta1.VizierService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1beta1.IListStudiesRequest} request ListStudiesRequest message or plain object
+                         * @param {google.cloud.aiplatform.v1beta1.VizierService.ListStudiesCallback} callback Node-style callback called with the error, if any, and ListStudiesResponse
+                         * @returns {undefined}
+                         * @variation 1
+                         */
+                        Object.defineProperty(VizierService.prototype.listStudies = function listStudies(request, callback) {
+                            return this.rpcCall(listStudies, $root.google.cloud.aiplatform.v1beta1.ListStudiesRequest, $root.google.cloud.aiplatform.v1beta1.ListStudiesResponse, request, callback);
+                        }, "name", { value: "ListStudies" });
+    
+                        /**
+                         * Calls ListStudies.
+                         * @function listStudies
+                         * @memberof google.cloud.aiplatform.v1beta1.VizierService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1beta1.IListStudiesRequest} request ListStudiesRequest message or plain object
+                         * @returns {Promise<google.cloud.aiplatform.v1beta1.ListStudiesResponse>} Promise
+                         * @variation 2
+                         */
+    
+                        /**
+                         * Callback as used by {@link google.cloud.aiplatform.v1beta1.VizierService#deleteStudy}.
+                         * @memberof google.cloud.aiplatform.v1beta1.VizierService
+                         * @typedef DeleteStudyCallback
+                         * @type {function}
+                         * @param {Error|null} error Error, if any
+                         * @param {google.protobuf.Empty} [response] Empty
+                         */
+    
+                        /**
+                         * Calls DeleteStudy.
+                         * @function deleteStudy
+                         * @memberof google.cloud.aiplatform.v1beta1.VizierService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1beta1.IDeleteStudyRequest} request DeleteStudyRequest message or plain object
+                         * @param {google.cloud.aiplatform.v1beta1.VizierService.DeleteStudyCallback} callback Node-style callback called with the error, if any, and Empty
+                         * @returns {undefined}
+                         * @variation 1
+                         */
+                        Object.defineProperty(VizierService.prototype.deleteStudy = function deleteStudy(request, callback) {
+                            return this.rpcCall(deleteStudy, $root.google.cloud.aiplatform.v1beta1.DeleteStudyRequest, $root.google.protobuf.Empty, request, callback);
+                        }, "name", { value: "DeleteStudy" });
+    
+                        /**
+                         * Calls DeleteStudy.
+                         * @function deleteStudy
+                         * @memberof google.cloud.aiplatform.v1beta1.VizierService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1beta1.IDeleteStudyRequest} request DeleteStudyRequest message or plain object
+                         * @returns {Promise<google.protobuf.Empty>} Promise
+                         * @variation 2
+                         */
+    
+                        /**
+                         * Callback as used by {@link google.cloud.aiplatform.v1beta1.VizierService#lookupStudy}.
+                         * @memberof google.cloud.aiplatform.v1beta1.VizierService
+                         * @typedef LookupStudyCallback
+                         * @type {function}
+                         * @param {Error|null} error Error, if any
+                         * @param {google.cloud.aiplatform.v1beta1.Study} [response] Study
+                         */
+    
+                        /**
+                         * Calls LookupStudy.
+                         * @function lookupStudy
+                         * @memberof google.cloud.aiplatform.v1beta1.VizierService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1beta1.ILookupStudyRequest} request LookupStudyRequest message or plain object
+                         * @param {google.cloud.aiplatform.v1beta1.VizierService.LookupStudyCallback} callback Node-style callback called with the error, if any, and Study
+                         * @returns {undefined}
+                         * @variation 1
+                         */
+                        Object.defineProperty(VizierService.prototype.lookupStudy = function lookupStudy(request, callback) {
+                            return this.rpcCall(lookupStudy, $root.google.cloud.aiplatform.v1beta1.LookupStudyRequest, $root.google.cloud.aiplatform.v1beta1.Study, request, callback);
+                        }, "name", { value: "LookupStudy" });
+    
+                        /**
+                         * Calls LookupStudy.
+                         * @function lookupStudy
+                         * @memberof google.cloud.aiplatform.v1beta1.VizierService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1beta1.ILookupStudyRequest} request LookupStudyRequest message or plain object
+                         * @returns {Promise<google.cloud.aiplatform.v1beta1.Study>} Promise
+                         * @variation 2
+                         */
+    
+                        /**
+                         * Callback as used by {@link google.cloud.aiplatform.v1beta1.VizierService#suggestTrials}.
+                         * @memberof google.cloud.aiplatform.v1beta1.VizierService
+                         * @typedef SuggestTrialsCallback
+                         * @type {function}
+                         * @param {Error|null} error Error, if any
+                         * @param {google.longrunning.Operation} [response] Operation
+                         */
+    
+                        /**
+                         * Calls SuggestTrials.
+                         * @function suggestTrials
+                         * @memberof google.cloud.aiplatform.v1beta1.VizierService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1beta1.ISuggestTrialsRequest} request SuggestTrialsRequest message or plain object
+                         * @param {google.cloud.aiplatform.v1beta1.VizierService.SuggestTrialsCallback} callback Node-style callback called with the error, if any, and Operation
+                         * @returns {undefined}
+                         * @variation 1
+                         */
+                        Object.defineProperty(VizierService.prototype.suggestTrials = function suggestTrials(request, callback) {
+                            return this.rpcCall(suggestTrials, $root.google.cloud.aiplatform.v1beta1.SuggestTrialsRequest, $root.google.longrunning.Operation, request, callback);
+                        }, "name", { value: "SuggestTrials" });
+    
+                        /**
+                         * Calls SuggestTrials.
+                         * @function suggestTrials
+                         * @memberof google.cloud.aiplatform.v1beta1.VizierService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1beta1.ISuggestTrialsRequest} request SuggestTrialsRequest message or plain object
+                         * @returns {Promise<google.longrunning.Operation>} Promise
+                         * @variation 2
+                         */
+    
+                        /**
+                         * Callback as used by {@link google.cloud.aiplatform.v1beta1.VizierService#createTrial}.
+                         * @memberof google.cloud.aiplatform.v1beta1.VizierService
+                         * @typedef CreateTrialCallback
+                         * @type {function}
+                         * @param {Error|null} error Error, if any
+                         * @param {google.cloud.aiplatform.v1beta1.Trial} [response] Trial
+                         */
+    
+                        /**
+                         * Calls CreateTrial.
+                         * @function createTrial
+                         * @memberof google.cloud.aiplatform.v1beta1.VizierService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1beta1.ICreateTrialRequest} request CreateTrialRequest message or plain object
+                         * @param {google.cloud.aiplatform.v1beta1.VizierService.CreateTrialCallback} callback Node-style callback called with the error, if any, and Trial
+                         * @returns {undefined}
+                         * @variation 1
+                         */
+                        Object.defineProperty(VizierService.prototype.createTrial = function createTrial(request, callback) {
+                            return this.rpcCall(createTrial, $root.google.cloud.aiplatform.v1beta1.CreateTrialRequest, $root.google.cloud.aiplatform.v1beta1.Trial, request, callback);
+                        }, "name", { value: "CreateTrial" });
+    
+                        /**
+                         * Calls CreateTrial.
+                         * @function createTrial
+                         * @memberof google.cloud.aiplatform.v1beta1.VizierService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1beta1.ICreateTrialRequest} request CreateTrialRequest message or plain object
+                         * @returns {Promise<google.cloud.aiplatform.v1beta1.Trial>} Promise
+                         * @variation 2
+                         */
+    
+                        /**
+                         * Callback as used by {@link google.cloud.aiplatform.v1beta1.VizierService#getTrial}.
+                         * @memberof google.cloud.aiplatform.v1beta1.VizierService
+                         * @typedef GetTrialCallback
+                         * @type {function}
+                         * @param {Error|null} error Error, if any
+                         * @param {google.cloud.aiplatform.v1beta1.Trial} [response] Trial
+                         */
+    
+                        /**
+                         * Calls GetTrial.
+                         * @function getTrial
+                         * @memberof google.cloud.aiplatform.v1beta1.VizierService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1beta1.IGetTrialRequest} request GetTrialRequest message or plain object
+                         * @param {google.cloud.aiplatform.v1beta1.VizierService.GetTrialCallback} callback Node-style callback called with the error, if any, and Trial
+                         * @returns {undefined}
+                         * @variation 1
+                         */
+                        Object.defineProperty(VizierService.prototype.getTrial = function getTrial(request, callback) {
+                            return this.rpcCall(getTrial, $root.google.cloud.aiplatform.v1beta1.GetTrialRequest, $root.google.cloud.aiplatform.v1beta1.Trial, request, callback);
+                        }, "name", { value: "GetTrial" });
+    
+                        /**
+                         * Calls GetTrial.
+                         * @function getTrial
+                         * @memberof google.cloud.aiplatform.v1beta1.VizierService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1beta1.IGetTrialRequest} request GetTrialRequest message or plain object
+                         * @returns {Promise<google.cloud.aiplatform.v1beta1.Trial>} Promise
+                         * @variation 2
+                         */
+    
+                        /**
+                         * Callback as used by {@link google.cloud.aiplatform.v1beta1.VizierService#listTrials}.
+                         * @memberof google.cloud.aiplatform.v1beta1.VizierService
+                         * @typedef ListTrialsCallback
+                         * @type {function}
+                         * @param {Error|null} error Error, if any
+                         * @param {google.cloud.aiplatform.v1beta1.ListTrialsResponse} [response] ListTrialsResponse
+                         */
+    
+                        /**
+                         * Calls ListTrials.
+                         * @function listTrials
+                         * @memberof google.cloud.aiplatform.v1beta1.VizierService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1beta1.IListTrialsRequest} request ListTrialsRequest message or plain object
+                         * @param {google.cloud.aiplatform.v1beta1.VizierService.ListTrialsCallback} callback Node-style callback called with the error, if any, and ListTrialsResponse
+                         * @returns {undefined}
+                         * @variation 1
+                         */
+                        Object.defineProperty(VizierService.prototype.listTrials = function listTrials(request, callback) {
+                            return this.rpcCall(listTrials, $root.google.cloud.aiplatform.v1beta1.ListTrialsRequest, $root.google.cloud.aiplatform.v1beta1.ListTrialsResponse, request, callback);
+                        }, "name", { value: "ListTrials" });
+    
+                        /**
+                         * Calls ListTrials.
+                         * @function listTrials
+                         * @memberof google.cloud.aiplatform.v1beta1.VizierService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1beta1.IListTrialsRequest} request ListTrialsRequest message or plain object
+                         * @returns {Promise<google.cloud.aiplatform.v1beta1.ListTrialsResponse>} Promise
+                         * @variation 2
+                         */
+    
+                        /**
+                         * Callback as used by {@link google.cloud.aiplatform.v1beta1.VizierService#addTrialMeasurement}.
+                         * @memberof google.cloud.aiplatform.v1beta1.VizierService
+                         * @typedef AddTrialMeasurementCallback
+                         * @type {function}
+                         * @param {Error|null} error Error, if any
+                         * @param {google.cloud.aiplatform.v1beta1.Trial} [response] Trial
+                         */
+    
+                        /**
+                         * Calls AddTrialMeasurement.
+                         * @function addTrialMeasurement
+                         * @memberof google.cloud.aiplatform.v1beta1.VizierService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1beta1.IAddTrialMeasurementRequest} request AddTrialMeasurementRequest message or plain object
+                         * @param {google.cloud.aiplatform.v1beta1.VizierService.AddTrialMeasurementCallback} callback Node-style callback called with the error, if any, and Trial
+                         * @returns {undefined}
+                         * @variation 1
+                         */
+                        Object.defineProperty(VizierService.prototype.addTrialMeasurement = function addTrialMeasurement(request, callback) {
+                            return this.rpcCall(addTrialMeasurement, $root.google.cloud.aiplatform.v1beta1.AddTrialMeasurementRequest, $root.google.cloud.aiplatform.v1beta1.Trial, request, callback);
+                        }, "name", { value: "AddTrialMeasurement" });
+    
+                        /**
+                         * Calls AddTrialMeasurement.
+                         * @function addTrialMeasurement
+                         * @memberof google.cloud.aiplatform.v1beta1.VizierService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1beta1.IAddTrialMeasurementRequest} request AddTrialMeasurementRequest message or plain object
+                         * @returns {Promise<google.cloud.aiplatform.v1beta1.Trial>} Promise
+                         * @variation 2
+                         */
+    
+                        /**
+                         * Callback as used by {@link google.cloud.aiplatform.v1beta1.VizierService#completeTrial}.
+                         * @memberof google.cloud.aiplatform.v1beta1.VizierService
+                         * @typedef CompleteTrialCallback
+                         * @type {function}
+                         * @param {Error|null} error Error, if any
+                         * @param {google.cloud.aiplatform.v1beta1.Trial} [response] Trial
+                         */
+    
+                        /**
+                         * Calls CompleteTrial.
+                         * @function completeTrial
+                         * @memberof google.cloud.aiplatform.v1beta1.VizierService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1beta1.ICompleteTrialRequest} request CompleteTrialRequest message or plain object
+                         * @param {google.cloud.aiplatform.v1beta1.VizierService.CompleteTrialCallback} callback Node-style callback called with the error, if any, and Trial
+                         * @returns {undefined}
+                         * @variation 1
+                         */
+                        Object.defineProperty(VizierService.prototype.completeTrial = function completeTrial(request, callback) {
+                            return this.rpcCall(completeTrial, $root.google.cloud.aiplatform.v1beta1.CompleteTrialRequest, $root.google.cloud.aiplatform.v1beta1.Trial, request, callback);
+                        }, "name", { value: "CompleteTrial" });
+    
+                        /**
+                         * Calls CompleteTrial.
+                         * @function completeTrial
+                         * @memberof google.cloud.aiplatform.v1beta1.VizierService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1beta1.ICompleteTrialRequest} request CompleteTrialRequest message or plain object
+                         * @returns {Promise<google.cloud.aiplatform.v1beta1.Trial>} Promise
+                         * @variation 2
+                         */
+    
+                        /**
+                         * Callback as used by {@link google.cloud.aiplatform.v1beta1.VizierService#deleteTrial}.
+                         * @memberof google.cloud.aiplatform.v1beta1.VizierService
+                         * @typedef DeleteTrialCallback
+                         * @type {function}
+                         * @param {Error|null} error Error, if any
+                         * @param {google.protobuf.Empty} [response] Empty
+                         */
+    
+                        /**
+                         * Calls DeleteTrial.
+                         * @function deleteTrial
+                         * @memberof google.cloud.aiplatform.v1beta1.VizierService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1beta1.IDeleteTrialRequest} request DeleteTrialRequest message or plain object
+                         * @param {google.cloud.aiplatform.v1beta1.VizierService.DeleteTrialCallback} callback Node-style callback called with the error, if any, and Empty
+                         * @returns {undefined}
+                         * @variation 1
+                         */
+                        Object.defineProperty(VizierService.prototype.deleteTrial = function deleteTrial(request, callback) {
+                            return this.rpcCall(deleteTrial, $root.google.cloud.aiplatform.v1beta1.DeleteTrialRequest, $root.google.protobuf.Empty, request, callback);
+                        }, "name", { value: "DeleteTrial" });
+    
+                        /**
+                         * Calls DeleteTrial.
+                         * @function deleteTrial
+                         * @memberof google.cloud.aiplatform.v1beta1.VizierService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1beta1.IDeleteTrialRequest} request DeleteTrialRequest message or plain object
+                         * @returns {Promise<google.protobuf.Empty>} Promise
+                         * @variation 2
+                         */
+    
+                        /**
+                         * Callback as used by {@link google.cloud.aiplatform.v1beta1.VizierService#checkTrialEarlyStoppingState}.
+                         * @memberof google.cloud.aiplatform.v1beta1.VizierService
+                         * @typedef CheckTrialEarlyStoppingStateCallback
+                         * @type {function}
+                         * @param {Error|null} error Error, if any
+                         * @param {google.longrunning.Operation} [response] Operation
+                         */
+    
+                        /**
+                         * Calls CheckTrialEarlyStoppingState.
+                         * @function checkTrialEarlyStoppingState
+                         * @memberof google.cloud.aiplatform.v1beta1.VizierService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1beta1.ICheckTrialEarlyStoppingStateRequest} request CheckTrialEarlyStoppingStateRequest message or plain object
+                         * @param {google.cloud.aiplatform.v1beta1.VizierService.CheckTrialEarlyStoppingStateCallback} callback Node-style callback called with the error, if any, and Operation
+                         * @returns {undefined}
+                         * @variation 1
+                         */
+                        Object.defineProperty(VizierService.prototype.checkTrialEarlyStoppingState = function checkTrialEarlyStoppingState(request, callback) {
+                            return this.rpcCall(checkTrialEarlyStoppingState, $root.google.cloud.aiplatform.v1beta1.CheckTrialEarlyStoppingStateRequest, $root.google.longrunning.Operation, request, callback);
+                        }, "name", { value: "CheckTrialEarlyStoppingState" });
+    
+                        /**
+                         * Calls CheckTrialEarlyStoppingState.
+                         * @function checkTrialEarlyStoppingState
+                         * @memberof google.cloud.aiplatform.v1beta1.VizierService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1beta1.ICheckTrialEarlyStoppingStateRequest} request CheckTrialEarlyStoppingStateRequest message or plain object
+                         * @returns {Promise<google.longrunning.Operation>} Promise
+                         * @variation 2
+                         */
+    
+                        /**
+                         * Callback as used by {@link google.cloud.aiplatform.v1beta1.VizierService#stopTrial}.
+                         * @memberof google.cloud.aiplatform.v1beta1.VizierService
+                         * @typedef StopTrialCallback
+                         * @type {function}
+                         * @param {Error|null} error Error, if any
+                         * @param {google.cloud.aiplatform.v1beta1.Trial} [response] Trial
+                         */
+    
+                        /**
+                         * Calls StopTrial.
+                         * @function stopTrial
+                         * @memberof google.cloud.aiplatform.v1beta1.VizierService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1beta1.IStopTrialRequest} request StopTrialRequest message or plain object
+                         * @param {google.cloud.aiplatform.v1beta1.VizierService.StopTrialCallback} callback Node-style callback called with the error, if any, and Trial
+                         * @returns {undefined}
+                         * @variation 1
+                         */
+                        Object.defineProperty(VizierService.prototype.stopTrial = function stopTrial(request, callback) {
+                            return this.rpcCall(stopTrial, $root.google.cloud.aiplatform.v1beta1.StopTrialRequest, $root.google.cloud.aiplatform.v1beta1.Trial, request, callback);
+                        }, "name", { value: "StopTrial" });
+    
+                        /**
+                         * Calls StopTrial.
+                         * @function stopTrial
+                         * @memberof google.cloud.aiplatform.v1beta1.VizierService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1beta1.IStopTrialRequest} request StopTrialRequest message or plain object
+                         * @returns {Promise<google.cloud.aiplatform.v1beta1.Trial>} Promise
+                         * @variation 2
+                         */
+    
+                        /**
+                         * Callback as used by {@link google.cloud.aiplatform.v1beta1.VizierService#listOptimalTrials}.
+                         * @memberof google.cloud.aiplatform.v1beta1.VizierService
+                         * @typedef ListOptimalTrialsCallback
+                         * @type {function}
+                         * @param {Error|null} error Error, if any
+                         * @param {google.cloud.aiplatform.v1beta1.ListOptimalTrialsResponse} [response] ListOptimalTrialsResponse
+                         */
+    
+                        /**
+                         * Calls ListOptimalTrials.
+                         * @function listOptimalTrials
+                         * @memberof google.cloud.aiplatform.v1beta1.VizierService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1beta1.IListOptimalTrialsRequest} request ListOptimalTrialsRequest message or plain object
+                         * @param {google.cloud.aiplatform.v1beta1.VizierService.ListOptimalTrialsCallback} callback Node-style callback called with the error, if any, and ListOptimalTrialsResponse
+                         * @returns {undefined}
+                         * @variation 1
+                         */
+                        Object.defineProperty(VizierService.prototype.listOptimalTrials = function listOptimalTrials(request, callback) {
+                            return this.rpcCall(listOptimalTrials, $root.google.cloud.aiplatform.v1beta1.ListOptimalTrialsRequest, $root.google.cloud.aiplatform.v1beta1.ListOptimalTrialsResponse, request, callback);
+                        }, "name", { value: "ListOptimalTrials" });
+    
+                        /**
+                         * Calls ListOptimalTrials.
+                         * @function listOptimalTrials
+                         * @memberof google.cloud.aiplatform.v1beta1.VizierService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1beta1.IListOptimalTrialsRequest} request ListOptimalTrialsRequest message or plain object
+                         * @returns {Promise<google.cloud.aiplatform.v1beta1.ListOptimalTrialsResponse>} Promise
+                         * @variation 2
+                         */
+    
+                        return VizierService;
+                    })();
+    
+                    v1beta1.GetStudyRequest = (function() {
+    
+                        /**
+                         * Properties of a GetStudyRequest.
+                         * @memberof google.cloud.aiplatform.v1beta1
+                         * @interface IGetStudyRequest
+                         * @property {string|null} [name] GetStudyRequest name
+                         */
+    
+                        /**
+                         * Constructs a new GetStudyRequest.
+                         * @memberof google.cloud.aiplatform.v1beta1
+                         * @classdesc Represents a GetStudyRequest.
+                         * @implements IGetStudyRequest
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1beta1.IGetStudyRequest=} [properties] Properties to set
+                         */
+                        function GetStudyRequest(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * GetStudyRequest name.
+                         * @member {string} name
+                         * @memberof google.cloud.aiplatform.v1beta1.GetStudyRequest
+                         * @instance
+                         */
+                        GetStudyRequest.prototype.name = "";
+    
+                        /**
+                         * Creates a new GetStudyRequest instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1beta1.GetStudyRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.IGetStudyRequest=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1beta1.GetStudyRequest} GetStudyRequest instance
+                         */
+                        GetStudyRequest.create = function create(properties) {
+                            return new GetStudyRequest(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified GetStudyRequest message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.GetStudyRequest.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1beta1.GetStudyRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.IGetStudyRequest} message GetStudyRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        GetStudyRequest.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.name != null && Object.hasOwnProperty.call(message, "name"))
+                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.name);
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified GetStudyRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.GetStudyRequest.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1beta1.GetStudyRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.IGetStudyRequest} message GetStudyRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        GetStudyRequest.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a GetStudyRequest message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1beta1.GetStudyRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1beta1.GetStudyRequest} GetStudyRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        GetStudyRequest.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1beta1.GetStudyRequest();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.name = reader.string();
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a GetStudyRequest message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1beta1.GetStudyRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1beta1.GetStudyRequest} GetStudyRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        GetStudyRequest.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a GetStudyRequest message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1beta1.GetStudyRequest
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        GetStudyRequest.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.name != null && message.hasOwnProperty("name"))
+                                if (!$util.isString(message.name))
+                                    return "name: string expected";
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a GetStudyRequest message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1beta1.GetStudyRequest
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1beta1.GetStudyRequest} GetStudyRequest
+                         */
+                        GetStudyRequest.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1beta1.GetStudyRequest)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1beta1.GetStudyRequest();
+                            if (object.name != null)
+                                message.name = String(object.name);
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a GetStudyRequest message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1beta1.GetStudyRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.GetStudyRequest} message GetStudyRequest
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        GetStudyRequest.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults)
+                                object.name = "";
+                            if (message.name != null && message.hasOwnProperty("name"))
+                                object.name = message.name;
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this GetStudyRequest to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1beta1.GetStudyRequest
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        GetStudyRequest.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return GetStudyRequest;
+                    })();
+    
+                    v1beta1.CreateStudyRequest = (function() {
+    
+                        /**
+                         * Properties of a CreateStudyRequest.
+                         * @memberof google.cloud.aiplatform.v1beta1
+                         * @interface ICreateStudyRequest
+                         * @property {string|null} [parent] CreateStudyRequest parent
+                         * @property {google.cloud.aiplatform.v1beta1.IStudy|null} [study] CreateStudyRequest study
+                         */
+    
+                        /**
+                         * Constructs a new CreateStudyRequest.
+                         * @memberof google.cloud.aiplatform.v1beta1
+                         * @classdesc Represents a CreateStudyRequest.
+                         * @implements ICreateStudyRequest
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1beta1.ICreateStudyRequest=} [properties] Properties to set
+                         */
+                        function CreateStudyRequest(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * CreateStudyRequest parent.
+                         * @member {string} parent
+                         * @memberof google.cloud.aiplatform.v1beta1.CreateStudyRequest
+                         * @instance
+                         */
+                        CreateStudyRequest.prototype.parent = "";
+    
+                        /**
+                         * CreateStudyRequest study.
+                         * @member {google.cloud.aiplatform.v1beta1.IStudy|null|undefined} study
+                         * @memberof google.cloud.aiplatform.v1beta1.CreateStudyRequest
+                         * @instance
+                         */
+                        CreateStudyRequest.prototype.study = null;
+    
+                        /**
+                         * Creates a new CreateStudyRequest instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1beta1.CreateStudyRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.ICreateStudyRequest=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1beta1.CreateStudyRequest} CreateStudyRequest instance
+                         */
+                        CreateStudyRequest.create = function create(properties) {
+                            return new CreateStudyRequest(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified CreateStudyRequest message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.CreateStudyRequest.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1beta1.CreateStudyRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.ICreateStudyRequest} message CreateStudyRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        CreateStudyRequest.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.parent != null && Object.hasOwnProperty.call(message, "parent"))
+                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.parent);
+                            if (message.study != null && Object.hasOwnProperty.call(message, "study"))
+                                $root.google.cloud.aiplatform.v1beta1.Study.encode(message.study, writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim();
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified CreateStudyRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.CreateStudyRequest.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1beta1.CreateStudyRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.ICreateStudyRequest} message CreateStudyRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        CreateStudyRequest.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a CreateStudyRequest message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1beta1.CreateStudyRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1beta1.CreateStudyRequest} CreateStudyRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        CreateStudyRequest.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1beta1.CreateStudyRequest();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.parent = reader.string();
+                                    break;
+                                case 2:
+                                    message.study = $root.google.cloud.aiplatform.v1beta1.Study.decode(reader, reader.uint32());
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a CreateStudyRequest message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1beta1.CreateStudyRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1beta1.CreateStudyRequest} CreateStudyRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        CreateStudyRequest.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a CreateStudyRequest message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1beta1.CreateStudyRequest
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        CreateStudyRequest.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.parent != null && message.hasOwnProperty("parent"))
+                                if (!$util.isString(message.parent))
+                                    return "parent: string expected";
+                            if (message.study != null && message.hasOwnProperty("study")) {
+                                var error = $root.google.cloud.aiplatform.v1beta1.Study.verify(message.study);
+                                if (error)
+                                    return "study." + error;
+                            }
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a CreateStudyRequest message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1beta1.CreateStudyRequest
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1beta1.CreateStudyRequest} CreateStudyRequest
+                         */
+                        CreateStudyRequest.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1beta1.CreateStudyRequest)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1beta1.CreateStudyRequest();
+                            if (object.parent != null)
+                                message.parent = String(object.parent);
+                            if (object.study != null) {
+                                if (typeof object.study !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1beta1.CreateStudyRequest.study: object expected");
+                                message.study = $root.google.cloud.aiplatform.v1beta1.Study.fromObject(object.study);
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a CreateStudyRequest message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1beta1.CreateStudyRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.CreateStudyRequest} message CreateStudyRequest
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        CreateStudyRequest.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults) {
+                                object.parent = "";
+                                object.study = null;
+                            }
+                            if (message.parent != null && message.hasOwnProperty("parent"))
+                                object.parent = message.parent;
+                            if (message.study != null && message.hasOwnProperty("study"))
+                                object.study = $root.google.cloud.aiplatform.v1beta1.Study.toObject(message.study, options);
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this CreateStudyRequest to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1beta1.CreateStudyRequest
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        CreateStudyRequest.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return CreateStudyRequest;
+                    })();
+    
+                    v1beta1.ListStudiesRequest = (function() {
+    
+                        /**
+                         * Properties of a ListStudiesRequest.
+                         * @memberof google.cloud.aiplatform.v1beta1
+                         * @interface IListStudiesRequest
+                         * @property {string|null} [parent] ListStudiesRequest parent
+                         * @property {string|null} [pageToken] ListStudiesRequest pageToken
+                         * @property {number|null} [pageSize] ListStudiesRequest pageSize
+                         */
+    
+                        /**
+                         * Constructs a new ListStudiesRequest.
+                         * @memberof google.cloud.aiplatform.v1beta1
+                         * @classdesc Represents a ListStudiesRequest.
+                         * @implements IListStudiesRequest
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1beta1.IListStudiesRequest=} [properties] Properties to set
+                         */
+                        function ListStudiesRequest(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * ListStudiesRequest parent.
+                         * @member {string} parent
+                         * @memberof google.cloud.aiplatform.v1beta1.ListStudiesRequest
+                         * @instance
+                         */
+                        ListStudiesRequest.prototype.parent = "";
+    
+                        /**
+                         * ListStudiesRequest pageToken.
+                         * @member {string} pageToken
+                         * @memberof google.cloud.aiplatform.v1beta1.ListStudiesRequest
+                         * @instance
+                         */
+                        ListStudiesRequest.prototype.pageToken = "";
+    
+                        /**
+                         * ListStudiesRequest pageSize.
+                         * @member {number} pageSize
+                         * @memberof google.cloud.aiplatform.v1beta1.ListStudiesRequest
+                         * @instance
+                         */
+                        ListStudiesRequest.prototype.pageSize = 0;
+    
+                        /**
+                         * Creates a new ListStudiesRequest instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1beta1.ListStudiesRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.IListStudiesRequest=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1beta1.ListStudiesRequest} ListStudiesRequest instance
+                         */
+                        ListStudiesRequest.create = function create(properties) {
+                            return new ListStudiesRequest(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified ListStudiesRequest message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.ListStudiesRequest.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1beta1.ListStudiesRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.IListStudiesRequest} message ListStudiesRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        ListStudiesRequest.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.parent != null && Object.hasOwnProperty.call(message, "parent"))
+                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.parent);
+                            if (message.pageToken != null && Object.hasOwnProperty.call(message, "pageToken"))
+                                writer.uint32(/* id 2, wireType 2 =*/18).string(message.pageToken);
+                            if (message.pageSize != null && Object.hasOwnProperty.call(message, "pageSize"))
+                                writer.uint32(/* id 3, wireType 0 =*/24).int32(message.pageSize);
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified ListStudiesRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.ListStudiesRequest.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1beta1.ListStudiesRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.IListStudiesRequest} message ListStudiesRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        ListStudiesRequest.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a ListStudiesRequest message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1beta1.ListStudiesRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1beta1.ListStudiesRequest} ListStudiesRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        ListStudiesRequest.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1beta1.ListStudiesRequest();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.parent = reader.string();
+                                    break;
+                                case 2:
+                                    message.pageToken = reader.string();
+                                    break;
+                                case 3:
+                                    message.pageSize = reader.int32();
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a ListStudiesRequest message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1beta1.ListStudiesRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1beta1.ListStudiesRequest} ListStudiesRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        ListStudiesRequest.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a ListStudiesRequest message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1beta1.ListStudiesRequest
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        ListStudiesRequest.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.parent != null && message.hasOwnProperty("parent"))
+                                if (!$util.isString(message.parent))
+                                    return "parent: string expected";
+                            if (message.pageToken != null && message.hasOwnProperty("pageToken"))
+                                if (!$util.isString(message.pageToken))
+                                    return "pageToken: string expected";
+                            if (message.pageSize != null && message.hasOwnProperty("pageSize"))
+                                if (!$util.isInteger(message.pageSize))
+                                    return "pageSize: integer expected";
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a ListStudiesRequest message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1beta1.ListStudiesRequest
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1beta1.ListStudiesRequest} ListStudiesRequest
+                         */
+                        ListStudiesRequest.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1beta1.ListStudiesRequest)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1beta1.ListStudiesRequest();
+                            if (object.parent != null)
+                                message.parent = String(object.parent);
+                            if (object.pageToken != null)
+                                message.pageToken = String(object.pageToken);
+                            if (object.pageSize != null)
+                                message.pageSize = object.pageSize | 0;
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a ListStudiesRequest message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1beta1.ListStudiesRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.ListStudiesRequest} message ListStudiesRequest
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        ListStudiesRequest.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults) {
+                                object.parent = "";
+                                object.pageToken = "";
+                                object.pageSize = 0;
+                            }
+                            if (message.parent != null && message.hasOwnProperty("parent"))
+                                object.parent = message.parent;
+                            if (message.pageToken != null && message.hasOwnProperty("pageToken"))
+                                object.pageToken = message.pageToken;
+                            if (message.pageSize != null && message.hasOwnProperty("pageSize"))
+                                object.pageSize = message.pageSize;
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this ListStudiesRequest to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1beta1.ListStudiesRequest
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        ListStudiesRequest.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return ListStudiesRequest;
+                    })();
+    
+                    v1beta1.ListStudiesResponse = (function() {
+    
+                        /**
+                         * Properties of a ListStudiesResponse.
+                         * @memberof google.cloud.aiplatform.v1beta1
+                         * @interface IListStudiesResponse
+                         * @property {Array.<google.cloud.aiplatform.v1beta1.IStudy>|null} [studies] ListStudiesResponse studies
+                         * @property {string|null} [nextPageToken] ListStudiesResponse nextPageToken
+                         */
+    
+                        /**
+                         * Constructs a new ListStudiesResponse.
+                         * @memberof google.cloud.aiplatform.v1beta1
+                         * @classdesc Represents a ListStudiesResponse.
+                         * @implements IListStudiesResponse
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1beta1.IListStudiesResponse=} [properties] Properties to set
+                         */
+                        function ListStudiesResponse(properties) {
+                            this.studies = [];
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * ListStudiesResponse studies.
+                         * @member {Array.<google.cloud.aiplatform.v1beta1.IStudy>} studies
+                         * @memberof google.cloud.aiplatform.v1beta1.ListStudiesResponse
+                         * @instance
+                         */
+                        ListStudiesResponse.prototype.studies = $util.emptyArray;
+    
+                        /**
+                         * ListStudiesResponse nextPageToken.
+                         * @member {string} nextPageToken
+                         * @memberof google.cloud.aiplatform.v1beta1.ListStudiesResponse
+                         * @instance
+                         */
+                        ListStudiesResponse.prototype.nextPageToken = "";
+    
+                        /**
+                         * Creates a new ListStudiesResponse instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1beta1.ListStudiesResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.IListStudiesResponse=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1beta1.ListStudiesResponse} ListStudiesResponse instance
+                         */
+                        ListStudiesResponse.create = function create(properties) {
+                            return new ListStudiesResponse(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified ListStudiesResponse message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.ListStudiesResponse.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1beta1.ListStudiesResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.IListStudiesResponse} message ListStudiesResponse message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        ListStudiesResponse.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.studies != null && message.studies.length)
+                                for (var i = 0; i < message.studies.length; ++i)
+                                    $root.google.cloud.aiplatform.v1beta1.Study.encode(message.studies[i], writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+                            if (message.nextPageToken != null && Object.hasOwnProperty.call(message, "nextPageToken"))
+                                writer.uint32(/* id 2, wireType 2 =*/18).string(message.nextPageToken);
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified ListStudiesResponse message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.ListStudiesResponse.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1beta1.ListStudiesResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.IListStudiesResponse} message ListStudiesResponse message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        ListStudiesResponse.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a ListStudiesResponse message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1beta1.ListStudiesResponse
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1beta1.ListStudiesResponse} ListStudiesResponse
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        ListStudiesResponse.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1beta1.ListStudiesResponse();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    if (!(message.studies && message.studies.length))
+                                        message.studies = [];
+                                    message.studies.push($root.google.cloud.aiplatform.v1beta1.Study.decode(reader, reader.uint32()));
+                                    break;
+                                case 2:
+                                    message.nextPageToken = reader.string();
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a ListStudiesResponse message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1beta1.ListStudiesResponse
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1beta1.ListStudiesResponse} ListStudiesResponse
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        ListStudiesResponse.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a ListStudiesResponse message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1beta1.ListStudiesResponse
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        ListStudiesResponse.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.studies != null && message.hasOwnProperty("studies")) {
+                                if (!Array.isArray(message.studies))
+                                    return "studies: array expected";
+                                for (var i = 0; i < message.studies.length; ++i) {
+                                    var error = $root.google.cloud.aiplatform.v1beta1.Study.verify(message.studies[i]);
+                                    if (error)
+                                        return "studies." + error;
+                                }
+                            }
+                            if (message.nextPageToken != null && message.hasOwnProperty("nextPageToken"))
+                                if (!$util.isString(message.nextPageToken))
+                                    return "nextPageToken: string expected";
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a ListStudiesResponse message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1beta1.ListStudiesResponse
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1beta1.ListStudiesResponse} ListStudiesResponse
+                         */
+                        ListStudiesResponse.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1beta1.ListStudiesResponse)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1beta1.ListStudiesResponse();
+                            if (object.studies) {
+                                if (!Array.isArray(object.studies))
+                                    throw TypeError(".google.cloud.aiplatform.v1beta1.ListStudiesResponse.studies: array expected");
+                                message.studies = [];
+                                for (var i = 0; i < object.studies.length; ++i) {
+                                    if (typeof object.studies[i] !== "object")
+                                        throw TypeError(".google.cloud.aiplatform.v1beta1.ListStudiesResponse.studies: object expected");
+                                    message.studies[i] = $root.google.cloud.aiplatform.v1beta1.Study.fromObject(object.studies[i]);
+                                }
+                            }
+                            if (object.nextPageToken != null)
+                                message.nextPageToken = String(object.nextPageToken);
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a ListStudiesResponse message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1beta1.ListStudiesResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.ListStudiesResponse} message ListStudiesResponse
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        ListStudiesResponse.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.arrays || options.defaults)
+                                object.studies = [];
+                            if (options.defaults)
+                                object.nextPageToken = "";
+                            if (message.studies && message.studies.length) {
+                                object.studies = [];
+                                for (var j = 0; j < message.studies.length; ++j)
+                                    object.studies[j] = $root.google.cloud.aiplatform.v1beta1.Study.toObject(message.studies[j], options);
+                            }
+                            if (message.nextPageToken != null && message.hasOwnProperty("nextPageToken"))
+                                object.nextPageToken = message.nextPageToken;
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this ListStudiesResponse to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1beta1.ListStudiesResponse
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        ListStudiesResponse.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return ListStudiesResponse;
+                    })();
+    
+                    v1beta1.DeleteStudyRequest = (function() {
+    
+                        /**
+                         * Properties of a DeleteStudyRequest.
+                         * @memberof google.cloud.aiplatform.v1beta1
+                         * @interface IDeleteStudyRequest
+                         * @property {string|null} [name] DeleteStudyRequest name
+                         */
+    
+                        /**
+                         * Constructs a new DeleteStudyRequest.
+                         * @memberof google.cloud.aiplatform.v1beta1
+                         * @classdesc Represents a DeleteStudyRequest.
+                         * @implements IDeleteStudyRequest
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1beta1.IDeleteStudyRequest=} [properties] Properties to set
+                         */
+                        function DeleteStudyRequest(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * DeleteStudyRequest name.
+                         * @member {string} name
+                         * @memberof google.cloud.aiplatform.v1beta1.DeleteStudyRequest
+                         * @instance
+                         */
+                        DeleteStudyRequest.prototype.name = "";
+    
+                        /**
+                         * Creates a new DeleteStudyRequest instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1beta1.DeleteStudyRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.IDeleteStudyRequest=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1beta1.DeleteStudyRequest} DeleteStudyRequest instance
+                         */
+                        DeleteStudyRequest.create = function create(properties) {
+                            return new DeleteStudyRequest(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified DeleteStudyRequest message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.DeleteStudyRequest.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1beta1.DeleteStudyRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.IDeleteStudyRequest} message DeleteStudyRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        DeleteStudyRequest.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.name != null && Object.hasOwnProperty.call(message, "name"))
+                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.name);
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified DeleteStudyRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.DeleteStudyRequest.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1beta1.DeleteStudyRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.IDeleteStudyRequest} message DeleteStudyRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        DeleteStudyRequest.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a DeleteStudyRequest message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1beta1.DeleteStudyRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1beta1.DeleteStudyRequest} DeleteStudyRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        DeleteStudyRequest.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1beta1.DeleteStudyRequest();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.name = reader.string();
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a DeleteStudyRequest message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1beta1.DeleteStudyRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1beta1.DeleteStudyRequest} DeleteStudyRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        DeleteStudyRequest.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a DeleteStudyRequest message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1beta1.DeleteStudyRequest
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        DeleteStudyRequest.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.name != null && message.hasOwnProperty("name"))
+                                if (!$util.isString(message.name))
+                                    return "name: string expected";
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a DeleteStudyRequest message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1beta1.DeleteStudyRequest
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1beta1.DeleteStudyRequest} DeleteStudyRequest
+                         */
+                        DeleteStudyRequest.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1beta1.DeleteStudyRequest)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1beta1.DeleteStudyRequest();
+                            if (object.name != null)
+                                message.name = String(object.name);
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a DeleteStudyRequest message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1beta1.DeleteStudyRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.DeleteStudyRequest} message DeleteStudyRequest
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        DeleteStudyRequest.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults)
+                                object.name = "";
+                            if (message.name != null && message.hasOwnProperty("name"))
+                                object.name = message.name;
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this DeleteStudyRequest to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1beta1.DeleteStudyRequest
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        DeleteStudyRequest.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return DeleteStudyRequest;
+                    })();
+    
+                    v1beta1.LookupStudyRequest = (function() {
+    
+                        /**
+                         * Properties of a LookupStudyRequest.
+                         * @memberof google.cloud.aiplatform.v1beta1
+                         * @interface ILookupStudyRequest
+                         * @property {string|null} [parent] LookupStudyRequest parent
+                         * @property {string|null} [displayName] LookupStudyRequest displayName
+                         */
+    
+                        /**
+                         * Constructs a new LookupStudyRequest.
+                         * @memberof google.cloud.aiplatform.v1beta1
+                         * @classdesc Represents a LookupStudyRequest.
+                         * @implements ILookupStudyRequest
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1beta1.ILookupStudyRequest=} [properties] Properties to set
+                         */
+                        function LookupStudyRequest(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * LookupStudyRequest parent.
+                         * @member {string} parent
+                         * @memberof google.cloud.aiplatform.v1beta1.LookupStudyRequest
+                         * @instance
+                         */
+                        LookupStudyRequest.prototype.parent = "";
+    
+                        /**
+                         * LookupStudyRequest displayName.
+                         * @member {string} displayName
+                         * @memberof google.cloud.aiplatform.v1beta1.LookupStudyRequest
+                         * @instance
+                         */
+                        LookupStudyRequest.prototype.displayName = "";
+    
+                        /**
+                         * Creates a new LookupStudyRequest instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1beta1.LookupStudyRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.ILookupStudyRequest=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1beta1.LookupStudyRequest} LookupStudyRequest instance
+                         */
+                        LookupStudyRequest.create = function create(properties) {
+                            return new LookupStudyRequest(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified LookupStudyRequest message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.LookupStudyRequest.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1beta1.LookupStudyRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.ILookupStudyRequest} message LookupStudyRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        LookupStudyRequest.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.parent != null && Object.hasOwnProperty.call(message, "parent"))
+                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.parent);
+                            if (message.displayName != null && Object.hasOwnProperty.call(message, "displayName"))
+                                writer.uint32(/* id 2, wireType 2 =*/18).string(message.displayName);
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified LookupStudyRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.LookupStudyRequest.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1beta1.LookupStudyRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.ILookupStudyRequest} message LookupStudyRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        LookupStudyRequest.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a LookupStudyRequest message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1beta1.LookupStudyRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1beta1.LookupStudyRequest} LookupStudyRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        LookupStudyRequest.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1beta1.LookupStudyRequest();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.parent = reader.string();
+                                    break;
+                                case 2:
+                                    message.displayName = reader.string();
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a LookupStudyRequest message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1beta1.LookupStudyRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1beta1.LookupStudyRequest} LookupStudyRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        LookupStudyRequest.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a LookupStudyRequest message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1beta1.LookupStudyRequest
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        LookupStudyRequest.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.parent != null && message.hasOwnProperty("parent"))
+                                if (!$util.isString(message.parent))
+                                    return "parent: string expected";
+                            if (message.displayName != null && message.hasOwnProperty("displayName"))
+                                if (!$util.isString(message.displayName))
+                                    return "displayName: string expected";
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a LookupStudyRequest message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1beta1.LookupStudyRequest
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1beta1.LookupStudyRequest} LookupStudyRequest
+                         */
+                        LookupStudyRequest.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1beta1.LookupStudyRequest)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1beta1.LookupStudyRequest();
+                            if (object.parent != null)
+                                message.parent = String(object.parent);
+                            if (object.displayName != null)
+                                message.displayName = String(object.displayName);
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a LookupStudyRequest message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1beta1.LookupStudyRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.LookupStudyRequest} message LookupStudyRequest
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        LookupStudyRequest.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults) {
+                                object.parent = "";
+                                object.displayName = "";
+                            }
+                            if (message.parent != null && message.hasOwnProperty("parent"))
+                                object.parent = message.parent;
+                            if (message.displayName != null && message.hasOwnProperty("displayName"))
+                                object.displayName = message.displayName;
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this LookupStudyRequest to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1beta1.LookupStudyRequest
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        LookupStudyRequest.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return LookupStudyRequest;
+                    })();
+    
+                    v1beta1.SuggestTrialsRequest = (function() {
+    
+                        /**
+                         * Properties of a SuggestTrialsRequest.
+                         * @memberof google.cloud.aiplatform.v1beta1
+                         * @interface ISuggestTrialsRequest
+                         * @property {string|null} [parent] SuggestTrialsRequest parent
+                         * @property {number|null} [suggestionCount] SuggestTrialsRequest suggestionCount
+                         * @property {string|null} [clientId] SuggestTrialsRequest clientId
+                         */
+    
+                        /**
+                         * Constructs a new SuggestTrialsRequest.
+                         * @memberof google.cloud.aiplatform.v1beta1
+                         * @classdesc Represents a SuggestTrialsRequest.
+                         * @implements ISuggestTrialsRequest
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1beta1.ISuggestTrialsRequest=} [properties] Properties to set
+                         */
+                        function SuggestTrialsRequest(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * SuggestTrialsRequest parent.
+                         * @member {string} parent
+                         * @memberof google.cloud.aiplatform.v1beta1.SuggestTrialsRequest
+                         * @instance
+                         */
+                        SuggestTrialsRequest.prototype.parent = "";
+    
+                        /**
+                         * SuggestTrialsRequest suggestionCount.
+                         * @member {number} suggestionCount
+                         * @memberof google.cloud.aiplatform.v1beta1.SuggestTrialsRequest
+                         * @instance
+                         */
+                        SuggestTrialsRequest.prototype.suggestionCount = 0;
+    
+                        /**
+                         * SuggestTrialsRequest clientId.
+                         * @member {string} clientId
+                         * @memberof google.cloud.aiplatform.v1beta1.SuggestTrialsRequest
+                         * @instance
+                         */
+                        SuggestTrialsRequest.prototype.clientId = "";
+    
+                        /**
+                         * Creates a new SuggestTrialsRequest instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1beta1.SuggestTrialsRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.ISuggestTrialsRequest=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1beta1.SuggestTrialsRequest} SuggestTrialsRequest instance
+                         */
+                        SuggestTrialsRequest.create = function create(properties) {
+                            return new SuggestTrialsRequest(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified SuggestTrialsRequest message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.SuggestTrialsRequest.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1beta1.SuggestTrialsRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.ISuggestTrialsRequest} message SuggestTrialsRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        SuggestTrialsRequest.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.parent != null && Object.hasOwnProperty.call(message, "parent"))
+                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.parent);
+                            if (message.suggestionCount != null && Object.hasOwnProperty.call(message, "suggestionCount"))
+                                writer.uint32(/* id 2, wireType 0 =*/16).int32(message.suggestionCount);
+                            if (message.clientId != null && Object.hasOwnProperty.call(message, "clientId"))
+                                writer.uint32(/* id 3, wireType 2 =*/26).string(message.clientId);
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified SuggestTrialsRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.SuggestTrialsRequest.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1beta1.SuggestTrialsRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.ISuggestTrialsRequest} message SuggestTrialsRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        SuggestTrialsRequest.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a SuggestTrialsRequest message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1beta1.SuggestTrialsRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1beta1.SuggestTrialsRequest} SuggestTrialsRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        SuggestTrialsRequest.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1beta1.SuggestTrialsRequest();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.parent = reader.string();
+                                    break;
+                                case 2:
+                                    message.suggestionCount = reader.int32();
+                                    break;
+                                case 3:
+                                    message.clientId = reader.string();
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a SuggestTrialsRequest message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1beta1.SuggestTrialsRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1beta1.SuggestTrialsRequest} SuggestTrialsRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        SuggestTrialsRequest.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a SuggestTrialsRequest message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1beta1.SuggestTrialsRequest
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        SuggestTrialsRequest.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.parent != null && message.hasOwnProperty("parent"))
+                                if (!$util.isString(message.parent))
+                                    return "parent: string expected";
+                            if (message.suggestionCount != null && message.hasOwnProperty("suggestionCount"))
+                                if (!$util.isInteger(message.suggestionCount))
+                                    return "suggestionCount: integer expected";
+                            if (message.clientId != null && message.hasOwnProperty("clientId"))
+                                if (!$util.isString(message.clientId))
+                                    return "clientId: string expected";
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a SuggestTrialsRequest message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1beta1.SuggestTrialsRequest
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1beta1.SuggestTrialsRequest} SuggestTrialsRequest
+                         */
+                        SuggestTrialsRequest.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1beta1.SuggestTrialsRequest)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1beta1.SuggestTrialsRequest();
+                            if (object.parent != null)
+                                message.parent = String(object.parent);
+                            if (object.suggestionCount != null)
+                                message.suggestionCount = object.suggestionCount | 0;
+                            if (object.clientId != null)
+                                message.clientId = String(object.clientId);
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a SuggestTrialsRequest message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1beta1.SuggestTrialsRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.SuggestTrialsRequest} message SuggestTrialsRequest
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        SuggestTrialsRequest.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults) {
+                                object.parent = "";
+                                object.suggestionCount = 0;
+                                object.clientId = "";
+                            }
+                            if (message.parent != null && message.hasOwnProperty("parent"))
+                                object.parent = message.parent;
+                            if (message.suggestionCount != null && message.hasOwnProperty("suggestionCount"))
+                                object.suggestionCount = message.suggestionCount;
+                            if (message.clientId != null && message.hasOwnProperty("clientId"))
+                                object.clientId = message.clientId;
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this SuggestTrialsRequest to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1beta1.SuggestTrialsRequest
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        SuggestTrialsRequest.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return SuggestTrialsRequest;
+                    })();
+    
+                    v1beta1.SuggestTrialsResponse = (function() {
+    
+                        /**
+                         * Properties of a SuggestTrialsResponse.
+                         * @memberof google.cloud.aiplatform.v1beta1
+                         * @interface ISuggestTrialsResponse
+                         * @property {Array.<google.cloud.aiplatform.v1beta1.ITrial>|null} [trials] SuggestTrialsResponse trials
+                         * @property {google.cloud.aiplatform.v1beta1.Study.State|null} [studyState] SuggestTrialsResponse studyState
+                         * @property {google.protobuf.ITimestamp|null} [startTime] SuggestTrialsResponse startTime
+                         * @property {google.protobuf.ITimestamp|null} [endTime] SuggestTrialsResponse endTime
+                         */
+    
+                        /**
+                         * Constructs a new SuggestTrialsResponse.
+                         * @memberof google.cloud.aiplatform.v1beta1
+                         * @classdesc Represents a SuggestTrialsResponse.
+                         * @implements ISuggestTrialsResponse
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1beta1.ISuggestTrialsResponse=} [properties] Properties to set
+                         */
+                        function SuggestTrialsResponse(properties) {
+                            this.trials = [];
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * SuggestTrialsResponse trials.
+                         * @member {Array.<google.cloud.aiplatform.v1beta1.ITrial>} trials
+                         * @memberof google.cloud.aiplatform.v1beta1.SuggestTrialsResponse
+                         * @instance
+                         */
+                        SuggestTrialsResponse.prototype.trials = $util.emptyArray;
+    
+                        /**
+                         * SuggestTrialsResponse studyState.
+                         * @member {google.cloud.aiplatform.v1beta1.Study.State} studyState
+                         * @memberof google.cloud.aiplatform.v1beta1.SuggestTrialsResponse
+                         * @instance
+                         */
+                        SuggestTrialsResponse.prototype.studyState = 0;
+    
+                        /**
+                         * SuggestTrialsResponse startTime.
+                         * @member {google.protobuf.ITimestamp|null|undefined} startTime
+                         * @memberof google.cloud.aiplatform.v1beta1.SuggestTrialsResponse
+                         * @instance
+                         */
+                        SuggestTrialsResponse.prototype.startTime = null;
+    
+                        /**
+                         * SuggestTrialsResponse endTime.
+                         * @member {google.protobuf.ITimestamp|null|undefined} endTime
+                         * @memberof google.cloud.aiplatform.v1beta1.SuggestTrialsResponse
+                         * @instance
+                         */
+                        SuggestTrialsResponse.prototype.endTime = null;
+    
+                        /**
+                         * Creates a new SuggestTrialsResponse instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1beta1.SuggestTrialsResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.ISuggestTrialsResponse=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1beta1.SuggestTrialsResponse} SuggestTrialsResponse instance
+                         */
+                        SuggestTrialsResponse.create = function create(properties) {
+                            return new SuggestTrialsResponse(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified SuggestTrialsResponse message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.SuggestTrialsResponse.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1beta1.SuggestTrialsResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.ISuggestTrialsResponse} message SuggestTrialsResponse message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        SuggestTrialsResponse.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.trials != null && message.trials.length)
+                                for (var i = 0; i < message.trials.length; ++i)
+                                    $root.google.cloud.aiplatform.v1beta1.Trial.encode(message.trials[i], writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+                            if (message.studyState != null && Object.hasOwnProperty.call(message, "studyState"))
+                                writer.uint32(/* id 2, wireType 0 =*/16).int32(message.studyState);
+                            if (message.startTime != null && Object.hasOwnProperty.call(message, "startTime"))
+                                $root.google.protobuf.Timestamp.encode(message.startTime, writer.uint32(/* id 3, wireType 2 =*/26).fork()).ldelim();
+                            if (message.endTime != null && Object.hasOwnProperty.call(message, "endTime"))
+                                $root.google.protobuf.Timestamp.encode(message.endTime, writer.uint32(/* id 4, wireType 2 =*/34).fork()).ldelim();
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified SuggestTrialsResponse message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.SuggestTrialsResponse.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1beta1.SuggestTrialsResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.ISuggestTrialsResponse} message SuggestTrialsResponse message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        SuggestTrialsResponse.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a SuggestTrialsResponse message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1beta1.SuggestTrialsResponse
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1beta1.SuggestTrialsResponse} SuggestTrialsResponse
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        SuggestTrialsResponse.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1beta1.SuggestTrialsResponse();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    if (!(message.trials && message.trials.length))
+                                        message.trials = [];
+                                    message.trials.push($root.google.cloud.aiplatform.v1beta1.Trial.decode(reader, reader.uint32()));
+                                    break;
+                                case 2:
+                                    message.studyState = reader.int32();
+                                    break;
+                                case 3:
+                                    message.startTime = $root.google.protobuf.Timestamp.decode(reader, reader.uint32());
+                                    break;
+                                case 4:
+                                    message.endTime = $root.google.protobuf.Timestamp.decode(reader, reader.uint32());
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a SuggestTrialsResponse message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1beta1.SuggestTrialsResponse
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1beta1.SuggestTrialsResponse} SuggestTrialsResponse
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        SuggestTrialsResponse.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a SuggestTrialsResponse message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1beta1.SuggestTrialsResponse
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        SuggestTrialsResponse.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.trials != null && message.hasOwnProperty("trials")) {
+                                if (!Array.isArray(message.trials))
+                                    return "trials: array expected";
+                                for (var i = 0; i < message.trials.length; ++i) {
+                                    var error = $root.google.cloud.aiplatform.v1beta1.Trial.verify(message.trials[i]);
+                                    if (error)
+                                        return "trials." + error;
+                                }
+                            }
+                            if (message.studyState != null && message.hasOwnProperty("studyState"))
+                                switch (message.studyState) {
+                                default:
+                                    return "studyState: enum value expected";
+                                case 0:
+                                case 1:
+                                case 2:
+                                case 3:
+                                    break;
+                                }
+                            if (message.startTime != null && message.hasOwnProperty("startTime")) {
+                                var error = $root.google.protobuf.Timestamp.verify(message.startTime);
+                                if (error)
+                                    return "startTime." + error;
+                            }
+                            if (message.endTime != null && message.hasOwnProperty("endTime")) {
+                                var error = $root.google.protobuf.Timestamp.verify(message.endTime);
+                                if (error)
+                                    return "endTime." + error;
+                            }
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a SuggestTrialsResponse message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1beta1.SuggestTrialsResponse
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1beta1.SuggestTrialsResponse} SuggestTrialsResponse
+                         */
+                        SuggestTrialsResponse.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1beta1.SuggestTrialsResponse)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1beta1.SuggestTrialsResponse();
+                            if (object.trials) {
+                                if (!Array.isArray(object.trials))
+                                    throw TypeError(".google.cloud.aiplatform.v1beta1.SuggestTrialsResponse.trials: array expected");
+                                message.trials = [];
+                                for (var i = 0; i < object.trials.length; ++i) {
+                                    if (typeof object.trials[i] !== "object")
+                                        throw TypeError(".google.cloud.aiplatform.v1beta1.SuggestTrialsResponse.trials: object expected");
+                                    message.trials[i] = $root.google.cloud.aiplatform.v1beta1.Trial.fromObject(object.trials[i]);
+                                }
+                            }
+                            switch (object.studyState) {
+                            case "STATE_UNSPECIFIED":
+                            case 0:
+                                message.studyState = 0;
+                                break;
+                            case "ACTIVE":
+                            case 1:
+                                message.studyState = 1;
+                                break;
+                            case "INACTIVE":
+                            case 2:
+                                message.studyState = 2;
+                                break;
+                            case "COMPLETED":
+                            case 3:
+                                message.studyState = 3;
+                                break;
+                            }
+                            if (object.startTime != null) {
+                                if (typeof object.startTime !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1beta1.SuggestTrialsResponse.startTime: object expected");
+                                message.startTime = $root.google.protobuf.Timestamp.fromObject(object.startTime);
+                            }
+                            if (object.endTime != null) {
+                                if (typeof object.endTime !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1beta1.SuggestTrialsResponse.endTime: object expected");
+                                message.endTime = $root.google.protobuf.Timestamp.fromObject(object.endTime);
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a SuggestTrialsResponse message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1beta1.SuggestTrialsResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.SuggestTrialsResponse} message SuggestTrialsResponse
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        SuggestTrialsResponse.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.arrays || options.defaults)
+                                object.trials = [];
+                            if (options.defaults) {
+                                object.studyState = options.enums === String ? "STATE_UNSPECIFIED" : 0;
+                                object.startTime = null;
+                                object.endTime = null;
+                            }
+                            if (message.trials && message.trials.length) {
+                                object.trials = [];
+                                for (var j = 0; j < message.trials.length; ++j)
+                                    object.trials[j] = $root.google.cloud.aiplatform.v1beta1.Trial.toObject(message.trials[j], options);
+                            }
+                            if (message.studyState != null && message.hasOwnProperty("studyState"))
+                                object.studyState = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.Study.State[message.studyState] : message.studyState;
+                            if (message.startTime != null && message.hasOwnProperty("startTime"))
+                                object.startTime = $root.google.protobuf.Timestamp.toObject(message.startTime, options);
+                            if (message.endTime != null && message.hasOwnProperty("endTime"))
+                                object.endTime = $root.google.protobuf.Timestamp.toObject(message.endTime, options);
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this SuggestTrialsResponse to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1beta1.SuggestTrialsResponse
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        SuggestTrialsResponse.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return SuggestTrialsResponse;
+                    })();
+    
+                    v1beta1.SuggestTrialsMetadata = (function() {
+    
+                        /**
+                         * Properties of a SuggestTrialsMetadata.
+                         * @memberof google.cloud.aiplatform.v1beta1
+                         * @interface ISuggestTrialsMetadata
+                         * @property {google.cloud.aiplatform.v1beta1.IGenericOperationMetadata|null} [genericMetadata] SuggestTrialsMetadata genericMetadata
+                         * @property {string|null} [clientId] SuggestTrialsMetadata clientId
+                         */
+    
+                        /**
+                         * Constructs a new SuggestTrialsMetadata.
+                         * @memberof google.cloud.aiplatform.v1beta1
+                         * @classdesc Represents a SuggestTrialsMetadata.
+                         * @implements ISuggestTrialsMetadata
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1beta1.ISuggestTrialsMetadata=} [properties] Properties to set
+                         */
+                        function SuggestTrialsMetadata(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * SuggestTrialsMetadata genericMetadata.
+                         * @member {google.cloud.aiplatform.v1beta1.IGenericOperationMetadata|null|undefined} genericMetadata
+                         * @memberof google.cloud.aiplatform.v1beta1.SuggestTrialsMetadata
+                         * @instance
+                         */
+                        SuggestTrialsMetadata.prototype.genericMetadata = null;
+    
+                        /**
+                         * SuggestTrialsMetadata clientId.
+                         * @member {string} clientId
+                         * @memberof google.cloud.aiplatform.v1beta1.SuggestTrialsMetadata
+                         * @instance
+                         */
+                        SuggestTrialsMetadata.prototype.clientId = "";
+    
+                        /**
+                         * Creates a new SuggestTrialsMetadata instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1beta1.SuggestTrialsMetadata
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.ISuggestTrialsMetadata=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1beta1.SuggestTrialsMetadata} SuggestTrialsMetadata instance
+                         */
+                        SuggestTrialsMetadata.create = function create(properties) {
+                            return new SuggestTrialsMetadata(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified SuggestTrialsMetadata message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.SuggestTrialsMetadata.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1beta1.SuggestTrialsMetadata
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.ISuggestTrialsMetadata} message SuggestTrialsMetadata message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        SuggestTrialsMetadata.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.genericMetadata != null && Object.hasOwnProperty.call(message, "genericMetadata"))
+                                $root.google.cloud.aiplatform.v1beta1.GenericOperationMetadata.encode(message.genericMetadata, writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+                            if (message.clientId != null && Object.hasOwnProperty.call(message, "clientId"))
+                                writer.uint32(/* id 2, wireType 2 =*/18).string(message.clientId);
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified SuggestTrialsMetadata message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.SuggestTrialsMetadata.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1beta1.SuggestTrialsMetadata
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.ISuggestTrialsMetadata} message SuggestTrialsMetadata message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        SuggestTrialsMetadata.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a SuggestTrialsMetadata message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1beta1.SuggestTrialsMetadata
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1beta1.SuggestTrialsMetadata} SuggestTrialsMetadata
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        SuggestTrialsMetadata.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1beta1.SuggestTrialsMetadata();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.genericMetadata = $root.google.cloud.aiplatform.v1beta1.GenericOperationMetadata.decode(reader, reader.uint32());
+                                    break;
+                                case 2:
+                                    message.clientId = reader.string();
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a SuggestTrialsMetadata message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1beta1.SuggestTrialsMetadata
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1beta1.SuggestTrialsMetadata} SuggestTrialsMetadata
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        SuggestTrialsMetadata.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a SuggestTrialsMetadata message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1beta1.SuggestTrialsMetadata
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        SuggestTrialsMetadata.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.genericMetadata != null && message.hasOwnProperty("genericMetadata")) {
+                                var error = $root.google.cloud.aiplatform.v1beta1.GenericOperationMetadata.verify(message.genericMetadata);
+                                if (error)
+                                    return "genericMetadata." + error;
+                            }
+                            if (message.clientId != null && message.hasOwnProperty("clientId"))
+                                if (!$util.isString(message.clientId))
+                                    return "clientId: string expected";
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a SuggestTrialsMetadata message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1beta1.SuggestTrialsMetadata
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1beta1.SuggestTrialsMetadata} SuggestTrialsMetadata
+                         */
+                        SuggestTrialsMetadata.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1beta1.SuggestTrialsMetadata)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1beta1.SuggestTrialsMetadata();
+                            if (object.genericMetadata != null) {
+                                if (typeof object.genericMetadata !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1beta1.SuggestTrialsMetadata.genericMetadata: object expected");
+                                message.genericMetadata = $root.google.cloud.aiplatform.v1beta1.GenericOperationMetadata.fromObject(object.genericMetadata);
+                            }
+                            if (object.clientId != null)
+                                message.clientId = String(object.clientId);
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a SuggestTrialsMetadata message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1beta1.SuggestTrialsMetadata
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.SuggestTrialsMetadata} message SuggestTrialsMetadata
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        SuggestTrialsMetadata.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults) {
+                                object.genericMetadata = null;
+                                object.clientId = "";
+                            }
+                            if (message.genericMetadata != null && message.hasOwnProperty("genericMetadata"))
+                                object.genericMetadata = $root.google.cloud.aiplatform.v1beta1.GenericOperationMetadata.toObject(message.genericMetadata, options);
+                            if (message.clientId != null && message.hasOwnProperty("clientId"))
+                                object.clientId = message.clientId;
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this SuggestTrialsMetadata to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1beta1.SuggestTrialsMetadata
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        SuggestTrialsMetadata.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return SuggestTrialsMetadata;
+                    })();
+    
+                    v1beta1.CreateTrialRequest = (function() {
+    
+                        /**
+                         * Properties of a CreateTrialRequest.
+                         * @memberof google.cloud.aiplatform.v1beta1
+                         * @interface ICreateTrialRequest
+                         * @property {string|null} [parent] CreateTrialRequest parent
+                         * @property {google.cloud.aiplatform.v1beta1.ITrial|null} [trial] CreateTrialRequest trial
+                         */
+    
+                        /**
+                         * Constructs a new CreateTrialRequest.
+                         * @memberof google.cloud.aiplatform.v1beta1
+                         * @classdesc Represents a CreateTrialRequest.
+                         * @implements ICreateTrialRequest
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1beta1.ICreateTrialRequest=} [properties] Properties to set
+                         */
+                        function CreateTrialRequest(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * CreateTrialRequest parent.
+                         * @member {string} parent
+                         * @memberof google.cloud.aiplatform.v1beta1.CreateTrialRequest
+                         * @instance
+                         */
+                        CreateTrialRequest.prototype.parent = "";
+    
+                        /**
+                         * CreateTrialRequest trial.
+                         * @member {google.cloud.aiplatform.v1beta1.ITrial|null|undefined} trial
+                         * @memberof google.cloud.aiplatform.v1beta1.CreateTrialRequest
+                         * @instance
+                         */
+                        CreateTrialRequest.prototype.trial = null;
+    
+                        /**
+                         * Creates a new CreateTrialRequest instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1beta1.CreateTrialRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.ICreateTrialRequest=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1beta1.CreateTrialRequest} CreateTrialRequest instance
+                         */
+                        CreateTrialRequest.create = function create(properties) {
+                            return new CreateTrialRequest(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified CreateTrialRequest message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.CreateTrialRequest.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1beta1.CreateTrialRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.ICreateTrialRequest} message CreateTrialRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        CreateTrialRequest.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.parent != null && Object.hasOwnProperty.call(message, "parent"))
+                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.parent);
+                            if (message.trial != null && Object.hasOwnProperty.call(message, "trial"))
+                                $root.google.cloud.aiplatform.v1beta1.Trial.encode(message.trial, writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim();
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified CreateTrialRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.CreateTrialRequest.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1beta1.CreateTrialRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.ICreateTrialRequest} message CreateTrialRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        CreateTrialRequest.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a CreateTrialRequest message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1beta1.CreateTrialRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1beta1.CreateTrialRequest} CreateTrialRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        CreateTrialRequest.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1beta1.CreateTrialRequest();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.parent = reader.string();
+                                    break;
+                                case 2:
+                                    message.trial = $root.google.cloud.aiplatform.v1beta1.Trial.decode(reader, reader.uint32());
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a CreateTrialRequest message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1beta1.CreateTrialRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1beta1.CreateTrialRequest} CreateTrialRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        CreateTrialRequest.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a CreateTrialRequest message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1beta1.CreateTrialRequest
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        CreateTrialRequest.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.parent != null && message.hasOwnProperty("parent"))
+                                if (!$util.isString(message.parent))
+                                    return "parent: string expected";
+                            if (message.trial != null && message.hasOwnProperty("trial")) {
+                                var error = $root.google.cloud.aiplatform.v1beta1.Trial.verify(message.trial);
+                                if (error)
+                                    return "trial." + error;
+                            }
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a CreateTrialRequest message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1beta1.CreateTrialRequest
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1beta1.CreateTrialRequest} CreateTrialRequest
+                         */
+                        CreateTrialRequest.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1beta1.CreateTrialRequest)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1beta1.CreateTrialRequest();
+                            if (object.parent != null)
+                                message.parent = String(object.parent);
+                            if (object.trial != null) {
+                                if (typeof object.trial !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1beta1.CreateTrialRequest.trial: object expected");
+                                message.trial = $root.google.cloud.aiplatform.v1beta1.Trial.fromObject(object.trial);
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a CreateTrialRequest message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1beta1.CreateTrialRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.CreateTrialRequest} message CreateTrialRequest
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        CreateTrialRequest.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults) {
+                                object.parent = "";
+                                object.trial = null;
+                            }
+                            if (message.parent != null && message.hasOwnProperty("parent"))
+                                object.parent = message.parent;
+                            if (message.trial != null && message.hasOwnProperty("trial"))
+                                object.trial = $root.google.cloud.aiplatform.v1beta1.Trial.toObject(message.trial, options);
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this CreateTrialRequest to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1beta1.CreateTrialRequest
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        CreateTrialRequest.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return CreateTrialRequest;
+                    })();
+    
+                    v1beta1.GetTrialRequest = (function() {
+    
+                        /**
+                         * Properties of a GetTrialRequest.
+                         * @memberof google.cloud.aiplatform.v1beta1
+                         * @interface IGetTrialRequest
+                         * @property {string|null} [name] GetTrialRequest name
+                         */
+    
+                        /**
+                         * Constructs a new GetTrialRequest.
+                         * @memberof google.cloud.aiplatform.v1beta1
+                         * @classdesc Represents a GetTrialRequest.
+                         * @implements IGetTrialRequest
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1beta1.IGetTrialRequest=} [properties] Properties to set
+                         */
+                        function GetTrialRequest(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * GetTrialRequest name.
+                         * @member {string} name
+                         * @memberof google.cloud.aiplatform.v1beta1.GetTrialRequest
+                         * @instance
+                         */
+                        GetTrialRequest.prototype.name = "";
+    
+                        /**
+                         * Creates a new GetTrialRequest instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1beta1.GetTrialRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.IGetTrialRequest=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1beta1.GetTrialRequest} GetTrialRequest instance
+                         */
+                        GetTrialRequest.create = function create(properties) {
+                            return new GetTrialRequest(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified GetTrialRequest message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.GetTrialRequest.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1beta1.GetTrialRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.IGetTrialRequest} message GetTrialRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        GetTrialRequest.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.name != null && Object.hasOwnProperty.call(message, "name"))
+                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.name);
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified GetTrialRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.GetTrialRequest.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1beta1.GetTrialRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.IGetTrialRequest} message GetTrialRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        GetTrialRequest.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a GetTrialRequest message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1beta1.GetTrialRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1beta1.GetTrialRequest} GetTrialRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        GetTrialRequest.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1beta1.GetTrialRequest();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.name = reader.string();
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a GetTrialRequest message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1beta1.GetTrialRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1beta1.GetTrialRequest} GetTrialRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        GetTrialRequest.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a GetTrialRequest message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1beta1.GetTrialRequest
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        GetTrialRequest.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.name != null && message.hasOwnProperty("name"))
+                                if (!$util.isString(message.name))
+                                    return "name: string expected";
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a GetTrialRequest message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1beta1.GetTrialRequest
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1beta1.GetTrialRequest} GetTrialRequest
+                         */
+                        GetTrialRequest.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1beta1.GetTrialRequest)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1beta1.GetTrialRequest();
+                            if (object.name != null)
+                                message.name = String(object.name);
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a GetTrialRequest message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1beta1.GetTrialRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.GetTrialRequest} message GetTrialRequest
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        GetTrialRequest.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults)
+                                object.name = "";
+                            if (message.name != null && message.hasOwnProperty("name"))
+                                object.name = message.name;
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this GetTrialRequest to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1beta1.GetTrialRequest
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        GetTrialRequest.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return GetTrialRequest;
+                    })();
+    
+                    v1beta1.ListTrialsRequest = (function() {
+    
+                        /**
+                         * Properties of a ListTrialsRequest.
+                         * @memberof google.cloud.aiplatform.v1beta1
+                         * @interface IListTrialsRequest
+                         * @property {string|null} [parent] ListTrialsRequest parent
+                         * @property {string|null} [pageToken] ListTrialsRequest pageToken
+                         * @property {number|null} [pageSize] ListTrialsRequest pageSize
+                         */
+    
+                        /**
+                         * Constructs a new ListTrialsRequest.
+                         * @memberof google.cloud.aiplatform.v1beta1
+                         * @classdesc Represents a ListTrialsRequest.
+                         * @implements IListTrialsRequest
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1beta1.IListTrialsRequest=} [properties] Properties to set
+                         */
+                        function ListTrialsRequest(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * ListTrialsRequest parent.
+                         * @member {string} parent
+                         * @memberof google.cloud.aiplatform.v1beta1.ListTrialsRequest
+                         * @instance
+                         */
+                        ListTrialsRequest.prototype.parent = "";
+    
+                        /**
+                         * ListTrialsRequest pageToken.
+                         * @member {string} pageToken
+                         * @memberof google.cloud.aiplatform.v1beta1.ListTrialsRequest
+                         * @instance
+                         */
+                        ListTrialsRequest.prototype.pageToken = "";
+    
+                        /**
+                         * ListTrialsRequest pageSize.
+                         * @member {number} pageSize
+                         * @memberof google.cloud.aiplatform.v1beta1.ListTrialsRequest
+                         * @instance
+                         */
+                        ListTrialsRequest.prototype.pageSize = 0;
+    
+                        /**
+                         * Creates a new ListTrialsRequest instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1beta1.ListTrialsRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.IListTrialsRequest=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1beta1.ListTrialsRequest} ListTrialsRequest instance
+                         */
+                        ListTrialsRequest.create = function create(properties) {
+                            return new ListTrialsRequest(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified ListTrialsRequest message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.ListTrialsRequest.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1beta1.ListTrialsRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.IListTrialsRequest} message ListTrialsRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        ListTrialsRequest.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.parent != null && Object.hasOwnProperty.call(message, "parent"))
+                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.parent);
+                            if (message.pageToken != null && Object.hasOwnProperty.call(message, "pageToken"))
+                                writer.uint32(/* id 2, wireType 2 =*/18).string(message.pageToken);
+                            if (message.pageSize != null && Object.hasOwnProperty.call(message, "pageSize"))
+                                writer.uint32(/* id 3, wireType 0 =*/24).int32(message.pageSize);
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified ListTrialsRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.ListTrialsRequest.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1beta1.ListTrialsRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.IListTrialsRequest} message ListTrialsRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        ListTrialsRequest.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a ListTrialsRequest message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1beta1.ListTrialsRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1beta1.ListTrialsRequest} ListTrialsRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        ListTrialsRequest.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1beta1.ListTrialsRequest();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.parent = reader.string();
+                                    break;
+                                case 2:
+                                    message.pageToken = reader.string();
+                                    break;
+                                case 3:
+                                    message.pageSize = reader.int32();
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a ListTrialsRequest message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1beta1.ListTrialsRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1beta1.ListTrialsRequest} ListTrialsRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        ListTrialsRequest.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a ListTrialsRequest message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1beta1.ListTrialsRequest
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        ListTrialsRequest.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.parent != null && message.hasOwnProperty("parent"))
+                                if (!$util.isString(message.parent))
+                                    return "parent: string expected";
+                            if (message.pageToken != null && message.hasOwnProperty("pageToken"))
+                                if (!$util.isString(message.pageToken))
+                                    return "pageToken: string expected";
+                            if (message.pageSize != null && message.hasOwnProperty("pageSize"))
+                                if (!$util.isInteger(message.pageSize))
+                                    return "pageSize: integer expected";
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a ListTrialsRequest message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1beta1.ListTrialsRequest
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1beta1.ListTrialsRequest} ListTrialsRequest
+                         */
+                        ListTrialsRequest.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1beta1.ListTrialsRequest)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1beta1.ListTrialsRequest();
+                            if (object.parent != null)
+                                message.parent = String(object.parent);
+                            if (object.pageToken != null)
+                                message.pageToken = String(object.pageToken);
+                            if (object.pageSize != null)
+                                message.pageSize = object.pageSize | 0;
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a ListTrialsRequest message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1beta1.ListTrialsRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.ListTrialsRequest} message ListTrialsRequest
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        ListTrialsRequest.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults) {
+                                object.parent = "";
+                                object.pageToken = "";
+                                object.pageSize = 0;
+                            }
+                            if (message.parent != null && message.hasOwnProperty("parent"))
+                                object.parent = message.parent;
+                            if (message.pageToken != null && message.hasOwnProperty("pageToken"))
+                                object.pageToken = message.pageToken;
+                            if (message.pageSize != null && message.hasOwnProperty("pageSize"))
+                                object.pageSize = message.pageSize;
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this ListTrialsRequest to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1beta1.ListTrialsRequest
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        ListTrialsRequest.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return ListTrialsRequest;
+                    })();
+    
+                    v1beta1.ListTrialsResponse = (function() {
+    
+                        /**
+                         * Properties of a ListTrialsResponse.
+                         * @memberof google.cloud.aiplatform.v1beta1
+                         * @interface IListTrialsResponse
+                         * @property {Array.<google.cloud.aiplatform.v1beta1.ITrial>|null} [trials] ListTrialsResponse trials
+                         * @property {string|null} [nextPageToken] ListTrialsResponse nextPageToken
+                         */
+    
+                        /**
+                         * Constructs a new ListTrialsResponse.
+                         * @memberof google.cloud.aiplatform.v1beta1
+                         * @classdesc Represents a ListTrialsResponse.
+                         * @implements IListTrialsResponse
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1beta1.IListTrialsResponse=} [properties] Properties to set
+                         */
+                        function ListTrialsResponse(properties) {
+                            this.trials = [];
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * ListTrialsResponse trials.
+                         * @member {Array.<google.cloud.aiplatform.v1beta1.ITrial>} trials
+                         * @memberof google.cloud.aiplatform.v1beta1.ListTrialsResponse
+                         * @instance
+                         */
+                        ListTrialsResponse.prototype.trials = $util.emptyArray;
+    
+                        /**
+                         * ListTrialsResponse nextPageToken.
+                         * @member {string} nextPageToken
+                         * @memberof google.cloud.aiplatform.v1beta1.ListTrialsResponse
+                         * @instance
+                         */
+                        ListTrialsResponse.prototype.nextPageToken = "";
+    
+                        /**
+                         * Creates a new ListTrialsResponse instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1beta1.ListTrialsResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.IListTrialsResponse=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1beta1.ListTrialsResponse} ListTrialsResponse instance
+                         */
+                        ListTrialsResponse.create = function create(properties) {
+                            return new ListTrialsResponse(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified ListTrialsResponse message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.ListTrialsResponse.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1beta1.ListTrialsResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.IListTrialsResponse} message ListTrialsResponse message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        ListTrialsResponse.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.trials != null && message.trials.length)
+                                for (var i = 0; i < message.trials.length; ++i)
+                                    $root.google.cloud.aiplatform.v1beta1.Trial.encode(message.trials[i], writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+                            if (message.nextPageToken != null && Object.hasOwnProperty.call(message, "nextPageToken"))
+                                writer.uint32(/* id 2, wireType 2 =*/18).string(message.nextPageToken);
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified ListTrialsResponse message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.ListTrialsResponse.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1beta1.ListTrialsResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.IListTrialsResponse} message ListTrialsResponse message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        ListTrialsResponse.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a ListTrialsResponse message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1beta1.ListTrialsResponse
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1beta1.ListTrialsResponse} ListTrialsResponse
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        ListTrialsResponse.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1beta1.ListTrialsResponse();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    if (!(message.trials && message.trials.length))
+                                        message.trials = [];
+                                    message.trials.push($root.google.cloud.aiplatform.v1beta1.Trial.decode(reader, reader.uint32()));
+                                    break;
+                                case 2:
+                                    message.nextPageToken = reader.string();
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a ListTrialsResponse message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1beta1.ListTrialsResponse
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1beta1.ListTrialsResponse} ListTrialsResponse
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        ListTrialsResponse.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a ListTrialsResponse message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1beta1.ListTrialsResponse
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        ListTrialsResponse.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.trials != null && message.hasOwnProperty("trials")) {
+                                if (!Array.isArray(message.trials))
+                                    return "trials: array expected";
+                                for (var i = 0; i < message.trials.length; ++i) {
+                                    var error = $root.google.cloud.aiplatform.v1beta1.Trial.verify(message.trials[i]);
+                                    if (error)
+                                        return "trials." + error;
+                                }
+                            }
+                            if (message.nextPageToken != null && message.hasOwnProperty("nextPageToken"))
+                                if (!$util.isString(message.nextPageToken))
+                                    return "nextPageToken: string expected";
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a ListTrialsResponse message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1beta1.ListTrialsResponse
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1beta1.ListTrialsResponse} ListTrialsResponse
+                         */
+                        ListTrialsResponse.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1beta1.ListTrialsResponse)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1beta1.ListTrialsResponse();
+                            if (object.trials) {
+                                if (!Array.isArray(object.trials))
+                                    throw TypeError(".google.cloud.aiplatform.v1beta1.ListTrialsResponse.trials: array expected");
+                                message.trials = [];
+                                for (var i = 0; i < object.trials.length; ++i) {
+                                    if (typeof object.trials[i] !== "object")
+                                        throw TypeError(".google.cloud.aiplatform.v1beta1.ListTrialsResponse.trials: object expected");
+                                    message.trials[i] = $root.google.cloud.aiplatform.v1beta1.Trial.fromObject(object.trials[i]);
+                                }
+                            }
+                            if (object.nextPageToken != null)
+                                message.nextPageToken = String(object.nextPageToken);
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a ListTrialsResponse message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1beta1.ListTrialsResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.ListTrialsResponse} message ListTrialsResponse
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        ListTrialsResponse.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.arrays || options.defaults)
+                                object.trials = [];
+                            if (options.defaults)
+                                object.nextPageToken = "";
+                            if (message.trials && message.trials.length) {
+                                object.trials = [];
+                                for (var j = 0; j < message.trials.length; ++j)
+                                    object.trials[j] = $root.google.cloud.aiplatform.v1beta1.Trial.toObject(message.trials[j], options);
+                            }
+                            if (message.nextPageToken != null && message.hasOwnProperty("nextPageToken"))
+                                object.nextPageToken = message.nextPageToken;
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this ListTrialsResponse to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1beta1.ListTrialsResponse
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        ListTrialsResponse.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return ListTrialsResponse;
+                    })();
+    
+                    v1beta1.AddTrialMeasurementRequest = (function() {
+    
+                        /**
+                         * Properties of an AddTrialMeasurementRequest.
+                         * @memberof google.cloud.aiplatform.v1beta1
+                         * @interface IAddTrialMeasurementRequest
+                         * @property {string|null} [trialName] AddTrialMeasurementRequest trialName
+                         * @property {google.cloud.aiplatform.v1beta1.IMeasurement|null} [measurement] AddTrialMeasurementRequest measurement
+                         */
+    
+                        /**
+                         * Constructs a new AddTrialMeasurementRequest.
+                         * @memberof google.cloud.aiplatform.v1beta1
+                         * @classdesc Represents an AddTrialMeasurementRequest.
+                         * @implements IAddTrialMeasurementRequest
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1beta1.IAddTrialMeasurementRequest=} [properties] Properties to set
+                         */
+                        function AddTrialMeasurementRequest(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * AddTrialMeasurementRequest trialName.
+                         * @member {string} trialName
+                         * @memberof google.cloud.aiplatform.v1beta1.AddTrialMeasurementRequest
+                         * @instance
+                         */
+                        AddTrialMeasurementRequest.prototype.trialName = "";
+    
+                        /**
+                         * AddTrialMeasurementRequest measurement.
+                         * @member {google.cloud.aiplatform.v1beta1.IMeasurement|null|undefined} measurement
+                         * @memberof google.cloud.aiplatform.v1beta1.AddTrialMeasurementRequest
+                         * @instance
+                         */
+                        AddTrialMeasurementRequest.prototype.measurement = null;
+    
+                        /**
+                         * Creates a new AddTrialMeasurementRequest instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1beta1.AddTrialMeasurementRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.IAddTrialMeasurementRequest=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1beta1.AddTrialMeasurementRequest} AddTrialMeasurementRequest instance
+                         */
+                        AddTrialMeasurementRequest.create = function create(properties) {
+                            return new AddTrialMeasurementRequest(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified AddTrialMeasurementRequest message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.AddTrialMeasurementRequest.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1beta1.AddTrialMeasurementRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.IAddTrialMeasurementRequest} message AddTrialMeasurementRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        AddTrialMeasurementRequest.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.trialName != null && Object.hasOwnProperty.call(message, "trialName"))
+                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.trialName);
+                            if (message.measurement != null && Object.hasOwnProperty.call(message, "measurement"))
+                                $root.google.cloud.aiplatform.v1beta1.Measurement.encode(message.measurement, writer.uint32(/* id 3, wireType 2 =*/26).fork()).ldelim();
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified AddTrialMeasurementRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.AddTrialMeasurementRequest.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1beta1.AddTrialMeasurementRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.IAddTrialMeasurementRequest} message AddTrialMeasurementRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        AddTrialMeasurementRequest.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes an AddTrialMeasurementRequest message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1beta1.AddTrialMeasurementRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1beta1.AddTrialMeasurementRequest} AddTrialMeasurementRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        AddTrialMeasurementRequest.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1beta1.AddTrialMeasurementRequest();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.trialName = reader.string();
+                                    break;
+                                case 3:
+                                    message.measurement = $root.google.cloud.aiplatform.v1beta1.Measurement.decode(reader, reader.uint32());
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes an AddTrialMeasurementRequest message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1beta1.AddTrialMeasurementRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1beta1.AddTrialMeasurementRequest} AddTrialMeasurementRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        AddTrialMeasurementRequest.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies an AddTrialMeasurementRequest message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1beta1.AddTrialMeasurementRequest
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        AddTrialMeasurementRequest.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.trialName != null && message.hasOwnProperty("trialName"))
+                                if (!$util.isString(message.trialName))
+                                    return "trialName: string expected";
+                            if (message.measurement != null && message.hasOwnProperty("measurement")) {
+                                var error = $root.google.cloud.aiplatform.v1beta1.Measurement.verify(message.measurement);
+                                if (error)
+                                    return "measurement." + error;
+                            }
+                            return null;
+                        };
+    
+                        /**
+                         * Creates an AddTrialMeasurementRequest message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1beta1.AddTrialMeasurementRequest
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1beta1.AddTrialMeasurementRequest} AddTrialMeasurementRequest
+                         */
+                        AddTrialMeasurementRequest.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1beta1.AddTrialMeasurementRequest)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1beta1.AddTrialMeasurementRequest();
+                            if (object.trialName != null)
+                                message.trialName = String(object.trialName);
+                            if (object.measurement != null) {
+                                if (typeof object.measurement !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1beta1.AddTrialMeasurementRequest.measurement: object expected");
+                                message.measurement = $root.google.cloud.aiplatform.v1beta1.Measurement.fromObject(object.measurement);
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from an AddTrialMeasurementRequest message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1beta1.AddTrialMeasurementRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.AddTrialMeasurementRequest} message AddTrialMeasurementRequest
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        AddTrialMeasurementRequest.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults) {
+                                object.trialName = "";
+                                object.measurement = null;
+                            }
+                            if (message.trialName != null && message.hasOwnProperty("trialName"))
+                                object.trialName = message.trialName;
+                            if (message.measurement != null && message.hasOwnProperty("measurement"))
+                                object.measurement = $root.google.cloud.aiplatform.v1beta1.Measurement.toObject(message.measurement, options);
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this AddTrialMeasurementRequest to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1beta1.AddTrialMeasurementRequest
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        AddTrialMeasurementRequest.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return AddTrialMeasurementRequest;
+                    })();
+    
+                    v1beta1.CompleteTrialRequest = (function() {
+    
+                        /**
+                         * Properties of a CompleteTrialRequest.
+                         * @memberof google.cloud.aiplatform.v1beta1
+                         * @interface ICompleteTrialRequest
+                         * @property {string|null} [name] CompleteTrialRequest name
+                         * @property {google.cloud.aiplatform.v1beta1.IMeasurement|null} [finalMeasurement] CompleteTrialRequest finalMeasurement
+                         * @property {boolean|null} [trialInfeasible] CompleteTrialRequest trialInfeasible
+                         * @property {string|null} [infeasibleReason] CompleteTrialRequest infeasibleReason
+                         */
+    
+                        /**
+                         * Constructs a new CompleteTrialRequest.
+                         * @memberof google.cloud.aiplatform.v1beta1
+                         * @classdesc Represents a CompleteTrialRequest.
+                         * @implements ICompleteTrialRequest
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1beta1.ICompleteTrialRequest=} [properties] Properties to set
+                         */
+                        function CompleteTrialRequest(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * CompleteTrialRequest name.
+                         * @member {string} name
+                         * @memberof google.cloud.aiplatform.v1beta1.CompleteTrialRequest
+                         * @instance
+                         */
+                        CompleteTrialRequest.prototype.name = "";
+    
+                        /**
+                         * CompleteTrialRequest finalMeasurement.
+                         * @member {google.cloud.aiplatform.v1beta1.IMeasurement|null|undefined} finalMeasurement
+                         * @memberof google.cloud.aiplatform.v1beta1.CompleteTrialRequest
+                         * @instance
+                         */
+                        CompleteTrialRequest.prototype.finalMeasurement = null;
+    
+                        /**
+                         * CompleteTrialRequest trialInfeasible.
+                         * @member {boolean} trialInfeasible
+                         * @memberof google.cloud.aiplatform.v1beta1.CompleteTrialRequest
+                         * @instance
+                         */
+                        CompleteTrialRequest.prototype.trialInfeasible = false;
+    
+                        /**
+                         * CompleteTrialRequest infeasibleReason.
+                         * @member {string} infeasibleReason
+                         * @memberof google.cloud.aiplatform.v1beta1.CompleteTrialRequest
+                         * @instance
+                         */
+                        CompleteTrialRequest.prototype.infeasibleReason = "";
+    
+                        /**
+                         * Creates a new CompleteTrialRequest instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1beta1.CompleteTrialRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.ICompleteTrialRequest=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1beta1.CompleteTrialRequest} CompleteTrialRequest instance
+                         */
+                        CompleteTrialRequest.create = function create(properties) {
+                            return new CompleteTrialRequest(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified CompleteTrialRequest message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.CompleteTrialRequest.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1beta1.CompleteTrialRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.ICompleteTrialRequest} message CompleteTrialRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        CompleteTrialRequest.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.name != null && Object.hasOwnProperty.call(message, "name"))
+                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.name);
+                            if (message.finalMeasurement != null && Object.hasOwnProperty.call(message, "finalMeasurement"))
+                                $root.google.cloud.aiplatform.v1beta1.Measurement.encode(message.finalMeasurement, writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim();
+                            if (message.trialInfeasible != null && Object.hasOwnProperty.call(message, "trialInfeasible"))
+                                writer.uint32(/* id 3, wireType 0 =*/24).bool(message.trialInfeasible);
+                            if (message.infeasibleReason != null && Object.hasOwnProperty.call(message, "infeasibleReason"))
+                                writer.uint32(/* id 4, wireType 2 =*/34).string(message.infeasibleReason);
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified CompleteTrialRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.CompleteTrialRequest.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1beta1.CompleteTrialRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.ICompleteTrialRequest} message CompleteTrialRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        CompleteTrialRequest.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a CompleteTrialRequest message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1beta1.CompleteTrialRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1beta1.CompleteTrialRequest} CompleteTrialRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        CompleteTrialRequest.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1beta1.CompleteTrialRequest();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.name = reader.string();
+                                    break;
+                                case 2:
+                                    message.finalMeasurement = $root.google.cloud.aiplatform.v1beta1.Measurement.decode(reader, reader.uint32());
+                                    break;
+                                case 3:
+                                    message.trialInfeasible = reader.bool();
+                                    break;
+                                case 4:
+                                    message.infeasibleReason = reader.string();
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a CompleteTrialRequest message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1beta1.CompleteTrialRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1beta1.CompleteTrialRequest} CompleteTrialRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        CompleteTrialRequest.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a CompleteTrialRequest message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1beta1.CompleteTrialRequest
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        CompleteTrialRequest.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.name != null && message.hasOwnProperty("name"))
+                                if (!$util.isString(message.name))
+                                    return "name: string expected";
+                            if (message.finalMeasurement != null && message.hasOwnProperty("finalMeasurement")) {
+                                var error = $root.google.cloud.aiplatform.v1beta1.Measurement.verify(message.finalMeasurement);
+                                if (error)
+                                    return "finalMeasurement." + error;
+                            }
+                            if (message.trialInfeasible != null && message.hasOwnProperty("trialInfeasible"))
+                                if (typeof message.trialInfeasible !== "boolean")
+                                    return "trialInfeasible: boolean expected";
+                            if (message.infeasibleReason != null && message.hasOwnProperty("infeasibleReason"))
+                                if (!$util.isString(message.infeasibleReason))
+                                    return "infeasibleReason: string expected";
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a CompleteTrialRequest message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1beta1.CompleteTrialRequest
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1beta1.CompleteTrialRequest} CompleteTrialRequest
+                         */
+                        CompleteTrialRequest.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1beta1.CompleteTrialRequest)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1beta1.CompleteTrialRequest();
+                            if (object.name != null)
+                                message.name = String(object.name);
+                            if (object.finalMeasurement != null) {
+                                if (typeof object.finalMeasurement !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1beta1.CompleteTrialRequest.finalMeasurement: object expected");
+                                message.finalMeasurement = $root.google.cloud.aiplatform.v1beta1.Measurement.fromObject(object.finalMeasurement);
+                            }
+                            if (object.trialInfeasible != null)
+                                message.trialInfeasible = Boolean(object.trialInfeasible);
+                            if (object.infeasibleReason != null)
+                                message.infeasibleReason = String(object.infeasibleReason);
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a CompleteTrialRequest message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1beta1.CompleteTrialRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.CompleteTrialRequest} message CompleteTrialRequest
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        CompleteTrialRequest.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults) {
+                                object.name = "";
+                                object.finalMeasurement = null;
+                                object.trialInfeasible = false;
+                                object.infeasibleReason = "";
+                            }
+                            if (message.name != null && message.hasOwnProperty("name"))
+                                object.name = message.name;
+                            if (message.finalMeasurement != null && message.hasOwnProperty("finalMeasurement"))
+                                object.finalMeasurement = $root.google.cloud.aiplatform.v1beta1.Measurement.toObject(message.finalMeasurement, options);
+                            if (message.trialInfeasible != null && message.hasOwnProperty("trialInfeasible"))
+                                object.trialInfeasible = message.trialInfeasible;
+                            if (message.infeasibleReason != null && message.hasOwnProperty("infeasibleReason"))
+                                object.infeasibleReason = message.infeasibleReason;
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this CompleteTrialRequest to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1beta1.CompleteTrialRequest
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        CompleteTrialRequest.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return CompleteTrialRequest;
+                    })();
+    
+                    v1beta1.DeleteTrialRequest = (function() {
+    
+                        /**
+                         * Properties of a DeleteTrialRequest.
+                         * @memberof google.cloud.aiplatform.v1beta1
+                         * @interface IDeleteTrialRequest
+                         * @property {string|null} [name] DeleteTrialRequest name
+                         */
+    
+                        /**
+                         * Constructs a new DeleteTrialRequest.
+                         * @memberof google.cloud.aiplatform.v1beta1
+                         * @classdesc Represents a DeleteTrialRequest.
+                         * @implements IDeleteTrialRequest
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1beta1.IDeleteTrialRequest=} [properties] Properties to set
+                         */
+                        function DeleteTrialRequest(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * DeleteTrialRequest name.
+                         * @member {string} name
+                         * @memberof google.cloud.aiplatform.v1beta1.DeleteTrialRequest
+                         * @instance
+                         */
+                        DeleteTrialRequest.prototype.name = "";
+    
+                        /**
+                         * Creates a new DeleteTrialRequest instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1beta1.DeleteTrialRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.IDeleteTrialRequest=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1beta1.DeleteTrialRequest} DeleteTrialRequest instance
+                         */
+                        DeleteTrialRequest.create = function create(properties) {
+                            return new DeleteTrialRequest(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified DeleteTrialRequest message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.DeleteTrialRequest.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1beta1.DeleteTrialRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.IDeleteTrialRequest} message DeleteTrialRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        DeleteTrialRequest.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.name != null && Object.hasOwnProperty.call(message, "name"))
+                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.name);
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified DeleteTrialRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.DeleteTrialRequest.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1beta1.DeleteTrialRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.IDeleteTrialRequest} message DeleteTrialRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        DeleteTrialRequest.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a DeleteTrialRequest message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1beta1.DeleteTrialRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1beta1.DeleteTrialRequest} DeleteTrialRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        DeleteTrialRequest.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1beta1.DeleteTrialRequest();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.name = reader.string();
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a DeleteTrialRequest message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1beta1.DeleteTrialRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1beta1.DeleteTrialRequest} DeleteTrialRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        DeleteTrialRequest.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a DeleteTrialRequest message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1beta1.DeleteTrialRequest
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        DeleteTrialRequest.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.name != null && message.hasOwnProperty("name"))
+                                if (!$util.isString(message.name))
+                                    return "name: string expected";
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a DeleteTrialRequest message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1beta1.DeleteTrialRequest
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1beta1.DeleteTrialRequest} DeleteTrialRequest
+                         */
+                        DeleteTrialRequest.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1beta1.DeleteTrialRequest)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1beta1.DeleteTrialRequest();
+                            if (object.name != null)
+                                message.name = String(object.name);
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a DeleteTrialRequest message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1beta1.DeleteTrialRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.DeleteTrialRequest} message DeleteTrialRequest
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        DeleteTrialRequest.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults)
+                                object.name = "";
+                            if (message.name != null && message.hasOwnProperty("name"))
+                                object.name = message.name;
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this DeleteTrialRequest to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1beta1.DeleteTrialRequest
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        DeleteTrialRequest.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return DeleteTrialRequest;
+                    })();
+    
+                    v1beta1.CheckTrialEarlyStoppingStateRequest = (function() {
+    
+                        /**
+                         * Properties of a CheckTrialEarlyStoppingStateRequest.
+                         * @memberof google.cloud.aiplatform.v1beta1
+                         * @interface ICheckTrialEarlyStoppingStateRequest
+                         * @property {string|null} [trialName] CheckTrialEarlyStoppingStateRequest trialName
+                         */
+    
+                        /**
+                         * Constructs a new CheckTrialEarlyStoppingStateRequest.
+                         * @memberof google.cloud.aiplatform.v1beta1
+                         * @classdesc Represents a CheckTrialEarlyStoppingStateRequest.
+                         * @implements ICheckTrialEarlyStoppingStateRequest
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1beta1.ICheckTrialEarlyStoppingStateRequest=} [properties] Properties to set
+                         */
+                        function CheckTrialEarlyStoppingStateRequest(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * CheckTrialEarlyStoppingStateRequest trialName.
+                         * @member {string} trialName
+                         * @memberof google.cloud.aiplatform.v1beta1.CheckTrialEarlyStoppingStateRequest
+                         * @instance
+                         */
+                        CheckTrialEarlyStoppingStateRequest.prototype.trialName = "";
+    
+                        /**
+                         * Creates a new CheckTrialEarlyStoppingStateRequest instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1beta1.CheckTrialEarlyStoppingStateRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.ICheckTrialEarlyStoppingStateRequest=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1beta1.CheckTrialEarlyStoppingStateRequest} CheckTrialEarlyStoppingStateRequest instance
+                         */
+                        CheckTrialEarlyStoppingStateRequest.create = function create(properties) {
+                            return new CheckTrialEarlyStoppingStateRequest(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified CheckTrialEarlyStoppingStateRequest message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.CheckTrialEarlyStoppingStateRequest.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1beta1.CheckTrialEarlyStoppingStateRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.ICheckTrialEarlyStoppingStateRequest} message CheckTrialEarlyStoppingStateRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        CheckTrialEarlyStoppingStateRequest.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.trialName != null && Object.hasOwnProperty.call(message, "trialName"))
+                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.trialName);
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified CheckTrialEarlyStoppingStateRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.CheckTrialEarlyStoppingStateRequest.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1beta1.CheckTrialEarlyStoppingStateRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.ICheckTrialEarlyStoppingStateRequest} message CheckTrialEarlyStoppingStateRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        CheckTrialEarlyStoppingStateRequest.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a CheckTrialEarlyStoppingStateRequest message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1beta1.CheckTrialEarlyStoppingStateRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1beta1.CheckTrialEarlyStoppingStateRequest} CheckTrialEarlyStoppingStateRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        CheckTrialEarlyStoppingStateRequest.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1beta1.CheckTrialEarlyStoppingStateRequest();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.trialName = reader.string();
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a CheckTrialEarlyStoppingStateRequest message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1beta1.CheckTrialEarlyStoppingStateRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1beta1.CheckTrialEarlyStoppingStateRequest} CheckTrialEarlyStoppingStateRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        CheckTrialEarlyStoppingStateRequest.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a CheckTrialEarlyStoppingStateRequest message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1beta1.CheckTrialEarlyStoppingStateRequest
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        CheckTrialEarlyStoppingStateRequest.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.trialName != null && message.hasOwnProperty("trialName"))
+                                if (!$util.isString(message.trialName))
+                                    return "trialName: string expected";
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a CheckTrialEarlyStoppingStateRequest message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1beta1.CheckTrialEarlyStoppingStateRequest
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1beta1.CheckTrialEarlyStoppingStateRequest} CheckTrialEarlyStoppingStateRequest
+                         */
+                        CheckTrialEarlyStoppingStateRequest.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1beta1.CheckTrialEarlyStoppingStateRequest)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1beta1.CheckTrialEarlyStoppingStateRequest();
+                            if (object.trialName != null)
+                                message.trialName = String(object.trialName);
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a CheckTrialEarlyStoppingStateRequest message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1beta1.CheckTrialEarlyStoppingStateRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.CheckTrialEarlyStoppingStateRequest} message CheckTrialEarlyStoppingStateRequest
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        CheckTrialEarlyStoppingStateRequest.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults)
+                                object.trialName = "";
+                            if (message.trialName != null && message.hasOwnProperty("trialName"))
+                                object.trialName = message.trialName;
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this CheckTrialEarlyStoppingStateRequest to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1beta1.CheckTrialEarlyStoppingStateRequest
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        CheckTrialEarlyStoppingStateRequest.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return CheckTrialEarlyStoppingStateRequest;
+                    })();
+    
+                    v1beta1.CheckTrialEarlyStoppingStateResponse = (function() {
+    
+                        /**
+                         * Properties of a CheckTrialEarlyStoppingStateResponse.
+                         * @memberof google.cloud.aiplatform.v1beta1
+                         * @interface ICheckTrialEarlyStoppingStateResponse
+                         * @property {boolean|null} [shouldStop] CheckTrialEarlyStoppingStateResponse shouldStop
+                         */
+    
+                        /**
+                         * Constructs a new CheckTrialEarlyStoppingStateResponse.
+                         * @memberof google.cloud.aiplatform.v1beta1
+                         * @classdesc Represents a CheckTrialEarlyStoppingStateResponse.
+                         * @implements ICheckTrialEarlyStoppingStateResponse
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1beta1.ICheckTrialEarlyStoppingStateResponse=} [properties] Properties to set
+                         */
+                        function CheckTrialEarlyStoppingStateResponse(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * CheckTrialEarlyStoppingStateResponse shouldStop.
+                         * @member {boolean} shouldStop
+                         * @memberof google.cloud.aiplatform.v1beta1.CheckTrialEarlyStoppingStateResponse
+                         * @instance
+                         */
+                        CheckTrialEarlyStoppingStateResponse.prototype.shouldStop = false;
+    
+                        /**
+                         * Creates a new CheckTrialEarlyStoppingStateResponse instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1beta1.CheckTrialEarlyStoppingStateResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.ICheckTrialEarlyStoppingStateResponse=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1beta1.CheckTrialEarlyStoppingStateResponse} CheckTrialEarlyStoppingStateResponse instance
+                         */
+                        CheckTrialEarlyStoppingStateResponse.create = function create(properties) {
+                            return new CheckTrialEarlyStoppingStateResponse(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified CheckTrialEarlyStoppingStateResponse message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.CheckTrialEarlyStoppingStateResponse.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1beta1.CheckTrialEarlyStoppingStateResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.ICheckTrialEarlyStoppingStateResponse} message CheckTrialEarlyStoppingStateResponse message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        CheckTrialEarlyStoppingStateResponse.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.shouldStop != null && Object.hasOwnProperty.call(message, "shouldStop"))
+                                writer.uint32(/* id 1, wireType 0 =*/8).bool(message.shouldStop);
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified CheckTrialEarlyStoppingStateResponse message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.CheckTrialEarlyStoppingStateResponse.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1beta1.CheckTrialEarlyStoppingStateResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.ICheckTrialEarlyStoppingStateResponse} message CheckTrialEarlyStoppingStateResponse message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        CheckTrialEarlyStoppingStateResponse.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a CheckTrialEarlyStoppingStateResponse message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1beta1.CheckTrialEarlyStoppingStateResponse
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1beta1.CheckTrialEarlyStoppingStateResponse} CheckTrialEarlyStoppingStateResponse
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        CheckTrialEarlyStoppingStateResponse.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1beta1.CheckTrialEarlyStoppingStateResponse();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.shouldStop = reader.bool();
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a CheckTrialEarlyStoppingStateResponse message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1beta1.CheckTrialEarlyStoppingStateResponse
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1beta1.CheckTrialEarlyStoppingStateResponse} CheckTrialEarlyStoppingStateResponse
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        CheckTrialEarlyStoppingStateResponse.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a CheckTrialEarlyStoppingStateResponse message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1beta1.CheckTrialEarlyStoppingStateResponse
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        CheckTrialEarlyStoppingStateResponse.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.shouldStop != null && message.hasOwnProperty("shouldStop"))
+                                if (typeof message.shouldStop !== "boolean")
+                                    return "shouldStop: boolean expected";
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a CheckTrialEarlyStoppingStateResponse message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1beta1.CheckTrialEarlyStoppingStateResponse
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1beta1.CheckTrialEarlyStoppingStateResponse} CheckTrialEarlyStoppingStateResponse
+                         */
+                        CheckTrialEarlyStoppingStateResponse.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1beta1.CheckTrialEarlyStoppingStateResponse)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1beta1.CheckTrialEarlyStoppingStateResponse();
+                            if (object.shouldStop != null)
+                                message.shouldStop = Boolean(object.shouldStop);
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a CheckTrialEarlyStoppingStateResponse message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1beta1.CheckTrialEarlyStoppingStateResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.CheckTrialEarlyStoppingStateResponse} message CheckTrialEarlyStoppingStateResponse
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        CheckTrialEarlyStoppingStateResponse.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults)
+                                object.shouldStop = false;
+                            if (message.shouldStop != null && message.hasOwnProperty("shouldStop"))
+                                object.shouldStop = message.shouldStop;
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this CheckTrialEarlyStoppingStateResponse to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1beta1.CheckTrialEarlyStoppingStateResponse
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        CheckTrialEarlyStoppingStateResponse.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return CheckTrialEarlyStoppingStateResponse;
+                    })();
+    
+                    v1beta1.CheckTrialEarlyStoppingStateMetatdata = (function() {
+    
+                        /**
+                         * Properties of a CheckTrialEarlyStoppingStateMetatdata.
+                         * @memberof google.cloud.aiplatform.v1beta1
+                         * @interface ICheckTrialEarlyStoppingStateMetatdata
+                         * @property {google.cloud.aiplatform.v1beta1.IGenericOperationMetadata|null} [genericMetadata] CheckTrialEarlyStoppingStateMetatdata genericMetadata
+                         * @property {string|null} [study] CheckTrialEarlyStoppingStateMetatdata study
+                         * @property {string|null} [trial] CheckTrialEarlyStoppingStateMetatdata trial
+                         */
+    
+                        /**
+                         * Constructs a new CheckTrialEarlyStoppingStateMetatdata.
+                         * @memberof google.cloud.aiplatform.v1beta1
+                         * @classdesc Represents a CheckTrialEarlyStoppingStateMetatdata.
+                         * @implements ICheckTrialEarlyStoppingStateMetatdata
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1beta1.ICheckTrialEarlyStoppingStateMetatdata=} [properties] Properties to set
+                         */
+                        function CheckTrialEarlyStoppingStateMetatdata(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * CheckTrialEarlyStoppingStateMetatdata genericMetadata.
+                         * @member {google.cloud.aiplatform.v1beta1.IGenericOperationMetadata|null|undefined} genericMetadata
+                         * @memberof google.cloud.aiplatform.v1beta1.CheckTrialEarlyStoppingStateMetatdata
+                         * @instance
+                         */
+                        CheckTrialEarlyStoppingStateMetatdata.prototype.genericMetadata = null;
+    
+                        /**
+                         * CheckTrialEarlyStoppingStateMetatdata study.
+                         * @member {string} study
+                         * @memberof google.cloud.aiplatform.v1beta1.CheckTrialEarlyStoppingStateMetatdata
+                         * @instance
+                         */
+                        CheckTrialEarlyStoppingStateMetatdata.prototype.study = "";
+    
+                        /**
+                         * CheckTrialEarlyStoppingStateMetatdata trial.
+                         * @member {string} trial
+                         * @memberof google.cloud.aiplatform.v1beta1.CheckTrialEarlyStoppingStateMetatdata
+                         * @instance
+                         */
+                        CheckTrialEarlyStoppingStateMetatdata.prototype.trial = "";
+    
+                        /**
+                         * Creates a new CheckTrialEarlyStoppingStateMetatdata instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1beta1.CheckTrialEarlyStoppingStateMetatdata
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.ICheckTrialEarlyStoppingStateMetatdata=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1beta1.CheckTrialEarlyStoppingStateMetatdata} CheckTrialEarlyStoppingStateMetatdata instance
+                         */
+                        CheckTrialEarlyStoppingStateMetatdata.create = function create(properties) {
+                            return new CheckTrialEarlyStoppingStateMetatdata(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified CheckTrialEarlyStoppingStateMetatdata message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.CheckTrialEarlyStoppingStateMetatdata.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1beta1.CheckTrialEarlyStoppingStateMetatdata
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.ICheckTrialEarlyStoppingStateMetatdata} message CheckTrialEarlyStoppingStateMetatdata message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        CheckTrialEarlyStoppingStateMetatdata.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.genericMetadata != null && Object.hasOwnProperty.call(message, "genericMetadata"))
+                                $root.google.cloud.aiplatform.v1beta1.GenericOperationMetadata.encode(message.genericMetadata, writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+                            if (message.study != null && Object.hasOwnProperty.call(message, "study"))
+                                writer.uint32(/* id 2, wireType 2 =*/18).string(message.study);
+                            if (message.trial != null && Object.hasOwnProperty.call(message, "trial"))
+                                writer.uint32(/* id 3, wireType 2 =*/26).string(message.trial);
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified CheckTrialEarlyStoppingStateMetatdata message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.CheckTrialEarlyStoppingStateMetatdata.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1beta1.CheckTrialEarlyStoppingStateMetatdata
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.ICheckTrialEarlyStoppingStateMetatdata} message CheckTrialEarlyStoppingStateMetatdata message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        CheckTrialEarlyStoppingStateMetatdata.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a CheckTrialEarlyStoppingStateMetatdata message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1beta1.CheckTrialEarlyStoppingStateMetatdata
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1beta1.CheckTrialEarlyStoppingStateMetatdata} CheckTrialEarlyStoppingStateMetatdata
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        CheckTrialEarlyStoppingStateMetatdata.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1beta1.CheckTrialEarlyStoppingStateMetatdata();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.genericMetadata = $root.google.cloud.aiplatform.v1beta1.GenericOperationMetadata.decode(reader, reader.uint32());
+                                    break;
+                                case 2:
+                                    message.study = reader.string();
+                                    break;
+                                case 3:
+                                    message.trial = reader.string();
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a CheckTrialEarlyStoppingStateMetatdata message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1beta1.CheckTrialEarlyStoppingStateMetatdata
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1beta1.CheckTrialEarlyStoppingStateMetatdata} CheckTrialEarlyStoppingStateMetatdata
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        CheckTrialEarlyStoppingStateMetatdata.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a CheckTrialEarlyStoppingStateMetatdata message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1beta1.CheckTrialEarlyStoppingStateMetatdata
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        CheckTrialEarlyStoppingStateMetatdata.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.genericMetadata != null && message.hasOwnProperty("genericMetadata")) {
+                                var error = $root.google.cloud.aiplatform.v1beta1.GenericOperationMetadata.verify(message.genericMetadata);
+                                if (error)
+                                    return "genericMetadata." + error;
+                            }
+                            if (message.study != null && message.hasOwnProperty("study"))
+                                if (!$util.isString(message.study))
+                                    return "study: string expected";
+                            if (message.trial != null && message.hasOwnProperty("trial"))
+                                if (!$util.isString(message.trial))
+                                    return "trial: string expected";
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a CheckTrialEarlyStoppingStateMetatdata message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1beta1.CheckTrialEarlyStoppingStateMetatdata
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1beta1.CheckTrialEarlyStoppingStateMetatdata} CheckTrialEarlyStoppingStateMetatdata
+                         */
+                        CheckTrialEarlyStoppingStateMetatdata.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1beta1.CheckTrialEarlyStoppingStateMetatdata)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1beta1.CheckTrialEarlyStoppingStateMetatdata();
+                            if (object.genericMetadata != null) {
+                                if (typeof object.genericMetadata !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1beta1.CheckTrialEarlyStoppingStateMetatdata.genericMetadata: object expected");
+                                message.genericMetadata = $root.google.cloud.aiplatform.v1beta1.GenericOperationMetadata.fromObject(object.genericMetadata);
+                            }
+                            if (object.study != null)
+                                message.study = String(object.study);
+                            if (object.trial != null)
+                                message.trial = String(object.trial);
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a CheckTrialEarlyStoppingStateMetatdata message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1beta1.CheckTrialEarlyStoppingStateMetatdata
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.CheckTrialEarlyStoppingStateMetatdata} message CheckTrialEarlyStoppingStateMetatdata
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        CheckTrialEarlyStoppingStateMetatdata.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults) {
+                                object.genericMetadata = null;
+                                object.study = "";
+                                object.trial = "";
+                            }
+                            if (message.genericMetadata != null && message.hasOwnProperty("genericMetadata"))
+                                object.genericMetadata = $root.google.cloud.aiplatform.v1beta1.GenericOperationMetadata.toObject(message.genericMetadata, options);
+                            if (message.study != null && message.hasOwnProperty("study"))
+                                object.study = message.study;
+                            if (message.trial != null && message.hasOwnProperty("trial"))
+                                object.trial = message.trial;
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this CheckTrialEarlyStoppingStateMetatdata to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1beta1.CheckTrialEarlyStoppingStateMetatdata
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        CheckTrialEarlyStoppingStateMetatdata.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return CheckTrialEarlyStoppingStateMetatdata;
+                    })();
+    
+                    v1beta1.StopTrialRequest = (function() {
+    
+                        /**
+                         * Properties of a StopTrialRequest.
+                         * @memberof google.cloud.aiplatform.v1beta1
+                         * @interface IStopTrialRequest
+                         * @property {string|null} [name] StopTrialRequest name
+                         */
+    
+                        /**
+                         * Constructs a new StopTrialRequest.
+                         * @memberof google.cloud.aiplatform.v1beta1
+                         * @classdesc Represents a StopTrialRequest.
+                         * @implements IStopTrialRequest
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1beta1.IStopTrialRequest=} [properties] Properties to set
+                         */
+                        function StopTrialRequest(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * StopTrialRequest name.
+                         * @member {string} name
+                         * @memberof google.cloud.aiplatform.v1beta1.StopTrialRequest
+                         * @instance
+                         */
+                        StopTrialRequest.prototype.name = "";
+    
+                        /**
+                         * Creates a new StopTrialRequest instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1beta1.StopTrialRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.IStopTrialRequest=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1beta1.StopTrialRequest} StopTrialRequest instance
+                         */
+                        StopTrialRequest.create = function create(properties) {
+                            return new StopTrialRequest(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified StopTrialRequest message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.StopTrialRequest.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1beta1.StopTrialRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.IStopTrialRequest} message StopTrialRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        StopTrialRequest.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.name != null && Object.hasOwnProperty.call(message, "name"))
+                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.name);
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified StopTrialRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.StopTrialRequest.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1beta1.StopTrialRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.IStopTrialRequest} message StopTrialRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        StopTrialRequest.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a StopTrialRequest message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1beta1.StopTrialRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1beta1.StopTrialRequest} StopTrialRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        StopTrialRequest.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1beta1.StopTrialRequest();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.name = reader.string();
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a StopTrialRequest message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1beta1.StopTrialRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1beta1.StopTrialRequest} StopTrialRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        StopTrialRequest.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a StopTrialRequest message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1beta1.StopTrialRequest
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        StopTrialRequest.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.name != null && message.hasOwnProperty("name"))
+                                if (!$util.isString(message.name))
+                                    return "name: string expected";
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a StopTrialRequest message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1beta1.StopTrialRequest
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1beta1.StopTrialRequest} StopTrialRequest
+                         */
+                        StopTrialRequest.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1beta1.StopTrialRequest)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1beta1.StopTrialRequest();
+                            if (object.name != null)
+                                message.name = String(object.name);
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a StopTrialRequest message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1beta1.StopTrialRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.StopTrialRequest} message StopTrialRequest
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        StopTrialRequest.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults)
+                                object.name = "";
+                            if (message.name != null && message.hasOwnProperty("name"))
+                                object.name = message.name;
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this StopTrialRequest to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1beta1.StopTrialRequest
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        StopTrialRequest.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return StopTrialRequest;
+                    })();
+    
+                    v1beta1.ListOptimalTrialsRequest = (function() {
+    
+                        /**
+                         * Properties of a ListOptimalTrialsRequest.
+                         * @memberof google.cloud.aiplatform.v1beta1
+                         * @interface IListOptimalTrialsRequest
+                         * @property {string|null} [parent] ListOptimalTrialsRequest parent
+                         */
+    
+                        /**
+                         * Constructs a new ListOptimalTrialsRequest.
+                         * @memberof google.cloud.aiplatform.v1beta1
+                         * @classdesc Represents a ListOptimalTrialsRequest.
+                         * @implements IListOptimalTrialsRequest
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1beta1.IListOptimalTrialsRequest=} [properties] Properties to set
+                         */
+                        function ListOptimalTrialsRequest(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * ListOptimalTrialsRequest parent.
+                         * @member {string} parent
+                         * @memberof google.cloud.aiplatform.v1beta1.ListOptimalTrialsRequest
+                         * @instance
+                         */
+                        ListOptimalTrialsRequest.prototype.parent = "";
+    
+                        /**
+                         * Creates a new ListOptimalTrialsRequest instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1beta1.ListOptimalTrialsRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.IListOptimalTrialsRequest=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1beta1.ListOptimalTrialsRequest} ListOptimalTrialsRequest instance
+                         */
+                        ListOptimalTrialsRequest.create = function create(properties) {
+                            return new ListOptimalTrialsRequest(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified ListOptimalTrialsRequest message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.ListOptimalTrialsRequest.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1beta1.ListOptimalTrialsRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.IListOptimalTrialsRequest} message ListOptimalTrialsRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        ListOptimalTrialsRequest.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.parent != null && Object.hasOwnProperty.call(message, "parent"))
+                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.parent);
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified ListOptimalTrialsRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.ListOptimalTrialsRequest.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1beta1.ListOptimalTrialsRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.IListOptimalTrialsRequest} message ListOptimalTrialsRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        ListOptimalTrialsRequest.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a ListOptimalTrialsRequest message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1beta1.ListOptimalTrialsRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1beta1.ListOptimalTrialsRequest} ListOptimalTrialsRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        ListOptimalTrialsRequest.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1beta1.ListOptimalTrialsRequest();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.parent = reader.string();
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a ListOptimalTrialsRequest message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1beta1.ListOptimalTrialsRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1beta1.ListOptimalTrialsRequest} ListOptimalTrialsRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        ListOptimalTrialsRequest.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a ListOptimalTrialsRequest message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1beta1.ListOptimalTrialsRequest
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        ListOptimalTrialsRequest.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.parent != null && message.hasOwnProperty("parent"))
+                                if (!$util.isString(message.parent))
+                                    return "parent: string expected";
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a ListOptimalTrialsRequest message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1beta1.ListOptimalTrialsRequest
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1beta1.ListOptimalTrialsRequest} ListOptimalTrialsRequest
+                         */
+                        ListOptimalTrialsRequest.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1beta1.ListOptimalTrialsRequest)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1beta1.ListOptimalTrialsRequest();
+                            if (object.parent != null)
+                                message.parent = String(object.parent);
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a ListOptimalTrialsRequest message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1beta1.ListOptimalTrialsRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.ListOptimalTrialsRequest} message ListOptimalTrialsRequest
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        ListOptimalTrialsRequest.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults)
+                                object.parent = "";
+                            if (message.parent != null && message.hasOwnProperty("parent"))
+                                object.parent = message.parent;
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this ListOptimalTrialsRequest to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1beta1.ListOptimalTrialsRequest
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        ListOptimalTrialsRequest.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return ListOptimalTrialsRequest;
+                    })();
+    
+                    v1beta1.ListOptimalTrialsResponse = (function() {
+    
+                        /**
+                         * Properties of a ListOptimalTrialsResponse.
+                         * @memberof google.cloud.aiplatform.v1beta1
+                         * @interface IListOptimalTrialsResponse
+                         * @property {Array.<google.cloud.aiplatform.v1beta1.ITrial>|null} [optimalTrials] ListOptimalTrialsResponse optimalTrials
+                         */
+    
+                        /**
+                         * Constructs a new ListOptimalTrialsResponse.
+                         * @memberof google.cloud.aiplatform.v1beta1
+                         * @classdesc Represents a ListOptimalTrialsResponse.
+                         * @implements IListOptimalTrialsResponse
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1beta1.IListOptimalTrialsResponse=} [properties] Properties to set
+                         */
+                        function ListOptimalTrialsResponse(properties) {
+                            this.optimalTrials = [];
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * ListOptimalTrialsResponse optimalTrials.
+                         * @member {Array.<google.cloud.aiplatform.v1beta1.ITrial>} optimalTrials
+                         * @memberof google.cloud.aiplatform.v1beta1.ListOptimalTrialsResponse
+                         * @instance
+                         */
+                        ListOptimalTrialsResponse.prototype.optimalTrials = $util.emptyArray;
+    
+                        /**
+                         * Creates a new ListOptimalTrialsResponse instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1beta1.ListOptimalTrialsResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.IListOptimalTrialsResponse=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1beta1.ListOptimalTrialsResponse} ListOptimalTrialsResponse instance
+                         */
+                        ListOptimalTrialsResponse.create = function create(properties) {
+                            return new ListOptimalTrialsResponse(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified ListOptimalTrialsResponse message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.ListOptimalTrialsResponse.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1beta1.ListOptimalTrialsResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.IListOptimalTrialsResponse} message ListOptimalTrialsResponse message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        ListOptimalTrialsResponse.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.optimalTrials != null && message.optimalTrials.length)
+                                for (var i = 0; i < message.optimalTrials.length; ++i)
+                                    $root.google.cloud.aiplatform.v1beta1.Trial.encode(message.optimalTrials[i], writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified ListOptimalTrialsResponse message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.ListOptimalTrialsResponse.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1beta1.ListOptimalTrialsResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.IListOptimalTrialsResponse} message ListOptimalTrialsResponse message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        ListOptimalTrialsResponse.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a ListOptimalTrialsResponse message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1beta1.ListOptimalTrialsResponse
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1beta1.ListOptimalTrialsResponse} ListOptimalTrialsResponse
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        ListOptimalTrialsResponse.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1beta1.ListOptimalTrialsResponse();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    if (!(message.optimalTrials && message.optimalTrials.length))
+                                        message.optimalTrials = [];
+                                    message.optimalTrials.push($root.google.cloud.aiplatform.v1beta1.Trial.decode(reader, reader.uint32()));
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a ListOptimalTrialsResponse message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1beta1.ListOptimalTrialsResponse
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1beta1.ListOptimalTrialsResponse} ListOptimalTrialsResponse
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        ListOptimalTrialsResponse.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a ListOptimalTrialsResponse message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1beta1.ListOptimalTrialsResponse
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        ListOptimalTrialsResponse.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.optimalTrials != null && message.hasOwnProperty("optimalTrials")) {
+                                if (!Array.isArray(message.optimalTrials))
+                                    return "optimalTrials: array expected";
+                                for (var i = 0; i < message.optimalTrials.length; ++i) {
+                                    var error = $root.google.cloud.aiplatform.v1beta1.Trial.verify(message.optimalTrials[i]);
+                                    if (error)
+                                        return "optimalTrials." + error;
+                                }
+                            }
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a ListOptimalTrialsResponse message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1beta1.ListOptimalTrialsResponse
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1beta1.ListOptimalTrialsResponse} ListOptimalTrialsResponse
+                         */
+                        ListOptimalTrialsResponse.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1beta1.ListOptimalTrialsResponse)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1beta1.ListOptimalTrialsResponse();
+                            if (object.optimalTrials) {
+                                if (!Array.isArray(object.optimalTrials))
+                                    throw TypeError(".google.cloud.aiplatform.v1beta1.ListOptimalTrialsResponse.optimalTrials: array expected");
+                                message.optimalTrials = [];
+                                for (var i = 0; i < object.optimalTrials.length; ++i) {
+                                    if (typeof object.optimalTrials[i] !== "object")
+                                        throw TypeError(".google.cloud.aiplatform.v1beta1.ListOptimalTrialsResponse.optimalTrials: object expected");
+                                    message.optimalTrials[i] = $root.google.cloud.aiplatform.v1beta1.Trial.fromObject(object.optimalTrials[i]);
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a ListOptimalTrialsResponse message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1beta1.ListOptimalTrialsResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.ListOptimalTrialsResponse} message ListOptimalTrialsResponse
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        ListOptimalTrialsResponse.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.arrays || options.defaults)
+                                object.optimalTrials = [];
+                            if (message.optimalTrials && message.optimalTrials.length) {
+                                object.optimalTrials = [];
+                                for (var j = 0; j < message.optimalTrials.length; ++j)
+                                    object.optimalTrials[j] = $root.google.cloud.aiplatform.v1beta1.Trial.toObject(message.optimalTrials[j], options);
+                            }
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this ListOptimalTrialsResponse to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1beta1.ListOptimalTrialsResponse
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        ListOptimalTrialsResponse.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return ListOptimalTrialsResponse;
                     })();
     
                     return v1beta1;
