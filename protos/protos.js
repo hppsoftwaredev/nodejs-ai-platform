@@ -518,19 +518,19 @@
     
                         /**
                          * UserActionReference operation.
-                         * @member {string} operation
+                         * @member {string|null|undefined} operation
                          * @memberof google.cloud.aiplatform.v1.UserActionReference
                          * @instance
                          */
-                        UserActionReference.prototype.operation = "";
+                        UserActionReference.prototype.operation = null;
     
                         /**
                          * UserActionReference dataLabelingJob.
-                         * @member {string} dataLabelingJob
+                         * @member {string|null|undefined} dataLabelingJob
                          * @memberof google.cloud.aiplatform.v1.UserActionReference
                          * @instance
                          */
-                        UserActionReference.prototype.dataLabelingJob = "";
+                        UserActionReference.prototype.dataLabelingJob = null;
     
                         /**
                          * UserActionReference method.
@@ -2374,19 +2374,19 @@
     
                             /**
                              * OutputInfo gcsOutputDirectory.
-                             * @member {string} gcsOutputDirectory
+                             * @member {string|null|undefined} gcsOutputDirectory
                              * @memberof google.cloud.aiplatform.v1.BatchPredictionJob.OutputInfo
                              * @instance
                              */
-                            OutputInfo.prototype.gcsOutputDirectory = "";
+                            OutputInfo.prototype.gcsOutputDirectory = null;
     
                             /**
                              * OutputInfo bigqueryOutputDataset.
-                             * @member {string} bigqueryOutputDataset
+                             * @member {string|null|undefined} bigqueryOutputDataset
                              * @memberof google.cloud.aiplatform.v1.BatchPredictionJob.OutputInfo
                              * @instance
                              */
-                            OutputInfo.prototype.bigqueryOutputDataset = "";
+                            OutputInfo.prototype.bigqueryOutputDataset = null;
     
                             // OneOf field names bound to virtual getters and setters
                             var $oneOfFields;
@@ -8930,19 +8930,19 @@
     
                         /**
                          * ActiveLearningConfig maxDataItemCount.
-                         * @member {number|Long} maxDataItemCount
+                         * @member {number|Long|null|undefined} maxDataItemCount
                          * @memberof google.cloud.aiplatform.v1.ActiveLearningConfig
                          * @instance
                          */
-                        ActiveLearningConfig.prototype.maxDataItemCount = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+                        ActiveLearningConfig.prototype.maxDataItemCount = null;
     
                         /**
                          * ActiveLearningConfig maxDataItemPercentage.
-                         * @member {number} maxDataItemPercentage
+                         * @member {number|null|undefined} maxDataItemPercentage
                          * @memberof google.cloud.aiplatform.v1.ActiveLearningConfig
                          * @instance
                          */
-                        ActiveLearningConfig.prototype.maxDataItemPercentage = 0;
+                        ActiveLearningConfig.prototype.maxDataItemPercentage = null;
     
                         /**
                          * ActiveLearningConfig sampleConfig.
@@ -9228,19 +9228,19 @@
     
                         /**
                          * SampleConfig initialBatchSamplePercentage.
-                         * @member {number} initialBatchSamplePercentage
+                         * @member {number|null|undefined} initialBatchSamplePercentage
                          * @memberof google.cloud.aiplatform.v1.SampleConfig
                          * @instance
                          */
-                        SampleConfig.prototype.initialBatchSamplePercentage = 0;
+                        SampleConfig.prototype.initialBatchSamplePercentage = null;
     
                         /**
                          * SampleConfig followingBatchSamplePercentage.
-                         * @member {number} followingBatchSamplePercentage
+                         * @member {number|null|undefined} followingBatchSamplePercentage
                          * @memberof google.cloud.aiplatform.v1.SampleConfig
                          * @instance
                          */
-                        SampleConfig.prototype.followingBatchSamplePercentage = 0;
+                        SampleConfig.prototype.followingBatchSamplePercentage = null;
     
                         /**
                          * SampleConfig sampleStrategy.
@@ -38363,19 +38363,19 @@
     
                         /**
                          * MigrateResourceResponse dataset.
-                         * @member {string} dataset
+                         * @member {string|null|undefined} dataset
                          * @memberof google.cloud.aiplatform.v1.MigrateResourceResponse
                          * @instance
                          */
-                        MigrateResourceResponse.prototype.dataset = "";
+                        MigrateResourceResponse.prototype.dataset = null;
     
                         /**
                          * MigrateResourceResponse model.
-                         * @member {string} model
+                         * @member {string|null|undefined} model
                          * @memberof google.cloud.aiplatform.v1.MigrateResourceResponse
                          * @instance
                          */
-                        MigrateResourceResponse.prototype.model = "";
+                        MigrateResourceResponse.prototype.model = null;
     
                         /**
                          * MigrateResourceResponse migratableResource.
@@ -38866,19 +38866,19 @@
     
                             /**
                              * PartialResult model.
-                             * @member {string} model
+                             * @member {string|null|undefined} model
                              * @memberof google.cloud.aiplatform.v1.BatchMigrateResourcesOperationMetadata.PartialResult
                              * @instance
                              */
-                            PartialResult.prototype.model = "";
+                            PartialResult.prototype.model = null;
     
                             /**
                              * PartialResult dataset.
-                             * @member {string} dataset
+                             * @member {string|null|undefined} dataset
                              * @memberof google.cloud.aiplatform.v1.BatchMigrateResourcesOperationMetadata.PartialResult
                              * @instance
                              */
-                            PartialResult.prototype.dataset = "";
+                            PartialResult.prototype.dataset = null;
     
                             /**
                              * PartialResult request.
@@ -55761,19 +55761,19 @@
     
                                     /**
                                      * AutoMlTablesInputs optimizationObjectiveRecallValue.
-                                     * @member {number} optimizationObjectiveRecallValue
+                                     * @member {number|null|undefined} optimizationObjectiveRecallValue
                                      * @memberof google.cloud.aiplatform.v1.schema.trainingjob.definition.AutoMlTablesInputs
                                      * @instance
                                      */
-                                    AutoMlTablesInputs.prototype.optimizationObjectiveRecallValue = 0;
+                                    AutoMlTablesInputs.prototype.optimizationObjectiveRecallValue = null;
     
                                     /**
                                      * AutoMlTablesInputs optimizationObjectivePrecisionValue.
-                                     * @member {number} optimizationObjectivePrecisionValue
+                                     * @member {number|null|undefined} optimizationObjectivePrecisionValue
                                      * @memberof google.cloud.aiplatform.v1.schema.trainingjob.definition.AutoMlTablesInputs
                                      * @instance
                                      */
-                                    AutoMlTablesInputs.prototype.optimizationObjectivePrecisionValue = 0;
+                                    AutoMlTablesInputs.prototype.optimizationObjectivePrecisionValue = null;
     
                                     /**
                                      * AutoMlTablesInputs predictionType.
@@ -63406,19 +63406,19 @@
     
                         /**
                          * UserActionReference operation.
-                         * @member {string} operation
+                         * @member {string|null|undefined} operation
                          * @memberof google.cloud.aiplatform.v1beta1.UserActionReference
                          * @instance
                          */
-                        UserActionReference.prototype.operation = "";
+                        UserActionReference.prototype.operation = null;
     
                         /**
                          * UserActionReference dataLabelingJob.
-                         * @member {string} dataLabelingJob
+                         * @member {string|null|undefined} dataLabelingJob
                          * @memberof google.cloud.aiplatform.v1beta1.UserActionReference
                          * @instance
                          */
-                        UserActionReference.prototype.dataLabelingJob = "";
+                        UserActionReference.prototype.dataLabelingJob = null;
     
                         /**
                          * UserActionReference method.
@@ -65316,19 +65316,19 @@
     
                             /**
                              * OutputInfo gcsOutputDirectory.
-                             * @member {string} gcsOutputDirectory
+                             * @member {string|null|undefined} gcsOutputDirectory
                              * @memberof google.cloud.aiplatform.v1beta1.BatchPredictionJob.OutputInfo
                              * @instance
                              */
-                            OutputInfo.prototype.gcsOutputDirectory = "";
+                            OutputInfo.prototype.gcsOutputDirectory = null;
     
                             /**
                              * OutputInfo bigqueryOutputDataset.
-                             * @member {string} bigqueryOutputDataset
+                             * @member {string|null|undefined} bigqueryOutputDataset
                              * @memberof google.cloud.aiplatform.v1beta1.BatchPredictionJob.OutputInfo
                              * @instance
                              */
-                            OutputInfo.prototype.bigqueryOutputDataset = "";
+                            OutputInfo.prototype.bigqueryOutputDataset = null;
     
                             // OneOf field names bound to virtual getters and setters
                             var $oneOfFields;
@@ -67947,11 +67947,11 @@
     
                         /**
                          * SmoothGradConfig noiseSigma.
-                         * @member {number} noiseSigma
+                         * @member {number|null|undefined} noiseSigma
                          * @memberof google.cloud.aiplatform.v1beta1.SmoothGradConfig
                          * @instance
                          */
-                        SmoothGradConfig.prototype.noiseSigma = 0;
+                        SmoothGradConfig.prototype.noiseSigma = null;
     
                         /**
                          * SmoothGradConfig featureNoiseSigma.
@@ -70904,11 +70904,11 @@
     
                             /**
                              * OutputMetadata displayNameMappingKey.
-                             * @member {string} displayNameMappingKey
+                             * @member {string|null|undefined} displayNameMappingKey
                              * @memberof google.cloud.aiplatform.v1beta1.ExplanationMetadata.OutputMetadata
                              * @instance
                              */
-                            OutputMetadata.prototype.displayNameMappingKey = "";
+                            OutputMetadata.prototype.displayNameMappingKey = null;
     
                             /**
                              * OutputMetadata outputTensorName.
@@ -77189,19 +77189,19 @@
     
                         /**
                          * ActiveLearningConfig maxDataItemCount.
-                         * @member {number|Long} maxDataItemCount
+                         * @member {number|Long|null|undefined} maxDataItemCount
                          * @memberof google.cloud.aiplatform.v1beta1.ActiveLearningConfig
                          * @instance
                          */
-                        ActiveLearningConfig.prototype.maxDataItemCount = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+                        ActiveLearningConfig.prototype.maxDataItemCount = null;
     
                         /**
                          * ActiveLearningConfig maxDataItemPercentage.
-                         * @member {number} maxDataItemPercentage
+                         * @member {number|null|undefined} maxDataItemPercentage
                          * @memberof google.cloud.aiplatform.v1beta1.ActiveLearningConfig
                          * @instance
                          */
-                        ActiveLearningConfig.prototype.maxDataItemPercentage = 0;
+                        ActiveLearningConfig.prototype.maxDataItemPercentage = null;
     
                         /**
                          * ActiveLearningConfig sampleConfig.
@@ -77487,19 +77487,19 @@
     
                         /**
                          * SampleConfig initialBatchSamplePercentage.
-                         * @member {number} initialBatchSamplePercentage
+                         * @member {number|null|undefined} initialBatchSamplePercentage
                          * @memberof google.cloud.aiplatform.v1beta1.SampleConfig
                          * @instance
                          */
-                        SampleConfig.prototype.initialBatchSamplePercentage = 0;
+                        SampleConfig.prototype.initialBatchSamplePercentage = null;
     
                         /**
                          * SampleConfig followingBatchSamplePercentage.
-                         * @member {number} followingBatchSamplePercentage
+                         * @member {number|null|undefined} followingBatchSamplePercentage
                          * @memberof google.cloud.aiplatform.v1beta1.SampleConfig
                          * @instance
                          */
-                        SampleConfig.prototype.followingBatchSamplePercentage = 0;
+                        SampleConfig.prototype.followingBatchSamplePercentage = null;
     
                         /**
                          * SampleConfig sampleStrategy.
@@ -107837,19 +107837,19 @@
     
                         /**
                          * MigrateResourceResponse dataset.
-                         * @member {string} dataset
+                         * @member {string|null|undefined} dataset
                          * @memberof google.cloud.aiplatform.v1beta1.MigrateResourceResponse
                          * @instance
                          */
-                        MigrateResourceResponse.prototype.dataset = "";
+                        MigrateResourceResponse.prototype.dataset = null;
     
                         /**
                          * MigrateResourceResponse model.
-                         * @member {string} model
+                         * @member {string|null|undefined} model
                          * @memberof google.cloud.aiplatform.v1beta1.MigrateResourceResponse
                          * @instance
                          */
-                        MigrateResourceResponse.prototype.model = "";
+                        MigrateResourceResponse.prototype.model = null;
     
                         /**
                          * MigrateResourceResponse migratableResource.
@@ -108340,19 +108340,19 @@
     
                             /**
                              * PartialResult model.
-                             * @member {string} model
+                             * @member {string|null|undefined} model
                              * @memberof google.cloud.aiplatform.v1beta1.BatchMigrateResourcesOperationMetadata.PartialResult
                              * @instance
                              */
-                            PartialResult.prototype.model = "";
+                            PartialResult.prototype.model = null;
     
                             /**
                              * PartialResult dataset.
-                             * @member {string} dataset
+                             * @member {string|null|undefined} dataset
                              * @memberof google.cloud.aiplatform.v1beta1.BatchMigrateResourcesOperationMetadata.PartialResult
                              * @instance
                              */
-                            PartialResult.prototype.dataset = "";
+                            PartialResult.prototype.dataset = null;
     
                             /**
                              * PartialResult request.
@@ -133040,19 +133040,19 @@
     
                                     /**
                                      * AutoMlTablesInputs optimizationObjectiveRecallValue.
-                                     * @member {number} optimizationObjectiveRecallValue
+                                     * @member {number|null|undefined} optimizationObjectiveRecallValue
                                      * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlTablesInputs
                                      * @instance
                                      */
-                                    AutoMlTablesInputs.prototype.optimizationObjectiveRecallValue = 0;
+                                    AutoMlTablesInputs.prototype.optimizationObjectiveRecallValue = null;
     
                                     /**
                                      * AutoMlTablesInputs optimizationObjectivePrecisionValue.
-                                     * @member {number} optimizationObjectivePrecisionValue
+                                     * @member {number|null|undefined} optimizationObjectivePrecisionValue
                                      * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlTablesInputs
                                      * @instance
                                      */
-                                    AutoMlTablesInputs.prototype.optimizationObjectivePrecisionValue = 0;
+                                    AutoMlTablesInputs.prototype.optimizationObjectivePrecisionValue = null;
     
                                     /**
                                      * AutoMlTablesInputs predictionType.
@@ -145785,43 +145785,43 @@
     
                 /**
                  * HttpRule get.
-                 * @member {string} get
+                 * @member {string|null|undefined} get
                  * @memberof google.api.HttpRule
                  * @instance
                  */
-                HttpRule.prototype.get = "";
+                HttpRule.prototype.get = null;
     
                 /**
                  * HttpRule put.
-                 * @member {string} put
+                 * @member {string|null|undefined} put
                  * @memberof google.api.HttpRule
                  * @instance
                  */
-                HttpRule.prototype.put = "";
+                HttpRule.prototype.put = null;
     
                 /**
                  * HttpRule post.
-                 * @member {string} post
+                 * @member {string|null|undefined} post
                  * @memberof google.api.HttpRule
                  * @instance
                  */
-                HttpRule.prototype.post = "";
+                HttpRule.prototype.post = null;
     
                 /**
                  * HttpRule delete.
-                 * @member {string} delete
+                 * @member {string|null|undefined} delete
                  * @memberof google.api.HttpRule
                  * @instance
                  */
-                HttpRule.prototype["delete"] = "";
+                HttpRule.prototype["delete"] = null;
     
                 /**
                  * HttpRule patch.
-                 * @member {string} patch
+                 * @member {string|null|undefined} patch
                  * @memberof google.api.HttpRule
                  * @instance
                  */
-                HttpRule.prototype.patch = "";
+                HttpRule.prototype.patch = null;
     
                 /**
                  * HttpRule custom.
@@ -156052,35 +156052,35 @@
     
                 /**
                  * Value nullValue.
-                 * @member {google.protobuf.NullValue} nullValue
+                 * @member {google.protobuf.NullValue|null|undefined} nullValue
                  * @memberof google.protobuf.Value
                  * @instance
                  */
-                Value.prototype.nullValue = 0;
+                Value.prototype.nullValue = null;
     
                 /**
                  * Value numberValue.
-                 * @member {number} numberValue
+                 * @member {number|null|undefined} numberValue
                  * @memberof google.protobuf.Value
                  * @instance
                  */
-                Value.prototype.numberValue = 0;
+                Value.prototype.numberValue = null;
     
                 /**
                  * Value stringValue.
-                 * @member {string} stringValue
+                 * @member {string|null|undefined} stringValue
                  * @memberof google.protobuf.Value
                  * @instance
                  */
-                Value.prototype.stringValue = "";
+                Value.prototype.stringValue = null;
     
                 /**
                  * Value boolValue.
-                 * @member {boolean} boolValue
+                 * @member {boolean|null|undefined} boolValue
                  * @memberof google.protobuf.Value
                  * @instance
                  */
-                Value.prototype.boolValue = false;
+                Value.prototype.boolValue = null;
     
                 /**
                  * Value structValue.
