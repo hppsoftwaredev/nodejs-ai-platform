@@ -26310,7 +26310,8 @@ export namespace google {
                     NVIDIA_TESLA_P100 = 2,
                     NVIDIA_TESLA_V100 = 3,
                     NVIDIA_TESLA_P4 = 4,
-                    NVIDIA_TESLA_T4 = 5
+                    NVIDIA_TESLA_T4 = 5,
+                    NVIDIA_TESLA_A100 = 8
                 }
 
                 /** Properties of an Annotation. */
@@ -41429,9 +41430,6 @@ export namespace google {
                     /** Featurestore name */
                     name?: (string|null);
 
-                    /** Featurestore displayName */
-                    displayName?: (string|null);
-
                     /** Featurestore createTime */
                     createTime?: (google.protobuf.ITimestamp|null);
 
@@ -41462,9 +41460,6 @@ export namespace google {
 
                     /** Featurestore name. */
                     public name: string;
-
-                    /** Featurestore displayName. */
-                    public displayName: string;
 
                     /** Featurestore createTime. */
                     public createTime?: (google.protobuf.ITimestamp|null);
@@ -44399,6 +44394,9 @@ export namespace google {
 
                     /** ImportFeatureValuesResponse importedFeatureValueCount */
                     importedFeatureValueCount?: (number|Long|string|null);
+
+                    /** ImportFeatureValuesResponse invalidRowCount */
+                    invalidRowCount?: (number|Long|string|null);
                 }
 
                 /** Represents an ImportFeatureValuesResponse. */
@@ -44415,6 +44413,9 @@ export namespace google {
 
                     /** ImportFeatureValuesResponse importedFeatureValueCount. */
                     public importedFeatureValueCount: (number|Long|string);
+
+                    /** ImportFeatureValuesResponse invalidRowCount. */
+                    public invalidRowCount: (number|Long|string);
 
                     /**
                      * Creates a new ImportFeatureValuesResponse instance using the specified properties.
@@ -47063,6 +47064,9 @@ export namespace google {
 
                     /** ImportFeatureValuesOperationMetadata importedFeatureValueCount */
                     importedFeatureValueCount?: (number|Long|string|null);
+
+                    /** ImportFeatureValuesOperationMetadata invalidRowCount */
+                    invalidRowCount?: (number|Long|string|null);
                 }
 
                 /** Represents an ImportFeatureValuesOperationMetadata. */
@@ -47082,6 +47086,9 @@ export namespace google {
 
                     /** ImportFeatureValuesOperationMetadata importedFeatureValueCount. */
                     public importedFeatureValueCount: (number|Long|string);
+
+                    /** ImportFeatureValuesOperationMetadata invalidRowCount. */
+                    public invalidRowCount: (number|Long|string);
 
                     /**
                      * Creates a new ImportFeatureValuesOperationMetadata instance using the specified properties.

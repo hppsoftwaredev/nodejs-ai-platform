@@ -62968,6 +62968,7 @@
                      * @property {number} NVIDIA_TESLA_V100=3 NVIDIA_TESLA_V100 value
                      * @property {number} NVIDIA_TESLA_P4=4 NVIDIA_TESLA_P4 value
                      * @property {number} NVIDIA_TESLA_T4=5 NVIDIA_TESLA_T4 value
+                     * @property {number} NVIDIA_TESLA_A100=8 NVIDIA_TESLA_A100 value
                      */
                     v1beta1.AcceleratorType = (function() {
                         var valuesById = {}, values = Object.create(valuesById);
@@ -62977,6 +62978,7 @@
                         values[valuesById[3] = "NVIDIA_TESLA_V100"] = 3;
                         values[valuesById[4] = "NVIDIA_TESLA_P4"] = 4;
                         values[valuesById[5] = "NVIDIA_TESLA_T4"] = 5;
+                        values[valuesById[8] = "NVIDIA_TESLA_A100"] = 8;
                         return values;
                     })();
     
@@ -73839,6 +73841,7 @@
                                 case 3:
                                 case 4:
                                 case 5:
+                                case 8:
                                     break;
                                 }
                             if (message.acceleratorCount != null && message.hasOwnProperty("acceleratorCount"))
@@ -73885,6 +73888,10 @@
                             case "NVIDIA_TESLA_T4":
                             case 5:
                                 message.acceleratorType = 5;
+                                break;
+                            case "NVIDIA_TESLA_A100":
+                            case 8:
+                                message.acceleratorType = 8;
                                 break;
                             }
                             if (object.acceleratorCount != null)
@@ -101522,7 +101529,6 @@
                          * @memberof google.cloud.aiplatform.v1beta1
                          * @interface IFeaturestore
                          * @property {string|null} [name] Featurestore name
-                         * @property {string|null} [displayName] Featurestore displayName
                          * @property {google.protobuf.ITimestamp|null} [createTime] Featurestore createTime
                          * @property {google.protobuf.ITimestamp|null} [updateTime] Featurestore updateTime
                          * @property {string|null} [etag] Featurestore etag
@@ -101554,14 +101560,6 @@
                          * @instance
                          */
                         Featurestore.prototype.name = "";
-    
-                        /**
-                         * Featurestore displayName.
-                         * @member {string} displayName
-                         * @memberof google.cloud.aiplatform.v1beta1.Featurestore
-                         * @instance
-                         */
-                        Featurestore.prototype.displayName = "";
     
                         /**
                          * Featurestore createTime.
@@ -101637,8 +101635,6 @@
                                 writer = $Writer.create();
                             if (message.name != null && Object.hasOwnProperty.call(message, "name"))
                                 writer.uint32(/* id 1, wireType 2 =*/10).string(message.name);
-                            if (message.displayName != null && Object.hasOwnProperty.call(message, "displayName"))
-                                writer.uint32(/* id 2, wireType 2 =*/18).string(message.displayName);
                             if (message.createTime != null && Object.hasOwnProperty.call(message, "createTime"))
                                 $root.google.protobuf.Timestamp.encode(message.createTime, writer.uint32(/* id 3, wireType 2 =*/26).fork()).ldelim();
                             if (message.updateTime != null && Object.hasOwnProperty.call(message, "updateTime"))
@@ -101688,9 +101684,6 @@
                                 switch (tag >>> 3) {
                                 case 1:
                                     message.name = reader.string();
-                                    break;
-                                case 2:
-                                    message.displayName = reader.string();
                                     break;
                                 case 3:
                                     message.createTime = $root.google.protobuf.Timestamp.decode(reader, reader.uint32());
@@ -101767,9 +101760,6 @@
                             if (message.name != null && message.hasOwnProperty("name"))
                                 if (!$util.isString(message.name))
                                     return "name: string expected";
-                            if (message.displayName != null && message.hasOwnProperty("displayName"))
-                                if (!$util.isString(message.displayName))
-                                    return "displayName: string expected";
                             if (message.createTime != null && message.hasOwnProperty("createTime")) {
                                 var error = $root.google.protobuf.Timestamp.verify(message.createTime);
                                 if (error)
@@ -101822,8 +101812,6 @@
                             var message = new $root.google.cloud.aiplatform.v1beta1.Featurestore();
                             if (object.name != null)
                                 message.name = String(object.name);
-                            if (object.displayName != null)
-                                message.displayName = String(object.displayName);
                             if (object.createTime != null) {
                                 if (typeof object.createTime !== "object")
                                     throw TypeError(".google.cloud.aiplatform.v1beta1.Featurestore.createTime: object expected");
@@ -101882,7 +101870,6 @@
                                 object.labels = {};
                             if (options.defaults) {
                                 object.name = "";
-                                object.displayName = "";
                                 object.createTime = null;
                                 object.updateTime = null;
                                 object.etag = "";
@@ -101891,8 +101878,6 @@
                             }
                             if (message.name != null && message.hasOwnProperty("name"))
                                 object.name = message.name;
-                            if (message.displayName != null && message.hasOwnProperty("displayName"))
-                                object.displayName = message.displayName;
                             if (message.createTime != null && message.hasOwnProperty("createTime"))
                                 object.createTime = $root.google.protobuf.Timestamp.toObject(message.createTime, options);
                             if (message.updateTime != null && message.hasOwnProperty("updateTime"))
@@ -108360,6 +108345,7 @@
                          * @interface IImportFeatureValuesResponse
                          * @property {number|Long|null} [importedEntityCount] ImportFeatureValuesResponse importedEntityCount
                          * @property {number|Long|null} [importedFeatureValueCount] ImportFeatureValuesResponse importedFeatureValueCount
+                         * @property {number|Long|null} [invalidRowCount] ImportFeatureValuesResponse invalidRowCount
                          */
     
                         /**
@@ -108394,6 +108380,14 @@
                         ImportFeatureValuesResponse.prototype.importedFeatureValueCount = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
     
                         /**
+                         * ImportFeatureValuesResponse invalidRowCount.
+                         * @member {number|Long} invalidRowCount
+                         * @memberof google.cloud.aiplatform.v1beta1.ImportFeatureValuesResponse
+                         * @instance
+                         */
+                        ImportFeatureValuesResponse.prototype.invalidRowCount = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+    
+                        /**
                          * Creates a new ImportFeatureValuesResponse instance using the specified properties.
                          * @function create
                          * @memberof google.cloud.aiplatform.v1beta1.ImportFeatureValuesResponse
@@ -108421,6 +108415,8 @@
                                 writer.uint32(/* id 1, wireType 0 =*/8).int64(message.importedEntityCount);
                             if (message.importedFeatureValueCount != null && Object.hasOwnProperty.call(message, "importedFeatureValueCount"))
                                 writer.uint32(/* id 2, wireType 0 =*/16).int64(message.importedFeatureValueCount);
+                            if (message.invalidRowCount != null && Object.hasOwnProperty.call(message, "invalidRowCount"))
+                                writer.uint32(/* id 6, wireType 0 =*/48).int64(message.invalidRowCount);
                             return writer;
                         };
     
@@ -108460,6 +108456,9 @@
                                     break;
                                 case 2:
                                     message.importedFeatureValueCount = reader.int64();
+                                    break;
+                                case 6:
+                                    message.invalidRowCount = reader.int64();
                                     break;
                                 default:
                                     reader.skipType(tag & 7);
@@ -108502,6 +108501,9 @@
                             if (message.importedFeatureValueCount != null && message.hasOwnProperty("importedFeatureValueCount"))
                                 if (!$util.isInteger(message.importedFeatureValueCount) && !(message.importedFeatureValueCount && $util.isInteger(message.importedFeatureValueCount.low) && $util.isInteger(message.importedFeatureValueCount.high)))
                                     return "importedFeatureValueCount: integer|Long expected";
+                            if (message.invalidRowCount != null && message.hasOwnProperty("invalidRowCount"))
+                                if (!$util.isInteger(message.invalidRowCount) && !(message.invalidRowCount && $util.isInteger(message.invalidRowCount.low) && $util.isInteger(message.invalidRowCount.high)))
+                                    return "invalidRowCount: integer|Long expected";
                             return null;
                         };
     
@@ -108535,6 +108537,15 @@
                                     message.importedFeatureValueCount = object.importedFeatureValueCount;
                                 else if (typeof object.importedFeatureValueCount === "object")
                                     message.importedFeatureValueCount = new $util.LongBits(object.importedFeatureValueCount.low >>> 0, object.importedFeatureValueCount.high >>> 0).toNumber();
+                            if (object.invalidRowCount != null)
+                                if ($util.Long)
+                                    (message.invalidRowCount = $util.Long.fromValue(object.invalidRowCount)).unsigned = false;
+                                else if (typeof object.invalidRowCount === "string")
+                                    message.invalidRowCount = parseInt(object.invalidRowCount, 10);
+                                else if (typeof object.invalidRowCount === "number")
+                                    message.invalidRowCount = object.invalidRowCount;
+                                else if (typeof object.invalidRowCount === "object")
+                                    message.invalidRowCount = new $util.LongBits(object.invalidRowCount.low >>> 0, object.invalidRowCount.high >>> 0).toNumber();
                             return message;
                         };
     
@@ -108562,6 +108573,11 @@
                                     object.importedFeatureValueCount = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
                                 } else
                                     object.importedFeatureValueCount = options.longs === String ? "0" : 0;
+                                if ($util.Long) {
+                                    var long = new $util.Long(0, 0, false);
+                                    object.invalidRowCount = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                                } else
+                                    object.invalidRowCount = options.longs === String ? "0" : 0;
                             }
                             if (message.importedEntityCount != null && message.hasOwnProperty("importedEntityCount"))
                                 if (typeof message.importedEntityCount === "number")
@@ -108573,6 +108589,11 @@
                                     object.importedFeatureValueCount = options.longs === String ? String(message.importedFeatureValueCount) : message.importedFeatureValueCount;
                                 else
                                     object.importedFeatureValueCount = options.longs === String ? $util.Long.prototype.toString.call(message.importedFeatureValueCount) : options.longs === Number ? new $util.LongBits(message.importedFeatureValueCount.low >>> 0, message.importedFeatureValueCount.high >>> 0).toNumber() : message.importedFeatureValueCount;
+                            if (message.invalidRowCount != null && message.hasOwnProperty("invalidRowCount"))
+                                if (typeof message.invalidRowCount === "number")
+                                    object.invalidRowCount = options.longs === String ? String(message.invalidRowCount) : message.invalidRowCount;
+                                else
+                                    object.invalidRowCount = options.longs === String ? $util.Long.prototype.toString.call(message.invalidRowCount) : options.longs === Number ? new $util.LongBits(message.invalidRowCount.low >>> 0, message.invalidRowCount.high >>> 0).toNumber() : message.invalidRowCount;
                             return object;
                         };
     
@@ -114581,6 +114602,7 @@
                          * @property {google.cloud.aiplatform.v1beta1.IGenericOperationMetadata|null} [genericMetadata] ImportFeatureValuesOperationMetadata genericMetadata
                          * @property {number|Long|null} [importedEntityCount] ImportFeatureValuesOperationMetadata importedEntityCount
                          * @property {number|Long|null} [importedFeatureValueCount] ImportFeatureValuesOperationMetadata importedFeatureValueCount
+                         * @property {number|Long|null} [invalidRowCount] ImportFeatureValuesOperationMetadata invalidRowCount
                          */
     
                         /**
@@ -114623,6 +114645,14 @@
                         ImportFeatureValuesOperationMetadata.prototype.importedFeatureValueCount = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
     
                         /**
+                         * ImportFeatureValuesOperationMetadata invalidRowCount.
+                         * @member {number|Long} invalidRowCount
+                         * @memberof google.cloud.aiplatform.v1beta1.ImportFeatureValuesOperationMetadata
+                         * @instance
+                         */
+                        ImportFeatureValuesOperationMetadata.prototype.invalidRowCount = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+    
+                        /**
                          * Creates a new ImportFeatureValuesOperationMetadata instance using the specified properties.
                          * @function create
                          * @memberof google.cloud.aiplatform.v1beta1.ImportFeatureValuesOperationMetadata
@@ -114652,6 +114682,8 @@
                                 writer.uint32(/* id 2, wireType 0 =*/16).int64(message.importedEntityCount);
                             if (message.importedFeatureValueCount != null && Object.hasOwnProperty.call(message, "importedFeatureValueCount"))
                                 writer.uint32(/* id 3, wireType 0 =*/24).int64(message.importedFeatureValueCount);
+                            if (message.invalidRowCount != null && Object.hasOwnProperty.call(message, "invalidRowCount"))
+                                writer.uint32(/* id 6, wireType 0 =*/48).int64(message.invalidRowCount);
                             return writer;
                         };
     
@@ -114694,6 +114726,9 @@
                                     break;
                                 case 3:
                                     message.importedFeatureValueCount = reader.int64();
+                                    break;
+                                case 6:
+                                    message.invalidRowCount = reader.int64();
                                     break;
                                 default:
                                     reader.skipType(tag & 7);
@@ -114741,6 +114776,9 @@
                             if (message.importedFeatureValueCount != null && message.hasOwnProperty("importedFeatureValueCount"))
                                 if (!$util.isInteger(message.importedFeatureValueCount) && !(message.importedFeatureValueCount && $util.isInteger(message.importedFeatureValueCount.low) && $util.isInteger(message.importedFeatureValueCount.high)))
                                     return "importedFeatureValueCount: integer|Long expected";
+                            if (message.invalidRowCount != null && message.hasOwnProperty("invalidRowCount"))
+                                if (!$util.isInteger(message.invalidRowCount) && !(message.invalidRowCount && $util.isInteger(message.invalidRowCount.low) && $util.isInteger(message.invalidRowCount.high)))
+                                    return "invalidRowCount: integer|Long expected";
                             return null;
                         };
     
@@ -114779,6 +114817,15 @@
                                     message.importedFeatureValueCount = object.importedFeatureValueCount;
                                 else if (typeof object.importedFeatureValueCount === "object")
                                     message.importedFeatureValueCount = new $util.LongBits(object.importedFeatureValueCount.low >>> 0, object.importedFeatureValueCount.high >>> 0).toNumber();
+                            if (object.invalidRowCount != null)
+                                if ($util.Long)
+                                    (message.invalidRowCount = $util.Long.fromValue(object.invalidRowCount)).unsigned = false;
+                                else if (typeof object.invalidRowCount === "string")
+                                    message.invalidRowCount = parseInt(object.invalidRowCount, 10);
+                                else if (typeof object.invalidRowCount === "number")
+                                    message.invalidRowCount = object.invalidRowCount;
+                                else if (typeof object.invalidRowCount === "object")
+                                    message.invalidRowCount = new $util.LongBits(object.invalidRowCount.low >>> 0, object.invalidRowCount.high >>> 0).toNumber();
                             return message;
                         };
     
@@ -114807,6 +114854,11 @@
                                     object.importedFeatureValueCount = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
                                 } else
                                     object.importedFeatureValueCount = options.longs === String ? "0" : 0;
+                                if ($util.Long) {
+                                    var long = new $util.Long(0, 0, false);
+                                    object.invalidRowCount = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                                } else
+                                    object.invalidRowCount = options.longs === String ? "0" : 0;
                             }
                             if (message.genericMetadata != null && message.hasOwnProperty("genericMetadata"))
                                 object.genericMetadata = $root.google.cloud.aiplatform.v1beta1.GenericOperationMetadata.toObject(message.genericMetadata, options);
@@ -114820,6 +114872,11 @@
                                     object.importedFeatureValueCount = options.longs === String ? String(message.importedFeatureValueCount) : message.importedFeatureValueCount;
                                 else
                                     object.importedFeatureValueCount = options.longs === String ? $util.Long.prototype.toString.call(message.importedFeatureValueCount) : options.longs === Number ? new $util.LongBits(message.importedFeatureValueCount.low >>> 0, message.importedFeatureValueCount.high >>> 0).toNumber() : message.importedFeatureValueCount;
+                            if (message.invalidRowCount != null && message.hasOwnProperty("invalidRowCount"))
+                                if (typeof message.invalidRowCount === "number")
+                                    object.invalidRowCount = options.longs === String ? String(message.invalidRowCount) : message.invalidRowCount;
+                                else
+                                    object.invalidRowCount = options.longs === String ? $util.Long.prototype.toString.call(message.invalidRowCount) : options.longs === Number ? new $util.LongBits(message.invalidRowCount.low >>> 0, message.invalidRowCount.high >>> 0).toNumber() : message.invalidRowCount;
                             return object;
                         };
     
