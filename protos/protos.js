@@ -177587,6 +177587,193 @@
                                     return TextSentimentPredictionResult;
                                 })();
     
+                                prediction.TimeSeriesForecastingPredictionResult = (function() {
+    
+                                    /**
+                                     * Properties of a TimeSeriesForecastingPredictionResult.
+                                     * @memberof google.cloud.aiplatform.v1beta1.schema.predict.prediction
+                                     * @interface ITimeSeriesForecastingPredictionResult
+                                     * @property {number|null} [value] TimeSeriesForecastingPredictionResult value
+                                     */
+    
+                                    /**
+                                     * Constructs a new TimeSeriesForecastingPredictionResult.
+                                     * @memberof google.cloud.aiplatform.v1beta1.schema.predict.prediction
+                                     * @classdesc Represents a TimeSeriesForecastingPredictionResult.
+                                     * @implements ITimeSeriesForecastingPredictionResult
+                                     * @constructor
+                                     * @param {google.cloud.aiplatform.v1beta1.schema.predict.prediction.ITimeSeriesForecastingPredictionResult=} [properties] Properties to set
+                                     */
+                                    function TimeSeriesForecastingPredictionResult(properties) {
+                                        if (properties)
+                                            for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                                if (properties[keys[i]] != null)
+                                                    this[keys[i]] = properties[keys[i]];
+                                    }
+    
+                                    /**
+                                     * TimeSeriesForecastingPredictionResult value.
+                                     * @member {number} value
+                                     * @memberof google.cloud.aiplatform.v1beta1.schema.predict.prediction.TimeSeriesForecastingPredictionResult
+                                     * @instance
+                                     */
+                                    TimeSeriesForecastingPredictionResult.prototype.value = 0;
+    
+                                    /**
+                                     * Creates a new TimeSeriesForecastingPredictionResult instance using the specified properties.
+                                     * @function create
+                                     * @memberof google.cloud.aiplatform.v1beta1.schema.predict.prediction.TimeSeriesForecastingPredictionResult
+                                     * @static
+                                     * @param {google.cloud.aiplatform.v1beta1.schema.predict.prediction.ITimeSeriesForecastingPredictionResult=} [properties] Properties to set
+                                     * @returns {google.cloud.aiplatform.v1beta1.schema.predict.prediction.TimeSeriesForecastingPredictionResult} TimeSeriesForecastingPredictionResult instance
+                                     */
+                                    TimeSeriesForecastingPredictionResult.create = function create(properties) {
+                                        return new TimeSeriesForecastingPredictionResult(properties);
+                                    };
+    
+                                    /**
+                                     * Encodes the specified TimeSeriesForecastingPredictionResult message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.schema.predict.prediction.TimeSeriesForecastingPredictionResult.verify|verify} messages.
+                                     * @function encode
+                                     * @memberof google.cloud.aiplatform.v1beta1.schema.predict.prediction.TimeSeriesForecastingPredictionResult
+                                     * @static
+                                     * @param {google.cloud.aiplatform.v1beta1.schema.predict.prediction.ITimeSeriesForecastingPredictionResult} message TimeSeriesForecastingPredictionResult message or plain object to encode
+                                     * @param {$protobuf.Writer} [writer] Writer to encode to
+                                     * @returns {$protobuf.Writer} Writer
+                                     */
+                                    TimeSeriesForecastingPredictionResult.encode = function encode(message, writer) {
+                                        if (!writer)
+                                            writer = $Writer.create();
+                                        if (message.value != null && Object.hasOwnProperty.call(message, "value"))
+                                            writer.uint32(/* id 1, wireType 5 =*/13).float(message.value);
+                                        return writer;
+                                    };
+    
+                                    /**
+                                     * Encodes the specified TimeSeriesForecastingPredictionResult message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.schema.predict.prediction.TimeSeriesForecastingPredictionResult.verify|verify} messages.
+                                     * @function encodeDelimited
+                                     * @memberof google.cloud.aiplatform.v1beta1.schema.predict.prediction.TimeSeriesForecastingPredictionResult
+                                     * @static
+                                     * @param {google.cloud.aiplatform.v1beta1.schema.predict.prediction.ITimeSeriesForecastingPredictionResult} message TimeSeriesForecastingPredictionResult message or plain object to encode
+                                     * @param {$protobuf.Writer} [writer] Writer to encode to
+                                     * @returns {$protobuf.Writer} Writer
+                                     */
+                                    TimeSeriesForecastingPredictionResult.encodeDelimited = function encodeDelimited(message, writer) {
+                                        return this.encode(message, writer).ldelim();
+                                    };
+    
+                                    /**
+                                     * Decodes a TimeSeriesForecastingPredictionResult message from the specified reader or buffer.
+                                     * @function decode
+                                     * @memberof google.cloud.aiplatform.v1beta1.schema.predict.prediction.TimeSeriesForecastingPredictionResult
+                                     * @static
+                                     * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                                     * @param {number} [length] Message length if known beforehand
+                                     * @returns {google.cloud.aiplatform.v1beta1.schema.predict.prediction.TimeSeriesForecastingPredictionResult} TimeSeriesForecastingPredictionResult
+                                     * @throws {Error} If the payload is not a reader or valid buffer
+                                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                                     */
+                                    TimeSeriesForecastingPredictionResult.decode = function decode(reader, length) {
+                                        if (!(reader instanceof $Reader))
+                                            reader = $Reader.create(reader);
+                                        var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1beta1.schema.predict.prediction.TimeSeriesForecastingPredictionResult();
+                                        while (reader.pos < end) {
+                                            var tag = reader.uint32();
+                                            switch (tag >>> 3) {
+                                            case 1:
+                                                message.value = reader.float();
+                                                break;
+                                            default:
+                                                reader.skipType(tag & 7);
+                                                break;
+                                            }
+                                        }
+                                        return message;
+                                    };
+    
+                                    /**
+                                     * Decodes a TimeSeriesForecastingPredictionResult message from the specified reader or buffer, length delimited.
+                                     * @function decodeDelimited
+                                     * @memberof google.cloud.aiplatform.v1beta1.schema.predict.prediction.TimeSeriesForecastingPredictionResult
+                                     * @static
+                                     * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                                     * @returns {google.cloud.aiplatform.v1beta1.schema.predict.prediction.TimeSeriesForecastingPredictionResult} TimeSeriesForecastingPredictionResult
+                                     * @throws {Error} If the payload is not a reader or valid buffer
+                                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                                     */
+                                    TimeSeriesForecastingPredictionResult.decodeDelimited = function decodeDelimited(reader) {
+                                        if (!(reader instanceof $Reader))
+                                            reader = new $Reader(reader);
+                                        return this.decode(reader, reader.uint32());
+                                    };
+    
+                                    /**
+                                     * Verifies a TimeSeriesForecastingPredictionResult message.
+                                     * @function verify
+                                     * @memberof google.cloud.aiplatform.v1beta1.schema.predict.prediction.TimeSeriesForecastingPredictionResult
+                                     * @static
+                                     * @param {Object.<string,*>} message Plain object to verify
+                                     * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                                     */
+                                    TimeSeriesForecastingPredictionResult.verify = function verify(message) {
+                                        if (typeof message !== "object" || message === null)
+                                            return "object expected";
+                                        if (message.value != null && message.hasOwnProperty("value"))
+                                            if (typeof message.value !== "number")
+                                                return "value: number expected";
+                                        return null;
+                                    };
+    
+                                    /**
+                                     * Creates a TimeSeriesForecastingPredictionResult message from a plain object. Also converts values to their respective internal types.
+                                     * @function fromObject
+                                     * @memberof google.cloud.aiplatform.v1beta1.schema.predict.prediction.TimeSeriesForecastingPredictionResult
+                                     * @static
+                                     * @param {Object.<string,*>} object Plain object
+                                     * @returns {google.cloud.aiplatform.v1beta1.schema.predict.prediction.TimeSeriesForecastingPredictionResult} TimeSeriesForecastingPredictionResult
+                                     */
+                                    TimeSeriesForecastingPredictionResult.fromObject = function fromObject(object) {
+                                        if (object instanceof $root.google.cloud.aiplatform.v1beta1.schema.predict.prediction.TimeSeriesForecastingPredictionResult)
+                                            return object;
+                                        var message = new $root.google.cloud.aiplatform.v1beta1.schema.predict.prediction.TimeSeriesForecastingPredictionResult();
+                                        if (object.value != null)
+                                            message.value = Number(object.value);
+                                        return message;
+                                    };
+    
+                                    /**
+                                     * Creates a plain object from a TimeSeriesForecastingPredictionResult message. Also converts values to other types if specified.
+                                     * @function toObject
+                                     * @memberof google.cloud.aiplatform.v1beta1.schema.predict.prediction.TimeSeriesForecastingPredictionResult
+                                     * @static
+                                     * @param {google.cloud.aiplatform.v1beta1.schema.predict.prediction.TimeSeriesForecastingPredictionResult} message TimeSeriesForecastingPredictionResult
+                                     * @param {$protobuf.IConversionOptions} [options] Conversion options
+                                     * @returns {Object.<string,*>} Plain object
+                                     */
+                                    TimeSeriesForecastingPredictionResult.toObject = function toObject(message, options) {
+                                        if (!options)
+                                            options = {};
+                                        var object = {};
+                                        if (options.defaults)
+                                            object.value = 0;
+                                        if (message.value != null && message.hasOwnProperty("value"))
+                                            object.value = options.json && !isFinite(message.value) ? String(message.value) : message.value;
+                                        return object;
+                                    };
+    
+                                    /**
+                                     * Converts this TimeSeriesForecastingPredictionResult to JSON.
+                                     * @function toJSON
+                                     * @memberof google.cloud.aiplatform.v1beta1.schema.predict.prediction.TimeSeriesForecastingPredictionResult
+                                     * @instance
+                                     * @returns {Object.<string,*>} JSON object
+                                     */
+                                    TimeSeriesForecastingPredictionResult.prototype.toJSON = function toJSON() {
+                                        return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                                    };
+    
+                                    return TimeSeriesForecastingPredictionResult;
+                                })();
+    
                                 prediction.VideoActionRecognitionPredictionResult = (function() {
     
                                     /**
@@ -185438,6 +185625,2621 @@
                                     };
     
                                     return AutoMlTextSentimentInputs;
+                                })();
+    
+                                definition.AutoMlForecasting = (function() {
+    
+                                    /**
+                                     * Properties of an AutoMlForecasting.
+                                     * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition
+                                     * @interface IAutoMlForecasting
+                                     * @property {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.IAutoMlForecastingInputs|null} [inputs] AutoMlForecasting inputs
+                                     * @property {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.IAutoMlForecastingMetadata|null} [metadata] AutoMlForecasting metadata
+                                     */
+    
+                                    /**
+                                     * Constructs a new AutoMlForecasting.
+                                     * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition
+                                     * @classdesc Represents an AutoMlForecasting.
+                                     * @implements IAutoMlForecasting
+                                     * @constructor
+                                     * @param {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.IAutoMlForecasting=} [properties] Properties to set
+                                     */
+                                    function AutoMlForecasting(properties) {
+                                        if (properties)
+                                            for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                                if (properties[keys[i]] != null)
+                                                    this[keys[i]] = properties[keys[i]];
+                                    }
+    
+                                    /**
+                                     * AutoMlForecasting inputs.
+                                     * @member {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.IAutoMlForecastingInputs|null|undefined} inputs
+                                     * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecasting
+                                     * @instance
+                                     */
+                                    AutoMlForecasting.prototype.inputs = null;
+    
+                                    /**
+                                     * AutoMlForecasting metadata.
+                                     * @member {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.IAutoMlForecastingMetadata|null|undefined} metadata
+                                     * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecasting
+                                     * @instance
+                                     */
+                                    AutoMlForecasting.prototype.metadata = null;
+    
+                                    /**
+                                     * Creates a new AutoMlForecasting instance using the specified properties.
+                                     * @function create
+                                     * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecasting
+                                     * @static
+                                     * @param {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.IAutoMlForecasting=} [properties] Properties to set
+                                     * @returns {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecasting} AutoMlForecasting instance
+                                     */
+                                    AutoMlForecasting.create = function create(properties) {
+                                        return new AutoMlForecasting(properties);
+                                    };
+    
+                                    /**
+                                     * Encodes the specified AutoMlForecasting message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecasting.verify|verify} messages.
+                                     * @function encode
+                                     * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecasting
+                                     * @static
+                                     * @param {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.IAutoMlForecasting} message AutoMlForecasting message or plain object to encode
+                                     * @param {$protobuf.Writer} [writer] Writer to encode to
+                                     * @returns {$protobuf.Writer} Writer
+                                     */
+                                    AutoMlForecasting.encode = function encode(message, writer) {
+                                        if (!writer)
+                                            writer = $Writer.create();
+                                        if (message.inputs != null && Object.hasOwnProperty.call(message, "inputs"))
+                                            $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.encode(message.inputs, writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+                                        if (message.metadata != null && Object.hasOwnProperty.call(message, "metadata"))
+                                            $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingMetadata.encode(message.metadata, writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim();
+                                        return writer;
+                                    };
+    
+                                    /**
+                                     * Encodes the specified AutoMlForecasting message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecasting.verify|verify} messages.
+                                     * @function encodeDelimited
+                                     * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecasting
+                                     * @static
+                                     * @param {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.IAutoMlForecasting} message AutoMlForecasting message or plain object to encode
+                                     * @param {$protobuf.Writer} [writer] Writer to encode to
+                                     * @returns {$protobuf.Writer} Writer
+                                     */
+                                    AutoMlForecasting.encodeDelimited = function encodeDelimited(message, writer) {
+                                        return this.encode(message, writer).ldelim();
+                                    };
+    
+                                    /**
+                                     * Decodes an AutoMlForecasting message from the specified reader or buffer.
+                                     * @function decode
+                                     * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecasting
+                                     * @static
+                                     * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                                     * @param {number} [length] Message length if known beforehand
+                                     * @returns {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecasting} AutoMlForecasting
+                                     * @throws {Error} If the payload is not a reader or valid buffer
+                                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                                     */
+                                    AutoMlForecasting.decode = function decode(reader, length) {
+                                        if (!(reader instanceof $Reader))
+                                            reader = $Reader.create(reader);
+                                        var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecasting();
+                                        while (reader.pos < end) {
+                                            var tag = reader.uint32();
+                                            switch (tag >>> 3) {
+                                            case 1:
+                                                message.inputs = $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.decode(reader, reader.uint32());
+                                                break;
+                                            case 2:
+                                                message.metadata = $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingMetadata.decode(reader, reader.uint32());
+                                                break;
+                                            default:
+                                                reader.skipType(tag & 7);
+                                                break;
+                                            }
+                                        }
+                                        return message;
+                                    };
+    
+                                    /**
+                                     * Decodes an AutoMlForecasting message from the specified reader or buffer, length delimited.
+                                     * @function decodeDelimited
+                                     * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecasting
+                                     * @static
+                                     * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                                     * @returns {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecasting} AutoMlForecasting
+                                     * @throws {Error} If the payload is not a reader or valid buffer
+                                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                                     */
+                                    AutoMlForecasting.decodeDelimited = function decodeDelimited(reader) {
+                                        if (!(reader instanceof $Reader))
+                                            reader = new $Reader(reader);
+                                        return this.decode(reader, reader.uint32());
+                                    };
+    
+                                    /**
+                                     * Verifies an AutoMlForecasting message.
+                                     * @function verify
+                                     * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecasting
+                                     * @static
+                                     * @param {Object.<string,*>} message Plain object to verify
+                                     * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                                     */
+                                    AutoMlForecasting.verify = function verify(message) {
+                                        if (typeof message !== "object" || message === null)
+                                            return "object expected";
+                                        if (message.inputs != null && message.hasOwnProperty("inputs")) {
+                                            var error = $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.verify(message.inputs);
+                                            if (error)
+                                                return "inputs." + error;
+                                        }
+                                        if (message.metadata != null && message.hasOwnProperty("metadata")) {
+                                            var error = $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingMetadata.verify(message.metadata);
+                                            if (error)
+                                                return "metadata." + error;
+                                        }
+                                        return null;
+                                    };
+    
+                                    /**
+                                     * Creates an AutoMlForecasting message from a plain object. Also converts values to their respective internal types.
+                                     * @function fromObject
+                                     * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecasting
+                                     * @static
+                                     * @param {Object.<string,*>} object Plain object
+                                     * @returns {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecasting} AutoMlForecasting
+                                     */
+                                    AutoMlForecasting.fromObject = function fromObject(object) {
+                                        if (object instanceof $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecasting)
+                                            return object;
+                                        var message = new $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecasting();
+                                        if (object.inputs != null) {
+                                            if (typeof object.inputs !== "object")
+                                                throw TypeError(".google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecasting.inputs: object expected");
+                                            message.inputs = $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.fromObject(object.inputs);
+                                        }
+                                        if (object.metadata != null) {
+                                            if (typeof object.metadata !== "object")
+                                                throw TypeError(".google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecasting.metadata: object expected");
+                                            message.metadata = $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingMetadata.fromObject(object.metadata);
+                                        }
+                                        return message;
+                                    };
+    
+                                    /**
+                                     * Creates a plain object from an AutoMlForecasting message. Also converts values to other types if specified.
+                                     * @function toObject
+                                     * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecasting
+                                     * @static
+                                     * @param {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecasting} message AutoMlForecasting
+                                     * @param {$protobuf.IConversionOptions} [options] Conversion options
+                                     * @returns {Object.<string,*>} Plain object
+                                     */
+                                    AutoMlForecasting.toObject = function toObject(message, options) {
+                                        if (!options)
+                                            options = {};
+                                        var object = {};
+                                        if (options.defaults) {
+                                            object.inputs = null;
+                                            object.metadata = null;
+                                        }
+                                        if (message.inputs != null && message.hasOwnProperty("inputs"))
+                                            object.inputs = $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.toObject(message.inputs, options);
+                                        if (message.metadata != null && message.hasOwnProperty("metadata"))
+                                            object.metadata = $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingMetadata.toObject(message.metadata, options);
+                                        return object;
+                                    };
+    
+                                    /**
+                                     * Converts this AutoMlForecasting to JSON.
+                                     * @function toJSON
+                                     * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecasting
+                                     * @instance
+                                     * @returns {Object.<string,*>} JSON object
+                                     */
+                                    AutoMlForecasting.prototype.toJSON = function toJSON() {
+                                        return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                                    };
+    
+                                    return AutoMlForecasting;
+                                })();
+    
+                                definition.AutoMlForecastingInputs = (function() {
+    
+                                    /**
+                                     * Properties of an AutoMlForecastingInputs.
+                                     * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition
+                                     * @interface IAutoMlForecastingInputs
+                                     * @property {string|null} [targetColumn] AutoMlForecastingInputs targetColumn
+                                     * @property {string|null} [timeSeriesIdentifierColumn] AutoMlForecastingInputs timeSeriesIdentifierColumn
+                                     * @property {string|null} [timeColumn] AutoMlForecastingInputs timeColumn
+                                     * @property {Array.<google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.ITransformation>|null} [transformations] AutoMlForecastingInputs transformations
+                                     * @property {string|null} [optimizationObjective] AutoMlForecastingInputs optimizationObjective
+                                     * @property {number|Long|null} [trainBudgetMilliNodeHours] AutoMlForecastingInputs trainBudgetMilliNodeHours
+                                     * @property {string|null} [weightColumn] AutoMlForecastingInputs weightColumn
+                                     * @property {Array.<string>|null} [timeSeriesAttributeColumns] AutoMlForecastingInputs timeSeriesAttributeColumns
+                                     * @property {Array.<string>|null} [unavailableAtForecastColumns] AutoMlForecastingInputs unavailableAtForecastColumns
+                                     * @property {Array.<string>|null} [availableAtForecastColumns] AutoMlForecastingInputs availableAtForecastColumns
+                                     * @property {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.IGranularity|null} [dataGranularity] AutoMlForecastingInputs dataGranularity
+                                     * @property {number|Long|null} [forecastHorizon] AutoMlForecastingInputs forecastHorizon
+                                     * @property {number|Long|null} [contextWindow] AutoMlForecastingInputs contextWindow
+                                     * @property {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.IExportEvaluatedDataItemsConfig|null} [exportEvaluatedDataItemsConfig] AutoMlForecastingInputs exportEvaluatedDataItemsConfig
+                                     * @property {Array.<number>|null} [quantiles] AutoMlForecastingInputs quantiles
+                                     * @property {string|null} [validationOptions] AutoMlForecastingInputs validationOptions
+                                     */
+    
+                                    /**
+                                     * Constructs a new AutoMlForecastingInputs.
+                                     * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition
+                                     * @classdesc Represents an AutoMlForecastingInputs.
+                                     * @implements IAutoMlForecastingInputs
+                                     * @constructor
+                                     * @param {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.IAutoMlForecastingInputs=} [properties] Properties to set
+                                     */
+                                    function AutoMlForecastingInputs(properties) {
+                                        this.transformations = [];
+                                        this.timeSeriesAttributeColumns = [];
+                                        this.unavailableAtForecastColumns = [];
+                                        this.availableAtForecastColumns = [];
+                                        this.quantiles = [];
+                                        if (properties)
+                                            for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                                if (properties[keys[i]] != null)
+                                                    this[keys[i]] = properties[keys[i]];
+                                    }
+    
+                                    /**
+                                     * AutoMlForecastingInputs targetColumn.
+                                     * @member {string} targetColumn
+                                     * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs
+                                     * @instance
+                                     */
+                                    AutoMlForecastingInputs.prototype.targetColumn = "";
+    
+                                    /**
+                                     * AutoMlForecastingInputs timeSeriesIdentifierColumn.
+                                     * @member {string} timeSeriesIdentifierColumn
+                                     * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs
+                                     * @instance
+                                     */
+                                    AutoMlForecastingInputs.prototype.timeSeriesIdentifierColumn = "";
+    
+                                    /**
+                                     * AutoMlForecastingInputs timeColumn.
+                                     * @member {string} timeColumn
+                                     * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs
+                                     * @instance
+                                     */
+                                    AutoMlForecastingInputs.prototype.timeColumn = "";
+    
+                                    /**
+                                     * AutoMlForecastingInputs transformations.
+                                     * @member {Array.<google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.ITransformation>} transformations
+                                     * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs
+                                     * @instance
+                                     */
+                                    AutoMlForecastingInputs.prototype.transformations = $util.emptyArray;
+    
+                                    /**
+                                     * AutoMlForecastingInputs optimizationObjective.
+                                     * @member {string} optimizationObjective
+                                     * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs
+                                     * @instance
+                                     */
+                                    AutoMlForecastingInputs.prototype.optimizationObjective = "";
+    
+                                    /**
+                                     * AutoMlForecastingInputs trainBudgetMilliNodeHours.
+                                     * @member {number|Long} trainBudgetMilliNodeHours
+                                     * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs
+                                     * @instance
+                                     */
+                                    AutoMlForecastingInputs.prototype.trainBudgetMilliNodeHours = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+    
+                                    /**
+                                     * AutoMlForecastingInputs weightColumn.
+                                     * @member {string} weightColumn
+                                     * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs
+                                     * @instance
+                                     */
+                                    AutoMlForecastingInputs.prototype.weightColumn = "";
+    
+                                    /**
+                                     * AutoMlForecastingInputs timeSeriesAttributeColumns.
+                                     * @member {Array.<string>} timeSeriesAttributeColumns
+                                     * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs
+                                     * @instance
+                                     */
+                                    AutoMlForecastingInputs.prototype.timeSeriesAttributeColumns = $util.emptyArray;
+    
+                                    /**
+                                     * AutoMlForecastingInputs unavailableAtForecastColumns.
+                                     * @member {Array.<string>} unavailableAtForecastColumns
+                                     * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs
+                                     * @instance
+                                     */
+                                    AutoMlForecastingInputs.prototype.unavailableAtForecastColumns = $util.emptyArray;
+    
+                                    /**
+                                     * AutoMlForecastingInputs availableAtForecastColumns.
+                                     * @member {Array.<string>} availableAtForecastColumns
+                                     * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs
+                                     * @instance
+                                     */
+                                    AutoMlForecastingInputs.prototype.availableAtForecastColumns = $util.emptyArray;
+    
+                                    /**
+                                     * AutoMlForecastingInputs dataGranularity.
+                                     * @member {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.IGranularity|null|undefined} dataGranularity
+                                     * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs
+                                     * @instance
+                                     */
+                                    AutoMlForecastingInputs.prototype.dataGranularity = null;
+    
+                                    /**
+                                     * AutoMlForecastingInputs forecastHorizon.
+                                     * @member {number|Long} forecastHorizon
+                                     * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs
+                                     * @instance
+                                     */
+                                    AutoMlForecastingInputs.prototype.forecastHorizon = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+    
+                                    /**
+                                     * AutoMlForecastingInputs contextWindow.
+                                     * @member {number|Long} contextWindow
+                                     * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs
+                                     * @instance
+                                     */
+                                    AutoMlForecastingInputs.prototype.contextWindow = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+    
+                                    /**
+                                     * AutoMlForecastingInputs exportEvaluatedDataItemsConfig.
+                                     * @member {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.IExportEvaluatedDataItemsConfig|null|undefined} exportEvaluatedDataItemsConfig
+                                     * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs
+                                     * @instance
+                                     */
+                                    AutoMlForecastingInputs.prototype.exportEvaluatedDataItemsConfig = null;
+    
+                                    /**
+                                     * AutoMlForecastingInputs quantiles.
+                                     * @member {Array.<number>} quantiles
+                                     * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs
+                                     * @instance
+                                     */
+                                    AutoMlForecastingInputs.prototype.quantiles = $util.emptyArray;
+    
+                                    /**
+                                     * AutoMlForecastingInputs validationOptions.
+                                     * @member {string} validationOptions
+                                     * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs
+                                     * @instance
+                                     */
+                                    AutoMlForecastingInputs.prototype.validationOptions = "";
+    
+                                    /**
+                                     * Creates a new AutoMlForecastingInputs instance using the specified properties.
+                                     * @function create
+                                     * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs
+                                     * @static
+                                     * @param {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.IAutoMlForecastingInputs=} [properties] Properties to set
+                                     * @returns {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs} AutoMlForecastingInputs instance
+                                     */
+                                    AutoMlForecastingInputs.create = function create(properties) {
+                                        return new AutoMlForecastingInputs(properties);
+                                    };
+    
+                                    /**
+                                     * Encodes the specified AutoMlForecastingInputs message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.verify|verify} messages.
+                                     * @function encode
+                                     * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs
+                                     * @static
+                                     * @param {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.IAutoMlForecastingInputs} message AutoMlForecastingInputs message or plain object to encode
+                                     * @param {$protobuf.Writer} [writer] Writer to encode to
+                                     * @returns {$protobuf.Writer} Writer
+                                     */
+                                    AutoMlForecastingInputs.encode = function encode(message, writer) {
+                                        if (!writer)
+                                            writer = $Writer.create();
+                                        if (message.targetColumn != null && Object.hasOwnProperty.call(message, "targetColumn"))
+                                            writer.uint32(/* id 1, wireType 2 =*/10).string(message.targetColumn);
+                                        if (message.timeSeriesIdentifierColumn != null && Object.hasOwnProperty.call(message, "timeSeriesIdentifierColumn"))
+                                            writer.uint32(/* id 2, wireType 2 =*/18).string(message.timeSeriesIdentifierColumn);
+                                        if (message.timeColumn != null && Object.hasOwnProperty.call(message, "timeColumn"))
+                                            writer.uint32(/* id 3, wireType 2 =*/26).string(message.timeColumn);
+                                        if (message.transformations != null && message.transformations.length)
+                                            for (var i = 0; i < message.transformations.length; ++i)
+                                                $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.encode(message.transformations[i], writer.uint32(/* id 4, wireType 2 =*/34).fork()).ldelim();
+                                        if (message.optimizationObjective != null && Object.hasOwnProperty.call(message, "optimizationObjective"))
+                                            writer.uint32(/* id 5, wireType 2 =*/42).string(message.optimizationObjective);
+                                        if (message.trainBudgetMilliNodeHours != null && Object.hasOwnProperty.call(message, "trainBudgetMilliNodeHours"))
+                                            writer.uint32(/* id 6, wireType 0 =*/48).int64(message.trainBudgetMilliNodeHours);
+                                        if (message.weightColumn != null && Object.hasOwnProperty.call(message, "weightColumn"))
+                                            writer.uint32(/* id 7, wireType 2 =*/58).string(message.weightColumn);
+                                        if (message.exportEvaluatedDataItemsConfig != null && Object.hasOwnProperty.call(message, "exportEvaluatedDataItemsConfig"))
+                                            $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.ExportEvaluatedDataItemsConfig.encode(message.exportEvaluatedDataItemsConfig, writer.uint32(/* id 15, wireType 2 =*/122).fork()).ldelim();
+                                        if (message.quantiles != null && message.quantiles.length) {
+                                            writer.uint32(/* id 16, wireType 2 =*/130).fork();
+                                            for (var i = 0; i < message.quantiles.length; ++i)
+                                                writer.double(message.quantiles[i]);
+                                            writer.ldelim();
+                                        }
+                                        if (message.validationOptions != null && Object.hasOwnProperty.call(message, "validationOptions"))
+                                            writer.uint32(/* id 17, wireType 2 =*/138).string(message.validationOptions);
+                                        if (message.timeSeriesAttributeColumns != null && message.timeSeriesAttributeColumns.length)
+                                            for (var i = 0; i < message.timeSeriesAttributeColumns.length; ++i)
+                                                writer.uint32(/* id 19, wireType 2 =*/154).string(message.timeSeriesAttributeColumns[i]);
+                                        if (message.unavailableAtForecastColumns != null && message.unavailableAtForecastColumns.length)
+                                            for (var i = 0; i < message.unavailableAtForecastColumns.length; ++i)
+                                                writer.uint32(/* id 20, wireType 2 =*/162).string(message.unavailableAtForecastColumns[i]);
+                                        if (message.availableAtForecastColumns != null && message.availableAtForecastColumns.length)
+                                            for (var i = 0; i < message.availableAtForecastColumns.length; ++i)
+                                                writer.uint32(/* id 21, wireType 2 =*/170).string(message.availableAtForecastColumns[i]);
+                                        if (message.dataGranularity != null && Object.hasOwnProperty.call(message, "dataGranularity"))
+                                            $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Granularity.encode(message.dataGranularity, writer.uint32(/* id 22, wireType 2 =*/178).fork()).ldelim();
+                                        if (message.forecastHorizon != null && Object.hasOwnProperty.call(message, "forecastHorizon"))
+                                            writer.uint32(/* id 23, wireType 0 =*/184).int64(message.forecastHorizon);
+                                        if (message.contextWindow != null && Object.hasOwnProperty.call(message, "contextWindow"))
+                                            writer.uint32(/* id 24, wireType 0 =*/192).int64(message.contextWindow);
+                                        return writer;
+                                    };
+    
+                                    /**
+                                     * Encodes the specified AutoMlForecastingInputs message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.verify|verify} messages.
+                                     * @function encodeDelimited
+                                     * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs
+                                     * @static
+                                     * @param {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.IAutoMlForecastingInputs} message AutoMlForecastingInputs message or plain object to encode
+                                     * @param {$protobuf.Writer} [writer] Writer to encode to
+                                     * @returns {$protobuf.Writer} Writer
+                                     */
+                                    AutoMlForecastingInputs.encodeDelimited = function encodeDelimited(message, writer) {
+                                        return this.encode(message, writer).ldelim();
+                                    };
+    
+                                    /**
+                                     * Decodes an AutoMlForecastingInputs message from the specified reader or buffer.
+                                     * @function decode
+                                     * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs
+                                     * @static
+                                     * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                                     * @param {number} [length] Message length if known beforehand
+                                     * @returns {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs} AutoMlForecastingInputs
+                                     * @throws {Error} If the payload is not a reader or valid buffer
+                                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                                     */
+                                    AutoMlForecastingInputs.decode = function decode(reader, length) {
+                                        if (!(reader instanceof $Reader))
+                                            reader = $Reader.create(reader);
+                                        var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs();
+                                        while (reader.pos < end) {
+                                            var tag = reader.uint32();
+                                            switch (tag >>> 3) {
+                                            case 1:
+                                                message.targetColumn = reader.string();
+                                                break;
+                                            case 2:
+                                                message.timeSeriesIdentifierColumn = reader.string();
+                                                break;
+                                            case 3:
+                                                message.timeColumn = reader.string();
+                                                break;
+                                            case 4:
+                                                if (!(message.transformations && message.transformations.length))
+                                                    message.transformations = [];
+                                                message.transformations.push($root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.decode(reader, reader.uint32()));
+                                                break;
+                                            case 5:
+                                                message.optimizationObjective = reader.string();
+                                                break;
+                                            case 6:
+                                                message.trainBudgetMilliNodeHours = reader.int64();
+                                                break;
+                                            case 7:
+                                                message.weightColumn = reader.string();
+                                                break;
+                                            case 19:
+                                                if (!(message.timeSeriesAttributeColumns && message.timeSeriesAttributeColumns.length))
+                                                    message.timeSeriesAttributeColumns = [];
+                                                message.timeSeriesAttributeColumns.push(reader.string());
+                                                break;
+                                            case 20:
+                                                if (!(message.unavailableAtForecastColumns && message.unavailableAtForecastColumns.length))
+                                                    message.unavailableAtForecastColumns = [];
+                                                message.unavailableAtForecastColumns.push(reader.string());
+                                                break;
+                                            case 21:
+                                                if (!(message.availableAtForecastColumns && message.availableAtForecastColumns.length))
+                                                    message.availableAtForecastColumns = [];
+                                                message.availableAtForecastColumns.push(reader.string());
+                                                break;
+                                            case 22:
+                                                message.dataGranularity = $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Granularity.decode(reader, reader.uint32());
+                                                break;
+                                            case 23:
+                                                message.forecastHorizon = reader.int64();
+                                                break;
+                                            case 24:
+                                                message.contextWindow = reader.int64();
+                                                break;
+                                            case 15:
+                                                message.exportEvaluatedDataItemsConfig = $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.ExportEvaluatedDataItemsConfig.decode(reader, reader.uint32());
+                                                break;
+                                            case 16:
+                                                if (!(message.quantiles && message.quantiles.length))
+                                                    message.quantiles = [];
+                                                if ((tag & 7) === 2) {
+                                                    var end2 = reader.uint32() + reader.pos;
+                                                    while (reader.pos < end2)
+                                                        message.quantiles.push(reader.double());
+                                                } else
+                                                    message.quantiles.push(reader.double());
+                                                break;
+                                            case 17:
+                                                message.validationOptions = reader.string();
+                                                break;
+                                            default:
+                                                reader.skipType(tag & 7);
+                                                break;
+                                            }
+                                        }
+                                        return message;
+                                    };
+    
+                                    /**
+                                     * Decodes an AutoMlForecastingInputs message from the specified reader or buffer, length delimited.
+                                     * @function decodeDelimited
+                                     * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs
+                                     * @static
+                                     * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                                     * @returns {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs} AutoMlForecastingInputs
+                                     * @throws {Error} If the payload is not a reader or valid buffer
+                                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                                     */
+                                    AutoMlForecastingInputs.decodeDelimited = function decodeDelimited(reader) {
+                                        if (!(reader instanceof $Reader))
+                                            reader = new $Reader(reader);
+                                        return this.decode(reader, reader.uint32());
+                                    };
+    
+                                    /**
+                                     * Verifies an AutoMlForecastingInputs message.
+                                     * @function verify
+                                     * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs
+                                     * @static
+                                     * @param {Object.<string,*>} message Plain object to verify
+                                     * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                                     */
+                                    AutoMlForecastingInputs.verify = function verify(message) {
+                                        if (typeof message !== "object" || message === null)
+                                            return "object expected";
+                                        if (message.targetColumn != null && message.hasOwnProperty("targetColumn"))
+                                            if (!$util.isString(message.targetColumn))
+                                                return "targetColumn: string expected";
+                                        if (message.timeSeriesIdentifierColumn != null && message.hasOwnProperty("timeSeriesIdentifierColumn"))
+                                            if (!$util.isString(message.timeSeriesIdentifierColumn))
+                                                return "timeSeriesIdentifierColumn: string expected";
+                                        if (message.timeColumn != null && message.hasOwnProperty("timeColumn"))
+                                            if (!$util.isString(message.timeColumn))
+                                                return "timeColumn: string expected";
+                                        if (message.transformations != null && message.hasOwnProperty("transformations")) {
+                                            if (!Array.isArray(message.transformations))
+                                                return "transformations: array expected";
+                                            for (var i = 0; i < message.transformations.length; ++i) {
+                                                var error = $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.verify(message.transformations[i]);
+                                                if (error)
+                                                    return "transformations." + error;
+                                            }
+                                        }
+                                        if (message.optimizationObjective != null && message.hasOwnProperty("optimizationObjective"))
+                                            if (!$util.isString(message.optimizationObjective))
+                                                return "optimizationObjective: string expected";
+                                        if (message.trainBudgetMilliNodeHours != null && message.hasOwnProperty("trainBudgetMilliNodeHours"))
+                                            if (!$util.isInteger(message.trainBudgetMilliNodeHours) && !(message.trainBudgetMilliNodeHours && $util.isInteger(message.trainBudgetMilliNodeHours.low) && $util.isInteger(message.trainBudgetMilliNodeHours.high)))
+                                                return "trainBudgetMilliNodeHours: integer|Long expected";
+                                        if (message.weightColumn != null && message.hasOwnProperty("weightColumn"))
+                                            if (!$util.isString(message.weightColumn))
+                                                return "weightColumn: string expected";
+                                        if (message.timeSeriesAttributeColumns != null && message.hasOwnProperty("timeSeriesAttributeColumns")) {
+                                            if (!Array.isArray(message.timeSeriesAttributeColumns))
+                                                return "timeSeriesAttributeColumns: array expected";
+                                            for (var i = 0; i < message.timeSeriesAttributeColumns.length; ++i)
+                                                if (!$util.isString(message.timeSeriesAttributeColumns[i]))
+                                                    return "timeSeriesAttributeColumns: string[] expected";
+                                        }
+                                        if (message.unavailableAtForecastColumns != null && message.hasOwnProperty("unavailableAtForecastColumns")) {
+                                            if (!Array.isArray(message.unavailableAtForecastColumns))
+                                                return "unavailableAtForecastColumns: array expected";
+                                            for (var i = 0; i < message.unavailableAtForecastColumns.length; ++i)
+                                                if (!$util.isString(message.unavailableAtForecastColumns[i]))
+                                                    return "unavailableAtForecastColumns: string[] expected";
+                                        }
+                                        if (message.availableAtForecastColumns != null && message.hasOwnProperty("availableAtForecastColumns")) {
+                                            if (!Array.isArray(message.availableAtForecastColumns))
+                                                return "availableAtForecastColumns: array expected";
+                                            for (var i = 0; i < message.availableAtForecastColumns.length; ++i)
+                                                if (!$util.isString(message.availableAtForecastColumns[i]))
+                                                    return "availableAtForecastColumns: string[] expected";
+                                        }
+                                        if (message.dataGranularity != null && message.hasOwnProperty("dataGranularity")) {
+                                            var error = $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Granularity.verify(message.dataGranularity);
+                                            if (error)
+                                                return "dataGranularity." + error;
+                                        }
+                                        if (message.forecastHorizon != null && message.hasOwnProperty("forecastHorizon"))
+                                            if (!$util.isInteger(message.forecastHorizon) && !(message.forecastHorizon && $util.isInteger(message.forecastHorizon.low) && $util.isInteger(message.forecastHorizon.high)))
+                                                return "forecastHorizon: integer|Long expected";
+                                        if (message.contextWindow != null && message.hasOwnProperty("contextWindow"))
+                                            if (!$util.isInteger(message.contextWindow) && !(message.contextWindow && $util.isInteger(message.contextWindow.low) && $util.isInteger(message.contextWindow.high)))
+                                                return "contextWindow: integer|Long expected";
+                                        if (message.exportEvaluatedDataItemsConfig != null && message.hasOwnProperty("exportEvaluatedDataItemsConfig")) {
+                                            var error = $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.ExportEvaluatedDataItemsConfig.verify(message.exportEvaluatedDataItemsConfig);
+                                            if (error)
+                                                return "exportEvaluatedDataItemsConfig." + error;
+                                        }
+                                        if (message.quantiles != null && message.hasOwnProperty("quantiles")) {
+                                            if (!Array.isArray(message.quantiles))
+                                                return "quantiles: array expected";
+                                            for (var i = 0; i < message.quantiles.length; ++i)
+                                                if (typeof message.quantiles[i] !== "number")
+                                                    return "quantiles: number[] expected";
+                                        }
+                                        if (message.validationOptions != null && message.hasOwnProperty("validationOptions"))
+                                            if (!$util.isString(message.validationOptions))
+                                                return "validationOptions: string expected";
+                                        return null;
+                                    };
+    
+                                    /**
+                                     * Creates an AutoMlForecastingInputs message from a plain object. Also converts values to their respective internal types.
+                                     * @function fromObject
+                                     * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs
+                                     * @static
+                                     * @param {Object.<string,*>} object Plain object
+                                     * @returns {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs} AutoMlForecastingInputs
+                                     */
+                                    AutoMlForecastingInputs.fromObject = function fromObject(object) {
+                                        if (object instanceof $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs)
+                                            return object;
+                                        var message = new $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs();
+                                        if (object.targetColumn != null)
+                                            message.targetColumn = String(object.targetColumn);
+                                        if (object.timeSeriesIdentifierColumn != null)
+                                            message.timeSeriesIdentifierColumn = String(object.timeSeriesIdentifierColumn);
+                                        if (object.timeColumn != null)
+                                            message.timeColumn = String(object.timeColumn);
+                                        if (object.transformations) {
+                                            if (!Array.isArray(object.transformations))
+                                                throw TypeError(".google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.transformations: array expected");
+                                            message.transformations = [];
+                                            for (var i = 0; i < object.transformations.length; ++i) {
+                                                if (typeof object.transformations[i] !== "object")
+                                                    throw TypeError(".google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.transformations: object expected");
+                                                message.transformations[i] = $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.fromObject(object.transformations[i]);
+                                            }
+                                        }
+                                        if (object.optimizationObjective != null)
+                                            message.optimizationObjective = String(object.optimizationObjective);
+                                        if (object.trainBudgetMilliNodeHours != null)
+                                            if ($util.Long)
+                                                (message.trainBudgetMilliNodeHours = $util.Long.fromValue(object.trainBudgetMilliNodeHours)).unsigned = false;
+                                            else if (typeof object.trainBudgetMilliNodeHours === "string")
+                                                message.trainBudgetMilliNodeHours = parseInt(object.trainBudgetMilliNodeHours, 10);
+                                            else if (typeof object.trainBudgetMilliNodeHours === "number")
+                                                message.trainBudgetMilliNodeHours = object.trainBudgetMilliNodeHours;
+                                            else if (typeof object.trainBudgetMilliNodeHours === "object")
+                                                message.trainBudgetMilliNodeHours = new $util.LongBits(object.trainBudgetMilliNodeHours.low >>> 0, object.trainBudgetMilliNodeHours.high >>> 0).toNumber();
+                                        if (object.weightColumn != null)
+                                            message.weightColumn = String(object.weightColumn);
+                                        if (object.timeSeriesAttributeColumns) {
+                                            if (!Array.isArray(object.timeSeriesAttributeColumns))
+                                                throw TypeError(".google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.timeSeriesAttributeColumns: array expected");
+                                            message.timeSeriesAttributeColumns = [];
+                                            for (var i = 0; i < object.timeSeriesAttributeColumns.length; ++i)
+                                                message.timeSeriesAttributeColumns[i] = String(object.timeSeriesAttributeColumns[i]);
+                                        }
+                                        if (object.unavailableAtForecastColumns) {
+                                            if (!Array.isArray(object.unavailableAtForecastColumns))
+                                                throw TypeError(".google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.unavailableAtForecastColumns: array expected");
+                                            message.unavailableAtForecastColumns = [];
+                                            for (var i = 0; i < object.unavailableAtForecastColumns.length; ++i)
+                                                message.unavailableAtForecastColumns[i] = String(object.unavailableAtForecastColumns[i]);
+                                        }
+                                        if (object.availableAtForecastColumns) {
+                                            if (!Array.isArray(object.availableAtForecastColumns))
+                                                throw TypeError(".google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.availableAtForecastColumns: array expected");
+                                            message.availableAtForecastColumns = [];
+                                            for (var i = 0; i < object.availableAtForecastColumns.length; ++i)
+                                                message.availableAtForecastColumns[i] = String(object.availableAtForecastColumns[i]);
+                                        }
+                                        if (object.dataGranularity != null) {
+                                            if (typeof object.dataGranularity !== "object")
+                                                throw TypeError(".google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.dataGranularity: object expected");
+                                            message.dataGranularity = $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Granularity.fromObject(object.dataGranularity);
+                                        }
+                                        if (object.forecastHorizon != null)
+                                            if ($util.Long)
+                                                (message.forecastHorizon = $util.Long.fromValue(object.forecastHorizon)).unsigned = false;
+                                            else if (typeof object.forecastHorizon === "string")
+                                                message.forecastHorizon = parseInt(object.forecastHorizon, 10);
+                                            else if (typeof object.forecastHorizon === "number")
+                                                message.forecastHorizon = object.forecastHorizon;
+                                            else if (typeof object.forecastHorizon === "object")
+                                                message.forecastHorizon = new $util.LongBits(object.forecastHorizon.low >>> 0, object.forecastHorizon.high >>> 0).toNumber();
+                                        if (object.contextWindow != null)
+                                            if ($util.Long)
+                                                (message.contextWindow = $util.Long.fromValue(object.contextWindow)).unsigned = false;
+                                            else if (typeof object.contextWindow === "string")
+                                                message.contextWindow = parseInt(object.contextWindow, 10);
+                                            else if (typeof object.contextWindow === "number")
+                                                message.contextWindow = object.contextWindow;
+                                            else if (typeof object.contextWindow === "object")
+                                                message.contextWindow = new $util.LongBits(object.contextWindow.low >>> 0, object.contextWindow.high >>> 0).toNumber();
+                                        if (object.exportEvaluatedDataItemsConfig != null) {
+                                            if (typeof object.exportEvaluatedDataItemsConfig !== "object")
+                                                throw TypeError(".google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.exportEvaluatedDataItemsConfig: object expected");
+                                            message.exportEvaluatedDataItemsConfig = $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.ExportEvaluatedDataItemsConfig.fromObject(object.exportEvaluatedDataItemsConfig);
+                                        }
+                                        if (object.quantiles) {
+                                            if (!Array.isArray(object.quantiles))
+                                                throw TypeError(".google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.quantiles: array expected");
+                                            message.quantiles = [];
+                                            for (var i = 0; i < object.quantiles.length; ++i)
+                                                message.quantiles[i] = Number(object.quantiles[i]);
+                                        }
+                                        if (object.validationOptions != null)
+                                            message.validationOptions = String(object.validationOptions);
+                                        return message;
+                                    };
+    
+                                    /**
+                                     * Creates a plain object from an AutoMlForecastingInputs message. Also converts values to other types if specified.
+                                     * @function toObject
+                                     * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs
+                                     * @static
+                                     * @param {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs} message AutoMlForecastingInputs
+                                     * @param {$protobuf.IConversionOptions} [options] Conversion options
+                                     * @returns {Object.<string,*>} Plain object
+                                     */
+                                    AutoMlForecastingInputs.toObject = function toObject(message, options) {
+                                        if (!options)
+                                            options = {};
+                                        var object = {};
+                                        if (options.arrays || options.defaults) {
+                                            object.transformations = [];
+                                            object.quantiles = [];
+                                            object.timeSeriesAttributeColumns = [];
+                                            object.unavailableAtForecastColumns = [];
+                                            object.availableAtForecastColumns = [];
+                                        }
+                                        if (options.defaults) {
+                                            object.targetColumn = "";
+                                            object.timeSeriesIdentifierColumn = "";
+                                            object.timeColumn = "";
+                                            object.optimizationObjective = "";
+                                            if ($util.Long) {
+                                                var long = new $util.Long(0, 0, false);
+                                                object.trainBudgetMilliNodeHours = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                                            } else
+                                                object.trainBudgetMilliNodeHours = options.longs === String ? "0" : 0;
+                                            object.weightColumn = "";
+                                            object.exportEvaluatedDataItemsConfig = null;
+                                            object.validationOptions = "";
+                                            object.dataGranularity = null;
+                                            if ($util.Long) {
+                                                var long = new $util.Long(0, 0, false);
+                                                object.forecastHorizon = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                                            } else
+                                                object.forecastHorizon = options.longs === String ? "0" : 0;
+                                            if ($util.Long) {
+                                                var long = new $util.Long(0, 0, false);
+                                                object.contextWindow = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                                            } else
+                                                object.contextWindow = options.longs === String ? "0" : 0;
+                                        }
+                                        if (message.targetColumn != null && message.hasOwnProperty("targetColumn"))
+                                            object.targetColumn = message.targetColumn;
+                                        if (message.timeSeriesIdentifierColumn != null && message.hasOwnProperty("timeSeriesIdentifierColumn"))
+                                            object.timeSeriesIdentifierColumn = message.timeSeriesIdentifierColumn;
+                                        if (message.timeColumn != null && message.hasOwnProperty("timeColumn"))
+                                            object.timeColumn = message.timeColumn;
+                                        if (message.transformations && message.transformations.length) {
+                                            object.transformations = [];
+                                            for (var j = 0; j < message.transformations.length; ++j)
+                                                object.transformations[j] = $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.toObject(message.transformations[j], options);
+                                        }
+                                        if (message.optimizationObjective != null && message.hasOwnProperty("optimizationObjective"))
+                                            object.optimizationObjective = message.optimizationObjective;
+                                        if (message.trainBudgetMilliNodeHours != null && message.hasOwnProperty("trainBudgetMilliNodeHours"))
+                                            if (typeof message.trainBudgetMilliNodeHours === "number")
+                                                object.trainBudgetMilliNodeHours = options.longs === String ? String(message.trainBudgetMilliNodeHours) : message.trainBudgetMilliNodeHours;
+                                            else
+                                                object.trainBudgetMilliNodeHours = options.longs === String ? $util.Long.prototype.toString.call(message.trainBudgetMilliNodeHours) : options.longs === Number ? new $util.LongBits(message.trainBudgetMilliNodeHours.low >>> 0, message.trainBudgetMilliNodeHours.high >>> 0).toNumber() : message.trainBudgetMilliNodeHours;
+                                        if (message.weightColumn != null && message.hasOwnProperty("weightColumn"))
+                                            object.weightColumn = message.weightColumn;
+                                        if (message.exportEvaluatedDataItemsConfig != null && message.hasOwnProperty("exportEvaluatedDataItemsConfig"))
+                                            object.exportEvaluatedDataItemsConfig = $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.ExportEvaluatedDataItemsConfig.toObject(message.exportEvaluatedDataItemsConfig, options);
+                                        if (message.quantiles && message.quantiles.length) {
+                                            object.quantiles = [];
+                                            for (var j = 0; j < message.quantiles.length; ++j)
+                                                object.quantiles[j] = options.json && !isFinite(message.quantiles[j]) ? String(message.quantiles[j]) : message.quantiles[j];
+                                        }
+                                        if (message.validationOptions != null && message.hasOwnProperty("validationOptions"))
+                                            object.validationOptions = message.validationOptions;
+                                        if (message.timeSeriesAttributeColumns && message.timeSeriesAttributeColumns.length) {
+                                            object.timeSeriesAttributeColumns = [];
+                                            for (var j = 0; j < message.timeSeriesAttributeColumns.length; ++j)
+                                                object.timeSeriesAttributeColumns[j] = message.timeSeriesAttributeColumns[j];
+                                        }
+                                        if (message.unavailableAtForecastColumns && message.unavailableAtForecastColumns.length) {
+                                            object.unavailableAtForecastColumns = [];
+                                            for (var j = 0; j < message.unavailableAtForecastColumns.length; ++j)
+                                                object.unavailableAtForecastColumns[j] = message.unavailableAtForecastColumns[j];
+                                        }
+                                        if (message.availableAtForecastColumns && message.availableAtForecastColumns.length) {
+                                            object.availableAtForecastColumns = [];
+                                            for (var j = 0; j < message.availableAtForecastColumns.length; ++j)
+                                                object.availableAtForecastColumns[j] = message.availableAtForecastColumns[j];
+                                        }
+                                        if (message.dataGranularity != null && message.hasOwnProperty("dataGranularity"))
+                                            object.dataGranularity = $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Granularity.toObject(message.dataGranularity, options);
+                                        if (message.forecastHorizon != null && message.hasOwnProperty("forecastHorizon"))
+                                            if (typeof message.forecastHorizon === "number")
+                                                object.forecastHorizon = options.longs === String ? String(message.forecastHorizon) : message.forecastHorizon;
+                                            else
+                                                object.forecastHorizon = options.longs === String ? $util.Long.prototype.toString.call(message.forecastHorizon) : options.longs === Number ? new $util.LongBits(message.forecastHorizon.low >>> 0, message.forecastHorizon.high >>> 0).toNumber() : message.forecastHorizon;
+                                        if (message.contextWindow != null && message.hasOwnProperty("contextWindow"))
+                                            if (typeof message.contextWindow === "number")
+                                                object.contextWindow = options.longs === String ? String(message.contextWindow) : message.contextWindow;
+                                            else
+                                                object.contextWindow = options.longs === String ? $util.Long.prototype.toString.call(message.contextWindow) : options.longs === Number ? new $util.LongBits(message.contextWindow.low >>> 0, message.contextWindow.high >>> 0).toNumber() : message.contextWindow;
+                                        return object;
+                                    };
+    
+                                    /**
+                                     * Converts this AutoMlForecastingInputs to JSON.
+                                     * @function toJSON
+                                     * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs
+                                     * @instance
+                                     * @returns {Object.<string,*>} JSON object
+                                     */
+                                    AutoMlForecastingInputs.prototype.toJSON = function toJSON() {
+                                        return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                                    };
+    
+                                    AutoMlForecastingInputs.Transformation = (function() {
+    
+                                        /**
+                                         * Properties of a Transformation.
+                                         * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs
+                                         * @interface ITransformation
+                                         * @property {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.IAutoTransformation|null} [auto] Transformation auto
+                                         * @property {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.INumericTransformation|null} [numeric] Transformation numeric
+                                         * @property {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.ICategoricalTransformation|null} [categorical] Transformation categorical
+                                         * @property {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.ITimestampTransformation|null} [timestamp] Transformation timestamp
+                                         * @property {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.ITextTransformation|null} [text] Transformation text
+                                         */
+    
+                                        /**
+                                         * Constructs a new Transformation.
+                                         * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs
+                                         * @classdesc Represents a Transformation.
+                                         * @implements ITransformation
+                                         * @constructor
+                                         * @param {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.ITransformation=} [properties] Properties to set
+                                         */
+                                        function Transformation(properties) {
+                                            if (properties)
+                                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                                    if (properties[keys[i]] != null)
+                                                        this[keys[i]] = properties[keys[i]];
+                                        }
+    
+                                        /**
+                                         * Transformation auto.
+                                         * @member {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.IAutoTransformation|null|undefined} auto
+                                         * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation
+                                         * @instance
+                                         */
+                                        Transformation.prototype.auto = null;
+    
+                                        /**
+                                         * Transformation numeric.
+                                         * @member {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.INumericTransformation|null|undefined} numeric
+                                         * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation
+                                         * @instance
+                                         */
+                                        Transformation.prototype.numeric = null;
+    
+                                        /**
+                                         * Transformation categorical.
+                                         * @member {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.ICategoricalTransformation|null|undefined} categorical
+                                         * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation
+                                         * @instance
+                                         */
+                                        Transformation.prototype.categorical = null;
+    
+                                        /**
+                                         * Transformation timestamp.
+                                         * @member {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.ITimestampTransformation|null|undefined} timestamp
+                                         * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation
+                                         * @instance
+                                         */
+                                        Transformation.prototype.timestamp = null;
+    
+                                        /**
+                                         * Transformation text.
+                                         * @member {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.ITextTransformation|null|undefined} text
+                                         * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation
+                                         * @instance
+                                         */
+                                        Transformation.prototype.text = null;
+    
+                                        // OneOf field names bound to virtual getters and setters
+                                        var $oneOfFields;
+    
+                                        /**
+                                         * Transformation transformationDetail.
+                                         * @member {"auto"|"numeric"|"categorical"|"timestamp"|"text"|undefined} transformationDetail
+                                         * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation
+                                         * @instance
+                                         */
+                                        Object.defineProperty(Transformation.prototype, "transformationDetail", {
+                                            get: $util.oneOfGetter($oneOfFields = ["auto", "numeric", "categorical", "timestamp", "text"]),
+                                            set: $util.oneOfSetter($oneOfFields)
+                                        });
+    
+                                        /**
+                                         * Creates a new Transformation instance using the specified properties.
+                                         * @function create
+                                         * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation
+                                         * @static
+                                         * @param {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.ITransformation=} [properties] Properties to set
+                                         * @returns {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation} Transformation instance
+                                         */
+                                        Transformation.create = function create(properties) {
+                                            return new Transformation(properties);
+                                        };
+    
+                                        /**
+                                         * Encodes the specified Transformation message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.verify|verify} messages.
+                                         * @function encode
+                                         * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation
+                                         * @static
+                                         * @param {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.ITransformation} message Transformation message or plain object to encode
+                                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                                         * @returns {$protobuf.Writer} Writer
+                                         */
+                                        Transformation.encode = function encode(message, writer) {
+                                            if (!writer)
+                                                writer = $Writer.create();
+                                            if (message.auto != null && Object.hasOwnProperty.call(message, "auto"))
+                                                $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.AutoTransformation.encode(message.auto, writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+                                            if (message.numeric != null && Object.hasOwnProperty.call(message, "numeric"))
+                                                $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.NumericTransformation.encode(message.numeric, writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim();
+                                            if (message.categorical != null && Object.hasOwnProperty.call(message, "categorical"))
+                                                $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.CategoricalTransformation.encode(message.categorical, writer.uint32(/* id 3, wireType 2 =*/26).fork()).ldelim();
+                                            if (message.timestamp != null && Object.hasOwnProperty.call(message, "timestamp"))
+                                                $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.TimestampTransformation.encode(message.timestamp, writer.uint32(/* id 4, wireType 2 =*/34).fork()).ldelim();
+                                            if (message.text != null && Object.hasOwnProperty.call(message, "text"))
+                                                $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.TextTransformation.encode(message.text, writer.uint32(/* id 5, wireType 2 =*/42).fork()).ldelim();
+                                            return writer;
+                                        };
+    
+                                        /**
+                                         * Encodes the specified Transformation message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.verify|verify} messages.
+                                         * @function encodeDelimited
+                                         * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation
+                                         * @static
+                                         * @param {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.ITransformation} message Transformation message or plain object to encode
+                                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                                         * @returns {$protobuf.Writer} Writer
+                                         */
+                                        Transformation.encodeDelimited = function encodeDelimited(message, writer) {
+                                            return this.encode(message, writer).ldelim();
+                                        };
+    
+                                        /**
+                                         * Decodes a Transformation message from the specified reader or buffer.
+                                         * @function decode
+                                         * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation
+                                         * @static
+                                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                                         * @param {number} [length] Message length if known beforehand
+                                         * @returns {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation} Transformation
+                                         * @throws {Error} If the payload is not a reader or valid buffer
+                                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                                         */
+                                        Transformation.decode = function decode(reader, length) {
+                                            if (!(reader instanceof $Reader))
+                                                reader = $Reader.create(reader);
+                                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation();
+                                            while (reader.pos < end) {
+                                                var tag = reader.uint32();
+                                                switch (tag >>> 3) {
+                                                case 1:
+                                                    message.auto = $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.AutoTransformation.decode(reader, reader.uint32());
+                                                    break;
+                                                case 2:
+                                                    message.numeric = $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.NumericTransformation.decode(reader, reader.uint32());
+                                                    break;
+                                                case 3:
+                                                    message.categorical = $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.CategoricalTransformation.decode(reader, reader.uint32());
+                                                    break;
+                                                case 4:
+                                                    message.timestamp = $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.TimestampTransformation.decode(reader, reader.uint32());
+                                                    break;
+                                                case 5:
+                                                    message.text = $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.TextTransformation.decode(reader, reader.uint32());
+                                                    break;
+                                                default:
+                                                    reader.skipType(tag & 7);
+                                                    break;
+                                                }
+                                            }
+                                            return message;
+                                        };
+    
+                                        /**
+                                         * Decodes a Transformation message from the specified reader or buffer, length delimited.
+                                         * @function decodeDelimited
+                                         * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation
+                                         * @static
+                                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                                         * @returns {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation} Transformation
+                                         * @throws {Error} If the payload is not a reader or valid buffer
+                                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                                         */
+                                        Transformation.decodeDelimited = function decodeDelimited(reader) {
+                                            if (!(reader instanceof $Reader))
+                                                reader = new $Reader(reader);
+                                            return this.decode(reader, reader.uint32());
+                                        };
+    
+                                        /**
+                                         * Verifies a Transformation message.
+                                         * @function verify
+                                         * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation
+                                         * @static
+                                         * @param {Object.<string,*>} message Plain object to verify
+                                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                                         */
+                                        Transformation.verify = function verify(message) {
+                                            if (typeof message !== "object" || message === null)
+                                                return "object expected";
+                                            var properties = {};
+                                            if (message.auto != null && message.hasOwnProperty("auto")) {
+                                                properties.transformationDetail = 1;
+                                                {
+                                                    var error = $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.AutoTransformation.verify(message.auto);
+                                                    if (error)
+                                                        return "auto." + error;
+                                                }
+                                            }
+                                            if (message.numeric != null && message.hasOwnProperty("numeric")) {
+                                                if (properties.transformationDetail === 1)
+                                                    return "transformationDetail: multiple values";
+                                                properties.transformationDetail = 1;
+                                                {
+                                                    var error = $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.NumericTransformation.verify(message.numeric);
+                                                    if (error)
+                                                        return "numeric." + error;
+                                                }
+                                            }
+                                            if (message.categorical != null && message.hasOwnProperty("categorical")) {
+                                                if (properties.transformationDetail === 1)
+                                                    return "transformationDetail: multiple values";
+                                                properties.transformationDetail = 1;
+                                                {
+                                                    var error = $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.CategoricalTransformation.verify(message.categorical);
+                                                    if (error)
+                                                        return "categorical." + error;
+                                                }
+                                            }
+                                            if (message.timestamp != null && message.hasOwnProperty("timestamp")) {
+                                                if (properties.transformationDetail === 1)
+                                                    return "transformationDetail: multiple values";
+                                                properties.transformationDetail = 1;
+                                                {
+                                                    var error = $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.TimestampTransformation.verify(message.timestamp);
+                                                    if (error)
+                                                        return "timestamp." + error;
+                                                }
+                                            }
+                                            if (message.text != null && message.hasOwnProperty("text")) {
+                                                if (properties.transformationDetail === 1)
+                                                    return "transformationDetail: multiple values";
+                                                properties.transformationDetail = 1;
+                                                {
+                                                    var error = $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.TextTransformation.verify(message.text);
+                                                    if (error)
+                                                        return "text." + error;
+                                                }
+                                            }
+                                            return null;
+                                        };
+    
+                                        /**
+                                         * Creates a Transformation message from a plain object. Also converts values to their respective internal types.
+                                         * @function fromObject
+                                         * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation
+                                         * @static
+                                         * @param {Object.<string,*>} object Plain object
+                                         * @returns {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation} Transformation
+                                         */
+                                        Transformation.fromObject = function fromObject(object) {
+                                            if (object instanceof $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation)
+                                                return object;
+                                            var message = new $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation();
+                                            if (object.auto != null) {
+                                                if (typeof object.auto !== "object")
+                                                    throw TypeError(".google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.auto: object expected");
+                                                message.auto = $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.AutoTransformation.fromObject(object.auto);
+                                            }
+                                            if (object.numeric != null) {
+                                                if (typeof object.numeric !== "object")
+                                                    throw TypeError(".google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.numeric: object expected");
+                                                message.numeric = $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.NumericTransformation.fromObject(object.numeric);
+                                            }
+                                            if (object.categorical != null) {
+                                                if (typeof object.categorical !== "object")
+                                                    throw TypeError(".google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.categorical: object expected");
+                                                message.categorical = $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.CategoricalTransformation.fromObject(object.categorical);
+                                            }
+                                            if (object.timestamp != null) {
+                                                if (typeof object.timestamp !== "object")
+                                                    throw TypeError(".google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.timestamp: object expected");
+                                                message.timestamp = $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.TimestampTransformation.fromObject(object.timestamp);
+                                            }
+                                            if (object.text != null) {
+                                                if (typeof object.text !== "object")
+                                                    throw TypeError(".google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.text: object expected");
+                                                message.text = $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.TextTransformation.fromObject(object.text);
+                                            }
+                                            return message;
+                                        };
+    
+                                        /**
+                                         * Creates a plain object from a Transformation message. Also converts values to other types if specified.
+                                         * @function toObject
+                                         * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation
+                                         * @static
+                                         * @param {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation} message Transformation
+                                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                                         * @returns {Object.<string,*>} Plain object
+                                         */
+                                        Transformation.toObject = function toObject(message, options) {
+                                            if (!options)
+                                                options = {};
+                                            var object = {};
+                                            if (message.auto != null && message.hasOwnProperty("auto")) {
+                                                object.auto = $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.AutoTransformation.toObject(message.auto, options);
+                                                if (options.oneofs)
+                                                    object.transformationDetail = "auto";
+                                            }
+                                            if (message.numeric != null && message.hasOwnProperty("numeric")) {
+                                                object.numeric = $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.NumericTransformation.toObject(message.numeric, options);
+                                                if (options.oneofs)
+                                                    object.transformationDetail = "numeric";
+                                            }
+                                            if (message.categorical != null && message.hasOwnProperty("categorical")) {
+                                                object.categorical = $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.CategoricalTransformation.toObject(message.categorical, options);
+                                                if (options.oneofs)
+                                                    object.transformationDetail = "categorical";
+                                            }
+                                            if (message.timestamp != null && message.hasOwnProperty("timestamp")) {
+                                                object.timestamp = $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.TimestampTransformation.toObject(message.timestamp, options);
+                                                if (options.oneofs)
+                                                    object.transformationDetail = "timestamp";
+                                            }
+                                            if (message.text != null && message.hasOwnProperty("text")) {
+                                                object.text = $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.TextTransformation.toObject(message.text, options);
+                                                if (options.oneofs)
+                                                    object.transformationDetail = "text";
+                                            }
+                                            return object;
+                                        };
+    
+                                        /**
+                                         * Converts this Transformation to JSON.
+                                         * @function toJSON
+                                         * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation
+                                         * @instance
+                                         * @returns {Object.<string,*>} JSON object
+                                         */
+                                        Transformation.prototype.toJSON = function toJSON() {
+                                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                                        };
+    
+                                        Transformation.AutoTransformation = (function() {
+    
+                                            /**
+                                             * Properties of an AutoTransformation.
+                                             * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation
+                                             * @interface IAutoTransformation
+                                             * @property {string|null} [columnName] AutoTransformation columnName
+                                             */
+    
+                                            /**
+                                             * Constructs a new AutoTransformation.
+                                             * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation
+                                             * @classdesc Represents an AutoTransformation.
+                                             * @implements IAutoTransformation
+                                             * @constructor
+                                             * @param {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.IAutoTransformation=} [properties] Properties to set
+                                             */
+                                            function AutoTransformation(properties) {
+                                                if (properties)
+                                                    for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                                        if (properties[keys[i]] != null)
+                                                            this[keys[i]] = properties[keys[i]];
+                                            }
+    
+                                            /**
+                                             * AutoTransformation columnName.
+                                             * @member {string} columnName
+                                             * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.AutoTransformation
+                                             * @instance
+                                             */
+                                            AutoTransformation.prototype.columnName = "";
+    
+                                            /**
+                                             * Creates a new AutoTransformation instance using the specified properties.
+                                             * @function create
+                                             * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.AutoTransformation
+                                             * @static
+                                             * @param {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.IAutoTransformation=} [properties] Properties to set
+                                             * @returns {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.AutoTransformation} AutoTransformation instance
+                                             */
+                                            AutoTransformation.create = function create(properties) {
+                                                return new AutoTransformation(properties);
+                                            };
+    
+                                            /**
+                                             * Encodes the specified AutoTransformation message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.AutoTransformation.verify|verify} messages.
+                                             * @function encode
+                                             * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.AutoTransformation
+                                             * @static
+                                             * @param {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.IAutoTransformation} message AutoTransformation message or plain object to encode
+                                             * @param {$protobuf.Writer} [writer] Writer to encode to
+                                             * @returns {$protobuf.Writer} Writer
+                                             */
+                                            AutoTransformation.encode = function encode(message, writer) {
+                                                if (!writer)
+                                                    writer = $Writer.create();
+                                                if (message.columnName != null && Object.hasOwnProperty.call(message, "columnName"))
+                                                    writer.uint32(/* id 1, wireType 2 =*/10).string(message.columnName);
+                                                return writer;
+                                            };
+    
+                                            /**
+                                             * Encodes the specified AutoTransformation message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.AutoTransformation.verify|verify} messages.
+                                             * @function encodeDelimited
+                                             * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.AutoTransformation
+                                             * @static
+                                             * @param {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.IAutoTransformation} message AutoTransformation message or plain object to encode
+                                             * @param {$protobuf.Writer} [writer] Writer to encode to
+                                             * @returns {$protobuf.Writer} Writer
+                                             */
+                                            AutoTransformation.encodeDelimited = function encodeDelimited(message, writer) {
+                                                return this.encode(message, writer).ldelim();
+                                            };
+    
+                                            /**
+                                             * Decodes an AutoTransformation message from the specified reader or buffer.
+                                             * @function decode
+                                             * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.AutoTransformation
+                                             * @static
+                                             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                                             * @param {number} [length] Message length if known beforehand
+                                             * @returns {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.AutoTransformation} AutoTransformation
+                                             * @throws {Error} If the payload is not a reader or valid buffer
+                                             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                                             */
+                                            AutoTransformation.decode = function decode(reader, length) {
+                                                if (!(reader instanceof $Reader))
+                                                    reader = $Reader.create(reader);
+                                                var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.AutoTransformation();
+                                                while (reader.pos < end) {
+                                                    var tag = reader.uint32();
+                                                    switch (tag >>> 3) {
+                                                    case 1:
+                                                        message.columnName = reader.string();
+                                                        break;
+                                                    default:
+                                                        reader.skipType(tag & 7);
+                                                        break;
+                                                    }
+                                                }
+                                                return message;
+                                            };
+    
+                                            /**
+                                             * Decodes an AutoTransformation message from the specified reader or buffer, length delimited.
+                                             * @function decodeDelimited
+                                             * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.AutoTransformation
+                                             * @static
+                                             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                                             * @returns {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.AutoTransformation} AutoTransformation
+                                             * @throws {Error} If the payload is not a reader or valid buffer
+                                             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                                             */
+                                            AutoTransformation.decodeDelimited = function decodeDelimited(reader) {
+                                                if (!(reader instanceof $Reader))
+                                                    reader = new $Reader(reader);
+                                                return this.decode(reader, reader.uint32());
+                                            };
+    
+                                            /**
+                                             * Verifies an AutoTransformation message.
+                                             * @function verify
+                                             * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.AutoTransformation
+                                             * @static
+                                             * @param {Object.<string,*>} message Plain object to verify
+                                             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                                             */
+                                            AutoTransformation.verify = function verify(message) {
+                                                if (typeof message !== "object" || message === null)
+                                                    return "object expected";
+                                                if (message.columnName != null && message.hasOwnProperty("columnName"))
+                                                    if (!$util.isString(message.columnName))
+                                                        return "columnName: string expected";
+                                                return null;
+                                            };
+    
+                                            /**
+                                             * Creates an AutoTransformation message from a plain object. Also converts values to their respective internal types.
+                                             * @function fromObject
+                                             * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.AutoTransformation
+                                             * @static
+                                             * @param {Object.<string,*>} object Plain object
+                                             * @returns {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.AutoTransformation} AutoTransformation
+                                             */
+                                            AutoTransformation.fromObject = function fromObject(object) {
+                                                if (object instanceof $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.AutoTransformation)
+                                                    return object;
+                                                var message = new $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.AutoTransformation();
+                                                if (object.columnName != null)
+                                                    message.columnName = String(object.columnName);
+                                                return message;
+                                            };
+    
+                                            /**
+                                             * Creates a plain object from an AutoTransformation message. Also converts values to other types if specified.
+                                             * @function toObject
+                                             * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.AutoTransformation
+                                             * @static
+                                             * @param {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.AutoTransformation} message AutoTransformation
+                                             * @param {$protobuf.IConversionOptions} [options] Conversion options
+                                             * @returns {Object.<string,*>} Plain object
+                                             */
+                                            AutoTransformation.toObject = function toObject(message, options) {
+                                                if (!options)
+                                                    options = {};
+                                                var object = {};
+                                                if (options.defaults)
+                                                    object.columnName = "";
+                                                if (message.columnName != null && message.hasOwnProperty("columnName"))
+                                                    object.columnName = message.columnName;
+                                                return object;
+                                            };
+    
+                                            /**
+                                             * Converts this AutoTransformation to JSON.
+                                             * @function toJSON
+                                             * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.AutoTransformation
+                                             * @instance
+                                             * @returns {Object.<string,*>} JSON object
+                                             */
+                                            AutoTransformation.prototype.toJSON = function toJSON() {
+                                                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                                            };
+    
+                                            return AutoTransformation;
+                                        })();
+    
+                                        Transformation.NumericTransformation = (function() {
+    
+                                            /**
+                                             * Properties of a NumericTransformation.
+                                             * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation
+                                             * @interface INumericTransformation
+                                             * @property {string|null} [columnName] NumericTransformation columnName
+                                             */
+    
+                                            /**
+                                             * Constructs a new NumericTransformation.
+                                             * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation
+                                             * @classdesc Represents a NumericTransformation.
+                                             * @implements INumericTransformation
+                                             * @constructor
+                                             * @param {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.INumericTransformation=} [properties] Properties to set
+                                             */
+                                            function NumericTransformation(properties) {
+                                                if (properties)
+                                                    for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                                        if (properties[keys[i]] != null)
+                                                            this[keys[i]] = properties[keys[i]];
+                                            }
+    
+                                            /**
+                                             * NumericTransformation columnName.
+                                             * @member {string} columnName
+                                             * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.NumericTransformation
+                                             * @instance
+                                             */
+                                            NumericTransformation.prototype.columnName = "";
+    
+                                            /**
+                                             * Creates a new NumericTransformation instance using the specified properties.
+                                             * @function create
+                                             * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.NumericTransformation
+                                             * @static
+                                             * @param {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.INumericTransformation=} [properties] Properties to set
+                                             * @returns {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.NumericTransformation} NumericTransformation instance
+                                             */
+                                            NumericTransformation.create = function create(properties) {
+                                                return new NumericTransformation(properties);
+                                            };
+    
+                                            /**
+                                             * Encodes the specified NumericTransformation message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.NumericTransformation.verify|verify} messages.
+                                             * @function encode
+                                             * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.NumericTransformation
+                                             * @static
+                                             * @param {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.INumericTransformation} message NumericTransformation message or plain object to encode
+                                             * @param {$protobuf.Writer} [writer] Writer to encode to
+                                             * @returns {$protobuf.Writer} Writer
+                                             */
+                                            NumericTransformation.encode = function encode(message, writer) {
+                                                if (!writer)
+                                                    writer = $Writer.create();
+                                                if (message.columnName != null && Object.hasOwnProperty.call(message, "columnName"))
+                                                    writer.uint32(/* id 1, wireType 2 =*/10).string(message.columnName);
+                                                return writer;
+                                            };
+    
+                                            /**
+                                             * Encodes the specified NumericTransformation message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.NumericTransformation.verify|verify} messages.
+                                             * @function encodeDelimited
+                                             * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.NumericTransformation
+                                             * @static
+                                             * @param {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.INumericTransformation} message NumericTransformation message or plain object to encode
+                                             * @param {$protobuf.Writer} [writer] Writer to encode to
+                                             * @returns {$protobuf.Writer} Writer
+                                             */
+                                            NumericTransformation.encodeDelimited = function encodeDelimited(message, writer) {
+                                                return this.encode(message, writer).ldelim();
+                                            };
+    
+                                            /**
+                                             * Decodes a NumericTransformation message from the specified reader or buffer.
+                                             * @function decode
+                                             * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.NumericTransformation
+                                             * @static
+                                             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                                             * @param {number} [length] Message length if known beforehand
+                                             * @returns {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.NumericTransformation} NumericTransformation
+                                             * @throws {Error} If the payload is not a reader or valid buffer
+                                             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                                             */
+                                            NumericTransformation.decode = function decode(reader, length) {
+                                                if (!(reader instanceof $Reader))
+                                                    reader = $Reader.create(reader);
+                                                var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.NumericTransformation();
+                                                while (reader.pos < end) {
+                                                    var tag = reader.uint32();
+                                                    switch (tag >>> 3) {
+                                                    case 1:
+                                                        message.columnName = reader.string();
+                                                        break;
+                                                    default:
+                                                        reader.skipType(tag & 7);
+                                                        break;
+                                                    }
+                                                }
+                                                return message;
+                                            };
+    
+                                            /**
+                                             * Decodes a NumericTransformation message from the specified reader or buffer, length delimited.
+                                             * @function decodeDelimited
+                                             * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.NumericTransformation
+                                             * @static
+                                             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                                             * @returns {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.NumericTransformation} NumericTransformation
+                                             * @throws {Error} If the payload is not a reader or valid buffer
+                                             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                                             */
+                                            NumericTransformation.decodeDelimited = function decodeDelimited(reader) {
+                                                if (!(reader instanceof $Reader))
+                                                    reader = new $Reader(reader);
+                                                return this.decode(reader, reader.uint32());
+                                            };
+    
+                                            /**
+                                             * Verifies a NumericTransformation message.
+                                             * @function verify
+                                             * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.NumericTransformation
+                                             * @static
+                                             * @param {Object.<string,*>} message Plain object to verify
+                                             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                                             */
+                                            NumericTransformation.verify = function verify(message) {
+                                                if (typeof message !== "object" || message === null)
+                                                    return "object expected";
+                                                if (message.columnName != null && message.hasOwnProperty("columnName"))
+                                                    if (!$util.isString(message.columnName))
+                                                        return "columnName: string expected";
+                                                return null;
+                                            };
+    
+                                            /**
+                                             * Creates a NumericTransformation message from a plain object. Also converts values to their respective internal types.
+                                             * @function fromObject
+                                             * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.NumericTransformation
+                                             * @static
+                                             * @param {Object.<string,*>} object Plain object
+                                             * @returns {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.NumericTransformation} NumericTransformation
+                                             */
+                                            NumericTransformation.fromObject = function fromObject(object) {
+                                                if (object instanceof $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.NumericTransformation)
+                                                    return object;
+                                                var message = new $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.NumericTransformation();
+                                                if (object.columnName != null)
+                                                    message.columnName = String(object.columnName);
+                                                return message;
+                                            };
+    
+                                            /**
+                                             * Creates a plain object from a NumericTransformation message. Also converts values to other types if specified.
+                                             * @function toObject
+                                             * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.NumericTransformation
+                                             * @static
+                                             * @param {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.NumericTransformation} message NumericTransformation
+                                             * @param {$protobuf.IConversionOptions} [options] Conversion options
+                                             * @returns {Object.<string,*>} Plain object
+                                             */
+                                            NumericTransformation.toObject = function toObject(message, options) {
+                                                if (!options)
+                                                    options = {};
+                                                var object = {};
+                                                if (options.defaults)
+                                                    object.columnName = "";
+                                                if (message.columnName != null && message.hasOwnProperty("columnName"))
+                                                    object.columnName = message.columnName;
+                                                return object;
+                                            };
+    
+                                            /**
+                                             * Converts this NumericTransformation to JSON.
+                                             * @function toJSON
+                                             * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.NumericTransformation
+                                             * @instance
+                                             * @returns {Object.<string,*>} JSON object
+                                             */
+                                            NumericTransformation.prototype.toJSON = function toJSON() {
+                                                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                                            };
+    
+                                            return NumericTransformation;
+                                        })();
+    
+                                        Transformation.CategoricalTransformation = (function() {
+    
+                                            /**
+                                             * Properties of a CategoricalTransformation.
+                                             * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation
+                                             * @interface ICategoricalTransformation
+                                             * @property {string|null} [columnName] CategoricalTransformation columnName
+                                             */
+    
+                                            /**
+                                             * Constructs a new CategoricalTransformation.
+                                             * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation
+                                             * @classdesc Represents a CategoricalTransformation.
+                                             * @implements ICategoricalTransformation
+                                             * @constructor
+                                             * @param {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.ICategoricalTransformation=} [properties] Properties to set
+                                             */
+                                            function CategoricalTransformation(properties) {
+                                                if (properties)
+                                                    for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                                        if (properties[keys[i]] != null)
+                                                            this[keys[i]] = properties[keys[i]];
+                                            }
+    
+                                            /**
+                                             * CategoricalTransformation columnName.
+                                             * @member {string} columnName
+                                             * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.CategoricalTransformation
+                                             * @instance
+                                             */
+                                            CategoricalTransformation.prototype.columnName = "";
+    
+                                            /**
+                                             * Creates a new CategoricalTransformation instance using the specified properties.
+                                             * @function create
+                                             * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.CategoricalTransformation
+                                             * @static
+                                             * @param {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.ICategoricalTransformation=} [properties] Properties to set
+                                             * @returns {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.CategoricalTransformation} CategoricalTransformation instance
+                                             */
+                                            CategoricalTransformation.create = function create(properties) {
+                                                return new CategoricalTransformation(properties);
+                                            };
+    
+                                            /**
+                                             * Encodes the specified CategoricalTransformation message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.CategoricalTransformation.verify|verify} messages.
+                                             * @function encode
+                                             * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.CategoricalTransformation
+                                             * @static
+                                             * @param {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.ICategoricalTransformation} message CategoricalTransformation message or plain object to encode
+                                             * @param {$protobuf.Writer} [writer] Writer to encode to
+                                             * @returns {$protobuf.Writer} Writer
+                                             */
+                                            CategoricalTransformation.encode = function encode(message, writer) {
+                                                if (!writer)
+                                                    writer = $Writer.create();
+                                                if (message.columnName != null && Object.hasOwnProperty.call(message, "columnName"))
+                                                    writer.uint32(/* id 1, wireType 2 =*/10).string(message.columnName);
+                                                return writer;
+                                            };
+    
+                                            /**
+                                             * Encodes the specified CategoricalTransformation message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.CategoricalTransformation.verify|verify} messages.
+                                             * @function encodeDelimited
+                                             * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.CategoricalTransformation
+                                             * @static
+                                             * @param {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.ICategoricalTransformation} message CategoricalTransformation message or plain object to encode
+                                             * @param {$protobuf.Writer} [writer] Writer to encode to
+                                             * @returns {$protobuf.Writer} Writer
+                                             */
+                                            CategoricalTransformation.encodeDelimited = function encodeDelimited(message, writer) {
+                                                return this.encode(message, writer).ldelim();
+                                            };
+    
+                                            /**
+                                             * Decodes a CategoricalTransformation message from the specified reader or buffer.
+                                             * @function decode
+                                             * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.CategoricalTransformation
+                                             * @static
+                                             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                                             * @param {number} [length] Message length if known beforehand
+                                             * @returns {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.CategoricalTransformation} CategoricalTransformation
+                                             * @throws {Error} If the payload is not a reader or valid buffer
+                                             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                                             */
+                                            CategoricalTransformation.decode = function decode(reader, length) {
+                                                if (!(reader instanceof $Reader))
+                                                    reader = $Reader.create(reader);
+                                                var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.CategoricalTransformation();
+                                                while (reader.pos < end) {
+                                                    var tag = reader.uint32();
+                                                    switch (tag >>> 3) {
+                                                    case 1:
+                                                        message.columnName = reader.string();
+                                                        break;
+                                                    default:
+                                                        reader.skipType(tag & 7);
+                                                        break;
+                                                    }
+                                                }
+                                                return message;
+                                            };
+    
+                                            /**
+                                             * Decodes a CategoricalTransformation message from the specified reader or buffer, length delimited.
+                                             * @function decodeDelimited
+                                             * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.CategoricalTransformation
+                                             * @static
+                                             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                                             * @returns {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.CategoricalTransformation} CategoricalTransformation
+                                             * @throws {Error} If the payload is not a reader or valid buffer
+                                             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                                             */
+                                            CategoricalTransformation.decodeDelimited = function decodeDelimited(reader) {
+                                                if (!(reader instanceof $Reader))
+                                                    reader = new $Reader(reader);
+                                                return this.decode(reader, reader.uint32());
+                                            };
+    
+                                            /**
+                                             * Verifies a CategoricalTransformation message.
+                                             * @function verify
+                                             * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.CategoricalTransformation
+                                             * @static
+                                             * @param {Object.<string,*>} message Plain object to verify
+                                             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                                             */
+                                            CategoricalTransformation.verify = function verify(message) {
+                                                if (typeof message !== "object" || message === null)
+                                                    return "object expected";
+                                                if (message.columnName != null && message.hasOwnProperty("columnName"))
+                                                    if (!$util.isString(message.columnName))
+                                                        return "columnName: string expected";
+                                                return null;
+                                            };
+    
+                                            /**
+                                             * Creates a CategoricalTransformation message from a plain object. Also converts values to their respective internal types.
+                                             * @function fromObject
+                                             * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.CategoricalTransformation
+                                             * @static
+                                             * @param {Object.<string,*>} object Plain object
+                                             * @returns {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.CategoricalTransformation} CategoricalTransformation
+                                             */
+                                            CategoricalTransformation.fromObject = function fromObject(object) {
+                                                if (object instanceof $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.CategoricalTransformation)
+                                                    return object;
+                                                var message = new $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.CategoricalTransformation();
+                                                if (object.columnName != null)
+                                                    message.columnName = String(object.columnName);
+                                                return message;
+                                            };
+    
+                                            /**
+                                             * Creates a plain object from a CategoricalTransformation message. Also converts values to other types if specified.
+                                             * @function toObject
+                                             * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.CategoricalTransformation
+                                             * @static
+                                             * @param {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.CategoricalTransformation} message CategoricalTransformation
+                                             * @param {$protobuf.IConversionOptions} [options] Conversion options
+                                             * @returns {Object.<string,*>} Plain object
+                                             */
+                                            CategoricalTransformation.toObject = function toObject(message, options) {
+                                                if (!options)
+                                                    options = {};
+                                                var object = {};
+                                                if (options.defaults)
+                                                    object.columnName = "";
+                                                if (message.columnName != null && message.hasOwnProperty("columnName"))
+                                                    object.columnName = message.columnName;
+                                                return object;
+                                            };
+    
+                                            /**
+                                             * Converts this CategoricalTransformation to JSON.
+                                             * @function toJSON
+                                             * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.CategoricalTransformation
+                                             * @instance
+                                             * @returns {Object.<string,*>} JSON object
+                                             */
+                                            CategoricalTransformation.prototype.toJSON = function toJSON() {
+                                                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                                            };
+    
+                                            return CategoricalTransformation;
+                                        })();
+    
+                                        Transformation.TimestampTransformation = (function() {
+    
+                                            /**
+                                             * Properties of a TimestampTransformation.
+                                             * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation
+                                             * @interface ITimestampTransformation
+                                             * @property {string|null} [columnName] TimestampTransformation columnName
+                                             * @property {string|null} [timeFormat] TimestampTransformation timeFormat
+                                             */
+    
+                                            /**
+                                             * Constructs a new TimestampTransformation.
+                                             * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation
+                                             * @classdesc Represents a TimestampTransformation.
+                                             * @implements ITimestampTransformation
+                                             * @constructor
+                                             * @param {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.ITimestampTransformation=} [properties] Properties to set
+                                             */
+                                            function TimestampTransformation(properties) {
+                                                if (properties)
+                                                    for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                                        if (properties[keys[i]] != null)
+                                                            this[keys[i]] = properties[keys[i]];
+                                            }
+    
+                                            /**
+                                             * TimestampTransformation columnName.
+                                             * @member {string} columnName
+                                             * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.TimestampTransformation
+                                             * @instance
+                                             */
+                                            TimestampTransformation.prototype.columnName = "";
+    
+                                            /**
+                                             * TimestampTransformation timeFormat.
+                                             * @member {string} timeFormat
+                                             * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.TimestampTransformation
+                                             * @instance
+                                             */
+                                            TimestampTransformation.prototype.timeFormat = "";
+    
+                                            /**
+                                             * Creates a new TimestampTransformation instance using the specified properties.
+                                             * @function create
+                                             * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.TimestampTransformation
+                                             * @static
+                                             * @param {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.ITimestampTransformation=} [properties] Properties to set
+                                             * @returns {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.TimestampTransformation} TimestampTransformation instance
+                                             */
+                                            TimestampTransformation.create = function create(properties) {
+                                                return new TimestampTransformation(properties);
+                                            };
+    
+                                            /**
+                                             * Encodes the specified TimestampTransformation message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.TimestampTransformation.verify|verify} messages.
+                                             * @function encode
+                                             * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.TimestampTransformation
+                                             * @static
+                                             * @param {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.ITimestampTransformation} message TimestampTransformation message or plain object to encode
+                                             * @param {$protobuf.Writer} [writer] Writer to encode to
+                                             * @returns {$protobuf.Writer} Writer
+                                             */
+                                            TimestampTransformation.encode = function encode(message, writer) {
+                                                if (!writer)
+                                                    writer = $Writer.create();
+                                                if (message.columnName != null && Object.hasOwnProperty.call(message, "columnName"))
+                                                    writer.uint32(/* id 1, wireType 2 =*/10).string(message.columnName);
+                                                if (message.timeFormat != null && Object.hasOwnProperty.call(message, "timeFormat"))
+                                                    writer.uint32(/* id 2, wireType 2 =*/18).string(message.timeFormat);
+                                                return writer;
+                                            };
+    
+                                            /**
+                                             * Encodes the specified TimestampTransformation message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.TimestampTransformation.verify|verify} messages.
+                                             * @function encodeDelimited
+                                             * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.TimestampTransformation
+                                             * @static
+                                             * @param {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.ITimestampTransformation} message TimestampTransformation message or plain object to encode
+                                             * @param {$protobuf.Writer} [writer] Writer to encode to
+                                             * @returns {$protobuf.Writer} Writer
+                                             */
+                                            TimestampTransformation.encodeDelimited = function encodeDelimited(message, writer) {
+                                                return this.encode(message, writer).ldelim();
+                                            };
+    
+                                            /**
+                                             * Decodes a TimestampTransformation message from the specified reader or buffer.
+                                             * @function decode
+                                             * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.TimestampTransformation
+                                             * @static
+                                             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                                             * @param {number} [length] Message length if known beforehand
+                                             * @returns {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.TimestampTransformation} TimestampTransformation
+                                             * @throws {Error} If the payload is not a reader or valid buffer
+                                             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                                             */
+                                            TimestampTransformation.decode = function decode(reader, length) {
+                                                if (!(reader instanceof $Reader))
+                                                    reader = $Reader.create(reader);
+                                                var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.TimestampTransformation();
+                                                while (reader.pos < end) {
+                                                    var tag = reader.uint32();
+                                                    switch (tag >>> 3) {
+                                                    case 1:
+                                                        message.columnName = reader.string();
+                                                        break;
+                                                    case 2:
+                                                        message.timeFormat = reader.string();
+                                                        break;
+                                                    default:
+                                                        reader.skipType(tag & 7);
+                                                        break;
+                                                    }
+                                                }
+                                                return message;
+                                            };
+    
+                                            /**
+                                             * Decodes a TimestampTransformation message from the specified reader or buffer, length delimited.
+                                             * @function decodeDelimited
+                                             * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.TimestampTransformation
+                                             * @static
+                                             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                                             * @returns {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.TimestampTransformation} TimestampTransformation
+                                             * @throws {Error} If the payload is not a reader or valid buffer
+                                             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                                             */
+                                            TimestampTransformation.decodeDelimited = function decodeDelimited(reader) {
+                                                if (!(reader instanceof $Reader))
+                                                    reader = new $Reader(reader);
+                                                return this.decode(reader, reader.uint32());
+                                            };
+    
+                                            /**
+                                             * Verifies a TimestampTransformation message.
+                                             * @function verify
+                                             * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.TimestampTransformation
+                                             * @static
+                                             * @param {Object.<string,*>} message Plain object to verify
+                                             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                                             */
+                                            TimestampTransformation.verify = function verify(message) {
+                                                if (typeof message !== "object" || message === null)
+                                                    return "object expected";
+                                                if (message.columnName != null && message.hasOwnProperty("columnName"))
+                                                    if (!$util.isString(message.columnName))
+                                                        return "columnName: string expected";
+                                                if (message.timeFormat != null && message.hasOwnProperty("timeFormat"))
+                                                    if (!$util.isString(message.timeFormat))
+                                                        return "timeFormat: string expected";
+                                                return null;
+                                            };
+    
+                                            /**
+                                             * Creates a TimestampTransformation message from a plain object. Also converts values to their respective internal types.
+                                             * @function fromObject
+                                             * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.TimestampTransformation
+                                             * @static
+                                             * @param {Object.<string,*>} object Plain object
+                                             * @returns {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.TimestampTransformation} TimestampTransformation
+                                             */
+                                            TimestampTransformation.fromObject = function fromObject(object) {
+                                                if (object instanceof $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.TimestampTransformation)
+                                                    return object;
+                                                var message = new $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.TimestampTransformation();
+                                                if (object.columnName != null)
+                                                    message.columnName = String(object.columnName);
+                                                if (object.timeFormat != null)
+                                                    message.timeFormat = String(object.timeFormat);
+                                                return message;
+                                            };
+    
+                                            /**
+                                             * Creates a plain object from a TimestampTransformation message. Also converts values to other types if specified.
+                                             * @function toObject
+                                             * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.TimestampTransformation
+                                             * @static
+                                             * @param {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.TimestampTransformation} message TimestampTransformation
+                                             * @param {$protobuf.IConversionOptions} [options] Conversion options
+                                             * @returns {Object.<string,*>} Plain object
+                                             */
+                                            TimestampTransformation.toObject = function toObject(message, options) {
+                                                if (!options)
+                                                    options = {};
+                                                var object = {};
+                                                if (options.defaults) {
+                                                    object.columnName = "";
+                                                    object.timeFormat = "";
+                                                }
+                                                if (message.columnName != null && message.hasOwnProperty("columnName"))
+                                                    object.columnName = message.columnName;
+                                                if (message.timeFormat != null && message.hasOwnProperty("timeFormat"))
+                                                    object.timeFormat = message.timeFormat;
+                                                return object;
+                                            };
+    
+                                            /**
+                                             * Converts this TimestampTransformation to JSON.
+                                             * @function toJSON
+                                             * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.TimestampTransformation
+                                             * @instance
+                                             * @returns {Object.<string,*>} JSON object
+                                             */
+                                            TimestampTransformation.prototype.toJSON = function toJSON() {
+                                                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                                            };
+    
+                                            return TimestampTransformation;
+                                        })();
+    
+                                        Transformation.TextTransformation = (function() {
+    
+                                            /**
+                                             * Properties of a TextTransformation.
+                                             * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation
+                                             * @interface ITextTransformation
+                                             * @property {string|null} [columnName] TextTransformation columnName
+                                             */
+    
+                                            /**
+                                             * Constructs a new TextTransformation.
+                                             * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation
+                                             * @classdesc Represents a TextTransformation.
+                                             * @implements ITextTransformation
+                                             * @constructor
+                                             * @param {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.ITextTransformation=} [properties] Properties to set
+                                             */
+                                            function TextTransformation(properties) {
+                                                if (properties)
+                                                    for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                                        if (properties[keys[i]] != null)
+                                                            this[keys[i]] = properties[keys[i]];
+                                            }
+    
+                                            /**
+                                             * TextTransformation columnName.
+                                             * @member {string} columnName
+                                             * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.TextTransformation
+                                             * @instance
+                                             */
+                                            TextTransformation.prototype.columnName = "";
+    
+                                            /**
+                                             * Creates a new TextTransformation instance using the specified properties.
+                                             * @function create
+                                             * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.TextTransformation
+                                             * @static
+                                             * @param {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.ITextTransformation=} [properties] Properties to set
+                                             * @returns {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.TextTransformation} TextTransformation instance
+                                             */
+                                            TextTransformation.create = function create(properties) {
+                                                return new TextTransformation(properties);
+                                            };
+    
+                                            /**
+                                             * Encodes the specified TextTransformation message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.TextTransformation.verify|verify} messages.
+                                             * @function encode
+                                             * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.TextTransformation
+                                             * @static
+                                             * @param {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.ITextTransformation} message TextTransformation message or plain object to encode
+                                             * @param {$protobuf.Writer} [writer] Writer to encode to
+                                             * @returns {$protobuf.Writer} Writer
+                                             */
+                                            TextTransformation.encode = function encode(message, writer) {
+                                                if (!writer)
+                                                    writer = $Writer.create();
+                                                if (message.columnName != null && Object.hasOwnProperty.call(message, "columnName"))
+                                                    writer.uint32(/* id 1, wireType 2 =*/10).string(message.columnName);
+                                                return writer;
+                                            };
+    
+                                            /**
+                                             * Encodes the specified TextTransformation message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.TextTransformation.verify|verify} messages.
+                                             * @function encodeDelimited
+                                             * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.TextTransformation
+                                             * @static
+                                             * @param {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.ITextTransformation} message TextTransformation message or plain object to encode
+                                             * @param {$protobuf.Writer} [writer] Writer to encode to
+                                             * @returns {$protobuf.Writer} Writer
+                                             */
+                                            TextTransformation.encodeDelimited = function encodeDelimited(message, writer) {
+                                                return this.encode(message, writer).ldelim();
+                                            };
+    
+                                            /**
+                                             * Decodes a TextTransformation message from the specified reader or buffer.
+                                             * @function decode
+                                             * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.TextTransformation
+                                             * @static
+                                             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                                             * @param {number} [length] Message length if known beforehand
+                                             * @returns {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.TextTransformation} TextTransformation
+                                             * @throws {Error} If the payload is not a reader or valid buffer
+                                             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                                             */
+                                            TextTransformation.decode = function decode(reader, length) {
+                                                if (!(reader instanceof $Reader))
+                                                    reader = $Reader.create(reader);
+                                                var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.TextTransformation();
+                                                while (reader.pos < end) {
+                                                    var tag = reader.uint32();
+                                                    switch (tag >>> 3) {
+                                                    case 1:
+                                                        message.columnName = reader.string();
+                                                        break;
+                                                    default:
+                                                        reader.skipType(tag & 7);
+                                                        break;
+                                                    }
+                                                }
+                                                return message;
+                                            };
+    
+                                            /**
+                                             * Decodes a TextTransformation message from the specified reader or buffer, length delimited.
+                                             * @function decodeDelimited
+                                             * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.TextTransformation
+                                             * @static
+                                             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                                             * @returns {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.TextTransformation} TextTransformation
+                                             * @throws {Error} If the payload is not a reader or valid buffer
+                                             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                                             */
+                                            TextTransformation.decodeDelimited = function decodeDelimited(reader) {
+                                                if (!(reader instanceof $Reader))
+                                                    reader = new $Reader(reader);
+                                                return this.decode(reader, reader.uint32());
+                                            };
+    
+                                            /**
+                                             * Verifies a TextTransformation message.
+                                             * @function verify
+                                             * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.TextTransformation
+                                             * @static
+                                             * @param {Object.<string,*>} message Plain object to verify
+                                             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                                             */
+                                            TextTransformation.verify = function verify(message) {
+                                                if (typeof message !== "object" || message === null)
+                                                    return "object expected";
+                                                if (message.columnName != null && message.hasOwnProperty("columnName"))
+                                                    if (!$util.isString(message.columnName))
+                                                        return "columnName: string expected";
+                                                return null;
+                                            };
+    
+                                            /**
+                                             * Creates a TextTransformation message from a plain object. Also converts values to their respective internal types.
+                                             * @function fromObject
+                                             * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.TextTransformation
+                                             * @static
+                                             * @param {Object.<string,*>} object Plain object
+                                             * @returns {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.TextTransformation} TextTransformation
+                                             */
+                                            TextTransformation.fromObject = function fromObject(object) {
+                                                if (object instanceof $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.TextTransformation)
+                                                    return object;
+                                                var message = new $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.TextTransformation();
+                                                if (object.columnName != null)
+                                                    message.columnName = String(object.columnName);
+                                                return message;
+                                            };
+    
+                                            /**
+                                             * Creates a plain object from a TextTransformation message. Also converts values to other types if specified.
+                                             * @function toObject
+                                             * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.TextTransformation
+                                             * @static
+                                             * @param {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.TextTransformation} message TextTransformation
+                                             * @param {$protobuf.IConversionOptions} [options] Conversion options
+                                             * @returns {Object.<string,*>} Plain object
+                                             */
+                                            TextTransformation.toObject = function toObject(message, options) {
+                                                if (!options)
+                                                    options = {};
+                                                var object = {};
+                                                if (options.defaults)
+                                                    object.columnName = "";
+                                                if (message.columnName != null && message.hasOwnProperty("columnName"))
+                                                    object.columnName = message.columnName;
+                                                return object;
+                                            };
+    
+                                            /**
+                                             * Converts this TextTransformation to JSON.
+                                             * @function toJSON
+                                             * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Transformation.TextTransformation
+                                             * @instance
+                                             * @returns {Object.<string,*>} JSON object
+                                             */
+                                            TextTransformation.prototype.toJSON = function toJSON() {
+                                                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                                            };
+    
+                                            return TextTransformation;
+                                        })();
+    
+                                        return Transformation;
+                                    })();
+    
+                                    AutoMlForecastingInputs.Granularity = (function() {
+    
+                                        /**
+                                         * Properties of a Granularity.
+                                         * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs
+                                         * @interface IGranularity
+                                         * @property {string|null} [unit] Granularity unit
+                                         * @property {number|Long|null} [quantity] Granularity quantity
+                                         */
+    
+                                        /**
+                                         * Constructs a new Granularity.
+                                         * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs
+                                         * @classdesc Represents a Granularity.
+                                         * @implements IGranularity
+                                         * @constructor
+                                         * @param {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.IGranularity=} [properties] Properties to set
+                                         */
+                                        function Granularity(properties) {
+                                            if (properties)
+                                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                                    if (properties[keys[i]] != null)
+                                                        this[keys[i]] = properties[keys[i]];
+                                        }
+    
+                                        /**
+                                         * Granularity unit.
+                                         * @member {string} unit
+                                         * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Granularity
+                                         * @instance
+                                         */
+                                        Granularity.prototype.unit = "";
+    
+                                        /**
+                                         * Granularity quantity.
+                                         * @member {number|Long} quantity
+                                         * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Granularity
+                                         * @instance
+                                         */
+                                        Granularity.prototype.quantity = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+    
+                                        /**
+                                         * Creates a new Granularity instance using the specified properties.
+                                         * @function create
+                                         * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Granularity
+                                         * @static
+                                         * @param {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.IGranularity=} [properties] Properties to set
+                                         * @returns {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Granularity} Granularity instance
+                                         */
+                                        Granularity.create = function create(properties) {
+                                            return new Granularity(properties);
+                                        };
+    
+                                        /**
+                                         * Encodes the specified Granularity message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Granularity.verify|verify} messages.
+                                         * @function encode
+                                         * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Granularity
+                                         * @static
+                                         * @param {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.IGranularity} message Granularity message or plain object to encode
+                                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                                         * @returns {$protobuf.Writer} Writer
+                                         */
+                                        Granularity.encode = function encode(message, writer) {
+                                            if (!writer)
+                                                writer = $Writer.create();
+                                            if (message.unit != null && Object.hasOwnProperty.call(message, "unit"))
+                                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.unit);
+                                            if (message.quantity != null && Object.hasOwnProperty.call(message, "quantity"))
+                                                writer.uint32(/* id 2, wireType 0 =*/16).int64(message.quantity);
+                                            return writer;
+                                        };
+    
+                                        /**
+                                         * Encodes the specified Granularity message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Granularity.verify|verify} messages.
+                                         * @function encodeDelimited
+                                         * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Granularity
+                                         * @static
+                                         * @param {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.IGranularity} message Granularity message or plain object to encode
+                                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                                         * @returns {$protobuf.Writer} Writer
+                                         */
+                                        Granularity.encodeDelimited = function encodeDelimited(message, writer) {
+                                            return this.encode(message, writer).ldelim();
+                                        };
+    
+                                        /**
+                                         * Decodes a Granularity message from the specified reader or buffer.
+                                         * @function decode
+                                         * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Granularity
+                                         * @static
+                                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                                         * @param {number} [length] Message length if known beforehand
+                                         * @returns {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Granularity} Granularity
+                                         * @throws {Error} If the payload is not a reader or valid buffer
+                                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                                         */
+                                        Granularity.decode = function decode(reader, length) {
+                                            if (!(reader instanceof $Reader))
+                                                reader = $Reader.create(reader);
+                                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Granularity();
+                                            while (reader.pos < end) {
+                                                var tag = reader.uint32();
+                                                switch (tag >>> 3) {
+                                                case 1:
+                                                    message.unit = reader.string();
+                                                    break;
+                                                case 2:
+                                                    message.quantity = reader.int64();
+                                                    break;
+                                                default:
+                                                    reader.skipType(tag & 7);
+                                                    break;
+                                                }
+                                            }
+                                            return message;
+                                        };
+    
+                                        /**
+                                         * Decodes a Granularity message from the specified reader or buffer, length delimited.
+                                         * @function decodeDelimited
+                                         * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Granularity
+                                         * @static
+                                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                                         * @returns {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Granularity} Granularity
+                                         * @throws {Error} If the payload is not a reader or valid buffer
+                                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                                         */
+                                        Granularity.decodeDelimited = function decodeDelimited(reader) {
+                                            if (!(reader instanceof $Reader))
+                                                reader = new $Reader(reader);
+                                            return this.decode(reader, reader.uint32());
+                                        };
+    
+                                        /**
+                                         * Verifies a Granularity message.
+                                         * @function verify
+                                         * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Granularity
+                                         * @static
+                                         * @param {Object.<string,*>} message Plain object to verify
+                                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                                         */
+                                        Granularity.verify = function verify(message) {
+                                            if (typeof message !== "object" || message === null)
+                                                return "object expected";
+                                            if (message.unit != null && message.hasOwnProperty("unit"))
+                                                if (!$util.isString(message.unit))
+                                                    return "unit: string expected";
+                                            if (message.quantity != null && message.hasOwnProperty("quantity"))
+                                                if (!$util.isInteger(message.quantity) && !(message.quantity && $util.isInteger(message.quantity.low) && $util.isInteger(message.quantity.high)))
+                                                    return "quantity: integer|Long expected";
+                                            return null;
+                                        };
+    
+                                        /**
+                                         * Creates a Granularity message from a plain object. Also converts values to their respective internal types.
+                                         * @function fromObject
+                                         * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Granularity
+                                         * @static
+                                         * @param {Object.<string,*>} object Plain object
+                                         * @returns {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Granularity} Granularity
+                                         */
+                                        Granularity.fromObject = function fromObject(object) {
+                                            if (object instanceof $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Granularity)
+                                                return object;
+                                            var message = new $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Granularity();
+                                            if (object.unit != null)
+                                                message.unit = String(object.unit);
+                                            if (object.quantity != null)
+                                                if ($util.Long)
+                                                    (message.quantity = $util.Long.fromValue(object.quantity)).unsigned = false;
+                                                else if (typeof object.quantity === "string")
+                                                    message.quantity = parseInt(object.quantity, 10);
+                                                else if (typeof object.quantity === "number")
+                                                    message.quantity = object.quantity;
+                                                else if (typeof object.quantity === "object")
+                                                    message.quantity = new $util.LongBits(object.quantity.low >>> 0, object.quantity.high >>> 0).toNumber();
+                                            return message;
+                                        };
+    
+                                        /**
+                                         * Creates a plain object from a Granularity message. Also converts values to other types if specified.
+                                         * @function toObject
+                                         * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Granularity
+                                         * @static
+                                         * @param {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Granularity} message Granularity
+                                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                                         * @returns {Object.<string,*>} Plain object
+                                         */
+                                        Granularity.toObject = function toObject(message, options) {
+                                            if (!options)
+                                                options = {};
+                                            var object = {};
+                                            if (options.defaults) {
+                                                object.unit = "";
+                                                if ($util.Long) {
+                                                    var long = new $util.Long(0, 0, false);
+                                                    object.quantity = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                                                } else
+                                                    object.quantity = options.longs === String ? "0" : 0;
+                                            }
+                                            if (message.unit != null && message.hasOwnProperty("unit"))
+                                                object.unit = message.unit;
+                                            if (message.quantity != null && message.hasOwnProperty("quantity"))
+                                                if (typeof message.quantity === "number")
+                                                    object.quantity = options.longs === String ? String(message.quantity) : message.quantity;
+                                                else
+                                                    object.quantity = options.longs === String ? $util.Long.prototype.toString.call(message.quantity) : options.longs === Number ? new $util.LongBits(message.quantity.low >>> 0, message.quantity.high >>> 0).toNumber() : message.quantity;
+                                            return object;
+                                        };
+    
+                                        /**
+                                         * Converts this Granularity to JSON.
+                                         * @function toJSON
+                                         * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingInputs.Granularity
+                                         * @instance
+                                         * @returns {Object.<string,*>} JSON object
+                                         */
+                                        Granularity.prototype.toJSON = function toJSON() {
+                                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                                        };
+    
+                                        return Granularity;
+                                    })();
+    
+                                    return AutoMlForecastingInputs;
+                                })();
+    
+                                definition.AutoMlForecastingMetadata = (function() {
+    
+                                    /**
+                                     * Properties of an AutoMlForecastingMetadata.
+                                     * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition
+                                     * @interface IAutoMlForecastingMetadata
+                                     * @property {number|Long|null} [trainCostMilliNodeHours] AutoMlForecastingMetadata trainCostMilliNodeHours
+                                     */
+    
+                                    /**
+                                     * Constructs a new AutoMlForecastingMetadata.
+                                     * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition
+                                     * @classdesc Represents an AutoMlForecastingMetadata.
+                                     * @implements IAutoMlForecastingMetadata
+                                     * @constructor
+                                     * @param {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.IAutoMlForecastingMetadata=} [properties] Properties to set
+                                     */
+                                    function AutoMlForecastingMetadata(properties) {
+                                        if (properties)
+                                            for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                                if (properties[keys[i]] != null)
+                                                    this[keys[i]] = properties[keys[i]];
+                                    }
+    
+                                    /**
+                                     * AutoMlForecastingMetadata trainCostMilliNodeHours.
+                                     * @member {number|Long} trainCostMilliNodeHours
+                                     * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingMetadata
+                                     * @instance
+                                     */
+                                    AutoMlForecastingMetadata.prototype.trainCostMilliNodeHours = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+    
+                                    /**
+                                     * Creates a new AutoMlForecastingMetadata instance using the specified properties.
+                                     * @function create
+                                     * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingMetadata
+                                     * @static
+                                     * @param {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.IAutoMlForecastingMetadata=} [properties] Properties to set
+                                     * @returns {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingMetadata} AutoMlForecastingMetadata instance
+                                     */
+                                    AutoMlForecastingMetadata.create = function create(properties) {
+                                        return new AutoMlForecastingMetadata(properties);
+                                    };
+    
+                                    /**
+                                     * Encodes the specified AutoMlForecastingMetadata message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingMetadata.verify|verify} messages.
+                                     * @function encode
+                                     * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingMetadata
+                                     * @static
+                                     * @param {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.IAutoMlForecastingMetadata} message AutoMlForecastingMetadata message or plain object to encode
+                                     * @param {$protobuf.Writer} [writer] Writer to encode to
+                                     * @returns {$protobuf.Writer} Writer
+                                     */
+                                    AutoMlForecastingMetadata.encode = function encode(message, writer) {
+                                        if (!writer)
+                                            writer = $Writer.create();
+                                        if (message.trainCostMilliNodeHours != null && Object.hasOwnProperty.call(message, "trainCostMilliNodeHours"))
+                                            writer.uint32(/* id 1, wireType 0 =*/8).int64(message.trainCostMilliNodeHours);
+                                        return writer;
+                                    };
+    
+                                    /**
+                                     * Encodes the specified AutoMlForecastingMetadata message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingMetadata.verify|verify} messages.
+                                     * @function encodeDelimited
+                                     * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingMetadata
+                                     * @static
+                                     * @param {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.IAutoMlForecastingMetadata} message AutoMlForecastingMetadata message or plain object to encode
+                                     * @param {$protobuf.Writer} [writer] Writer to encode to
+                                     * @returns {$protobuf.Writer} Writer
+                                     */
+                                    AutoMlForecastingMetadata.encodeDelimited = function encodeDelimited(message, writer) {
+                                        return this.encode(message, writer).ldelim();
+                                    };
+    
+                                    /**
+                                     * Decodes an AutoMlForecastingMetadata message from the specified reader or buffer.
+                                     * @function decode
+                                     * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingMetadata
+                                     * @static
+                                     * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                                     * @param {number} [length] Message length if known beforehand
+                                     * @returns {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingMetadata} AutoMlForecastingMetadata
+                                     * @throws {Error} If the payload is not a reader or valid buffer
+                                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                                     */
+                                    AutoMlForecastingMetadata.decode = function decode(reader, length) {
+                                        if (!(reader instanceof $Reader))
+                                            reader = $Reader.create(reader);
+                                        var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingMetadata();
+                                        while (reader.pos < end) {
+                                            var tag = reader.uint32();
+                                            switch (tag >>> 3) {
+                                            case 1:
+                                                message.trainCostMilliNodeHours = reader.int64();
+                                                break;
+                                            default:
+                                                reader.skipType(tag & 7);
+                                                break;
+                                            }
+                                        }
+                                        return message;
+                                    };
+    
+                                    /**
+                                     * Decodes an AutoMlForecastingMetadata message from the specified reader or buffer, length delimited.
+                                     * @function decodeDelimited
+                                     * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingMetadata
+                                     * @static
+                                     * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                                     * @returns {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingMetadata} AutoMlForecastingMetadata
+                                     * @throws {Error} If the payload is not a reader or valid buffer
+                                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                                     */
+                                    AutoMlForecastingMetadata.decodeDelimited = function decodeDelimited(reader) {
+                                        if (!(reader instanceof $Reader))
+                                            reader = new $Reader(reader);
+                                        return this.decode(reader, reader.uint32());
+                                    };
+    
+                                    /**
+                                     * Verifies an AutoMlForecastingMetadata message.
+                                     * @function verify
+                                     * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingMetadata
+                                     * @static
+                                     * @param {Object.<string,*>} message Plain object to verify
+                                     * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                                     */
+                                    AutoMlForecastingMetadata.verify = function verify(message) {
+                                        if (typeof message !== "object" || message === null)
+                                            return "object expected";
+                                        if (message.trainCostMilliNodeHours != null && message.hasOwnProperty("trainCostMilliNodeHours"))
+                                            if (!$util.isInteger(message.trainCostMilliNodeHours) && !(message.trainCostMilliNodeHours && $util.isInteger(message.trainCostMilliNodeHours.low) && $util.isInteger(message.trainCostMilliNodeHours.high)))
+                                                return "trainCostMilliNodeHours: integer|Long expected";
+                                        return null;
+                                    };
+    
+                                    /**
+                                     * Creates an AutoMlForecastingMetadata message from a plain object. Also converts values to their respective internal types.
+                                     * @function fromObject
+                                     * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingMetadata
+                                     * @static
+                                     * @param {Object.<string,*>} object Plain object
+                                     * @returns {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingMetadata} AutoMlForecastingMetadata
+                                     */
+                                    AutoMlForecastingMetadata.fromObject = function fromObject(object) {
+                                        if (object instanceof $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingMetadata)
+                                            return object;
+                                        var message = new $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingMetadata();
+                                        if (object.trainCostMilliNodeHours != null)
+                                            if ($util.Long)
+                                                (message.trainCostMilliNodeHours = $util.Long.fromValue(object.trainCostMilliNodeHours)).unsigned = false;
+                                            else if (typeof object.trainCostMilliNodeHours === "string")
+                                                message.trainCostMilliNodeHours = parseInt(object.trainCostMilliNodeHours, 10);
+                                            else if (typeof object.trainCostMilliNodeHours === "number")
+                                                message.trainCostMilliNodeHours = object.trainCostMilliNodeHours;
+                                            else if (typeof object.trainCostMilliNodeHours === "object")
+                                                message.trainCostMilliNodeHours = new $util.LongBits(object.trainCostMilliNodeHours.low >>> 0, object.trainCostMilliNodeHours.high >>> 0).toNumber();
+                                        return message;
+                                    };
+    
+                                    /**
+                                     * Creates a plain object from an AutoMlForecastingMetadata message. Also converts values to other types if specified.
+                                     * @function toObject
+                                     * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingMetadata
+                                     * @static
+                                     * @param {google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingMetadata} message AutoMlForecastingMetadata
+                                     * @param {$protobuf.IConversionOptions} [options] Conversion options
+                                     * @returns {Object.<string,*>} Plain object
+                                     */
+                                    AutoMlForecastingMetadata.toObject = function toObject(message, options) {
+                                        if (!options)
+                                            options = {};
+                                        var object = {};
+                                        if (options.defaults)
+                                            if ($util.Long) {
+                                                var long = new $util.Long(0, 0, false);
+                                                object.trainCostMilliNodeHours = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                                            } else
+                                                object.trainCostMilliNodeHours = options.longs === String ? "0" : 0;
+                                        if (message.trainCostMilliNodeHours != null && message.hasOwnProperty("trainCostMilliNodeHours"))
+                                            if (typeof message.trainCostMilliNodeHours === "number")
+                                                object.trainCostMilliNodeHours = options.longs === String ? String(message.trainCostMilliNodeHours) : message.trainCostMilliNodeHours;
+                                            else
+                                                object.trainCostMilliNodeHours = options.longs === String ? $util.Long.prototype.toString.call(message.trainCostMilliNodeHours) : options.longs === Number ? new $util.LongBits(message.trainCostMilliNodeHours.low >>> 0, message.trainCostMilliNodeHours.high >>> 0).toNumber() : message.trainCostMilliNodeHours;
+                                        return object;
+                                    };
+    
+                                    /**
+                                     * Converts this AutoMlForecastingMetadata to JSON.
+                                     * @function toJSON
+                                     * @memberof google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlForecastingMetadata
+                                     * @instance
+                                     * @returns {Object.<string,*>} JSON object
+                                     */
+                                    AutoMlForecastingMetadata.prototype.toJSON = function toJSON() {
+                                        return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                                    };
+    
+                                    return AutoMlForecastingMetadata;
                                 })();
     
                                 definition.AutoMlVideoActionRecognition = (function() {
