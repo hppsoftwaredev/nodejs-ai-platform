@@ -55741,6 +55741,7 @@
                                      * @property {boolean|null} [disableEarlyStopping] AutoMlTablesInputs disableEarlyStopping
                                      * @property {string|null} [weightColumnName] AutoMlTablesInputs weightColumnName
                                      * @property {google.cloud.aiplatform.v1.schema.trainingjob.definition.IExportEvaluatedDataItemsConfig|null} [exportEvaluatedDataItemsConfig] AutoMlTablesInputs exportEvaluatedDataItemsConfig
+                                     * @property {Array.<string>|null} [additionalExperiments] AutoMlTablesInputs additionalExperiments
                                      */
     
                                     /**
@@ -55753,6 +55754,7 @@
                                      */
                                     function AutoMlTablesInputs(properties) {
                                         this.transformations = [];
+                                        this.additionalExperiments = [];
                                         if (properties)
                                             for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
                                                 if (properties[keys[i]] != null)
@@ -55839,6 +55841,14 @@
                                      */
                                     AutoMlTablesInputs.prototype.exportEvaluatedDataItemsConfig = null;
     
+                                    /**
+                                     * AutoMlTablesInputs additionalExperiments.
+                                     * @member {Array.<string>} additionalExperiments
+                                     * @memberof google.cloud.aiplatform.v1.schema.trainingjob.definition.AutoMlTablesInputs
+                                     * @instance
+                                     */
+                                    AutoMlTablesInputs.prototype.additionalExperiments = $util.emptyArray;
+    
                                     // OneOf field names bound to virtual getters and setters
                                     var $oneOfFields;
     
@@ -55898,6 +55908,9 @@
                                             writer.uint32(/* id 9, wireType 2 =*/74).string(message.weightColumnName);
                                         if (message.exportEvaluatedDataItemsConfig != null && Object.hasOwnProperty.call(message, "exportEvaluatedDataItemsConfig"))
                                             $root.google.cloud.aiplatform.v1.schema.trainingjob.definition.ExportEvaluatedDataItemsConfig.encode(message.exportEvaluatedDataItemsConfig, writer.uint32(/* id 10, wireType 2 =*/82).fork()).ldelim();
+                                        if (message.additionalExperiments != null && message.additionalExperiments.length)
+                                            for (var i = 0; i < message.additionalExperiments.length; ++i)
+                                                writer.uint32(/* id 11, wireType 2 =*/90).string(message.additionalExperiments[i]);
                                         return writer;
                                     };
     
@@ -55963,6 +55976,11 @@
                                                 break;
                                             case 10:
                                                 message.exportEvaluatedDataItemsConfig = $root.google.cloud.aiplatform.v1.schema.trainingjob.definition.ExportEvaluatedDataItemsConfig.decode(reader, reader.uint32());
+                                                break;
+                                            case 11:
+                                                if (!(message.additionalExperiments && message.additionalExperiments.length))
+                                                    message.additionalExperiments = [];
+                                                message.additionalExperiments.push(reader.string());
                                                 break;
                                             default:
                                                 reader.skipType(tag & 7);
@@ -56044,6 +56062,13 @@
                                             if (error)
                                                 return "exportEvaluatedDataItemsConfig." + error;
                                         }
+                                        if (message.additionalExperiments != null && message.hasOwnProperty("additionalExperiments")) {
+                                            if (!Array.isArray(message.additionalExperiments))
+                                                return "additionalExperiments: array expected";
+                                            for (var i = 0; i < message.additionalExperiments.length; ++i)
+                                                if (!$util.isString(message.additionalExperiments[i]))
+                                                    return "additionalExperiments: string[] expected";
+                                        }
                                         return null;
                                     };
     
@@ -56097,6 +56122,13 @@
                                                 throw TypeError(".google.cloud.aiplatform.v1.schema.trainingjob.definition.AutoMlTablesInputs.exportEvaluatedDataItemsConfig: object expected");
                                             message.exportEvaluatedDataItemsConfig = $root.google.cloud.aiplatform.v1.schema.trainingjob.definition.ExportEvaluatedDataItemsConfig.fromObject(object.exportEvaluatedDataItemsConfig);
                                         }
+                                        if (object.additionalExperiments) {
+                                            if (!Array.isArray(object.additionalExperiments))
+                                                throw TypeError(".google.cloud.aiplatform.v1.schema.trainingjob.definition.AutoMlTablesInputs.additionalExperiments: array expected");
+                                            message.additionalExperiments = [];
+                                            for (var i = 0; i < object.additionalExperiments.length; ++i)
+                                                message.additionalExperiments[i] = String(object.additionalExperiments[i]);
+                                        }
                                         return message;
                                     };
     
@@ -56113,8 +56145,10 @@
                                         if (!options)
                                             options = {};
                                         var object = {};
-                                        if (options.arrays || options.defaults)
+                                        if (options.arrays || options.defaults) {
                                             object.transformations = [];
+                                            object.additionalExperiments = [];
+                                        }
                                         if (options.defaults) {
                                             object.predictionType = "";
                                             object.targetColumn = "";
@@ -56160,6 +56194,11 @@
                                             object.weightColumnName = message.weightColumnName;
                                         if (message.exportEvaluatedDataItemsConfig != null && message.hasOwnProperty("exportEvaluatedDataItemsConfig"))
                                             object.exportEvaluatedDataItemsConfig = $root.google.cloud.aiplatform.v1.schema.trainingjob.definition.ExportEvaluatedDataItemsConfig.toObject(message.exportEvaluatedDataItemsConfig, options);
+                                        if (message.additionalExperiments && message.additionalExperiments.length) {
+                                            object.additionalExperiments = [];
+                                            for (var j = 0; j < message.additionalExperiments.length; ++j)
+                                                object.additionalExperiments[j] = message.additionalExperiments[j];
+                                        }
                                         return object;
                                     };
     
@@ -60063,6 +60102,8 @@
                                             case 0:
                                             case 1:
                                             case 2:
+                                            case 3:
+                                            case 4:
                                                 break;
                                             }
                                         return null;
@@ -60092,6 +60133,14 @@
                                         case "MOBILE_VERSATILE_1":
                                         case 2:
                                             message.modelType = 2;
+                                            break;
+                                        case "MOBILE_JETSON_VERSATILE_1":
+                                        case 3:
+                                            message.modelType = 3;
+                                            break;
+                                        case "MOBILE_CORAL_VERSATILE_1":
+                                        case 4:
+                                            message.modelType = 4;
                                             break;
                                         }
                                         return message;
@@ -60135,12 +60184,16 @@
                                      * @property {number} MODEL_TYPE_UNSPECIFIED=0 MODEL_TYPE_UNSPECIFIED value
                                      * @property {number} CLOUD=1 CLOUD value
                                      * @property {number} MOBILE_VERSATILE_1=2 MOBILE_VERSATILE_1 value
+                                     * @property {number} MOBILE_JETSON_VERSATILE_1=3 MOBILE_JETSON_VERSATILE_1 value
+                                     * @property {number} MOBILE_CORAL_VERSATILE_1=4 MOBILE_CORAL_VERSATILE_1 value
                                      */
                                     AutoMlVideoActionRecognitionInputs.ModelType = (function() {
                                         var valuesById = {}, values = Object.create(valuesById);
                                         values[valuesById[0] = "MODEL_TYPE_UNSPECIFIED"] = 0;
                                         values[valuesById[1] = "CLOUD"] = 1;
                                         values[valuesById[2] = "MOBILE_VERSATILE_1"] = 2;
+                                        values[valuesById[3] = "MOBILE_JETSON_VERSATILE_1"] = 3;
+                                        values[valuesById[4] = "MOBILE_CORAL_VERSATILE_1"] = 4;
                                         return values;
                                     })();
     
