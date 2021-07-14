@@ -34,8 +34,7 @@ export namespace google {
                     NVIDIA_TESLA_V100 = 3,
                     NVIDIA_TESLA_P4 = 4,
                     NVIDIA_TESLA_T4 = 5,
-                    TPU_V2 = 6,
-                    TPU_V3 = 7
+                    NVIDIA_TESLA_A100 = 8
                 }
 
                 /** Properties of an Annotation. */
@@ -384,6 +383,253 @@ export namespace google {
 
                     /**
                      * Converts this AnnotationSpec to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of an Artifact. */
+                interface IArtifact {
+
+                    /** Artifact name */
+                    name?: (string|null);
+
+                    /** Artifact displayName */
+                    displayName?: (string|null);
+
+                    /** Artifact uri */
+                    uri?: (string|null);
+
+                    /** Artifact etag */
+                    etag?: (string|null);
+
+                    /** Artifact labels */
+                    labels?: ({ [k: string]: string }|null);
+
+                    /** Artifact createTime */
+                    createTime?: (google.protobuf.ITimestamp|null);
+
+                    /** Artifact updateTime */
+                    updateTime?: (google.protobuf.ITimestamp|null);
+
+                    /** Artifact state */
+                    state?: (google.cloud.aiplatform.v1.Artifact.State|keyof typeof google.cloud.aiplatform.v1.Artifact.State|null);
+                }
+
+                /** Represents an Artifact. */
+                class Artifact implements IArtifact {
+
+                    /**
+                     * Constructs a new Artifact.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IArtifact);
+
+                    /** Artifact name. */
+                    public name: string;
+
+                    /** Artifact displayName. */
+                    public displayName: string;
+
+                    /** Artifact uri. */
+                    public uri: string;
+
+                    /** Artifact etag. */
+                    public etag: string;
+
+                    /** Artifact labels. */
+                    public labels: { [k: string]: string };
+
+                    /** Artifact createTime. */
+                    public createTime?: (google.protobuf.ITimestamp|null);
+
+                    /** Artifact updateTime. */
+                    public updateTime?: (google.protobuf.ITimestamp|null);
+
+                    /** Artifact state. */
+                    public state: (google.cloud.aiplatform.v1.Artifact.State|keyof typeof google.cloud.aiplatform.v1.Artifact.State);
+
+                    /**
+                     * Creates a new Artifact instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns Artifact instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IArtifact): google.cloud.aiplatform.v1.Artifact;
+
+                    /**
+                     * Encodes the specified Artifact message. Does not implicitly {@link google.cloud.aiplatform.v1.Artifact.verify|verify} messages.
+                     * @param message Artifact message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IArtifact, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified Artifact message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.Artifact.verify|verify} messages.
+                     * @param message Artifact message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IArtifact, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes an Artifact message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns Artifact
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.Artifact;
+
+                    /**
+                     * Decodes an Artifact message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns Artifact
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.Artifact;
+
+                    /**
+                     * Verifies an Artifact message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates an Artifact message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns Artifact
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.Artifact;
+
+                    /**
+                     * Creates a plain object from an Artifact message. Also converts values to other types if specified.
+                     * @param message Artifact
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.Artifact, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this Artifact to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                namespace Artifact {
+
+                    /** State enum. */
+                    enum State {
+                        STATE_UNSPECIFIED = 0,
+                        PENDING = 1,
+                        LIVE = 2
+                    }
+                }
+
+                /** Properties of a Value. */
+                interface IValue {
+
+                    /** Value intValue */
+                    intValue?: (number|Long|string|null);
+
+                    /** Value doubleValue */
+                    doubleValue?: (number|null);
+
+                    /** Value stringValue */
+                    stringValue?: (string|null);
+                }
+
+                /** Represents a Value. */
+                class Value implements IValue {
+
+                    /**
+                     * Constructs a new Value.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IValue);
+
+                    /** Value intValue. */
+                    public intValue?: (number|Long|string|null);
+
+                    /** Value doubleValue. */
+                    public doubleValue?: (number|null);
+
+                    /** Value stringValue. */
+                    public stringValue?: (string|null);
+
+                    /** Value value. */
+                    public value?: ("intValue"|"doubleValue"|"stringValue");
+
+                    /**
+                     * Creates a new Value instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns Value instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IValue): google.cloud.aiplatform.v1.Value;
+
+                    /**
+                     * Encodes the specified Value message. Does not implicitly {@link google.cloud.aiplatform.v1.Value.verify|verify} messages.
+                     * @param message Value message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IValue, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified Value message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.Value.verify|verify} messages.
+                     * @param message Value message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IValue, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a Value message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns Value
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.Value;
+
+                    /**
+                     * Decodes a Value message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns Value
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.Value;
+
+                    /**
+                     * Verifies a Value message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a Value message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns Value
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.Value;
+
+                    /**
+                     * Creates a plain object from a Value message. Also converts values to other types if specified.
+                     * @param message Value
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.Value, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this Value to JSON.
                      * @returns JSON object
                      */
                     public toJSON(): { [k: string]: any };
@@ -813,6 +1059,9 @@ export namespace google {
 
                         /** OutputInfo bigqueryOutputDataset */
                         bigqueryOutputDataset?: (string|null);
+
+                        /** OutputInfo bigqueryOutputTable */
+                        bigqueryOutputTable?: (string|null);
                     }
 
                     /** Represents an OutputInfo. */
@@ -829,6 +1078,9 @@ export namespace google {
 
                         /** OutputInfo bigqueryOutputDataset. */
                         public bigqueryOutputDataset?: (string|null);
+
+                        /** OutputInfo bigqueryOutputTable. */
+                        public bigqueryOutputTable: string;
 
                         /** OutputInfo outputLocation. */
                         public outputLocation?: ("gcsOutputDirectory"|"bigqueryOutputDataset");
@@ -1557,7 +1809,8 @@ export namespace google {
                     JOB_STATE_FAILED = 5,
                     JOB_STATE_CANCELLING = 6,
                     JOB_STATE_CANCELLED = 7,
-                    JOB_STATE_PAUSED = 8
+                    JOB_STATE_PAUSED = 8,
+                    JOB_STATE_EXPIRED = 9
                 }
 
                 /** Properties of a MachineSpec. */
@@ -1673,6 +1926,9 @@ export namespace google {
 
                     /** DedicatedResources maxReplicaCount */
                     maxReplicaCount?: (number|null);
+
+                    /** DedicatedResources autoscalingMetricSpecs */
+                    autoscalingMetricSpecs?: (google.cloud.aiplatform.v1.IAutoscalingMetricSpec[]|null);
                 }
 
                 /** Represents a DedicatedResources. */
@@ -1692,6 +1948,9 @@ export namespace google {
 
                     /** DedicatedResources maxReplicaCount. */
                     public maxReplicaCount: number;
+
+                    /** DedicatedResources autoscalingMetricSpecs. */
+                    public autoscalingMetricSpecs: google.cloud.aiplatform.v1.IAutoscalingMetricSpec[];
 
                     /**
                      * Creates a new DedicatedResources instance using the specified properties.
@@ -2148,6 +2407,102 @@ export namespace google {
                     public toJSON(): { [k: string]: any };
                 }
 
+                /** Properties of an AutoscalingMetricSpec. */
+                interface IAutoscalingMetricSpec {
+
+                    /** AutoscalingMetricSpec metricName */
+                    metricName?: (string|null);
+
+                    /** AutoscalingMetricSpec target */
+                    target?: (number|null);
+                }
+
+                /** Represents an AutoscalingMetricSpec. */
+                class AutoscalingMetricSpec implements IAutoscalingMetricSpec {
+
+                    /**
+                     * Constructs a new AutoscalingMetricSpec.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IAutoscalingMetricSpec);
+
+                    /** AutoscalingMetricSpec metricName. */
+                    public metricName: string;
+
+                    /** AutoscalingMetricSpec target. */
+                    public target: number;
+
+                    /**
+                     * Creates a new AutoscalingMetricSpec instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns AutoscalingMetricSpec instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IAutoscalingMetricSpec): google.cloud.aiplatform.v1.AutoscalingMetricSpec;
+
+                    /**
+                     * Encodes the specified AutoscalingMetricSpec message. Does not implicitly {@link google.cloud.aiplatform.v1.AutoscalingMetricSpec.verify|verify} messages.
+                     * @param message AutoscalingMetricSpec message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IAutoscalingMetricSpec, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified AutoscalingMetricSpec message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.AutoscalingMetricSpec.verify|verify} messages.
+                     * @param message AutoscalingMetricSpec message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IAutoscalingMetricSpec, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes an AutoscalingMetricSpec message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns AutoscalingMetricSpec
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.AutoscalingMetricSpec;
+
+                    /**
+                     * Decodes an AutoscalingMetricSpec message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns AutoscalingMetricSpec
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.AutoscalingMetricSpec;
+
+                    /**
+                     * Verifies an AutoscalingMetricSpec message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates an AutoscalingMetricSpec message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns AutoscalingMetricSpec
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.AutoscalingMetricSpec;
+
+                    /**
+                     * Creates a plain object from an AutoscalingMetricSpec message. Also converts values to other types if specified.
+                     * @param message AutoscalingMetricSpec
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.AutoscalingMetricSpec, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this AutoscalingMetricSpec to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
                 /** Properties of a ManualBatchTuningParameters. */
                 interface IManualBatchTuningParameters {
 
@@ -2233,6 +2588,132 @@ export namespace google {
 
                     /**
                      * Converts this ManualBatchTuningParameters to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of a Context. */
+                interface IContext {
+
+                    /** Context name */
+                    name?: (string|null);
+
+                    /** Context displayName */
+                    displayName?: (string|null);
+
+                    /** Context etag */
+                    etag?: (string|null);
+
+                    /** Context labels */
+                    labels?: ({ [k: string]: string }|null);
+
+                    /** Context createTime */
+                    createTime?: (google.protobuf.ITimestamp|null);
+
+                    /** Context updateTime */
+                    updateTime?: (google.protobuf.ITimestamp|null);
+
+                    /** Context parentContexts */
+                    parentContexts?: (string[]|null);
+                }
+
+                /** Represents a Context. */
+                class Context implements IContext {
+
+                    /**
+                     * Constructs a new Context.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IContext);
+
+                    /** Context name. */
+                    public name: string;
+
+                    /** Context displayName. */
+                    public displayName: string;
+
+                    /** Context etag. */
+                    public etag: string;
+
+                    /** Context labels. */
+                    public labels: { [k: string]: string };
+
+                    /** Context createTime. */
+                    public createTime?: (google.protobuf.ITimestamp|null);
+
+                    /** Context updateTime. */
+                    public updateTime?: (google.protobuf.ITimestamp|null);
+
+                    /** Context parentContexts. */
+                    public parentContexts: string[];
+
+                    /**
+                     * Creates a new Context instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns Context instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IContext): google.cloud.aiplatform.v1.Context;
+
+                    /**
+                     * Encodes the specified Context message. Does not implicitly {@link google.cloud.aiplatform.v1.Context.verify|verify} messages.
+                     * @param message Context message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IContext, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified Context message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.Context.verify|verify} messages.
+                     * @param message Context message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IContext, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a Context message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns Context
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.Context;
+
+                    /**
+                     * Decodes a Context message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns Context
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.Context;
+
+                    /**
+                     * Verifies a Context message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a Context message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns Context
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.Context;
+
+                    /**
+                     * Creates a plain object from a Context message. Also converts values to other types if specified.
+                     * @param message Context
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.Context, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this Context to JSON.
                      * @returns JSON object
                      */
                     public toJSON(): { [k: string]: any };
@@ -9462,6 +9943,146 @@ export namespace google {
                     public toJSON(): { [k: string]: any };
                 }
 
+                /** Properties of an Execution. */
+                interface IExecution {
+
+                    /** Execution name */
+                    name?: (string|null);
+
+                    /** Execution displayName */
+                    displayName?: (string|null);
+
+                    /** Execution state */
+                    state?: (google.cloud.aiplatform.v1.Execution.State|keyof typeof google.cloud.aiplatform.v1.Execution.State|null);
+
+                    /** Execution etag */
+                    etag?: (string|null);
+
+                    /** Execution labels */
+                    labels?: ({ [k: string]: string }|null);
+
+                    /** Execution createTime */
+                    createTime?: (google.protobuf.ITimestamp|null);
+
+                    /** Execution updateTime */
+                    updateTime?: (google.protobuf.ITimestamp|null);
+                }
+
+                /** Represents an Execution. */
+                class Execution implements IExecution {
+
+                    /**
+                     * Constructs a new Execution.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IExecution);
+
+                    /** Execution name. */
+                    public name: string;
+
+                    /** Execution displayName. */
+                    public displayName: string;
+
+                    /** Execution state. */
+                    public state: (google.cloud.aiplatform.v1.Execution.State|keyof typeof google.cloud.aiplatform.v1.Execution.State);
+
+                    /** Execution etag. */
+                    public etag: string;
+
+                    /** Execution labels. */
+                    public labels: { [k: string]: string };
+
+                    /** Execution createTime. */
+                    public createTime?: (google.protobuf.ITimestamp|null);
+
+                    /** Execution updateTime. */
+                    public updateTime?: (google.protobuf.ITimestamp|null);
+
+                    /**
+                     * Creates a new Execution instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns Execution instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IExecution): google.cloud.aiplatform.v1.Execution;
+
+                    /**
+                     * Encodes the specified Execution message. Does not implicitly {@link google.cloud.aiplatform.v1.Execution.verify|verify} messages.
+                     * @param message Execution message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IExecution, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified Execution message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.Execution.verify|verify} messages.
+                     * @param message Execution message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IExecution, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes an Execution message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns Execution
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.Execution;
+
+                    /**
+                     * Decodes an Execution message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns Execution
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.Execution;
+
+                    /**
+                     * Verifies an Execution message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates an Execution message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns Execution
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.Execution;
+
+                    /**
+                     * Creates a plain object from an Execution message. Also converts values to other types if specified.
+                     * @param message Execution
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.Execution, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this Execution to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                namespace Execution {
+
+                    /** State enum. */
+                    enum State {
+                        STATE_UNSPECIFIED = 0,
+                        NEW = 1,
+                        RUNNING = 2,
+                        COMPLETE = 3,
+                        FAILED = 4,
+                        CACHED = 5,
+                        CANCELLED = 6
+                    }
+                }
+
                 /** Properties of a HyperparameterTuningJob. */
                 interface IHyperparameterTuningJob {
 
@@ -9645,6 +10266,9 @@ export namespace google {
                 /** Properties of a Trial. */
                 interface ITrial {
 
+                    /** Trial name */
+                    name?: (string|null);
+
                     /** Trial id */
                     id?: (string|null);
 
@@ -9657,11 +10281,20 @@ export namespace google {
                     /** Trial finalMeasurement */
                     finalMeasurement?: (google.cloud.aiplatform.v1.IMeasurement|null);
 
+                    /** Trial measurements */
+                    measurements?: (google.cloud.aiplatform.v1.IMeasurement[]|null);
+
                     /** Trial startTime */
                     startTime?: (google.protobuf.ITimestamp|null);
 
                     /** Trial endTime */
                     endTime?: (google.protobuf.ITimestamp|null);
+
+                    /** Trial clientId */
+                    clientId?: (string|null);
+
+                    /** Trial infeasibleReason */
+                    infeasibleReason?: (string|null);
 
                     /** Trial customJob */
                     customJob?: (string|null);
@@ -9676,6 +10309,9 @@ export namespace google {
                      */
                     constructor(properties?: google.cloud.aiplatform.v1.ITrial);
 
+                    /** Trial name. */
+                    public name: string;
+
                     /** Trial id. */
                     public id: string;
 
@@ -9688,11 +10324,20 @@ export namespace google {
                     /** Trial finalMeasurement. */
                     public finalMeasurement?: (google.cloud.aiplatform.v1.IMeasurement|null);
 
+                    /** Trial measurements. */
+                    public measurements: google.cloud.aiplatform.v1.IMeasurement[];
+
                     /** Trial startTime. */
                     public startTime?: (google.protobuf.ITimestamp|null);
 
                     /** Trial endTime. */
                     public endTime?: (google.protobuf.ITimestamp|null);
+
+                    /** Trial clientId. */
+                    public clientId: string;
+
+                    /** Trial infeasibleReason. */
+                    public infeasibleReason: string;
 
                     /** Trial customJob. */
                     public customJob: string;
@@ -10238,6 +10883,9 @@ export namespace google {
 
                             /** DoubleValueSpec maxValue */
                             maxValue?: (number|null);
+
+                            /** DoubleValueSpec defaultValue */
+                            defaultValue?: (number|null);
                         }
 
                         /** Represents a DoubleValueSpec. */
@@ -10254,6 +10902,12 @@ export namespace google {
 
                             /** DoubleValueSpec maxValue. */
                             public maxValue: number;
+
+                            /** DoubleValueSpec defaultValue. */
+                            public defaultValue?: (number|null);
+
+                            /** DoubleValueSpec _defaultValue. */
+                            public _defaultValue?: "defaultValue";
 
                             /**
                              * Creates a new DoubleValueSpec instance using the specified properties.
@@ -10334,6 +10988,9 @@ export namespace google {
 
                             /** IntegerValueSpec maxValue */
                             maxValue?: (number|Long|string|null);
+
+                            /** IntegerValueSpec defaultValue */
+                            defaultValue?: (number|Long|string|null);
                         }
 
                         /** Represents an IntegerValueSpec. */
@@ -10350,6 +11007,12 @@ export namespace google {
 
                             /** IntegerValueSpec maxValue. */
                             public maxValue: (number|Long|string);
+
+                            /** IntegerValueSpec defaultValue. */
+                            public defaultValue?: (number|Long|string|null);
+
+                            /** IntegerValueSpec _defaultValue. */
+                            public _defaultValue?: "defaultValue";
 
                             /**
                              * Creates a new IntegerValueSpec instance using the specified properties.
@@ -10427,6 +11090,9 @@ export namespace google {
 
                             /** CategoricalValueSpec values */
                             values?: (string[]|null);
+
+                            /** CategoricalValueSpec defaultValue */
+                            defaultValue?: (string|null);
                         }
 
                         /** Represents a CategoricalValueSpec. */
@@ -10440,6 +11106,12 @@ export namespace google {
 
                             /** CategoricalValueSpec values. */
                             public values: string[];
+
+                            /** CategoricalValueSpec defaultValue. */
+                            public defaultValue?: (string|null);
+
+                            /** CategoricalValueSpec _defaultValue. */
+                            public _defaultValue?: "defaultValue";
 
                             /**
                              * Creates a new CategoricalValueSpec instance using the specified properties.
@@ -10517,6 +11189,9 @@ export namespace google {
 
                             /** DiscreteValueSpec values */
                             values?: (number[]|null);
+
+                            /** DiscreteValueSpec defaultValue */
+                            defaultValue?: (number|null);
                         }
 
                         /** Represents a DiscreteValueSpec. */
@@ -10530,6 +11205,12 @@ export namespace google {
 
                             /** DiscreteValueSpec values. */
                             public values: number[];
+
+                            /** DiscreteValueSpec defaultValue. */
+                            public defaultValue?: (number|null);
+
+                            /** DiscreteValueSpec _defaultValue. */
+                            public _defaultValue?: "defaultValue";
 
                             /**
                              * Creates a new DiscreteValueSpec instance using the specified properties.
@@ -11020,6 +11701,9 @@ export namespace google {
                 /** Properties of a Measurement. */
                 interface IMeasurement {
 
+                    /** Measurement elapsedDuration */
+                    elapsedDuration?: (google.protobuf.IDuration|null);
+
                     /** Measurement stepCount */
                     stepCount?: (number|Long|string|null);
 
@@ -11035,6 +11719,9 @@ export namespace google {
                      * @param [properties] Properties to set
                      */
                     constructor(properties?: google.cloud.aiplatform.v1.IMeasurement);
+
+                    /** Measurement elapsedDuration. */
+                    public elapsedDuration?: (google.protobuf.IDuration|null);
 
                     /** Measurement stepCount. */
                     public stepCount: (number|Long|string);
@@ -18364,6 +19051,932 @@ export namespace google {
                     public toJSON(): { [k: string]: any };
                 }
 
+                /** Properties of a PipelineJob. */
+                interface IPipelineJob {
+
+                    /** PipelineJob name */
+                    name?: (string|null);
+
+                    /** PipelineJob displayName */
+                    displayName?: (string|null);
+
+                    /** PipelineJob createTime */
+                    createTime?: (google.protobuf.ITimestamp|null);
+
+                    /** PipelineJob startTime */
+                    startTime?: (google.protobuf.ITimestamp|null);
+
+                    /** PipelineJob endTime */
+                    endTime?: (google.protobuf.ITimestamp|null);
+
+                    /** PipelineJob updateTime */
+                    updateTime?: (google.protobuf.ITimestamp|null);
+
+                    /** PipelineJob pipelineSpec */
+                    pipelineSpec?: (google.protobuf.IStruct|null);
+
+                    /** PipelineJob state */
+                    state?: (google.cloud.aiplatform.v1.PipelineState|keyof typeof google.cloud.aiplatform.v1.PipelineState|null);
+
+                    /** PipelineJob jobDetail */
+                    jobDetail?: (google.cloud.aiplatform.v1.IPipelineJobDetail|null);
+
+                    /** PipelineJob error */
+                    error?: (google.rpc.IStatus|null);
+
+                    /** PipelineJob labels */
+                    labels?: ({ [k: string]: string }|null);
+
+                    /** PipelineJob runtimeConfig */
+                    runtimeConfig?: (google.cloud.aiplatform.v1.PipelineJob.IRuntimeConfig|null);
+
+                    /** PipelineJob encryptionSpec */
+                    encryptionSpec?: (google.cloud.aiplatform.v1.IEncryptionSpec|null);
+
+                    /** PipelineJob serviceAccount */
+                    serviceAccount?: (string|null);
+
+                    /** PipelineJob network */
+                    network?: (string|null);
+                }
+
+                /** Represents a PipelineJob. */
+                class PipelineJob implements IPipelineJob {
+
+                    /**
+                     * Constructs a new PipelineJob.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IPipelineJob);
+
+                    /** PipelineJob name. */
+                    public name: string;
+
+                    /** PipelineJob displayName. */
+                    public displayName: string;
+
+                    /** PipelineJob createTime. */
+                    public createTime?: (google.protobuf.ITimestamp|null);
+
+                    /** PipelineJob startTime. */
+                    public startTime?: (google.protobuf.ITimestamp|null);
+
+                    /** PipelineJob endTime. */
+                    public endTime?: (google.protobuf.ITimestamp|null);
+
+                    /** PipelineJob updateTime. */
+                    public updateTime?: (google.protobuf.ITimestamp|null);
+
+                    /** PipelineJob pipelineSpec. */
+                    public pipelineSpec?: (google.protobuf.IStruct|null);
+
+                    /** PipelineJob state. */
+                    public state: (google.cloud.aiplatform.v1.PipelineState|keyof typeof google.cloud.aiplatform.v1.PipelineState);
+
+                    /** PipelineJob jobDetail. */
+                    public jobDetail?: (google.cloud.aiplatform.v1.IPipelineJobDetail|null);
+
+                    /** PipelineJob error. */
+                    public error?: (google.rpc.IStatus|null);
+
+                    /** PipelineJob labels. */
+                    public labels: { [k: string]: string };
+
+                    /** PipelineJob runtimeConfig. */
+                    public runtimeConfig?: (google.cloud.aiplatform.v1.PipelineJob.IRuntimeConfig|null);
+
+                    /** PipelineJob encryptionSpec. */
+                    public encryptionSpec?: (google.cloud.aiplatform.v1.IEncryptionSpec|null);
+
+                    /** PipelineJob serviceAccount. */
+                    public serviceAccount: string;
+
+                    /** PipelineJob network. */
+                    public network: string;
+
+                    /**
+                     * Creates a new PipelineJob instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns PipelineJob instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IPipelineJob): google.cloud.aiplatform.v1.PipelineJob;
+
+                    /**
+                     * Encodes the specified PipelineJob message. Does not implicitly {@link google.cloud.aiplatform.v1.PipelineJob.verify|verify} messages.
+                     * @param message PipelineJob message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IPipelineJob, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified PipelineJob message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.PipelineJob.verify|verify} messages.
+                     * @param message PipelineJob message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IPipelineJob, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a PipelineJob message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns PipelineJob
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.PipelineJob;
+
+                    /**
+                     * Decodes a PipelineJob message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns PipelineJob
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.PipelineJob;
+
+                    /**
+                     * Verifies a PipelineJob message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a PipelineJob message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns PipelineJob
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.PipelineJob;
+
+                    /**
+                     * Creates a plain object from a PipelineJob message. Also converts values to other types if specified.
+                     * @param message PipelineJob
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.PipelineJob, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this PipelineJob to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                namespace PipelineJob {
+
+                    /** Properties of a RuntimeConfig. */
+                    interface IRuntimeConfig {
+
+                        /** RuntimeConfig parameters */
+                        parameters?: ({ [k: string]: google.cloud.aiplatform.v1.IValue }|null);
+
+                        /** RuntimeConfig gcsOutputDirectory */
+                        gcsOutputDirectory?: (string|null);
+                    }
+
+                    /** Represents a RuntimeConfig. */
+                    class RuntimeConfig implements IRuntimeConfig {
+
+                        /**
+                         * Constructs a new RuntimeConfig.
+                         * @param [properties] Properties to set
+                         */
+                        constructor(properties?: google.cloud.aiplatform.v1.PipelineJob.IRuntimeConfig);
+
+                        /** RuntimeConfig parameters. */
+                        public parameters: { [k: string]: google.cloud.aiplatform.v1.IValue };
+
+                        /** RuntimeConfig gcsOutputDirectory. */
+                        public gcsOutputDirectory: string;
+
+                        /**
+                         * Creates a new RuntimeConfig instance using the specified properties.
+                         * @param [properties] Properties to set
+                         * @returns RuntimeConfig instance
+                         */
+                        public static create(properties?: google.cloud.aiplatform.v1.PipelineJob.IRuntimeConfig): google.cloud.aiplatform.v1.PipelineJob.RuntimeConfig;
+
+                        /**
+                         * Encodes the specified RuntimeConfig message. Does not implicitly {@link google.cloud.aiplatform.v1.PipelineJob.RuntimeConfig.verify|verify} messages.
+                         * @param message RuntimeConfig message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encode(message: google.cloud.aiplatform.v1.PipelineJob.IRuntimeConfig, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Encodes the specified RuntimeConfig message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.PipelineJob.RuntimeConfig.verify|verify} messages.
+                         * @param message RuntimeConfig message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encodeDelimited(message: google.cloud.aiplatform.v1.PipelineJob.IRuntimeConfig, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Decodes a RuntimeConfig message from the specified reader or buffer.
+                         * @param reader Reader or buffer to decode from
+                         * @param [length] Message length if known beforehand
+                         * @returns RuntimeConfig
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.PipelineJob.RuntimeConfig;
+
+                        /**
+                         * Decodes a RuntimeConfig message from the specified reader or buffer, length delimited.
+                         * @param reader Reader or buffer to decode from
+                         * @returns RuntimeConfig
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.PipelineJob.RuntimeConfig;
+
+                        /**
+                         * Verifies a RuntimeConfig message.
+                         * @param message Plain object to verify
+                         * @returns `null` if valid, otherwise the reason why it is not
+                         */
+                        public static verify(message: { [k: string]: any }): (string|null);
+
+                        /**
+                         * Creates a RuntimeConfig message from a plain object. Also converts values to their respective internal types.
+                         * @param object Plain object
+                         * @returns RuntimeConfig
+                         */
+                        public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.PipelineJob.RuntimeConfig;
+
+                        /**
+                         * Creates a plain object from a RuntimeConfig message. Also converts values to other types if specified.
+                         * @param message RuntimeConfig
+                         * @param [options] Conversion options
+                         * @returns Plain object
+                         */
+                        public static toObject(message: google.cloud.aiplatform.v1.PipelineJob.RuntimeConfig, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                        /**
+                         * Converts this RuntimeConfig to JSON.
+                         * @returns JSON object
+                         */
+                        public toJSON(): { [k: string]: any };
+                    }
+                }
+
+                /** Properties of a PipelineJobDetail. */
+                interface IPipelineJobDetail {
+
+                    /** PipelineJobDetail pipelineContext */
+                    pipelineContext?: (google.cloud.aiplatform.v1.IContext|null);
+
+                    /** PipelineJobDetail pipelineRunContext */
+                    pipelineRunContext?: (google.cloud.aiplatform.v1.IContext|null);
+
+                    /** PipelineJobDetail taskDetails */
+                    taskDetails?: (google.cloud.aiplatform.v1.IPipelineTaskDetail[]|null);
+                }
+
+                /** Represents a PipelineJobDetail. */
+                class PipelineJobDetail implements IPipelineJobDetail {
+
+                    /**
+                     * Constructs a new PipelineJobDetail.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IPipelineJobDetail);
+
+                    /** PipelineJobDetail pipelineContext. */
+                    public pipelineContext?: (google.cloud.aiplatform.v1.IContext|null);
+
+                    /** PipelineJobDetail pipelineRunContext. */
+                    public pipelineRunContext?: (google.cloud.aiplatform.v1.IContext|null);
+
+                    /** PipelineJobDetail taskDetails. */
+                    public taskDetails: google.cloud.aiplatform.v1.IPipelineTaskDetail[];
+
+                    /**
+                     * Creates a new PipelineJobDetail instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns PipelineJobDetail instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IPipelineJobDetail): google.cloud.aiplatform.v1.PipelineJobDetail;
+
+                    /**
+                     * Encodes the specified PipelineJobDetail message. Does not implicitly {@link google.cloud.aiplatform.v1.PipelineJobDetail.verify|verify} messages.
+                     * @param message PipelineJobDetail message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IPipelineJobDetail, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified PipelineJobDetail message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.PipelineJobDetail.verify|verify} messages.
+                     * @param message PipelineJobDetail message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IPipelineJobDetail, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a PipelineJobDetail message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns PipelineJobDetail
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.PipelineJobDetail;
+
+                    /**
+                     * Decodes a PipelineJobDetail message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns PipelineJobDetail
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.PipelineJobDetail;
+
+                    /**
+                     * Verifies a PipelineJobDetail message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a PipelineJobDetail message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns PipelineJobDetail
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.PipelineJobDetail;
+
+                    /**
+                     * Creates a plain object from a PipelineJobDetail message. Also converts values to other types if specified.
+                     * @param message PipelineJobDetail
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.PipelineJobDetail, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this PipelineJobDetail to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of a PipelineTaskDetail. */
+                interface IPipelineTaskDetail {
+
+                    /** PipelineTaskDetail taskId */
+                    taskId?: (number|Long|string|null);
+
+                    /** PipelineTaskDetail parentTaskId */
+                    parentTaskId?: (number|Long|string|null);
+
+                    /** PipelineTaskDetail taskName */
+                    taskName?: (string|null);
+
+                    /** PipelineTaskDetail createTime */
+                    createTime?: (google.protobuf.ITimestamp|null);
+
+                    /** PipelineTaskDetail startTime */
+                    startTime?: (google.protobuf.ITimestamp|null);
+
+                    /** PipelineTaskDetail endTime */
+                    endTime?: (google.protobuf.ITimestamp|null);
+
+                    /** PipelineTaskDetail executorDetail */
+                    executorDetail?: (google.cloud.aiplatform.v1.IPipelineTaskExecutorDetail|null);
+
+                    /** PipelineTaskDetail state */
+                    state?: (google.cloud.aiplatform.v1.PipelineTaskDetail.State|keyof typeof google.cloud.aiplatform.v1.PipelineTaskDetail.State|null);
+
+                    /** PipelineTaskDetail execution */
+                    execution?: (google.cloud.aiplatform.v1.IExecution|null);
+
+                    /** PipelineTaskDetail error */
+                    error?: (google.rpc.IStatus|null);
+
+                    /** PipelineTaskDetail inputs */
+                    inputs?: ({ [k: string]: google.cloud.aiplatform.v1.PipelineTaskDetail.IArtifactList }|null);
+
+                    /** PipelineTaskDetail outputs */
+                    outputs?: ({ [k: string]: google.cloud.aiplatform.v1.PipelineTaskDetail.IArtifactList }|null);
+                }
+
+                /** Represents a PipelineTaskDetail. */
+                class PipelineTaskDetail implements IPipelineTaskDetail {
+
+                    /**
+                     * Constructs a new PipelineTaskDetail.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IPipelineTaskDetail);
+
+                    /** PipelineTaskDetail taskId. */
+                    public taskId: (number|Long|string);
+
+                    /** PipelineTaskDetail parentTaskId. */
+                    public parentTaskId: (number|Long|string);
+
+                    /** PipelineTaskDetail taskName. */
+                    public taskName: string;
+
+                    /** PipelineTaskDetail createTime. */
+                    public createTime?: (google.protobuf.ITimestamp|null);
+
+                    /** PipelineTaskDetail startTime. */
+                    public startTime?: (google.protobuf.ITimestamp|null);
+
+                    /** PipelineTaskDetail endTime. */
+                    public endTime?: (google.protobuf.ITimestamp|null);
+
+                    /** PipelineTaskDetail executorDetail. */
+                    public executorDetail?: (google.cloud.aiplatform.v1.IPipelineTaskExecutorDetail|null);
+
+                    /** PipelineTaskDetail state. */
+                    public state: (google.cloud.aiplatform.v1.PipelineTaskDetail.State|keyof typeof google.cloud.aiplatform.v1.PipelineTaskDetail.State);
+
+                    /** PipelineTaskDetail execution. */
+                    public execution?: (google.cloud.aiplatform.v1.IExecution|null);
+
+                    /** PipelineTaskDetail error. */
+                    public error?: (google.rpc.IStatus|null);
+
+                    /** PipelineTaskDetail inputs. */
+                    public inputs: { [k: string]: google.cloud.aiplatform.v1.PipelineTaskDetail.IArtifactList };
+
+                    /** PipelineTaskDetail outputs. */
+                    public outputs: { [k: string]: google.cloud.aiplatform.v1.PipelineTaskDetail.IArtifactList };
+
+                    /**
+                     * Creates a new PipelineTaskDetail instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns PipelineTaskDetail instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IPipelineTaskDetail): google.cloud.aiplatform.v1.PipelineTaskDetail;
+
+                    /**
+                     * Encodes the specified PipelineTaskDetail message. Does not implicitly {@link google.cloud.aiplatform.v1.PipelineTaskDetail.verify|verify} messages.
+                     * @param message PipelineTaskDetail message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IPipelineTaskDetail, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified PipelineTaskDetail message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.PipelineTaskDetail.verify|verify} messages.
+                     * @param message PipelineTaskDetail message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IPipelineTaskDetail, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a PipelineTaskDetail message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns PipelineTaskDetail
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.PipelineTaskDetail;
+
+                    /**
+                     * Decodes a PipelineTaskDetail message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns PipelineTaskDetail
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.PipelineTaskDetail;
+
+                    /**
+                     * Verifies a PipelineTaskDetail message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a PipelineTaskDetail message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns PipelineTaskDetail
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.PipelineTaskDetail;
+
+                    /**
+                     * Creates a plain object from a PipelineTaskDetail message. Also converts values to other types if specified.
+                     * @param message PipelineTaskDetail
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.PipelineTaskDetail, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this PipelineTaskDetail to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                namespace PipelineTaskDetail {
+
+                    /** Properties of an ArtifactList. */
+                    interface IArtifactList {
+
+                        /** ArtifactList artifacts */
+                        artifacts?: (google.cloud.aiplatform.v1.IArtifact[]|null);
+                    }
+
+                    /** Represents an ArtifactList. */
+                    class ArtifactList implements IArtifactList {
+
+                        /**
+                         * Constructs a new ArtifactList.
+                         * @param [properties] Properties to set
+                         */
+                        constructor(properties?: google.cloud.aiplatform.v1.PipelineTaskDetail.IArtifactList);
+
+                        /** ArtifactList artifacts. */
+                        public artifacts: google.cloud.aiplatform.v1.IArtifact[];
+
+                        /**
+                         * Creates a new ArtifactList instance using the specified properties.
+                         * @param [properties] Properties to set
+                         * @returns ArtifactList instance
+                         */
+                        public static create(properties?: google.cloud.aiplatform.v1.PipelineTaskDetail.IArtifactList): google.cloud.aiplatform.v1.PipelineTaskDetail.ArtifactList;
+
+                        /**
+                         * Encodes the specified ArtifactList message. Does not implicitly {@link google.cloud.aiplatform.v1.PipelineTaskDetail.ArtifactList.verify|verify} messages.
+                         * @param message ArtifactList message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encode(message: google.cloud.aiplatform.v1.PipelineTaskDetail.IArtifactList, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Encodes the specified ArtifactList message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.PipelineTaskDetail.ArtifactList.verify|verify} messages.
+                         * @param message ArtifactList message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encodeDelimited(message: google.cloud.aiplatform.v1.PipelineTaskDetail.IArtifactList, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Decodes an ArtifactList message from the specified reader or buffer.
+                         * @param reader Reader or buffer to decode from
+                         * @param [length] Message length if known beforehand
+                         * @returns ArtifactList
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.PipelineTaskDetail.ArtifactList;
+
+                        /**
+                         * Decodes an ArtifactList message from the specified reader or buffer, length delimited.
+                         * @param reader Reader or buffer to decode from
+                         * @returns ArtifactList
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.PipelineTaskDetail.ArtifactList;
+
+                        /**
+                         * Verifies an ArtifactList message.
+                         * @param message Plain object to verify
+                         * @returns `null` if valid, otherwise the reason why it is not
+                         */
+                        public static verify(message: { [k: string]: any }): (string|null);
+
+                        /**
+                         * Creates an ArtifactList message from a plain object. Also converts values to their respective internal types.
+                         * @param object Plain object
+                         * @returns ArtifactList
+                         */
+                        public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.PipelineTaskDetail.ArtifactList;
+
+                        /**
+                         * Creates a plain object from an ArtifactList message. Also converts values to other types if specified.
+                         * @param message ArtifactList
+                         * @param [options] Conversion options
+                         * @returns Plain object
+                         */
+                        public static toObject(message: google.cloud.aiplatform.v1.PipelineTaskDetail.ArtifactList, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                        /**
+                         * Converts this ArtifactList to JSON.
+                         * @returns JSON object
+                         */
+                        public toJSON(): { [k: string]: any };
+                    }
+
+                    /** State enum. */
+                    enum State {
+                        STATE_UNSPECIFIED = 0,
+                        PENDING = 1,
+                        RUNNING = 2,
+                        SUCCEEDED = 3,
+                        CANCEL_PENDING = 4,
+                        CANCELLING = 5,
+                        CANCELLED = 6,
+                        FAILED = 7,
+                        SKIPPED = 8,
+                        NOT_TRIGGERED = 9
+                    }
+                }
+
+                /** Properties of a PipelineTaskExecutorDetail. */
+                interface IPipelineTaskExecutorDetail {
+
+                    /** PipelineTaskExecutorDetail containerDetail */
+                    containerDetail?: (google.cloud.aiplatform.v1.PipelineTaskExecutorDetail.IContainerDetail|null);
+
+                    /** PipelineTaskExecutorDetail customJobDetail */
+                    customJobDetail?: (google.cloud.aiplatform.v1.PipelineTaskExecutorDetail.ICustomJobDetail|null);
+                }
+
+                /** Represents a PipelineTaskExecutorDetail. */
+                class PipelineTaskExecutorDetail implements IPipelineTaskExecutorDetail {
+
+                    /**
+                     * Constructs a new PipelineTaskExecutorDetail.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IPipelineTaskExecutorDetail);
+
+                    /** PipelineTaskExecutorDetail containerDetail. */
+                    public containerDetail?: (google.cloud.aiplatform.v1.PipelineTaskExecutorDetail.IContainerDetail|null);
+
+                    /** PipelineTaskExecutorDetail customJobDetail. */
+                    public customJobDetail?: (google.cloud.aiplatform.v1.PipelineTaskExecutorDetail.ICustomJobDetail|null);
+
+                    /** PipelineTaskExecutorDetail details. */
+                    public details?: ("containerDetail"|"customJobDetail");
+
+                    /**
+                     * Creates a new PipelineTaskExecutorDetail instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns PipelineTaskExecutorDetail instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IPipelineTaskExecutorDetail): google.cloud.aiplatform.v1.PipelineTaskExecutorDetail;
+
+                    /**
+                     * Encodes the specified PipelineTaskExecutorDetail message. Does not implicitly {@link google.cloud.aiplatform.v1.PipelineTaskExecutorDetail.verify|verify} messages.
+                     * @param message PipelineTaskExecutorDetail message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IPipelineTaskExecutorDetail, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified PipelineTaskExecutorDetail message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.PipelineTaskExecutorDetail.verify|verify} messages.
+                     * @param message PipelineTaskExecutorDetail message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IPipelineTaskExecutorDetail, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a PipelineTaskExecutorDetail message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns PipelineTaskExecutorDetail
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.PipelineTaskExecutorDetail;
+
+                    /**
+                     * Decodes a PipelineTaskExecutorDetail message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns PipelineTaskExecutorDetail
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.PipelineTaskExecutorDetail;
+
+                    /**
+                     * Verifies a PipelineTaskExecutorDetail message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a PipelineTaskExecutorDetail message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns PipelineTaskExecutorDetail
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.PipelineTaskExecutorDetail;
+
+                    /**
+                     * Creates a plain object from a PipelineTaskExecutorDetail message. Also converts values to other types if specified.
+                     * @param message PipelineTaskExecutorDetail
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.PipelineTaskExecutorDetail, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this PipelineTaskExecutorDetail to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                namespace PipelineTaskExecutorDetail {
+
+                    /** Properties of a ContainerDetail. */
+                    interface IContainerDetail {
+
+                        /** ContainerDetail mainJob */
+                        mainJob?: (string|null);
+
+                        /** ContainerDetail preCachingCheckJob */
+                        preCachingCheckJob?: (string|null);
+                    }
+
+                    /** Represents a ContainerDetail. */
+                    class ContainerDetail implements IContainerDetail {
+
+                        /**
+                         * Constructs a new ContainerDetail.
+                         * @param [properties] Properties to set
+                         */
+                        constructor(properties?: google.cloud.aiplatform.v1.PipelineTaskExecutorDetail.IContainerDetail);
+
+                        /** ContainerDetail mainJob. */
+                        public mainJob: string;
+
+                        /** ContainerDetail preCachingCheckJob. */
+                        public preCachingCheckJob: string;
+
+                        /**
+                         * Creates a new ContainerDetail instance using the specified properties.
+                         * @param [properties] Properties to set
+                         * @returns ContainerDetail instance
+                         */
+                        public static create(properties?: google.cloud.aiplatform.v1.PipelineTaskExecutorDetail.IContainerDetail): google.cloud.aiplatform.v1.PipelineTaskExecutorDetail.ContainerDetail;
+
+                        /**
+                         * Encodes the specified ContainerDetail message. Does not implicitly {@link google.cloud.aiplatform.v1.PipelineTaskExecutorDetail.ContainerDetail.verify|verify} messages.
+                         * @param message ContainerDetail message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encode(message: google.cloud.aiplatform.v1.PipelineTaskExecutorDetail.IContainerDetail, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Encodes the specified ContainerDetail message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.PipelineTaskExecutorDetail.ContainerDetail.verify|verify} messages.
+                         * @param message ContainerDetail message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encodeDelimited(message: google.cloud.aiplatform.v1.PipelineTaskExecutorDetail.IContainerDetail, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Decodes a ContainerDetail message from the specified reader or buffer.
+                         * @param reader Reader or buffer to decode from
+                         * @param [length] Message length if known beforehand
+                         * @returns ContainerDetail
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.PipelineTaskExecutorDetail.ContainerDetail;
+
+                        /**
+                         * Decodes a ContainerDetail message from the specified reader or buffer, length delimited.
+                         * @param reader Reader or buffer to decode from
+                         * @returns ContainerDetail
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.PipelineTaskExecutorDetail.ContainerDetail;
+
+                        /**
+                         * Verifies a ContainerDetail message.
+                         * @param message Plain object to verify
+                         * @returns `null` if valid, otherwise the reason why it is not
+                         */
+                        public static verify(message: { [k: string]: any }): (string|null);
+
+                        /**
+                         * Creates a ContainerDetail message from a plain object. Also converts values to their respective internal types.
+                         * @param object Plain object
+                         * @returns ContainerDetail
+                         */
+                        public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.PipelineTaskExecutorDetail.ContainerDetail;
+
+                        /**
+                         * Creates a plain object from a ContainerDetail message. Also converts values to other types if specified.
+                         * @param message ContainerDetail
+                         * @param [options] Conversion options
+                         * @returns Plain object
+                         */
+                        public static toObject(message: google.cloud.aiplatform.v1.PipelineTaskExecutorDetail.ContainerDetail, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                        /**
+                         * Converts this ContainerDetail to JSON.
+                         * @returns JSON object
+                         */
+                        public toJSON(): { [k: string]: any };
+                    }
+
+                    /** Properties of a CustomJobDetail. */
+                    interface ICustomJobDetail {
+
+                        /** CustomJobDetail job */
+                        job?: (string|null);
+                    }
+
+                    /** Represents a CustomJobDetail. */
+                    class CustomJobDetail implements ICustomJobDetail {
+
+                        /**
+                         * Constructs a new CustomJobDetail.
+                         * @param [properties] Properties to set
+                         */
+                        constructor(properties?: google.cloud.aiplatform.v1.PipelineTaskExecutorDetail.ICustomJobDetail);
+
+                        /** CustomJobDetail job. */
+                        public job: string;
+
+                        /**
+                         * Creates a new CustomJobDetail instance using the specified properties.
+                         * @param [properties] Properties to set
+                         * @returns CustomJobDetail instance
+                         */
+                        public static create(properties?: google.cloud.aiplatform.v1.PipelineTaskExecutorDetail.ICustomJobDetail): google.cloud.aiplatform.v1.PipelineTaskExecutorDetail.CustomJobDetail;
+
+                        /**
+                         * Encodes the specified CustomJobDetail message. Does not implicitly {@link google.cloud.aiplatform.v1.PipelineTaskExecutorDetail.CustomJobDetail.verify|verify} messages.
+                         * @param message CustomJobDetail message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encode(message: google.cloud.aiplatform.v1.PipelineTaskExecutorDetail.ICustomJobDetail, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Encodes the specified CustomJobDetail message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.PipelineTaskExecutorDetail.CustomJobDetail.verify|verify} messages.
+                         * @param message CustomJobDetail message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encodeDelimited(message: google.cloud.aiplatform.v1.PipelineTaskExecutorDetail.ICustomJobDetail, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Decodes a CustomJobDetail message from the specified reader or buffer.
+                         * @param reader Reader or buffer to decode from
+                         * @param [length] Message length if known beforehand
+                         * @returns CustomJobDetail
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.PipelineTaskExecutorDetail.CustomJobDetail;
+
+                        /**
+                         * Decodes a CustomJobDetail message from the specified reader or buffer, length delimited.
+                         * @param reader Reader or buffer to decode from
+                         * @returns CustomJobDetail
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.PipelineTaskExecutorDetail.CustomJobDetail;
+
+                        /**
+                         * Verifies a CustomJobDetail message.
+                         * @param message Plain object to verify
+                         * @returns `null` if valid, otherwise the reason why it is not
+                         */
+                        public static verify(message: { [k: string]: any }): (string|null);
+
+                        /**
+                         * Creates a CustomJobDetail message from a plain object. Also converts values to their respective internal types.
+                         * @param object Plain object
+                         * @returns CustomJobDetail
+                         */
+                        public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.PipelineTaskExecutorDetail.CustomJobDetail;
+
+                        /**
+                         * Creates a plain object from a CustomJobDetail message. Also converts values to other types if specified.
+                         * @param message CustomJobDetail
+                         * @param [options] Conversion options
+                         * @returns Plain object
+                         */
+                        public static toObject(message: google.cloud.aiplatform.v1.PipelineTaskExecutorDetail.CustomJobDetail, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                        /**
+                         * Converts this CustomJobDetail to JSON.
+                         * @returns JSON object
+                         */
+                        public toJSON(): { [k: string]: any };
+                    }
+                }
+
                 /** Represents a PipelineService */
                 class PipelineService extends $protobuf.rpc.Service {
 
@@ -18453,6 +20066,76 @@ export namespace google {
                      * @returns Promise
                      */
                     public cancelTrainingPipeline(request: google.cloud.aiplatform.v1.ICancelTrainingPipelineRequest): Promise<google.protobuf.Empty>;
+
+                    /**
+                     * Calls CreatePipelineJob.
+                     * @param request CreatePipelineJobRequest message or plain object
+                     * @param callback Node-style callback called with the error, if any, and PipelineJob
+                     */
+                    public createPipelineJob(request: google.cloud.aiplatform.v1.ICreatePipelineJobRequest, callback: google.cloud.aiplatform.v1.PipelineService.CreatePipelineJobCallback): void;
+
+                    /**
+                     * Calls CreatePipelineJob.
+                     * @param request CreatePipelineJobRequest message or plain object
+                     * @returns Promise
+                     */
+                    public createPipelineJob(request: google.cloud.aiplatform.v1.ICreatePipelineJobRequest): Promise<google.cloud.aiplatform.v1.PipelineJob>;
+
+                    /**
+                     * Calls GetPipelineJob.
+                     * @param request GetPipelineJobRequest message or plain object
+                     * @param callback Node-style callback called with the error, if any, and PipelineJob
+                     */
+                    public getPipelineJob(request: google.cloud.aiplatform.v1.IGetPipelineJobRequest, callback: google.cloud.aiplatform.v1.PipelineService.GetPipelineJobCallback): void;
+
+                    /**
+                     * Calls GetPipelineJob.
+                     * @param request GetPipelineJobRequest message or plain object
+                     * @returns Promise
+                     */
+                    public getPipelineJob(request: google.cloud.aiplatform.v1.IGetPipelineJobRequest): Promise<google.cloud.aiplatform.v1.PipelineJob>;
+
+                    /**
+                     * Calls ListPipelineJobs.
+                     * @param request ListPipelineJobsRequest message or plain object
+                     * @param callback Node-style callback called with the error, if any, and ListPipelineJobsResponse
+                     */
+                    public listPipelineJobs(request: google.cloud.aiplatform.v1.IListPipelineJobsRequest, callback: google.cloud.aiplatform.v1.PipelineService.ListPipelineJobsCallback): void;
+
+                    /**
+                     * Calls ListPipelineJobs.
+                     * @param request ListPipelineJobsRequest message or plain object
+                     * @returns Promise
+                     */
+                    public listPipelineJobs(request: google.cloud.aiplatform.v1.IListPipelineJobsRequest): Promise<google.cloud.aiplatform.v1.ListPipelineJobsResponse>;
+
+                    /**
+                     * Calls DeletePipelineJob.
+                     * @param request DeletePipelineJobRequest message or plain object
+                     * @param callback Node-style callback called with the error, if any, and Operation
+                     */
+                    public deletePipelineJob(request: google.cloud.aiplatform.v1.IDeletePipelineJobRequest, callback: google.cloud.aiplatform.v1.PipelineService.DeletePipelineJobCallback): void;
+
+                    /**
+                     * Calls DeletePipelineJob.
+                     * @param request DeletePipelineJobRequest message or plain object
+                     * @returns Promise
+                     */
+                    public deletePipelineJob(request: google.cloud.aiplatform.v1.IDeletePipelineJobRequest): Promise<google.longrunning.Operation>;
+
+                    /**
+                     * Calls CancelPipelineJob.
+                     * @param request CancelPipelineJobRequest message or plain object
+                     * @param callback Node-style callback called with the error, if any, and Empty
+                     */
+                    public cancelPipelineJob(request: google.cloud.aiplatform.v1.ICancelPipelineJobRequest, callback: google.cloud.aiplatform.v1.PipelineService.CancelPipelineJobCallback): void;
+
+                    /**
+                     * Calls CancelPipelineJob.
+                     * @param request CancelPipelineJobRequest message or plain object
+                     * @returns Promise
+                     */
+                    public cancelPipelineJob(request: google.cloud.aiplatform.v1.ICancelPipelineJobRequest): Promise<google.protobuf.Empty>;
                 }
 
                 namespace PipelineService {
@@ -18491,6 +20174,41 @@ export namespace google {
                      * @param [response] Empty
                      */
                     type CancelTrainingPipelineCallback = (error: (Error|null), response?: google.protobuf.Empty) => void;
+
+                    /**
+                     * Callback as used by {@link google.cloud.aiplatform.v1.PipelineService#createPipelineJob}.
+                     * @param error Error, if any
+                     * @param [response] PipelineJob
+                     */
+                    type CreatePipelineJobCallback = (error: (Error|null), response?: google.cloud.aiplatform.v1.PipelineJob) => void;
+
+                    /**
+                     * Callback as used by {@link google.cloud.aiplatform.v1.PipelineService#getPipelineJob}.
+                     * @param error Error, if any
+                     * @param [response] PipelineJob
+                     */
+                    type GetPipelineJobCallback = (error: (Error|null), response?: google.cloud.aiplatform.v1.PipelineJob) => void;
+
+                    /**
+                     * Callback as used by {@link google.cloud.aiplatform.v1.PipelineService#listPipelineJobs}.
+                     * @param error Error, if any
+                     * @param [response] ListPipelineJobsResponse
+                     */
+                    type ListPipelineJobsCallback = (error: (Error|null), response?: google.cloud.aiplatform.v1.ListPipelineJobsResponse) => void;
+
+                    /**
+                     * Callback as used by {@link google.cloud.aiplatform.v1.PipelineService#deletePipelineJob}.
+                     * @param error Error, if any
+                     * @param [response] Operation
+                     */
+                    type DeletePipelineJobCallback = (error: (Error|null), response?: google.longrunning.Operation) => void;
+
+                    /**
+                     * Callback as used by {@link google.cloud.aiplatform.v1.PipelineService#cancelPipelineJob}.
+                     * @param error Error, if any
+                     * @param [response] Empty
+                     */
+                    type CancelPipelineJobCallback = (error: (Error|null), response?: google.protobuf.Empty) => void;
                 }
 
                 /** Properties of a CreateTrainingPipelineRequest. */
@@ -19064,6 +20782,582 @@ export namespace google {
 
                     /**
                      * Converts this CancelTrainingPipelineRequest to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of a CreatePipelineJobRequest. */
+                interface ICreatePipelineJobRequest {
+
+                    /** CreatePipelineJobRequest parent */
+                    parent?: (string|null);
+
+                    /** CreatePipelineJobRequest pipelineJob */
+                    pipelineJob?: (google.cloud.aiplatform.v1.IPipelineJob|null);
+
+                    /** CreatePipelineJobRequest pipelineJobId */
+                    pipelineJobId?: (string|null);
+                }
+
+                /** Represents a CreatePipelineJobRequest. */
+                class CreatePipelineJobRequest implements ICreatePipelineJobRequest {
+
+                    /**
+                     * Constructs a new CreatePipelineJobRequest.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.ICreatePipelineJobRequest);
+
+                    /** CreatePipelineJobRequest parent. */
+                    public parent: string;
+
+                    /** CreatePipelineJobRequest pipelineJob. */
+                    public pipelineJob?: (google.cloud.aiplatform.v1.IPipelineJob|null);
+
+                    /** CreatePipelineJobRequest pipelineJobId. */
+                    public pipelineJobId: string;
+
+                    /**
+                     * Creates a new CreatePipelineJobRequest instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns CreatePipelineJobRequest instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.ICreatePipelineJobRequest): google.cloud.aiplatform.v1.CreatePipelineJobRequest;
+
+                    /**
+                     * Encodes the specified CreatePipelineJobRequest message. Does not implicitly {@link google.cloud.aiplatform.v1.CreatePipelineJobRequest.verify|verify} messages.
+                     * @param message CreatePipelineJobRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.ICreatePipelineJobRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified CreatePipelineJobRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.CreatePipelineJobRequest.verify|verify} messages.
+                     * @param message CreatePipelineJobRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.ICreatePipelineJobRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a CreatePipelineJobRequest message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns CreatePipelineJobRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.CreatePipelineJobRequest;
+
+                    /**
+                     * Decodes a CreatePipelineJobRequest message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns CreatePipelineJobRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.CreatePipelineJobRequest;
+
+                    /**
+                     * Verifies a CreatePipelineJobRequest message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a CreatePipelineJobRequest message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns CreatePipelineJobRequest
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.CreatePipelineJobRequest;
+
+                    /**
+                     * Creates a plain object from a CreatePipelineJobRequest message. Also converts values to other types if specified.
+                     * @param message CreatePipelineJobRequest
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.CreatePipelineJobRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this CreatePipelineJobRequest to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of a GetPipelineJobRequest. */
+                interface IGetPipelineJobRequest {
+
+                    /** GetPipelineJobRequest name */
+                    name?: (string|null);
+                }
+
+                /** Represents a GetPipelineJobRequest. */
+                class GetPipelineJobRequest implements IGetPipelineJobRequest {
+
+                    /**
+                     * Constructs a new GetPipelineJobRequest.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IGetPipelineJobRequest);
+
+                    /** GetPipelineJobRequest name. */
+                    public name: string;
+
+                    /**
+                     * Creates a new GetPipelineJobRequest instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns GetPipelineJobRequest instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IGetPipelineJobRequest): google.cloud.aiplatform.v1.GetPipelineJobRequest;
+
+                    /**
+                     * Encodes the specified GetPipelineJobRequest message. Does not implicitly {@link google.cloud.aiplatform.v1.GetPipelineJobRequest.verify|verify} messages.
+                     * @param message GetPipelineJobRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IGetPipelineJobRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified GetPipelineJobRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.GetPipelineJobRequest.verify|verify} messages.
+                     * @param message GetPipelineJobRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IGetPipelineJobRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a GetPipelineJobRequest message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns GetPipelineJobRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.GetPipelineJobRequest;
+
+                    /**
+                     * Decodes a GetPipelineJobRequest message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns GetPipelineJobRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.GetPipelineJobRequest;
+
+                    /**
+                     * Verifies a GetPipelineJobRequest message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a GetPipelineJobRequest message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns GetPipelineJobRequest
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.GetPipelineJobRequest;
+
+                    /**
+                     * Creates a plain object from a GetPipelineJobRequest message. Also converts values to other types if specified.
+                     * @param message GetPipelineJobRequest
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.GetPipelineJobRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this GetPipelineJobRequest to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of a ListPipelineJobsRequest. */
+                interface IListPipelineJobsRequest {
+
+                    /** ListPipelineJobsRequest parent */
+                    parent?: (string|null);
+
+                    /** ListPipelineJobsRequest filter */
+                    filter?: (string|null);
+
+                    /** ListPipelineJobsRequest pageSize */
+                    pageSize?: (number|null);
+
+                    /** ListPipelineJobsRequest pageToken */
+                    pageToken?: (string|null);
+                }
+
+                /** Represents a ListPipelineJobsRequest. */
+                class ListPipelineJobsRequest implements IListPipelineJobsRequest {
+
+                    /**
+                     * Constructs a new ListPipelineJobsRequest.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IListPipelineJobsRequest);
+
+                    /** ListPipelineJobsRequest parent. */
+                    public parent: string;
+
+                    /** ListPipelineJobsRequest filter. */
+                    public filter: string;
+
+                    /** ListPipelineJobsRequest pageSize. */
+                    public pageSize: number;
+
+                    /** ListPipelineJobsRequest pageToken. */
+                    public pageToken: string;
+
+                    /**
+                     * Creates a new ListPipelineJobsRequest instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns ListPipelineJobsRequest instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IListPipelineJobsRequest): google.cloud.aiplatform.v1.ListPipelineJobsRequest;
+
+                    /**
+                     * Encodes the specified ListPipelineJobsRequest message. Does not implicitly {@link google.cloud.aiplatform.v1.ListPipelineJobsRequest.verify|verify} messages.
+                     * @param message ListPipelineJobsRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IListPipelineJobsRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified ListPipelineJobsRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.ListPipelineJobsRequest.verify|verify} messages.
+                     * @param message ListPipelineJobsRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IListPipelineJobsRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a ListPipelineJobsRequest message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns ListPipelineJobsRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.ListPipelineJobsRequest;
+
+                    /**
+                     * Decodes a ListPipelineJobsRequest message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns ListPipelineJobsRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.ListPipelineJobsRequest;
+
+                    /**
+                     * Verifies a ListPipelineJobsRequest message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a ListPipelineJobsRequest message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns ListPipelineJobsRequest
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.ListPipelineJobsRequest;
+
+                    /**
+                     * Creates a plain object from a ListPipelineJobsRequest message. Also converts values to other types if specified.
+                     * @param message ListPipelineJobsRequest
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.ListPipelineJobsRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this ListPipelineJobsRequest to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of a ListPipelineJobsResponse. */
+                interface IListPipelineJobsResponse {
+
+                    /** ListPipelineJobsResponse pipelineJobs */
+                    pipelineJobs?: (google.cloud.aiplatform.v1.IPipelineJob[]|null);
+
+                    /** ListPipelineJobsResponse nextPageToken */
+                    nextPageToken?: (string|null);
+                }
+
+                /** Represents a ListPipelineJobsResponse. */
+                class ListPipelineJobsResponse implements IListPipelineJobsResponse {
+
+                    /**
+                     * Constructs a new ListPipelineJobsResponse.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IListPipelineJobsResponse);
+
+                    /** ListPipelineJobsResponse pipelineJobs. */
+                    public pipelineJobs: google.cloud.aiplatform.v1.IPipelineJob[];
+
+                    /** ListPipelineJobsResponse nextPageToken. */
+                    public nextPageToken: string;
+
+                    /**
+                     * Creates a new ListPipelineJobsResponse instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns ListPipelineJobsResponse instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IListPipelineJobsResponse): google.cloud.aiplatform.v1.ListPipelineJobsResponse;
+
+                    /**
+                     * Encodes the specified ListPipelineJobsResponse message. Does not implicitly {@link google.cloud.aiplatform.v1.ListPipelineJobsResponse.verify|verify} messages.
+                     * @param message ListPipelineJobsResponse message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IListPipelineJobsResponse, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified ListPipelineJobsResponse message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.ListPipelineJobsResponse.verify|verify} messages.
+                     * @param message ListPipelineJobsResponse message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IListPipelineJobsResponse, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a ListPipelineJobsResponse message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns ListPipelineJobsResponse
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.ListPipelineJobsResponse;
+
+                    /**
+                     * Decodes a ListPipelineJobsResponse message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns ListPipelineJobsResponse
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.ListPipelineJobsResponse;
+
+                    /**
+                     * Verifies a ListPipelineJobsResponse message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a ListPipelineJobsResponse message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns ListPipelineJobsResponse
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.ListPipelineJobsResponse;
+
+                    /**
+                     * Creates a plain object from a ListPipelineJobsResponse message. Also converts values to other types if specified.
+                     * @param message ListPipelineJobsResponse
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.ListPipelineJobsResponse, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this ListPipelineJobsResponse to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of a DeletePipelineJobRequest. */
+                interface IDeletePipelineJobRequest {
+
+                    /** DeletePipelineJobRequest name */
+                    name?: (string|null);
+                }
+
+                /** Represents a DeletePipelineJobRequest. */
+                class DeletePipelineJobRequest implements IDeletePipelineJobRequest {
+
+                    /**
+                     * Constructs a new DeletePipelineJobRequest.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IDeletePipelineJobRequest);
+
+                    /** DeletePipelineJobRequest name. */
+                    public name: string;
+
+                    /**
+                     * Creates a new DeletePipelineJobRequest instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns DeletePipelineJobRequest instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IDeletePipelineJobRequest): google.cloud.aiplatform.v1.DeletePipelineJobRequest;
+
+                    /**
+                     * Encodes the specified DeletePipelineJobRequest message. Does not implicitly {@link google.cloud.aiplatform.v1.DeletePipelineJobRequest.verify|verify} messages.
+                     * @param message DeletePipelineJobRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IDeletePipelineJobRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified DeletePipelineJobRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.DeletePipelineJobRequest.verify|verify} messages.
+                     * @param message DeletePipelineJobRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IDeletePipelineJobRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a DeletePipelineJobRequest message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns DeletePipelineJobRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.DeletePipelineJobRequest;
+
+                    /**
+                     * Decodes a DeletePipelineJobRequest message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns DeletePipelineJobRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.DeletePipelineJobRequest;
+
+                    /**
+                     * Verifies a DeletePipelineJobRequest message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a DeletePipelineJobRequest message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns DeletePipelineJobRequest
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.DeletePipelineJobRequest;
+
+                    /**
+                     * Creates a plain object from a DeletePipelineJobRequest message. Also converts values to other types if specified.
+                     * @param message DeletePipelineJobRequest
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.DeletePipelineJobRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this DeletePipelineJobRequest to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of a CancelPipelineJobRequest. */
+                interface ICancelPipelineJobRequest {
+
+                    /** CancelPipelineJobRequest name */
+                    name?: (string|null);
+                }
+
+                /** Represents a CancelPipelineJobRequest. */
+                class CancelPipelineJobRequest implements ICancelPipelineJobRequest {
+
+                    /**
+                     * Constructs a new CancelPipelineJobRequest.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.ICancelPipelineJobRequest);
+
+                    /** CancelPipelineJobRequest name. */
+                    public name: string;
+
+                    /**
+                     * Creates a new CancelPipelineJobRequest instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns CancelPipelineJobRequest instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.ICancelPipelineJobRequest): google.cloud.aiplatform.v1.CancelPipelineJobRequest;
+
+                    /**
+                     * Encodes the specified CancelPipelineJobRequest message. Does not implicitly {@link google.cloud.aiplatform.v1.CancelPipelineJobRequest.verify|verify} messages.
+                     * @param message CancelPipelineJobRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.ICancelPipelineJobRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified CancelPipelineJobRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.CancelPipelineJobRequest.verify|verify} messages.
+                     * @param message CancelPipelineJobRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.ICancelPipelineJobRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a CancelPipelineJobRequest message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns CancelPipelineJobRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.CancelPipelineJobRequest;
+
+                    /**
+                     * Decodes a CancelPipelineJobRequest message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns CancelPipelineJobRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.CancelPipelineJobRequest;
+
+                    /**
+                     * Verifies a CancelPipelineJobRequest message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a CancelPipelineJobRequest message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns CancelPipelineJobRequest
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.CancelPipelineJobRequest;
+
+                    /**
+                     * Creates a plain object from a CancelPipelineJobRequest message. Also converts values to other types if specified.
+                     * @param message CancelPipelineJobRequest
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.CancelPipelineJobRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this CancelPipelineJobRequest to JSON.
                      * @returns JSON object
                      */
                     public toJSON(): { [k: string]: any };
@@ -23104,6 +25398,9 @@ export namespace google {
 
                                 /** AutoMlTablesInputs exportEvaluatedDataItemsConfig */
                                 exportEvaluatedDataItemsConfig?: (google.cloud.aiplatform.v1.schema.trainingjob.definition.IExportEvaluatedDataItemsConfig|null);
+
+                                /** AutoMlTablesInputs additionalExperiments */
+                                additionalExperiments?: (string[]|null);
                             }
 
                             /** Represents an AutoMlTablesInputs. */
@@ -23144,6 +25441,9 @@ export namespace google {
 
                                 /** AutoMlTablesInputs exportEvaluatedDataItemsConfig. */
                                 public exportEvaluatedDataItemsConfig?: (google.cloud.aiplatform.v1.schema.trainingjob.definition.IExportEvaluatedDataItemsConfig|null);
+
+                                /** AutoMlTablesInputs additionalExperiments. */
+                                public additionalExperiments: string[];
 
                                 /** AutoMlTablesInputs additionalOptimizationObjectiveConfig. */
                                 public additionalOptimizationObjectiveConfig?: ("optimizationObjectiveRecallValue"|"optimizationObjectivePrecisionValue");
@@ -25010,7 +27310,9 @@ export namespace google {
                                 enum ModelType {
                                     MODEL_TYPE_UNSPECIFIED = 0,
                                     CLOUD = 1,
-                                    MOBILE_VERSATILE_1 = 2
+                                    MOBILE_VERSATILE_1 = 2,
+                                    MOBILE_JETSON_VERSATILE_1 = 3,
+                                    MOBILE_CORAL_VERSATILE_1 = 4
                                 }
                             }
 
@@ -88286,6 +90588,108 @@ export namespace google {
 
             /**
              * Converts this ResourceReference to JSON.
+             * @returns JSON object
+             */
+            public toJSON(): { [k: string]: any };
+        }
+
+        /** Properties of a HttpBody. */
+        interface IHttpBody {
+
+            /** HttpBody contentType */
+            contentType?: (string|null);
+
+            /** HttpBody data */
+            data?: (Uint8Array|string|null);
+
+            /** HttpBody extensions */
+            extensions?: (google.protobuf.IAny[]|null);
+        }
+
+        /** Represents a HttpBody. */
+        class HttpBody implements IHttpBody {
+
+            /**
+             * Constructs a new HttpBody.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: google.api.IHttpBody);
+
+            /** HttpBody contentType. */
+            public contentType: string;
+
+            /** HttpBody data. */
+            public data: (Uint8Array|string);
+
+            /** HttpBody extensions. */
+            public extensions: google.protobuf.IAny[];
+
+            /**
+             * Creates a new HttpBody instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns HttpBody instance
+             */
+            public static create(properties?: google.api.IHttpBody): google.api.HttpBody;
+
+            /**
+             * Encodes the specified HttpBody message. Does not implicitly {@link google.api.HttpBody.verify|verify} messages.
+             * @param message HttpBody message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encode(message: google.api.IHttpBody, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified HttpBody message, length delimited. Does not implicitly {@link google.api.HttpBody.verify|verify} messages.
+             * @param message HttpBody message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encodeDelimited(message: google.api.IHttpBody, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a HttpBody message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns HttpBody
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.api.HttpBody;
+
+            /**
+             * Decodes a HttpBody message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns HttpBody
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.api.HttpBody;
+
+            /**
+             * Verifies a HttpBody message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            public static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a HttpBody message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns HttpBody
+             */
+            public static fromObject(object: { [k: string]: any }): google.api.HttpBody;
+
+            /**
+             * Creates a plain object from a HttpBody message. Also converts values to other types if specified.
+             * @param message HttpBody
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            public static toObject(message: google.api.HttpBody, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this HttpBody to JSON.
              * @returns JSON object
              */
             public toJSON(): { [k: string]: any };
