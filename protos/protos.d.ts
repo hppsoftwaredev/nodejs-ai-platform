@@ -78222,6 +78222,9 @@ export namespace google {
 
                                 /** AutoMlTablesInputs exportEvaluatedDataItemsConfig */
                                 exportEvaluatedDataItemsConfig?: (google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.IExportEvaluatedDataItemsConfig|null);
+
+                                /** AutoMlTablesInputs additionalExperiments */
+                                additionalExperiments?: (string[]|null);
                             }
 
                             /** Represents an AutoMlTablesInputs. */
@@ -78262,6 +78265,9 @@ export namespace google {
 
                                 /** AutoMlTablesInputs exportEvaluatedDataItemsConfig. */
                                 public exportEvaluatedDataItemsConfig?: (google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.IExportEvaluatedDataItemsConfig|null);
+
+                                /** AutoMlTablesInputs additionalExperiments. */
+                                public additionalExperiments: string[];
 
                                 /** AutoMlTablesInputs additionalOptimizationObjectiveConfig. */
                                 public additionalOptimizationObjectiveConfig?: ("optimizationObjectiveRecallValue"|"optimizationObjectivePrecisionValue");
@@ -80088,6 +80094,9 @@ export namespace google {
 
                                 /** AutoMlForecastingInputs validationOptions */
                                 validationOptions?: (string|null);
+
+                                /** AutoMlForecastingInputs additionalExperiments */
+                                additionalExperiments?: (string[]|null);
                             }
 
                             /** Represents an AutoMlForecastingInputs. */
@@ -80146,6 +80155,9 @@ export namespace google {
 
                                 /** AutoMlForecastingInputs validationOptions. */
                                 public validationOptions: string;
+
+                                /** AutoMlForecastingInputs additionalExperiments. */
+                                public additionalExperiments: string[];
 
                                 /**
                                  * Creates a new AutoMlForecastingInputs instance using the specified properties.
@@ -81169,7 +81181,9 @@ export namespace google {
                                 enum ModelType {
                                     MODEL_TYPE_UNSPECIFIED = 0,
                                     CLOUD = 1,
-                                    MOBILE_VERSATILE_1 = 2
+                                    MOBILE_VERSATILE_1 = 2,
+                                    MOBILE_JETSON_VERSATILE_1 = 3,
+                                    MOBILE_CORAL_VERSATILE_1 = 4
                                 }
                             }
 
