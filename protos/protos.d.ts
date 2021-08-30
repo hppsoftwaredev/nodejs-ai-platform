@@ -414,6 +414,18 @@ export namespace google {
 
                     /** Artifact state */
                     state?: (google.cloud.aiplatform.v1.Artifact.State|keyof typeof google.cloud.aiplatform.v1.Artifact.State|null);
+
+                    /** Artifact schemaTitle */
+                    schemaTitle?: (string|null);
+
+                    /** Artifact schemaVersion */
+                    schemaVersion?: (string|null);
+
+                    /** Artifact metadata */
+                    metadata?: (google.protobuf.IStruct|null);
+
+                    /** Artifact description */
+                    description?: (string|null);
                 }
 
                 /** Represents an Artifact. */
@@ -448,6 +460,18 @@ export namespace google {
 
                     /** Artifact state. */
                     public state: (google.cloud.aiplatform.v1.Artifact.State|keyof typeof google.cloud.aiplatform.v1.Artifact.State);
+
+                    /** Artifact schemaTitle. */
+                    public schemaTitle: string;
+
+                    /** Artifact schemaVersion. */
+                    public schemaVersion: string;
+
+                    /** Artifact metadata. */
+                    public metadata?: (google.protobuf.IStruct|null);
+
+                    /** Artifact description. */
+                    public description: string;
 
                     /**
                      * Creates a new Artifact instance using the specified properties.
@@ -662,6 +686,12 @@ export namespace google {
                     /** BatchPredictionJob manualBatchTuningParameters */
                     manualBatchTuningParameters?: (google.cloud.aiplatform.v1.IManualBatchTuningParameters|null);
 
+                    /** BatchPredictionJob generateExplanation */
+                    generateExplanation?: (boolean|null);
+
+                    /** BatchPredictionJob explanationSpec */
+                    explanationSpec?: (google.cloud.aiplatform.v1.IExplanationSpec|null);
+
                     /** BatchPredictionJob outputInfo */
                     outputInfo?: (google.cloud.aiplatform.v1.BatchPredictionJob.IOutputInfo|null);
 
@@ -731,6 +761,12 @@ export namespace google {
 
                     /** BatchPredictionJob manualBatchTuningParameters. */
                     public manualBatchTuningParameters?: (google.cloud.aiplatform.v1.IManualBatchTuningParameters|null);
+
+                    /** BatchPredictionJob generateExplanation. */
+                    public generateExplanation: boolean;
+
+                    /** BatchPredictionJob explanationSpec. */
+                    public explanationSpec?: (google.cloud.aiplatform.v1.IExplanationSpec|null);
 
                     /** BatchPredictionJob outputInfo. */
                     public outputInfo?: (google.cloud.aiplatform.v1.BatchPredictionJob.IOutputInfo|null);
@@ -1347,6 +1383,2026 @@ export namespace google {
                      * @returns JSON object
                      */
                     public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of an Explanation. */
+                interface IExplanation {
+
+                    /** Explanation attributions */
+                    attributions?: (google.cloud.aiplatform.v1.IAttribution[]|null);
+                }
+
+                /** Represents an Explanation. */
+                class Explanation implements IExplanation {
+
+                    /**
+                     * Constructs a new Explanation.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IExplanation);
+
+                    /** Explanation attributions. */
+                    public attributions: google.cloud.aiplatform.v1.IAttribution[];
+
+                    /**
+                     * Creates a new Explanation instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns Explanation instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IExplanation): google.cloud.aiplatform.v1.Explanation;
+
+                    /**
+                     * Encodes the specified Explanation message. Does not implicitly {@link google.cloud.aiplatform.v1.Explanation.verify|verify} messages.
+                     * @param message Explanation message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IExplanation, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified Explanation message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.Explanation.verify|verify} messages.
+                     * @param message Explanation message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IExplanation, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes an Explanation message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns Explanation
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.Explanation;
+
+                    /**
+                     * Decodes an Explanation message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns Explanation
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.Explanation;
+
+                    /**
+                     * Verifies an Explanation message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates an Explanation message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns Explanation
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.Explanation;
+
+                    /**
+                     * Creates a plain object from an Explanation message. Also converts values to other types if specified.
+                     * @param message Explanation
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.Explanation, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this Explanation to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of a ModelExplanation. */
+                interface IModelExplanation {
+
+                    /** ModelExplanation meanAttributions */
+                    meanAttributions?: (google.cloud.aiplatform.v1.IAttribution[]|null);
+                }
+
+                /** Represents a ModelExplanation. */
+                class ModelExplanation implements IModelExplanation {
+
+                    /**
+                     * Constructs a new ModelExplanation.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IModelExplanation);
+
+                    /** ModelExplanation meanAttributions. */
+                    public meanAttributions: google.cloud.aiplatform.v1.IAttribution[];
+
+                    /**
+                     * Creates a new ModelExplanation instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns ModelExplanation instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IModelExplanation): google.cloud.aiplatform.v1.ModelExplanation;
+
+                    /**
+                     * Encodes the specified ModelExplanation message. Does not implicitly {@link google.cloud.aiplatform.v1.ModelExplanation.verify|verify} messages.
+                     * @param message ModelExplanation message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IModelExplanation, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified ModelExplanation message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.ModelExplanation.verify|verify} messages.
+                     * @param message ModelExplanation message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IModelExplanation, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a ModelExplanation message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns ModelExplanation
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.ModelExplanation;
+
+                    /**
+                     * Decodes a ModelExplanation message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns ModelExplanation
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.ModelExplanation;
+
+                    /**
+                     * Verifies a ModelExplanation message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a ModelExplanation message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns ModelExplanation
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.ModelExplanation;
+
+                    /**
+                     * Creates a plain object from a ModelExplanation message. Also converts values to other types if specified.
+                     * @param message ModelExplanation
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.ModelExplanation, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this ModelExplanation to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of an Attribution. */
+                interface IAttribution {
+
+                    /** Attribution baselineOutputValue */
+                    baselineOutputValue?: (number|null);
+
+                    /** Attribution instanceOutputValue */
+                    instanceOutputValue?: (number|null);
+
+                    /** Attribution featureAttributions */
+                    featureAttributions?: (google.protobuf.IValue|null);
+
+                    /** Attribution outputIndex */
+                    outputIndex?: (number[]|null);
+
+                    /** Attribution outputDisplayName */
+                    outputDisplayName?: (string|null);
+
+                    /** Attribution approximationError */
+                    approximationError?: (number|null);
+
+                    /** Attribution outputName */
+                    outputName?: (string|null);
+                }
+
+                /** Represents an Attribution. */
+                class Attribution implements IAttribution {
+
+                    /**
+                     * Constructs a new Attribution.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IAttribution);
+
+                    /** Attribution baselineOutputValue. */
+                    public baselineOutputValue: number;
+
+                    /** Attribution instanceOutputValue. */
+                    public instanceOutputValue: number;
+
+                    /** Attribution featureAttributions. */
+                    public featureAttributions?: (google.protobuf.IValue|null);
+
+                    /** Attribution outputIndex. */
+                    public outputIndex: number[];
+
+                    /** Attribution outputDisplayName. */
+                    public outputDisplayName: string;
+
+                    /** Attribution approximationError. */
+                    public approximationError: number;
+
+                    /** Attribution outputName. */
+                    public outputName: string;
+
+                    /**
+                     * Creates a new Attribution instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns Attribution instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IAttribution): google.cloud.aiplatform.v1.Attribution;
+
+                    /**
+                     * Encodes the specified Attribution message. Does not implicitly {@link google.cloud.aiplatform.v1.Attribution.verify|verify} messages.
+                     * @param message Attribution message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IAttribution, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified Attribution message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.Attribution.verify|verify} messages.
+                     * @param message Attribution message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IAttribution, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes an Attribution message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns Attribution
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.Attribution;
+
+                    /**
+                     * Decodes an Attribution message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns Attribution
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.Attribution;
+
+                    /**
+                     * Verifies an Attribution message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates an Attribution message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns Attribution
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.Attribution;
+
+                    /**
+                     * Creates a plain object from an Attribution message. Also converts values to other types if specified.
+                     * @param message Attribution
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.Attribution, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this Attribution to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of an ExplanationSpec. */
+                interface IExplanationSpec {
+
+                    /** ExplanationSpec parameters */
+                    parameters?: (google.cloud.aiplatform.v1.IExplanationParameters|null);
+
+                    /** ExplanationSpec metadata */
+                    metadata?: (google.cloud.aiplatform.v1.IExplanationMetadata|null);
+                }
+
+                /** Represents an ExplanationSpec. */
+                class ExplanationSpec implements IExplanationSpec {
+
+                    /**
+                     * Constructs a new ExplanationSpec.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IExplanationSpec);
+
+                    /** ExplanationSpec parameters. */
+                    public parameters?: (google.cloud.aiplatform.v1.IExplanationParameters|null);
+
+                    /** ExplanationSpec metadata. */
+                    public metadata?: (google.cloud.aiplatform.v1.IExplanationMetadata|null);
+
+                    /**
+                     * Creates a new ExplanationSpec instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns ExplanationSpec instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IExplanationSpec): google.cloud.aiplatform.v1.ExplanationSpec;
+
+                    /**
+                     * Encodes the specified ExplanationSpec message. Does not implicitly {@link google.cloud.aiplatform.v1.ExplanationSpec.verify|verify} messages.
+                     * @param message ExplanationSpec message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IExplanationSpec, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified ExplanationSpec message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.ExplanationSpec.verify|verify} messages.
+                     * @param message ExplanationSpec message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IExplanationSpec, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes an ExplanationSpec message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns ExplanationSpec
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.ExplanationSpec;
+
+                    /**
+                     * Decodes an ExplanationSpec message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns ExplanationSpec
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.ExplanationSpec;
+
+                    /**
+                     * Verifies an ExplanationSpec message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates an ExplanationSpec message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns ExplanationSpec
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.ExplanationSpec;
+
+                    /**
+                     * Creates a plain object from an ExplanationSpec message. Also converts values to other types if specified.
+                     * @param message ExplanationSpec
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.ExplanationSpec, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this ExplanationSpec to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of an ExplanationParameters. */
+                interface IExplanationParameters {
+
+                    /** ExplanationParameters sampledShapleyAttribution */
+                    sampledShapleyAttribution?: (google.cloud.aiplatform.v1.ISampledShapleyAttribution|null);
+
+                    /** ExplanationParameters integratedGradientsAttribution */
+                    integratedGradientsAttribution?: (google.cloud.aiplatform.v1.IIntegratedGradientsAttribution|null);
+
+                    /** ExplanationParameters xraiAttribution */
+                    xraiAttribution?: (google.cloud.aiplatform.v1.IXraiAttribution|null);
+
+                    /** ExplanationParameters topK */
+                    topK?: (number|null);
+
+                    /** ExplanationParameters outputIndices */
+                    outputIndices?: (google.protobuf.IListValue|null);
+                }
+
+                /** Represents an ExplanationParameters. */
+                class ExplanationParameters implements IExplanationParameters {
+
+                    /**
+                     * Constructs a new ExplanationParameters.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IExplanationParameters);
+
+                    /** ExplanationParameters sampledShapleyAttribution. */
+                    public sampledShapleyAttribution?: (google.cloud.aiplatform.v1.ISampledShapleyAttribution|null);
+
+                    /** ExplanationParameters integratedGradientsAttribution. */
+                    public integratedGradientsAttribution?: (google.cloud.aiplatform.v1.IIntegratedGradientsAttribution|null);
+
+                    /** ExplanationParameters xraiAttribution. */
+                    public xraiAttribution?: (google.cloud.aiplatform.v1.IXraiAttribution|null);
+
+                    /** ExplanationParameters topK. */
+                    public topK: number;
+
+                    /** ExplanationParameters outputIndices. */
+                    public outputIndices?: (google.protobuf.IListValue|null);
+
+                    /** ExplanationParameters method. */
+                    public method?: ("sampledShapleyAttribution"|"integratedGradientsAttribution"|"xraiAttribution");
+
+                    /**
+                     * Creates a new ExplanationParameters instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns ExplanationParameters instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IExplanationParameters): google.cloud.aiplatform.v1.ExplanationParameters;
+
+                    /**
+                     * Encodes the specified ExplanationParameters message. Does not implicitly {@link google.cloud.aiplatform.v1.ExplanationParameters.verify|verify} messages.
+                     * @param message ExplanationParameters message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IExplanationParameters, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified ExplanationParameters message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.ExplanationParameters.verify|verify} messages.
+                     * @param message ExplanationParameters message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IExplanationParameters, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes an ExplanationParameters message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns ExplanationParameters
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.ExplanationParameters;
+
+                    /**
+                     * Decodes an ExplanationParameters message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns ExplanationParameters
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.ExplanationParameters;
+
+                    /**
+                     * Verifies an ExplanationParameters message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates an ExplanationParameters message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns ExplanationParameters
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.ExplanationParameters;
+
+                    /**
+                     * Creates a plain object from an ExplanationParameters message. Also converts values to other types if specified.
+                     * @param message ExplanationParameters
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.ExplanationParameters, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this ExplanationParameters to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of a SampledShapleyAttribution. */
+                interface ISampledShapleyAttribution {
+
+                    /** SampledShapleyAttribution pathCount */
+                    pathCount?: (number|null);
+                }
+
+                /** Represents a SampledShapleyAttribution. */
+                class SampledShapleyAttribution implements ISampledShapleyAttribution {
+
+                    /**
+                     * Constructs a new SampledShapleyAttribution.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.ISampledShapleyAttribution);
+
+                    /** SampledShapleyAttribution pathCount. */
+                    public pathCount: number;
+
+                    /**
+                     * Creates a new SampledShapleyAttribution instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns SampledShapleyAttribution instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.ISampledShapleyAttribution): google.cloud.aiplatform.v1.SampledShapleyAttribution;
+
+                    /**
+                     * Encodes the specified SampledShapleyAttribution message. Does not implicitly {@link google.cloud.aiplatform.v1.SampledShapleyAttribution.verify|verify} messages.
+                     * @param message SampledShapleyAttribution message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.ISampledShapleyAttribution, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified SampledShapleyAttribution message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.SampledShapleyAttribution.verify|verify} messages.
+                     * @param message SampledShapleyAttribution message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.ISampledShapleyAttribution, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a SampledShapleyAttribution message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns SampledShapleyAttribution
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.SampledShapleyAttribution;
+
+                    /**
+                     * Decodes a SampledShapleyAttribution message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns SampledShapleyAttribution
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.SampledShapleyAttribution;
+
+                    /**
+                     * Verifies a SampledShapleyAttribution message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a SampledShapleyAttribution message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns SampledShapleyAttribution
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.SampledShapleyAttribution;
+
+                    /**
+                     * Creates a plain object from a SampledShapleyAttribution message. Also converts values to other types if specified.
+                     * @param message SampledShapleyAttribution
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.SampledShapleyAttribution, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this SampledShapleyAttribution to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of an IntegratedGradientsAttribution. */
+                interface IIntegratedGradientsAttribution {
+
+                    /** IntegratedGradientsAttribution stepCount */
+                    stepCount?: (number|null);
+
+                    /** IntegratedGradientsAttribution smoothGradConfig */
+                    smoothGradConfig?: (google.cloud.aiplatform.v1.ISmoothGradConfig|null);
+                }
+
+                /** Represents an IntegratedGradientsAttribution. */
+                class IntegratedGradientsAttribution implements IIntegratedGradientsAttribution {
+
+                    /**
+                     * Constructs a new IntegratedGradientsAttribution.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IIntegratedGradientsAttribution);
+
+                    /** IntegratedGradientsAttribution stepCount. */
+                    public stepCount: number;
+
+                    /** IntegratedGradientsAttribution smoothGradConfig. */
+                    public smoothGradConfig?: (google.cloud.aiplatform.v1.ISmoothGradConfig|null);
+
+                    /**
+                     * Creates a new IntegratedGradientsAttribution instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns IntegratedGradientsAttribution instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IIntegratedGradientsAttribution): google.cloud.aiplatform.v1.IntegratedGradientsAttribution;
+
+                    /**
+                     * Encodes the specified IntegratedGradientsAttribution message. Does not implicitly {@link google.cloud.aiplatform.v1.IntegratedGradientsAttribution.verify|verify} messages.
+                     * @param message IntegratedGradientsAttribution message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IIntegratedGradientsAttribution, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified IntegratedGradientsAttribution message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.IntegratedGradientsAttribution.verify|verify} messages.
+                     * @param message IntegratedGradientsAttribution message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IIntegratedGradientsAttribution, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes an IntegratedGradientsAttribution message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns IntegratedGradientsAttribution
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.IntegratedGradientsAttribution;
+
+                    /**
+                     * Decodes an IntegratedGradientsAttribution message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns IntegratedGradientsAttribution
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.IntegratedGradientsAttribution;
+
+                    /**
+                     * Verifies an IntegratedGradientsAttribution message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates an IntegratedGradientsAttribution message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns IntegratedGradientsAttribution
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.IntegratedGradientsAttribution;
+
+                    /**
+                     * Creates a plain object from an IntegratedGradientsAttribution message. Also converts values to other types if specified.
+                     * @param message IntegratedGradientsAttribution
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.IntegratedGradientsAttribution, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this IntegratedGradientsAttribution to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of a XraiAttribution. */
+                interface IXraiAttribution {
+
+                    /** XraiAttribution stepCount */
+                    stepCount?: (number|null);
+
+                    /** XraiAttribution smoothGradConfig */
+                    smoothGradConfig?: (google.cloud.aiplatform.v1.ISmoothGradConfig|null);
+                }
+
+                /** Represents a XraiAttribution. */
+                class XraiAttribution implements IXraiAttribution {
+
+                    /**
+                     * Constructs a new XraiAttribution.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IXraiAttribution);
+
+                    /** XraiAttribution stepCount. */
+                    public stepCount: number;
+
+                    /** XraiAttribution smoothGradConfig. */
+                    public smoothGradConfig?: (google.cloud.aiplatform.v1.ISmoothGradConfig|null);
+
+                    /**
+                     * Creates a new XraiAttribution instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns XraiAttribution instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IXraiAttribution): google.cloud.aiplatform.v1.XraiAttribution;
+
+                    /**
+                     * Encodes the specified XraiAttribution message. Does not implicitly {@link google.cloud.aiplatform.v1.XraiAttribution.verify|verify} messages.
+                     * @param message XraiAttribution message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IXraiAttribution, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified XraiAttribution message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.XraiAttribution.verify|verify} messages.
+                     * @param message XraiAttribution message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IXraiAttribution, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a XraiAttribution message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns XraiAttribution
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.XraiAttribution;
+
+                    /**
+                     * Decodes a XraiAttribution message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns XraiAttribution
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.XraiAttribution;
+
+                    /**
+                     * Verifies a XraiAttribution message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a XraiAttribution message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns XraiAttribution
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.XraiAttribution;
+
+                    /**
+                     * Creates a plain object from a XraiAttribution message. Also converts values to other types if specified.
+                     * @param message XraiAttribution
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.XraiAttribution, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this XraiAttribution to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of a SmoothGradConfig. */
+                interface ISmoothGradConfig {
+
+                    /** SmoothGradConfig noiseSigma */
+                    noiseSigma?: (number|null);
+
+                    /** SmoothGradConfig featureNoiseSigma */
+                    featureNoiseSigma?: (google.cloud.aiplatform.v1.IFeatureNoiseSigma|null);
+
+                    /** SmoothGradConfig noisySampleCount */
+                    noisySampleCount?: (number|null);
+                }
+
+                /** Represents a SmoothGradConfig. */
+                class SmoothGradConfig implements ISmoothGradConfig {
+
+                    /**
+                     * Constructs a new SmoothGradConfig.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.ISmoothGradConfig);
+
+                    /** SmoothGradConfig noiseSigma. */
+                    public noiseSigma?: (number|null);
+
+                    /** SmoothGradConfig featureNoiseSigma. */
+                    public featureNoiseSigma?: (google.cloud.aiplatform.v1.IFeatureNoiseSigma|null);
+
+                    /** SmoothGradConfig noisySampleCount. */
+                    public noisySampleCount: number;
+
+                    /** SmoothGradConfig GradientNoiseSigma. */
+                    public GradientNoiseSigma?: ("noiseSigma"|"featureNoiseSigma");
+
+                    /**
+                     * Creates a new SmoothGradConfig instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns SmoothGradConfig instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.ISmoothGradConfig): google.cloud.aiplatform.v1.SmoothGradConfig;
+
+                    /**
+                     * Encodes the specified SmoothGradConfig message. Does not implicitly {@link google.cloud.aiplatform.v1.SmoothGradConfig.verify|verify} messages.
+                     * @param message SmoothGradConfig message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.ISmoothGradConfig, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified SmoothGradConfig message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.SmoothGradConfig.verify|verify} messages.
+                     * @param message SmoothGradConfig message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.ISmoothGradConfig, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a SmoothGradConfig message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns SmoothGradConfig
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.SmoothGradConfig;
+
+                    /**
+                     * Decodes a SmoothGradConfig message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns SmoothGradConfig
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.SmoothGradConfig;
+
+                    /**
+                     * Verifies a SmoothGradConfig message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a SmoothGradConfig message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns SmoothGradConfig
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.SmoothGradConfig;
+
+                    /**
+                     * Creates a plain object from a SmoothGradConfig message. Also converts values to other types if specified.
+                     * @param message SmoothGradConfig
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.SmoothGradConfig, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this SmoothGradConfig to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of a FeatureNoiseSigma. */
+                interface IFeatureNoiseSigma {
+
+                    /** FeatureNoiseSigma noiseSigma */
+                    noiseSigma?: (google.cloud.aiplatform.v1.FeatureNoiseSigma.INoiseSigmaForFeature[]|null);
+                }
+
+                /** Represents a FeatureNoiseSigma. */
+                class FeatureNoiseSigma implements IFeatureNoiseSigma {
+
+                    /**
+                     * Constructs a new FeatureNoiseSigma.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IFeatureNoiseSigma);
+
+                    /** FeatureNoiseSigma noiseSigma. */
+                    public noiseSigma: google.cloud.aiplatform.v1.FeatureNoiseSigma.INoiseSigmaForFeature[];
+
+                    /**
+                     * Creates a new FeatureNoiseSigma instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns FeatureNoiseSigma instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IFeatureNoiseSigma): google.cloud.aiplatform.v1.FeatureNoiseSigma;
+
+                    /**
+                     * Encodes the specified FeatureNoiseSigma message. Does not implicitly {@link google.cloud.aiplatform.v1.FeatureNoiseSigma.verify|verify} messages.
+                     * @param message FeatureNoiseSigma message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IFeatureNoiseSigma, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified FeatureNoiseSigma message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.FeatureNoiseSigma.verify|verify} messages.
+                     * @param message FeatureNoiseSigma message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IFeatureNoiseSigma, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a FeatureNoiseSigma message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns FeatureNoiseSigma
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.FeatureNoiseSigma;
+
+                    /**
+                     * Decodes a FeatureNoiseSigma message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns FeatureNoiseSigma
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.FeatureNoiseSigma;
+
+                    /**
+                     * Verifies a FeatureNoiseSigma message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a FeatureNoiseSigma message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns FeatureNoiseSigma
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.FeatureNoiseSigma;
+
+                    /**
+                     * Creates a plain object from a FeatureNoiseSigma message. Also converts values to other types if specified.
+                     * @param message FeatureNoiseSigma
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.FeatureNoiseSigma, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this FeatureNoiseSigma to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                namespace FeatureNoiseSigma {
+
+                    /** Properties of a NoiseSigmaForFeature. */
+                    interface INoiseSigmaForFeature {
+
+                        /** NoiseSigmaForFeature name */
+                        name?: (string|null);
+
+                        /** NoiseSigmaForFeature sigma */
+                        sigma?: (number|null);
+                    }
+
+                    /** Represents a NoiseSigmaForFeature. */
+                    class NoiseSigmaForFeature implements INoiseSigmaForFeature {
+
+                        /**
+                         * Constructs a new NoiseSigmaForFeature.
+                         * @param [properties] Properties to set
+                         */
+                        constructor(properties?: google.cloud.aiplatform.v1.FeatureNoiseSigma.INoiseSigmaForFeature);
+
+                        /** NoiseSigmaForFeature name. */
+                        public name: string;
+
+                        /** NoiseSigmaForFeature sigma. */
+                        public sigma: number;
+
+                        /**
+                         * Creates a new NoiseSigmaForFeature instance using the specified properties.
+                         * @param [properties] Properties to set
+                         * @returns NoiseSigmaForFeature instance
+                         */
+                        public static create(properties?: google.cloud.aiplatform.v1.FeatureNoiseSigma.INoiseSigmaForFeature): google.cloud.aiplatform.v1.FeatureNoiseSigma.NoiseSigmaForFeature;
+
+                        /**
+                         * Encodes the specified NoiseSigmaForFeature message. Does not implicitly {@link google.cloud.aiplatform.v1.FeatureNoiseSigma.NoiseSigmaForFeature.verify|verify} messages.
+                         * @param message NoiseSigmaForFeature message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encode(message: google.cloud.aiplatform.v1.FeatureNoiseSigma.INoiseSigmaForFeature, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Encodes the specified NoiseSigmaForFeature message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.FeatureNoiseSigma.NoiseSigmaForFeature.verify|verify} messages.
+                         * @param message NoiseSigmaForFeature message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encodeDelimited(message: google.cloud.aiplatform.v1.FeatureNoiseSigma.INoiseSigmaForFeature, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Decodes a NoiseSigmaForFeature message from the specified reader or buffer.
+                         * @param reader Reader or buffer to decode from
+                         * @param [length] Message length if known beforehand
+                         * @returns NoiseSigmaForFeature
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.FeatureNoiseSigma.NoiseSigmaForFeature;
+
+                        /**
+                         * Decodes a NoiseSigmaForFeature message from the specified reader or buffer, length delimited.
+                         * @param reader Reader or buffer to decode from
+                         * @returns NoiseSigmaForFeature
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.FeatureNoiseSigma.NoiseSigmaForFeature;
+
+                        /**
+                         * Verifies a NoiseSigmaForFeature message.
+                         * @param message Plain object to verify
+                         * @returns `null` if valid, otherwise the reason why it is not
+                         */
+                        public static verify(message: { [k: string]: any }): (string|null);
+
+                        /**
+                         * Creates a NoiseSigmaForFeature message from a plain object. Also converts values to their respective internal types.
+                         * @param object Plain object
+                         * @returns NoiseSigmaForFeature
+                         */
+                        public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.FeatureNoiseSigma.NoiseSigmaForFeature;
+
+                        /**
+                         * Creates a plain object from a NoiseSigmaForFeature message. Also converts values to other types if specified.
+                         * @param message NoiseSigmaForFeature
+                         * @param [options] Conversion options
+                         * @returns Plain object
+                         */
+                        public static toObject(message: google.cloud.aiplatform.v1.FeatureNoiseSigma.NoiseSigmaForFeature, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                        /**
+                         * Converts this NoiseSigmaForFeature to JSON.
+                         * @returns JSON object
+                         */
+                        public toJSON(): { [k: string]: any };
+                    }
+                }
+
+                /** Properties of an ExplanationSpecOverride. */
+                interface IExplanationSpecOverride {
+
+                    /** ExplanationSpecOverride parameters */
+                    parameters?: (google.cloud.aiplatform.v1.IExplanationParameters|null);
+
+                    /** ExplanationSpecOverride metadata */
+                    metadata?: (google.cloud.aiplatform.v1.IExplanationMetadataOverride|null);
+                }
+
+                /** Represents an ExplanationSpecOverride. */
+                class ExplanationSpecOverride implements IExplanationSpecOverride {
+
+                    /**
+                     * Constructs a new ExplanationSpecOverride.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IExplanationSpecOverride);
+
+                    /** ExplanationSpecOverride parameters. */
+                    public parameters?: (google.cloud.aiplatform.v1.IExplanationParameters|null);
+
+                    /** ExplanationSpecOverride metadata. */
+                    public metadata?: (google.cloud.aiplatform.v1.IExplanationMetadataOverride|null);
+
+                    /**
+                     * Creates a new ExplanationSpecOverride instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns ExplanationSpecOverride instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IExplanationSpecOverride): google.cloud.aiplatform.v1.ExplanationSpecOverride;
+
+                    /**
+                     * Encodes the specified ExplanationSpecOverride message. Does not implicitly {@link google.cloud.aiplatform.v1.ExplanationSpecOverride.verify|verify} messages.
+                     * @param message ExplanationSpecOverride message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IExplanationSpecOverride, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified ExplanationSpecOverride message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.ExplanationSpecOverride.verify|verify} messages.
+                     * @param message ExplanationSpecOverride message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IExplanationSpecOverride, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes an ExplanationSpecOverride message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns ExplanationSpecOverride
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.ExplanationSpecOverride;
+
+                    /**
+                     * Decodes an ExplanationSpecOverride message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns ExplanationSpecOverride
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.ExplanationSpecOverride;
+
+                    /**
+                     * Verifies an ExplanationSpecOverride message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates an ExplanationSpecOverride message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns ExplanationSpecOverride
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.ExplanationSpecOverride;
+
+                    /**
+                     * Creates a plain object from an ExplanationSpecOverride message. Also converts values to other types if specified.
+                     * @param message ExplanationSpecOverride
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.ExplanationSpecOverride, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this ExplanationSpecOverride to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of an ExplanationMetadataOverride. */
+                interface IExplanationMetadataOverride {
+
+                    /** ExplanationMetadataOverride inputs */
+                    inputs?: ({ [k: string]: google.cloud.aiplatform.v1.ExplanationMetadataOverride.IInputMetadataOverride }|null);
+                }
+
+                /** Represents an ExplanationMetadataOverride. */
+                class ExplanationMetadataOverride implements IExplanationMetadataOverride {
+
+                    /**
+                     * Constructs a new ExplanationMetadataOverride.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IExplanationMetadataOverride);
+
+                    /** ExplanationMetadataOverride inputs. */
+                    public inputs: { [k: string]: google.cloud.aiplatform.v1.ExplanationMetadataOverride.IInputMetadataOverride };
+
+                    /**
+                     * Creates a new ExplanationMetadataOverride instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns ExplanationMetadataOverride instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IExplanationMetadataOverride): google.cloud.aiplatform.v1.ExplanationMetadataOverride;
+
+                    /**
+                     * Encodes the specified ExplanationMetadataOverride message. Does not implicitly {@link google.cloud.aiplatform.v1.ExplanationMetadataOverride.verify|verify} messages.
+                     * @param message ExplanationMetadataOverride message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IExplanationMetadataOverride, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified ExplanationMetadataOverride message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.ExplanationMetadataOverride.verify|verify} messages.
+                     * @param message ExplanationMetadataOverride message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IExplanationMetadataOverride, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes an ExplanationMetadataOverride message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns ExplanationMetadataOverride
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.ExplanationMetadataOverride;
+
+                    /**
+                     * Decodes an ExplanationMetadataOverride message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns ExplanationMetadataOverride
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.ExplanationMetadataOverride;
+
+                    /**
+                     * Verifies an ExplanationMetadataOverride message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates an ExplanationMetadataOverride message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns ExplanationMetadataOverride
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.ExplanationMetadataOverride;
+
+                    /**
+                     * Creates a plain object from an ExplanationMetadataOverride message. Also converts values to other types if specified.
+                     * @param message ExplanationMetadataOverride
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.ExplanationMetadataOverride, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this ExplanationMetadataOverride to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                namespace ExplanationMetadataOverride {
+
+                    /** Properties of an InputMetadataOverride. */
+                    interface IInputMetadataOverride {
+
+                        /** InputMetadataOverride inputBaselines */
+                        inputBaselines?: (google.protobuf.IValue[]|null);
+                    }
+
+                    /** Represents an InputMetadataOverride. */
+                    class InputMetadataOverride implements IInputMetadataOverride {
+
+                        /**
+                         * Constructs a new InputMetadataOverride.
+                         * @param [properties] Properties to set
+                         */
+                        constructor(properties?: google.cloud.aiplatform.v1.ExplanationMetadataOverride.IInputMetadataOverride);
+
+                        /** InputMetadataOverride inputBaselines. */
+                        public inputBaselines: google.protobuf.IValue[];
+
+                        /**
+                         * Creates a new InputMetadataOverride instance using the specified properties.
+                         * @param [properties] Properties to set
+                         * @returns InputMetadataOverride instance
+                         */
+                        public static create(properties?: google.cloud.aiplatform.v1.ExplanationMetadataOverride.IInputMetadataOverride): google.cloud.aiplatform.v1.ExplanationMetadataOverride.InputMetadataOverride;
+
+                        /**
+                         * Encodes the specified InputMetadataOverride message. Does not implicitly {@link google.cloud.aiplatform.v1.ExplanationMetadataOverride.InputMetadataOverride.verify|verify} messages.
+                         * @param message InputMetadataOverride message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encode(message: google.cloud.aiplatform.v1.ExplanationMetadataOverride.IInputMetadataOverride, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Encodes the specified InputMetadataOverride message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.ExplanationMetadataOverride.InputMetadataOverride.verify|verify} messages.
+                         * @param message InputMetadataOverride message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encodeDelimited(message: google.cloud.aiplatform.v1.ExplanationMetadataOverride.IInputMetadataOverride, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Decodes an InputMetadataOverride message from the specified reader or buffer.
+                         * @param reader Reader or buffer to decode from
+                         * @param [length] Message length if known beforehand
+                         * @returns InputMetadataOverride
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.ExplanationMetadataOverride.InputMetadataOverride;
+
+                        /**
+                         * Decodes an InputMetadataOverride message from the specified reader or buffer, length delimited.
+                         * @param reader Reader or buffer to decode from
+                         * @returns InputMetadataOverride
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.ExplanationMetadataOverride.InputMetadataOverride;
+
+                        /**
+                         * Verifies an InputMetadataOverride message.
+                         * @param message Plain object to verify
+                         * @returns `null` if valid, otherwise the reason why it is not
+                         */
+                        public static verify(message: { [k: string]: any }): (string|null);
+
+                        /**
+                         * Creates an InputMetadataOverride message from a plain object. Also converts values to their respective internal types.
+                         * @param object Plain object
+                         * @returns InputMetadataOverride
+                         */
+                        public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.ExplanationMetadataOverride.InputMetadataOverride;
+
+                        /**
+                         * Creates a plain object from an InputMetadataOverride message. Also converts values to other types if specified.
+                         * @param message InputMetadataOverride
+                         * @param [options] Conversion options
+                         * @returns Plain object
+                         */
+                        public static toObject(message: google.cloud.aiplatform.v1.ExplanationMetadataOverride.InputMetadataOverride, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                        /**
+                         * Converts this InputMetadataOverride to JSON.
+                         * @returns JSON object
+                         */
+                        public toJSON(): { [k: string]: any };
+                    }
+                }
+
+                /** Properties of an ExplanationMetadata. */
+                interface IExplanationMetadata {
+
+                    /** ExplanationMetadata inputs */
+                    inputs?: ({ [k: string]: google.cloud.aiplatform.v1.ExplanationMetadata.IInputMetadata }|null);
+
+                    /** ExplanationMetadata outputs */
+                    outputs?: ({ [k: string]: google.cloud.aiplatform.v1.ExplanationMetadata.IOutputMetadata }|null);
+
+                    /** ExplanationMetadata featureAttributionsSchemaUri */
+                    featureAttributionsSchemaUri?: (string|null);
+                }
+
+                /** Represents an ExplanationMetadata. */
+                class ExplanationMetadata implements IExplanationMetadata {
+
+                    /**
+                     * Constructs a new ExplanationMetadata.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IExplanationMetadata);
+
+                    /** ExplanationMetadata inputs. */
+                    public inputs: { [k: string]: google.cloud.aiplatform.v1.ExplanationMetadata.IInputMetadata };
+
+                    /** ExplanationMetadata outputs. */
+                    public outputs: { [k: string]: google.cloud.aiplatform.v1.ExplanationMetadata.IOutputMetadata };
+
+                    /** ExplanationMetadata featureAttributionsSchemaUri. */
+                    public featureAttributionsSchemaUri: string;
+
+                    /**
+                     * Creates a new ExplanationMetadata instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns ExplanationMetadata instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IExplanationMetadata): google.cloud.aiplatform.v1.ExplanationMetadata;
+
+                    /**
+                     * Encodes the specified ExplanationMetadata message. Does not implicitly {@link google.cloud.aiplatform.v1.ExplanationMetadata.verify|verify} messages.
+                     * @param message ExplanationMetadata message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IExplanationMetadata, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified ExplanationMetadata message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.ExplanationMetadata.verify|verify} messages.
+                     * @param message ExplanationMetadata message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IExplanationMetadata, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes an ExplanationMetadata message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns ExplanationMetadata
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.ExplanationMetadata;
+
+                    /**
+                     * Decodes an ExplanationMetadata message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns ExplanationMetadata
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.ExplanationMetadata;
+
+                    /**
+                     * Verifies an ExplanationMetadata message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates an ExplanationMetadata message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns ExplanationMetadata
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.ExplanationMetadata;
+
+                    /**
+                     * Creates a plain object from an ExplanationMetadata message. Also converts values to other types if specified.
+                     * @param message ExplanationMetadata
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.ExplanationMetadata, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this ExplanationMetadata to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                namespace ExplanationMetadata {
+
+                    /** Properties of an InputMetadata. */
+                    interface IInputMetadata {
+
+                        /** InputMetadata inputBaselines */
+                        inputBaselines?: (google.protobuf.IValue[]|null);
+
+                        /** InputMetadata inputTensorName */
+                        inputTensorName?: (string|null);
+
+                        /** InputMetadata encoding */
+                        encoding?: (google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata.Encoding|keyof typeof google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata.Encoding|null);
+
+                        /** InputMetadata modality */
+                        modality?: (string|null);
+
+                        /** InputMetadata featureValueDomain */
+                        featureValueDomain?: (google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata.IFeatureValueDomain|null);
+
+                        /** InputMetadata indicesTensorName */
+                        indicesTensorName?: (string|null);
+
+                        /** InputMetadata denseShapeTensorName */
+                        denseShapeTensorName?: (string|null);
+
+                        /** InputMetadata indexFeatureMapping */
+                        indexFeatureMapping?: (string[]|null);
+
+                        /** InputMetadata encodedTensorName */
+                        encodedTensorName?: (string|null);
+
+                        /** InputMetadata encodedBaselines */
+                        encodedBaselines?: (google.protobuf.IValue[]|null);
+
+                        /** InputMetadata visualization */
+                        visualization?: (google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata.IVisualization|null);
+
+                        /** InputMetadata groupName */
+                        groupName?: (string|null);
+                    }
+
+                    /** Represents an InputMetadata. */
+                    class InputMetadata implements IInputMetadata {
+
+                        /**
+                         * Constructs a new InputMetadata.
+                         * @param [properties] Properties to set
+                         */
+                        constructor(properties?: google.cloud.aiplatform.v1.ExplanationMetadata.IInputMetadata);
+
+                        /** InputMetadata inputBaselines. */
+                        public inputBaselines: google.protobuf.IValue[];
+
+                        /** InputMetadata inputTensorName. */
+                        public inputTensorName: string;
+
+                        /** InputMetadata encoding. */
+                        public encoding: (google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata.Encoding|keyof typeof google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata.Encoding);
+
+                        /** InputMetadata modality. */
+                        public modality: string;
+
+                        /** InputMetadata featureValueDomain. */
+                        public featureValueDomain?: (google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata.IFeatureValueDomain|null);
+
+                        /** InputMetadata indicesTensorName. */
+                        public indicesTensorName: string;
+
+                        /** InputMetadata denseShapeTensorName. */
+                        public denseShapeTensorName: string;
+
+                        /** InputMetadata indexFeatureMapping. */
+                        public indexFeatureMapping: string[];
+
+                        /** InputMetadata encodedTensorName. */
+                        public encodedTensorName: string;
+
+                        /** InputMetadata encodedBaselines. */
+                        public encodedBaselines: google.protobuf.IValue[];
+
+                        /** InputMetadata visualization. */
+                        public visualization?: (google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata.IVisualization|null);
+
+                        /** InputMetadata groupName. */
+                        public groupName: string;
+
+                        /**
+                         * Creates a new InputMetadata instance using the specified properties.
+                         * @param [properties] Properties to set
+                         * @returns InputMetadata instance
+                         */
+                        public static create(properties?: google.cloud.aiplatform.v1.ExplanationMetadata.IInputMetadata): google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata;
+
+                        /**
+                         * Encodes the specified InputMetadata message. Does not implicitly {@link google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata.verify|verify} messages.
+                         * @param message InputMetadata message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encode(message: google.cloud.aiplatform.v1.ExplanationMetadata.IInputMetadata, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Encodes the specified InputMetadata message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata.verify|verify} messages.
+                         * @param message InputMetadata message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encodeDelimited(message: google.cloud.aiplatform.v1.ExplanationMetadata.IInputMetadata, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Decodes an InputMetadata message from the specified reader or buffer.
+                         * @param reader Reader or buffer to decode from
+                         * @param [length] Message length if known beforehand
+                         * @returns InputMetadata
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata;
+
+                        /**
+                         * Decodes an InputMetadata message from the specified reader or buffer, length delimited.
+                         * @param reader Reader or buffer to decode from
+                         * @returns InputMetadata
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata;
+
+                        /**
+                         * Verifies an InputMetadata message.
+                         * @param message Plain object to verify
+                         * @returns `null` if valid, otherwise the reason why it is not
+                         */
+                        public static verify(message: { [k: string]: any }): (string|null);
+
+                        /**
+                         * Creates an InputMetadata message from a plain object. Also converts values to their respective internal types.
+                         * @param object Plain object
+                         * @returns InputMetadata
+                         */
+                        public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata;
+
+                        /**
+                         * Creates a plain object from an InputMetadata message. Also converts values to other types if specified.
+                         * @param message InputMetadata
+                         * @param [options] Conversion options
+                         * @returns Plain object
+                         */
+                        public static toObject(message: google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                        /**
+                         * Converts this InputMetadata to JSON.
+                         * @returns JSON object
+                         */
+                        public toJSON(): { [k: string]: any };
+                    }
+
+                    namespace InputMetadata {
+
+                        /** Properties of a FeatureValueDomain. */
+                        interface IFeatureValueDomain {
+
+                            /** FeatureValueDomain minValue */
+                            minValue?: (number|null);
+
+                            /** FeatureValueDomain maxValue */
+                            maxValue?: (number|null);
+
+                            /** FeatureValueDomain originalMean */
+                            originalMean?: (number|null);
+
+                            /** FeatureValueDomain originalStddev */
+                            originalStddev?: (number|null);
+                        }
+
+                        /** Represents a FeatureValueDomain. */
+                        class FeatureValueDomain implements IFeatureValueDomain {
+
+                            /**
+                             * Constructs a new FeatureValueDomain.
+                             * @param [properties] Properties to set
+                             */
+                            constructor(properties?: google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata.IFeatureValueDomain);
+
+                            /** FeatureValueDomain minValue. */
+                            public minValue: number;
+
+                            /** FeatureValueDomain maxValue. */
+                            public maxValue: number;
+
+                            /** FeatureValueDomain originalMean. */
+                            public originalMean: number;
+
+                            /** FeatureValueDomain originalStddev. */
+                            public originalStddev: number;
+
+                            /**
+                             * Creates a new FeatureValueDomain instance using the specified properties.
+                             * @param [properties] Properties to set
+                             * @returns FeatureValueDomain instance
+                             */
+                            public static create(properties?: google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata.IFeatureValueDomain): google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata.FeatureValueDomain;
+
+                            /**
+                             * Encodes the specified FeatureValueDomain message. Does not implicitly {@link google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata.FeatureValueDomain.verify|verify} messages.
+                             * @param message FeatureValueDomain message or plain object to encode
+                             * @param [writer] Writer to encode to
+                             * @returns Writer
+                             */
+                            public static encode(message: google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata.IFeatureValueDomain, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                            /**
+                             * Encodes the specified FeatureValueDomain message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata.FeatureValueDomain.verify|verify} messages.
+                             * @param message FeatureValueDomain message or plain object to encode
+                             * @param [writer] Writer to encode to
+                             * @returns Writer
+                             */
+                            public static encodeDelimited(message: google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata.IFeatureValueDomain, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                            /**
+                             * Decodes a FeatureValueDomain message from the specified reader or buffer.
+                             * @param reader Reader or buffer to decode from
+                             * @param [length] Message length if known beforehand
+                             * @returns FeatureValueDomain
+                             * @throws {Error} If the payload is not a reader or valid buffer
+                             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                             */
+                            public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata.FeatureValueDomain;
+
+                            /**
+                             * Decodes a FeatureValueDomain message from the specified reader or buffer, length delimited.
+                             * @param reader Reader or buffer to decode from
+                             * @returns FeatureValueDomain
+                             * @throws {Error} If the payload is not a reader or valid buffer
+                             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                             */
+                            public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata.FeatureValueDomain;
+
+                            /**
+                             * Verifies a FeatureValueDomain message.
+                             * @param message Plain object to verify
+                             * @returns `null` if valid, otherwise the reason why it is not
+                             */
+                            public static verify(message: { [k: string]: any }): (string|null);
+
+                            /**
+                             * Creates a FeatureValueDomain message from a plain object. Also converts values to their respective internal types.
+                             * @param object Plain object
+                             * @returns FeatureValueDomain
+                             */
+                            public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata.FeatureValueDomain;
+
+                            /**
+                             * Creates a plain object from a FeatureValueDomain message. Also converts values to other types if specified.
+                             * @param message FeatureValueDomain
+                             * @param [options] Conversion options
+                             * @returns Plain object
+                             */
+                            public static toObject(message: google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata.FeatureValueDomain, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                            /**
+                             * Converts this FeatureValueDomain to JSON.
+                             * @returns JSON object
+                             */
+                            public toJSON(): { [k: string]: any };
+                        }
+
+                        /** Properties of a Visualization. */
+                        interface IVisualization {
+
+                            /** Visualization type */
+                            type?: (google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata.Visualization.Type|keyof typeof google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata.Visualization.Type|null);
+
+                            /** Visualization polarity */
+                            polarity?: (google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata.Visualization.Polarity|keyof typeof google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata.Visualization.Polarity|null);
+
+                            /** Visualization colorMap */
+                            colorMap?: (google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata.Visualization.ColorMap|keyof typeof google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata.Visualization.ColorMap|null);
+
+                            /** Visualization clipPercentUpperbound */
+                            clipPercentUpperbound?: (number|null);
+
+                            /** Visualization clipPercentLowerbound */
+                            clipPercentLowerbound?: (number|null);
+
+                            /** Visualization overlayType */
+                            overlayType?: (google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata.Visualization.OverlayType|keyof typeof google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata.Visualization.OverlayType|null);
+                        }
+
+                        /** Represents a Visualization. */
+                        class Visualization implements IVisualization {
+
+                            /**
+                             * Constructs a new Visualization.
+                             * @param [properties] Properties to set
+                             */
+                            constructor(properties?: google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata.IVisualization);
+
+                            /** Visualization type. */
+                            public type: (google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata.Visualization.Type|keyof typeof google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata.Visualization.Type);
+
+                            /** Visualization polarity. */
+                            public polarity: (google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata.Visualization.Polarity|keyof typeof google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata.Visualization.Polarity);
+
+                            /** Visualization colorMap. */
+                            public colorMap: (google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata.Visualization.ColorMap|keyof typeof google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata.Visualization.ColorMap);
+
+                            /** Visualization clipPercentUpperbound. */
+                            public clipPercentUpperbound: number;
+
+                            /** Visualization clipPercentLowerbound. */
+                            public clipPercentLowerbound: number;
+
+                            /** Visualization overlayType. */
+                            public overlayType: (google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata.Visualization.OverlayType|keyof typeof google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata.Visualization.OverlayType);
+
+                            /**
+                             * Creates a new Visualization instance using the specified properties.
+                             * @param [properties] Properties to set
+                             * @returns Visualization instance
+                             */
+                            public static create(properties?: google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata.IVisualization): google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata.Visualization;
+
+                            /**
+                             * Encodes the specified Visualization message. Does not implicitly {@link google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata.Visualization.verify|verify} messages.
+                             * @param message Visualization message or plain object to encode
+                             * @param [writer] Writer to encode to
+                             * @returns Writer
+                             */
+                            public static encode(message: google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata.IVisualization, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                            /**
+                             * Encodes the specified Visualization message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata.Visualization.verify|verify} messages.
+                             * @param message Visualization message or plain object to encode
+                             * @param [writer] Writer to encode to
+                             * @returns Writer
+                             */
+                            public static encodeDelimited(message: google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata.IVisualization, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                            /**
+                             * Decodes a Visualization message from the specified reader or buffer.
+                             * @param reader Reader or buffer to decode from
+                             * @param [length] Message length if known beforehand
+                             * @returns Visualization
+                             * @throws {Error} If the payload is not a reader or valid buffer
+                             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                             */
+                            public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata.Visualization;
+
+                            /**
+                             * Decodes a Visualization message from the specified reader or buffer, length delimited.
+                             * @param reader Reader or buffer to decode from
+                             * @returns Visualization
+                             * @throws {Error} If the payload is not a reader or valid buffer
+                             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                             */
+                            public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata.Visualization;
+
+                            /**
+                             * Verifies a Visualization message.
+                             * @param message Plain object to verify
+                             * @returns `null` if valid, otherwise the reason why it is not
+                             */
+                            public static verify(message: { [k: string]: any }): (string|null);
+
+                            /**
+                             * Creates a Visualization message from a plain object. Also converts values to their respective internal types.
+                             * @param object Plain object
+                             * @returns Visualization
+                             */
+                            public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata.Visualization;
+
+                            /**
+                             * Creates a plain object from a Visualization message. Also converts values to other types if specified.
+                             * @param message Visualization
+                             * @param [options] Conversion options
+                             * @returns Plain object
+                             */
+                            public static toObject(message: google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata.Visualization, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                            /**
+                             * Converts this Visualization to JSON.
+                             * @returns JSON object
+                             */
+                            public toJSON(): { [k: string]: any };
+                        }
+
+                        namespace Visualization {
+
+                            /** Type enum. */
+                            enum Type {
+                                TYPE_UNSPECIFIED = 0,
+                                PIXELS = 1,
+                                OUTLINES = 2
+                            }
+
+                            /** Polarity enum. */
+                            enum Polarity {
+                                POLARITY_UNSPECIFIED = 0,
+                                POSITIVE = 1,
+                                NEGATIVE = 2,
+                                BOTH = 3
+                            }
+
+                            /** ColorMap enum. */
+                            enum ColorMap {
+                                COLOR_MAP_UNSPECIFIED = 0,
+                                PINK_GREEN = 1,
+                                VIRIDIS = 2,
+                                RED = 3,
+                                GREEN = 4,
+                                RED_GREEN = 6,
+                                PINK_WHITE_GREEN = 5
+                            }
+
+                            /** OverlayType enum. */
+                            enum OverlayType {
+                                OVERLAY_TYPE_UNSPECIFIED = 0,
+                                NONE = 1,
+                                ORIGINAL = 2,
+                                GRAYSCALE = 3,
+                                MASK_BLACK = 4
+                            }
+                        }
+
+                        /** Encoding enum. */
+                        enum Encoding {
+                            ENCODING_UNSPECIFIED = 0,
+                            IDENTITY = 1,
+                            BAG_OF_FEATURES = 2,
+                            BAG_OF_FEATURES_SPARSE = 3,
+                            INDICATOR = 4,
+                            COMBINED_EMBEDDING = 5,
+                            CONCAT_EMBEDDING = 6
+                        }
+                    }
+
+                    /** Properties of an OutputMetadata. */
+                    interface IOutputMetadata {
+
+                        /** OutputMetadata indexDisplayNameMapping */
+                        indexDisplayNameMapping?: (google.protobuf.IValue|null);
+
+                        /** OutputMetadata displayNameMappingKey */
+                        displayNameMappingKey?: (string|null);
+
+                        /** OutputMetadata outputTensorName */
+                        outputTensorName?: (string|null);
+                    }
+
+                    /** Represents an OutputMetadata. */
+                    class OutputMetadata implements IOutputMetadata {
+
+                        /**
+                         * Constructs a new OutputMetadata.
+                         * @param [properties] Properties to set
+                         */
+                        constructor(properties?: google.cloud.aiplatform.v1.ExplanationMetadata.IOutputMetadata);
+
+                        /** OutputMetadata indexDisplayNameMapping. */
+                        public indexDisplayNameMapping?: (google.protobuf.IValue|null);
+
+                        /** OutputMetadata displayNameMappingKey. */
+                        public displayNameMappingKey?: (string|null);
+
+                        /** OutputMetadata outputTensorName. */
+                        public outputTensorName: string;
+
+                        /** OutputMetadata displayNameMapping. */
+                        public displayNameMapping?: ("indexDisplayNameMapping"|"displayNameMappingKey");
+
+                        /**
+                         * Creates a new OutputMetadata instance using the specified properties.
+                         * @param [properties] Properties to set
+                         * @returns OutputMetadata instance
+                         */
+                        public static create(properties?: google.cloud.aiplatform.v1.ExplanationMetadata.IOutputMetadata): google.cloud.aiplatform.v1.ExplanationMetadata.OutputMetadata;
+
+                        /**
+                         * Encodes the specified OutputMetadata message. Does not implicitly {@link google.cloud.aiplatform.v1.ExplanationMetadata.OutputMetadata.verify|verify} messages.
+                         * @param message OutputMetadata message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encode(message: google.cloud.aiplatform.v1.ExplanationMetadata.IOutputMetadata, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Encodes the specified OutputMetadata message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.ExplanationMetadata.OutputMetadata.verify|verify} messages.
+                         * @param message OutputMetadata message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encodeDelimited(message: google.cloud.aiplatform.v1.ExplanationMetadata.IOutputMetadata, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Decodes an OutputMetadata message from the specified reader or buffer.
+                         * @param reader Reader or buffer to decode from
+                         * @param [length] Message length if known beforehand
+                         * @returns OutputMetadata
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.ExplanationMetadata.OutputMetadata;
+
+                        /**
+                         * Decodes an OutputMetadata message from the specified reader or buffer, length delimited.
+                         * @param reader Reader or buffer to decode from
+                         * @returns OutputMetadata
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.ExplanationMetadata.OutputMetadata;
+
+                        /**
+                         * Verifies an OutputMetadata message.
+                         * @param message Plain object to verify
+                         * @returns `null` if valid, otherwise the reason why it is not
+                         */
+                        public static verify(message: { [k: string]: any }): (string|null);
+
+                        /**
+                         * Creates an OutputMetadata message from a plain object. Also converts values to their respective internal types.
+                         * @param object Plain object
+                         * @returns OutputMetadata
+                         */
+                        public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.ExplanationMetadata.OutputMetadata;
+
+                        /**
+                         * Creates a plain object from an OutputMetadata message. Also converts values to other types if specified.
+                         * @param message OutputMetadata
+                         * @param [options] Conversion options
+                         * @returns Plain object
+                         */
+                        public static toObject(message: google.cloud.aiplatform.v1.ExplanationMetadata.OutputMetadata, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                        /**
+                         * Converts this OutputMetadata to JSON.
+                         * @returns JSON object
+                         */
+                        public toJSON(): { [k: string]: any };
+                    }
                 }
 
                 /** Properties of a GcsSource. */
@@ -2593,6 +4649,1108 @@ export namespace google {
                     public toJSON(): { [k: string]: any };
                 }
 
+                /** Properties of a ModelMonitoringObjectiveConfig. */
+                interface IModelMonitoringObjectiveConfig {
+
+                    /** ModelMonitoringObjectiveConfig trainingDataset */
+                    trainingDataset?: (google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.ITrainingDataset|null);
+
+                    /** ModelMonitoringObjectiveConfig trainingPredictionSkewDetectionConfig */
+                    trainingPredictionSkewDetectionConfig?: (google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.ITrainingPredictionSkewDetectionConfig|null);
+
+                    /** ModelMonitoringObjectiveConfig predictionDriftDetectionConfig */
+                    predictionDriftDetectionConfig?: (google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.IPredictionDriftDetectionConfig|null);
+
+                    /** ModelMonitoringObjectiveConfig explanationConfig */
+                    explanationConfig?: (google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.IExplanationConfig|null);
+                }
+
+                /** Represents a ModelMonitoringObjectiveConfig. */
+                class ModelMonitoringObjectiveConfig implements IModelMonitoringObjectiveConfig {
+
+                    /**
+                     * Constructs a new ModelMonitoringObjectiveConfig.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IModelMonitoringObjectiveConfig);
+
+                    /** ModelMonitoringObjectiveConfig trainingDataset. */
+                    public trainingDataset?: (google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.ITrainingDataset|null);
+
+                    /** ModelMonitoringObjectiveConfig trainingPredictionSkewDetectionConfig. */
+                    public trainingPredictionSkewDetectionConfig?: (google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.ITrainingPredictionSkewDetectionConfig|null);
+
+                    /** ModelMonitoringObjectiveConfig predictionDriftDetectionConfig. */
+                    public predictionDriftDetectionConfig?: (google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.IPredictionDriftDetectionConfig|null);
+
+                    /** ModelMonitoringObjectiveConfig explanationConfig. */
+                    public explanationConfig?: (google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.IExplanationConfig|null);
+
+                    /**
+                     * Creates a new ModelMonitoringObjectiveConfig instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns ModelMonitoringObjectiveConfig instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IModelMonitoringObjectiveConfig): google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig;
+
+                    /**
+                     * Encodes the specified ModelMonitoringObjectiveConfig message. Does not implicitly {@link google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.verify|verify} messages.
+                     * @param message ModelMonitoringObjectiveConfig message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IModelMonitoringObjectiveConfig, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified ModelMonitoringObjectiveConfig message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.verify|verify} messages.
+                     * @param message ModelMonitoringObjectiveConfig message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IModelMonitoringObjectiveConfig, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a ModelMonitoringObjectiveConfig message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns ModelMonitoringObjectiveConfig
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig;
+
+                    /**
+                     * Decodes a ModelMonitoringObjectiveConfig message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns ModelMonitoringObjectiveConfig
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig;
+
+                    /**
+                     * Verifies a ModelMonitoringObjectiveConfig message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a ModelMonitoringObjectiveConfig message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns ModelMonitoringObjectiveConfig
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig;
+
+                    /**
+                     * Creates a plain object from a ModelMonitoringObjectiveConfig message. Also converts values to other types if specified.
+                     * @param message ModelMonitoringObjectiveConfig
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this ModelMonitoringObjectiveConfig to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                namespace ModelMonitoringObjectiveConfig {
+
+                    /** Properties of a TrainingDataset. */
+                    interface ITrainingDataset {
+
+                        /** TrainingDataset dataset */
+                        dataset?: (string|null);
+
+                        /** TrainingDataset gcsSource */
+                        gcsSource?: (google.cloud.aiplatform.v1.IGcsSource|null);
+
+                        /** TrainingDataset bigquerySource */
+                        bigquerySource?: (google.cloud.aiplatform.v1.IBigQuerySource|null);
+
+                        /** TrainingDataset dataFormat */
+                        dataFormat?: (string|null);
+
+                        /** TrainingDataset targetField */
+                        targetField?: (string|null);
+
+                        /** TrainingDataset loggingSamplingStrategy */
+                        loggingSamplingStrategy?: (google.cloud.aiplatform.v1.ISamplingStrategy|null);
+                    }
+
+                    /** Represents a TrainingDataset. */
+                    class TrainingDataset implements ITrainingDataset {
+
+                        /**
+                         * Constructs a new TrainingDataset.
+                         * @param [properties] Properties to set
+                         */
+                        constructor(properties?: google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.ITrainingDataset);
+
+                        /** TrainingDataset dataset. */
+                        public dataset?: (string|null);
+
+                        /** TrainingDataset gcsSource. */
+                        public gcsSource?: (google.cloud.aiplatform.v1.IGcsSource|null);
+
+                        /** TrainingDataset bigquerySource. */
+                        public bigquerySource?: (google.cloud.aiplatform.v1.IBigQuerySource|null);
+
+                        /** TrainingDataset dataFormat. */
+                        public dataFormat: string;
+
+                        /** TrainingDataset targetField. */
+                        public targetField: string;
+
+                        /** TrainingDataset loggingSamplingStrategy. */
+                        public loggingSamplingStrategy?: (google.cloud.aiplatform.v1.ISamplingStrategy|null);
+
+                        /** TrainingDataset dataSource. */
+                        public dataSource?: ("dataset"|"gcsSource"|"bigquerySource");
+
+                        /**
+                         * Creates a new TrainingDataset instance using the specified properties.
+                         * @param [properties] Properties to set
+                         * @returns TrainingDataset instance
+                         */
+                        public static create(properties?: google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.ITrainingDataset): google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.TrainingDataset;
+
+                        /**
+                         * Encodes the specified TrainingDataset message. Does not implicitly {@link google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.TrainingDataset.verify|verify} messages.
+                         * @param message TrainingDataset message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encode(message: google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.ITrainingDataset, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Encodes the specified TrainingDataset message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.TrainingDataset.verify|verify} messages.
+                         * @param message TrainingDataset message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encodeDelimited(message: google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.ITrainingDataset, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Decodes a TrainingDataset message from the specified reader or buffer.
+                         * @param reader Reader or buffer to decode from
+                         * @param [length] Message length if known beforehand
+                         * @returns TrainingDataset
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.TrainingDataset;
+
+                        /**
+                         * Decodes a TrainingDataset message from the specified reader or buffer, length delimited.
+                         * @param reader Reader or buffer to decode from
+                         * @returns TrainingDataset
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.TrainingDataset;
+
+                        /**
+                         * Verifies a TrainingDataset message.
+                         * @param message Plain object to verify
+                         * @returns `null` if valid, otherwise the reason why it is not
+                         */
+                        public static verify(message: { [k: string]: any }): (string|null);
+
+                        /**
+                         * Creates a TrainingDataset message from a plain object. Also converts values to their respective internal types.
+                         * @param object Plain object
+                         * @returns TrainingDataset
+                         */
+                        public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.TrainingDataset;
+
+                        /**
+                         * Creates a plain object from a TrainingDataset message. Also converts values to other types if specified.
+                         * @param message TrainingDataset
+                         * @param [options] Conversion options
+                         * @returns Plain object
+                         */
+                        public static toObject(message: google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.TrainingDataset, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                        /**
+                         * Converts this TrainingDataset to JSON.
+                         * @returns JSON object
+                         */
+                        public toJSON(): { [k: string]: any };
+                    }
+
+                    /** Properties of a TrainingPredictionSkewDetectionConfig. */
+                    interface ITrainingPredictionSkewDetectionConfig {
+
+                        /** TrainingPredictionSkewDetectionConfig skewThresholds */
+                        skewThresholds?: ({ [k: string]: google.cloud.aiplatform.v1.IThresholdConfig }|null);
+
+                        /** TrainingPredictionSkewDetectionConfig attributionScoreSkewThresholds */
+                        attributionScoreSkewThresholds?: ({ [k: string]: google.cloud.aiplatform.v1.IThresholdConfig }|null);
+                    }
+
+                    /** Represents a TrainingPredictionSkewDetectionConfig. */
+                    class TrainingPredictionSkewDetectionConfig implements ITrainingPredictionSkewDetectionConfig {
+
+                        /**
+                         * Constructs a new TrainingPredictionSkewDetectionConfig.
+                         * @param [properties] Properties to set
+                         */
+                        constructor(properties?: google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.ITrainingPredictionSkewDetectionConfig);
+
+                        /** TrainingPredictionSkewDetectionConfig skewThresholds. */
+                        public skewThresholds: { [k: string]: google.cloud.aiplatform.v1.IThresholdConfig };
+
+                        /** TrainingPredictionSkewDetectionConfig attributionScoreSkewThresholds. */
+                        public attributionScoreSkewThresholds: { [k: string]: google.cloud.aiplatform.v1.IThresholdConfig };
+
+                        /**
+                         * Creates a new TrainingPredictionSkewDetectionConfig instance using the specified properties.
+                         * @param [properties] Properties to set
+                         * @returns TrainingPredictionSkewDetectionConfig instance
+                         */
+                        public static create(properties?: google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.ITrainingPredictionSkewDetectionConfig): google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.TrainingPredictionSkewDetectionConfig;
+
+                        /**
+                         * Encodes the specified TrainingPredictionSkewDetectionConfig message. Does not implicitly {@link google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.TrainingPredictionSkewDetectionConfig.verify|verify} messages.
+                         * @param message TrainingPredictionSkewDetectionConfig message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encode(message: google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.ITrainingPredictionSkewDetectionConfig, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Encodes the specified TrainingPredictionSkewDetectionConfig message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.TrainingPredictionSkewDetectionConfig.verify|verify} messages.
+                         * @param message TrainingPredictionSkewDetectionConfig message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encodeDelimited(message: google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.ITrainingPredictionSkewDetectionConfig, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Decodes a TrainingPredictionSkewDetectionConfig message from the specified reader or buffer.
+                         * @param reader Reader or buffer to decode from
+                         * @param [length] Message length if known beforehand
+                         * @returns TrainingPredictionSkewDetectionConfig
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.TrainingPredictionSkewDetectionConfig;
+
+                        /**
+                         * Decodes a TrainingPredictionSkewDetectionConfig message from the specified reader or buffer, length delimited.
+                         * @param reader Reader or buffer to decode from
+                         * @returns TrainingPredictionSkewDetectionConfig
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.TrainingPredictionSkewDetectionConfig;
+
+                        /**
+                         * Verifies a TrainingPredictionSkewDetectionConfig message.
+                         * @param message Plain object to verify
+                         * @returns `null` if valid, otherwise the reason why it is not
+                         */
+                        public static verify(message: { [k: string]: any }): (string|null);
+
+                        /**
+                         * Creates a TrainingPredictionSkewDetectionConfig message from a plain object. Also converts values to their respective internal types.
+                         * @param object Plain object
+                         * @returns TrainingPredictionSkewDetectionConfig
+                         */
+                        public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.TrainingPredictionSkewDetectionConfig;
+
+                        /**
+                         * Creates a plain object from a TrainingPredictionSkewDetectionConfig message. Also converts values to other types if specified.
+                         * @param message TrainingPredictionSkewDetectionConfig
+                         * @param [options] Conversion options
+                         * @returns Plain object
+                         */
+                        public static toObject(message: google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.TrainingPredictionSkewDetectionConfig, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                        /**
+                         * Converts this TrainingPredictionSkewDetectionConfig to JSON.
+                         * @returns JSON object
+                         */
+                        public toJSON(): { [k: string]: any };
+                    }
+
+                    /** Properties of a PredictionDriftDetectionConfig. */
+                    interface IPredictionDriftDetectionConfig {
+
+                        /** PredictionDriftDetectionConfig driftThresholds */
+                        driftThresholds?: ({ [k: string]: google.cloud.aiplatform.v1.IThresholdConfig }|null);
+
+                        /** PredictionDriftDetectionConfig attributionScoreDriftThresholds */
+                        attributionScoreDriftThresholds?: ({ [k: string]: google.cloud.aiplatform.v1.IThresholdConfig }|null);
+                    }
+
+                    /** Represents a PredictionDriftDetectionConfig. */
+                    class PredictionDriftDetectionConfig implements IPredictionDriftDetectionConfig {
+
+                        /**
+                         * Constructs a new PredictionDriftDetectionConfig.
+                         * @param [properties] Properties to set
+                         */
+                        constructor(properties?: google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.IPredictionDriftDetectionConfig);
+
+                        /** PredictionDriftDetectionConfig driftThresholds. */
+                        public driftThresholds: { [k: string]: google.cloud.aiplatform.v1.IThresholdConfig };
+
+                        /** PredictionDriftDetectionConfig attributionScoreDriftThresholds. */
+                        public attributionScoreDriftThresholds: { [k: string]: google.cloud.aiplatform.v1.IThresholdConfig };
+
+                        /**
+                         * Creates a new PredictionDriftDetectionConfig instance using the specified properties.
+                         * @param [properties] Properties to set
+                         * @returns PredictionDriftDetectionConfig instance
+                         */
+                        public static create(properties?: google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.IPredictionDriftDetectionConfig): google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.PredictionDriftDetectionConfig;
+
+                        /**
+                         * Encodes the specified PredictionDriftDetectionConfig message. Does not implicitly {@link google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.PredictionDriftDetectionConfig.verify|verify} messages.
+                         * @param message PredictionDriftDetectionConfig message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encode(message: google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.IPredictionDriftDetectionConfig, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Encodes the specified PredictionDriftDetectionConfig message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.PredictionDriftDetectionConfig.verify|verify} messages.
+                         * @param message PredictionDriftDetectionConfig message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encodeDelimited(message: google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.IPredictionDriftDetectionConfig, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Decodes a PredictionDriftDetectionConfig message from the specified reader or buffer.
+                         * @param reader Reader or buffer to decode from
+                         * @param [length] Message length if known beforehand
+                         * @returns PredictionDriftDetectionConfig
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.PredictionDriftDetectionConfig;
+
+                        /**
+                         * Decodes a PredictionDriftDetectionConfig message from the specified reader or buffer, length delimited.
+                         * @param reader Reader or buffer to decode from
+                         * @returns PredictionDriftDetectionConfig
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.PredictionDriftDetectionConfig;
+
+                        /**
+                         * Verifies a PredictionDriftDetectionConfig message.
+                         * @param message Plain object to verify
+                         * @returns `null` if valid, otherwise the reason why it is not
+                         */
+                        public static verify(message: { [k: string]: any }): (string|null);
+
+                        /**
+                         * Creates a PredictionDriftDetectionConfig message from a plain object. Also converts values to their respective internal types.
+                         * @param object Plain object
+                         * @returns PredictionDriftDetectionConfig
+                         */
+                        public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.PredictionDriftDetectionConfig;
+
+                        /**
+                         * Creates a plain object from a PredictionDriftDetectionConfig message. Also converts values to other types if specified.
+                         * @param message PredictionDriftDetectionConfig
+                         * @param [options] Conversion options
+                         * @returns Plain object
+                         */
+                        public static toObject(message: google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.PredictionDriftDetectionConfig, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                        /**
+                         * Converts this PredictionDriftDetectionConfig to JSON.
+                         * @returns JSON object
+                         */
+                        public toJSON(): { [k: string]: any };
+                    }
+
+                    /** Properties of an ExplanationConfig. */
+                    interface IExplanationConfig {
+
+                        /** ExplanationConfig enableFeatureAttributes */
+                        enableFeatureAttributes?: (boolean|null);
+
+                        /** ExplanationConfig explanationBaseline */
+                        explanationBaseline?: (google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.ExplanationConfig.IExplanationBaseline|null);
+                    }
+
+                    /** Represents an ExplanationConfig. */
+                    class ExplanationConfig implements IExplanationConfig {
+
+                        /**
+                         * Constructs a new ExplanationConfig.
+                         * @param [properties] Properties to set
+                         */
+                        constructor(properties?: google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.IExplanationConfig);
+
+                        /** ExplanationConfig enableFeatureAttributes. */
+                        public enableFeatureAttributes: boolean;
+
+                        /** ExplanationConfig explanationBaseline. */
+                        public explanationBaseline?: (google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.ExplanationConfig.IExplanationBaseline|null);
+
+                        /**
+                         * Creates a new ExplanationConfig instance using the specified properties.
+                         * @param [properties] Properties to set
+                         * @returns ExplanationConfig instance
+                         */
+                        public static create(properties?: google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.IExplanationConfig): google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.ExplanationConfig;
+
+                        /**
+                         * Encodes the specified ExplanationConfig message. Does not implicitly {@link google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.ExplanationConfig.verify|verify} messages.
+                         * @param message ExplanationConfig message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encode(message: google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.IExplanationConfig, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Encodes the specified ExplanationConfig message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.ExplanationConfig.verify|verify} messages.
+                         * @param message ExplanationConfig message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encodeDelimited(message: google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.IExplanationConfig, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Decodes an ExplanationConfig message from the specified reader or buffer.
+                         * @param reader Reader or buffer to decode from
+                         * @param [length] Message length if known beforehand
+                         * @returns ExplanationConfig
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.ExplanationConfig;
+
+                        /**
+                         * Decodes an ExplanationConfig message from the specified reader or buffer, length delimited.
+                         * @param reader Reader or buffer to decode from
+                         * @returns ExplanationConfig
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.ExplanationConfig;
+
+                        /**
+                         * Verifies an ExplanationConfig message.
+                         * @param message Plain object to verify
+                         * @returns `null` if valid, otherwise the reason why it is not
+                         */
+                        public static verify(message: { [k: string]: any }): (string|null);
+
+                        /**
+                         * Creates an ExplanationConfig message from a plain object. Also converts values to their respective internal types.
+                         * @param object Plain object
+                         * @returns ExplanationConfig
+                         */
+                        public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.ExplanationConfig;
+
+                        /**
+                         * Creates a plain object from an ExplanationConfig message. Also converts values to other types if specified.
+                         * @param message ExplanationConfig
+                         * @param [options] Conversion options
+                         * @returns Plain object
+                         */
+                        public static toObject(message: google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.ExplanationConfig, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                        /**
+                         * Converts this ExplanationConfig to JSON.
+                         * @returns JSON object
+                         */
+                        public toJSON(): { [k: string]: any };
+                    }
+
+                    namespace ExplanationConfig {
+
+                        /** Properties of an ExplanationBaseline. */
+                        interface IExplanationBaseline {
+
+                            /** ExplanationBaseline gcs */
+                            gcs?: (google.cloud.aiplatform.v1.IGcsDestination|null);
+
+                            /** ExplanationBaseline bigquery */
+                            bigquery?: (google.cloud.aiplatform.v1.IBigQueryDestination|null);
+
+                            /** ExplanationBaseline predictionFormat */
+                            predictionFormat?: (google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.ExplanationConfig.ExplanationBaseline.PredictionFormat|keyof typeof google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.ExplanationConfig.ExplanationBaseline.PredictionFormat|null);
+                        }
+
+                        /** Represents an ExplanationBaseline. */
+                        class ExplanationBaseline implements IExplanationBaseline {
+
+                            /**
+                             * Constructs a new ExplanationBaseline.
+                             * @param [properties] Properties to set
+                             */
+                            constructor(properties?: google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.ExplanationConfig.IExplanationBaseline);
+
+                            /** ExplanationBaseline gcs. */
+                            public gcs?: (google.cloud.aiplatform.v1.IGcsDestination|null);
+
+                            /** ExplanationBaseline bigquery. */
+                            public bigquery?: (google.cloud.aiplatform.v1.IBigQueryDestination|null);
+
+                            /** ExplanationBaseline predictionFormat. */
+                            public predictionFormat: (google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.ExplanationConfig.ExplanationBaseline.PredictionFormat|keyof typeof google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.ExplanationConfig.ExplanationBaseline.PredictionFormat);
+
+                            /** ExplanationBaseline destination. */
+                            public destination?: ("gcs"|"bigquery");
+
+                            /**
+                             * Creates a new ExplanationBaseline instance using the specified properties.
+                             * @param [properties] Properties to set
+                             * @returns ExplanationBaseline instance
+                             */
+                            public static create(properties?: google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.ExplanationConfig.IExplanationBaseline): google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.ExplanationConfig.ExplanationBaseline;
+
+                            /**
+                             * Encodes the specified ExplanationBaseline message. Does not implicitly {@link google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.ExplanationConfig.ExplanationBaseline.verify|verify} messages.
+                             * @param message ExplanationBaseline message or plain object to encode
+                             * @param [writer] Writer to encode to
+                             * @returns Writer
+                             */
+                            public static encode(message: google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.ExplanationConfig.IExplanationBaseline, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                            /**
+                             * Encodes the specified ExplanationBaseline message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.ExplanationConfig.ExplanationBaseline.verify|verify} messages.
+                             * @param message ExplanationBaseline message or plain object to encode
+                             * @param [writer] Writer to encode to
+                             * @returns Writer
+                             */
+                            public static encodeDelimited(message: google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.ExplanationConfig.IExplanationBaseline, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                            /**
+                             * Decodes an ExplanationBaseline message from the specified reader or buffer.
+                             * @param reader Reader or buffer to decode from
+                             * @param [length] Message length if known beforehand
+                             * @returns ExplanationBaseline
+                             * @throws {Error} If the payload is not a reader or valid buffer
+                             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                             */
+                            public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.ExplanationConfig.ExplanationBaseline;
+
+                            /**
+                             * Decodes an ExplanationBaseline message from the specified reader or buffer, length delimited.
+                             * @param reader Reader or buffer to decode from
+                             * @returns ExplanationBaseline
+                             * @throws {Error} If the payload is not a reader or valid buffer
+                             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                             */
+                            public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.ExplanationConfig.ExplanationBaseline;
+
+                            /**
+                             * Verifies an ExplanationBaseline message.
+                             * @param message Plain object to verify
+                             * @returns `null` if valid, otherwise the reason why it is not
+                             */
+                            public static verify(message: { [k: string]: any }): (string|null);
+
+                            /**
+                             * Creates an ExplanationBaseline message from a plain object. Also converts values to their respective internal types.
+                             * @param object Plain object
+                             * @returns ExplanationBaseline
+                             */
+                            public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.ExplanationConfig.ExplanationBaseline;
+
+                            /**
+                             * Creates a plain object from an ExplanationBaseline message. Also converts values to other types if specified.
+                             * @param message ExplanationBaseline
+                             * @param [options] Conversion options
+                             * @returns Plain object
+                             */
+                            public static toObject(message: google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.ExplanationConfig.ExplanationBaseline, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                            /**
+                             * Converts this ExplanationBaseline to JSON.
+                             * @returns JSON object
+                             */
+                            public toJSON(): { [k: string]: any };
+                        }
+
+                        namespace ExplanationBaseline {
+
+                            /** PredictionFormat enum. */
+                            enum PredictionFormat {
+                                PREDICTION_FORMAT_UNSPECIFIED = 0,
+                                JSONL = 2,
+                                BIGQUERY = 3
+                            }
+                        }
+                    }
+                }
+
+                /** Properties of a ModelMonitoringAlertConfig. */
+                interface IModelMonitoringAlertConfig {
+
+                    /** ModelMonitoringAlertConfig emailAlertConfig */
+                    emailAlertConfig?: (google.cloud.aiplatform.v1.ModelMonitoringAlertConfig.IEmailAlertConfig|null);
+                }
+
+                /** Represents a ModelMonitoringAlertConfig. */
+                class ModelMonitoringAlertConfig implements IModelMonitoringAlertConfig {
+
+                    /**
+                     * Constructs a new ModelMonitoringAlertConfig.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IModelMonitoringAlertConfig);
+
+                    /** ModelMonitoringAlertConfig emailAlertConfig. */
+                    public emailAlertConfig?: (google.cloud.aiplatform.v1.ModelMonitoringAlertConfig.IEmailAlertConfig|null);
+
+                    /** ModelMonitoringAlertConfig alert. */
+                    public alert?: "emailAlertConfig";
+
+                    /**
+                     * Creates a new ModelMonitoringAlertConfig instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns ModelMonitoringAlertConfig instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IModelMonitoringAlertConfig): google.cloud.aiplatform.v1.ModelMonitoringAlertConfig;
+
+                    /**
+                     * Encodes the specified ModelMonitoringAlertConfig message. Does not implicitly {@link google.cloud.aiplatform.v1.ModelMonitoringAlertConfig.verify|verify} messages.
+                     * @param message ModelMonitoringAlertConfig message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IModelMonitoringAlertConfig, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified ModelMonitoringAlertConfig message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.ModelMonitoringAlertConfig.verify|verify} messages.
+                     * @param message ModelMonitoringAlertConfig message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IModelMonitoringAlertConfig, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a ModelMonitoringAlertConfig message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns ModelMonitoringAlertConfig
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.ModelMonitoringAlertConfig;
+
+                    /**
+                     * Decodes a ModelMonitoringAlertConfig message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns ModelMonitoringAlertConfig
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.ModelMonitoringAlertConfig;
+
+                    /**
+                     * Verifies a ModelMonitoringAlertConfig message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a ModelMonitoringAlertConfig message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns ModelMonitoringAlertConfig
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.ModelMonitoringAlertConfig;
+
+                    /**
+                     * Creates a plain object from a ModelMonitoringAlertConfig message. Also converts values to other types if specified.
+                     * @param message ModelMonitoringAlertConfig
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.ModelMonitoringAlertConfig, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this ModelMonitoringAlertConfig to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                namespace ModelMonitoringAlertConfig {
+
+                    /** Properties of an EmailAlertConfig. */
+                    interface IEmailAlertConfig {
+
+                        /** EmailAlertConfig userEmails */
+                        userEmails?: (string[]|null);
+                    }
+
+                    /** Represents an EmailAlertConfig. */
+                    class EmailAlertConfig implements IEmailAlertConfig {
+
+                        /**
+                         * Constructs a new EmailAlertConfig.
+                         * @param [properties] Properties to set
+                         */
+                        constructor(properties?: google.cloud.aiplatform.v1.ModelMonitoringAlertConfig.IEmailAlertConfig);
+
+                        /** EmailAlertConfig userEmails. */
+                        public userEmails: string[];
+
+                        /**
+                         * Creates a new EmailAlertConfig instance using the specified properties.
+                         * @param [properties] Properties to set
+                         * @returns EmailAlertConfig instance
+                         */
+                        public static create(properties?: google.cloud.aiplatform.v1.ModelMonitoringAlertConfig.IEmailAlertConfig): google.cloud.aiplatform.v1.ModelMonitoringAlertConfig.EmailAlertConfig;
+
+                        /**
+                         * Encodes the specified EmailAlertConfig message. Does not implicitly {@link google.cloud.aiplatform.v1.ModelMonitoringAlertConfig.EmailAlertConfig.verify|verify} messages.
+                         * @param message EmailAlertConfig message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encode(message: google.cloud.aiplatform.v1.ModelMonitoringAlertConfig.IEmailAlertConfig, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Encodes the specified EmailAlertConfig message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.ModelMonitoringAlertConfig.EmailAlertConfig.verify|verify} messages.
+                         * @param message EmailAlertConfig message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encodeDelimited(message: google.cloud.aiplatform.v1.ModelMonitoringAlertConfig.IEmailAlertConfig, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Decodes an EmailAlertConfig message from the specified reader or buffer.
+                         * @param reader Reader or buffer to decode from
+                         * @param [length] Message length if known beforehand
+                         * @returns EmailAlertConfig
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.ModelMonitoringAlertConfig.EmailAlertConfig;
+
+                        /**
+                         * Decodes an EmailAlertConfig message from the specified reader or buffer, length delimited.
+                         * @param reader Reader or buffer to decode from
+                         * @returns EmailAlertConfig
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.ModelMonitoringAlertConfig.EmailAlertConfig;
+
+                        /**
+                         * Verifies an EmailAlertConfig message.
+                         * @param message Plain object to verify
+                         * @returns `null` if valid, otherwise the reason why it is not
+                         */
+                        public static verify(message: { [k: string]: any }): (string|null);
+
+                        /**
+                         * Creates an EmailAlertConfig message from a plain object. Also converts values to their respective internal types.
+                         * @param object Plain object
+                         * @returns EmailAlertConfig
+                         */
+                        public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.ModelMonitoringAlertConfig.EmailAlertConfig;
+
+                        /**
+                         * Creates a plain object from an EmailAlertConfig message. Also converts values to other types if specified.
+                         * @param message EmailAlertConfig
+                         * @param [options] Conversion options
+                         * @returns Plain object
+                         */
+                        public static toObject(message: google.cloud.aiplatform.v1.ModelMonitoringAlertConfig.EmailAlertConfig, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                        /**
+                         * Converts this EmailAlertConfig to JSON.
+                         * @returns JSON object
+                         */
+                        public toJSON(): { [k: string]: any };
+                    }
+                }
+
+                /** Properties of a ThresholdConfig. */
+                interface IThresholdConfig {
+
+                    /** ThresholdConfig value */
+                    value?: (number|null);
+                }
+
+                /** Represents a ThresholdConfig. */
+                class ThresholdConfig implements IThresholdConfig {
+
+                    /**
+                     * Constructs a new ThresholdConfig.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IThresholdConfig);
+
+                    /** ThresholdConfig value. */
+                    public value?: (number|null);
+
+                    /** ThresholdConfig threshold. */
+                    public threshold?: "value";
+
+                    /**
+                     * Creates a new ThresholdConfig instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns ThresholdConfig instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IThresholdConfig): google.cloud.aiplatform.v1.ThresholdConfig;
+
+                    /**
+                     * Encodes the specified ThresholdConfig message. Does not implicitly {@link google.cloud.aiplatform.v1.ThresholdConfig.verify|verify} messages.
+                     * @param message ThresholdConfig message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IThresholdConfig, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified ThresholdConfig message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.ThresholdConfig.verify|verify} messages.
+                     * @param message ThresholdConfig message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IThresholdConfig, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a ThresholdConfig message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns ThresholdConfig
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.ThresholdConfig;
+
+                    /**
+                     * Decodes a ThresholdConfig message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns ThresholdConfig
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.ThresholdConfig;
+
+                    /**
+                     * Verifies a ThresholdConfig message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a ThresholdConfig message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns ThresholdConfig
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.ThresholdConfig;
+
+                    /**
+                     * Creates a plain object from a ThresholdConfig message. Also converts values to other types if specified.
+                     * @param message ThresholdConfig
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.ThresholdConfig, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this ThresholdConfig to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of a SamplingStrategy. */
+                interface ISamplingStrategy {
+
+                    /** SamplingStrategy randomSampleConfig */
+                    randomSampleConfig?: (google.cloud.aiplatform.v1.SamplingStrategy.IRandomSampleConfig|null);
+                }
+
+                /** Represents a SamplingStrategy. */
+                class SamplingStrategy implements ISamplingStrategy {
+
+                    /**
+                     * Constructs a new SamplingStrategy.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.ISamplingStrategy);
+
+                    /** SamplingStrategy randomSampleConfig. */
+                    public randomSampleConfig?: (google.cloud.aiplatform.v1.SamplingStrategy.IRandomSampleConfig|null);
+
+                    /**
+                     * Creates a new SamplingStrategy instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns SamplingStrategy instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.ISamplingStrategy): google.cloud.aiplatform.v1.SamplingStrategy;
+
+                    /**
+                     * Encodes the specified SamplingStrategy message. Does not implicitly {@link google.cloud.aiplatform.v1.SamplingStrategy.verify|verify} messages.
+                     * @param message SamplingStrategy message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.ISamplingStrategy, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified SamplingStrategy message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.SamplingStrategy.verify|verify} messages.
+                     * @param message SamplingStrategy message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.ISamplingStrategy, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a SamplingStrategy message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns SamplingStrategy
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.SamplingStrategy;
+
+                    /**
+                     * Decodes a SamplingStrategy message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns SamplingStrategy
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.SamplingStrategy;
+
+                    /**
+                     * Verifies a SamplingStrategy message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a SamplingStrategy message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns SamplingStrategy
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.SamplingStrategy;
+
+                    /**
+                     * Creates a plain object from a SamplingStrategy message. Also converts values to other types if specified.
+                     * @param message SamplingStrategy
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.SamplingStrategy, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this SamplingStrategy to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                namespace SamplingStrategy {
+
+                    /** Properties of a RandomSampleConfig. */
+                    interface IRandomSampleConfig {
+
+                        /** RandomSampleConfig sampleRate */
+                        sampleRate?: (number|null);
+                    }
+
+                    /** Represents a RandomSampleConfig. */
+                    class RandomSampleConfig implements IRandomSampleConfig {
+
+                        /**
+                         * Constructs a new RandomSampleConfig.
+                         * @param [properties] Properties to set
+                         */
+                        constructor(properties?: google.cloud.aiplatform.v1.SamplingStrategy.IRandomSampleConfig);
+
+                        /** RandomSampleConfig sampleRate. */
+                        public sampleRate: number;
+
+                        /**
+                         * Creates a new RandomSampleConfig instance using the specified properties.
+                         * @param [properties] Properties to set
+                         * @returns RandomSampleConfig instance
+                         */
+                        public static create(properties?: google.cloud.aiplatform.v1.SamplingStrategy.IRandomSampleConfig): google.cloud.aiplatform.v1.SamplingStrategy.RandomSampleConfig;
+
+                        /**
+                         * Encodes the specified RandomSampleConfig message. Does not implicitly {@link google.cloud.aiplatform.v1.SamplingStrategy.RandomSampleConfig.verify|verify} messages.
+                         * @param message RandomSampleConfig message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encode(message: google.cloud.aiplatform.v1.SamplingStrategy.IRandomSampleConfig, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Encodes the specified RandomSampleConfig message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.SamplingStrategy.RandomSampleConfig.verify|verify} messages.
+                         * @param message RandomSampleConfig message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encodeDelimited(message: google.cloud.aiplatform.v1.SamplingStrategy.IRandomSampleConfig, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Decodes a RandomSampleConfig message from the specified reader or buffer.
+                         * @param reader Reader or buffer to decode from
+                         * @param [length] Message length if known beforehand
+                         * @returns RandomSampleConfig
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.SamplingStrategy.RandomSampleConfig;
+
+                        /**
+                         * Decodes a RandomSampleConfig message from the specified reader or buffer, length delimited.
+                         * @param reader Reader or buffer to decode from
+                         * @returns RandomSampleConfig
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.SamplingStrategy.RandomSampleConfig;
+
+                        /**
+                         * Verifies a RandomSampleConfig message.
+                         * @param message Plain object to verify
+                         * @returns `null` if valid, otherwise the reason why it is not
+                         */
+                        public static verify(message: { [k: string]: any }): (string|null);
+
+                        /**
+                         * Creates a RandomSampleConfig message from a plain object. Also converts values to their respective internal types.
+                         * @param object Plain object
+                         * @returns RandomSampleConfig
+                         */
+                        public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.SamplingStrategy.RandomSampleConfig;
+
+                        /**
+                         * Creates a plain object from a RandomSampleConfig message. Also converts values to other types if specified.
+                         * @param message RandomSampleConfig
+                         * @param [options] Conversion options
+                         * @returns Plain object
+                         */
+                        public static toObject(message: google.cloud.aiplatform.v1.SamplingStrategy.RandomSampleConfig, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                        /**
+                         * Converts this RandomSampleConfig to JSON.
+                         * @returns JSON object
+                         */
+                        public toJSON(): { [k: string]: any };
+                    }
+                }
+
                 /** Properties of a Context. */
                 interface IContext {
 
@@ -2616,6 +5774,18 @@ export namespace google {
 
                     /** Context parentContexts */
                     parentContexts?: (string[]|null);
+
+                    /** Context schemaTitle */
+                    schemaTitle?: (string|null);
+
+                    /** Context schemaVersion */
+                    schemaVersion?: (string|null);
+
+                    /** Context metadata */
+                    metadata?: (google.protobuf.IStruct|null);
+
+                    /** Context description */
+                    description?: (string|null);
                 }
 
                 /** Represents a Context. */
@@ -2647,6 +5817,18 @@ export namespace google {
 
                     /** Context parentContexts. */
                     public parentContexts: string[];
+
+                    /** Context schemaTitle. */
+                    public schemaTitle: string;
+
+                    /** Context schemaVersion. */
+                    public schemaVersion: string;
+
+                    /** Context metadata. */
+                    public metadata?: (google.protobuf.IStruct|null);
+
+                    /** Context description. */
+                    public description: string;
 
                     /**
                      * Creates a new Context instance using the specified properties.
@@ -2754,6 +5936,9 @@ export namespace google {
 
                     /** CustomJob encryptionSpec */
                     encryptionSpec?: (google.cloud.aiplatform.v1.IEncryptionSpec|null);
+
+                    /** CustomJob webAccessUris */
+                    webAccessUris?: ({ [k: string]: string }|null);
                 }
 
                 /** Represents a CustomJob. */
@@ -2797,6 +5982,9 @@ export namespace google {
 
                     /** CustomJob encryptionSpec. */
                     public encryptionSpec?: (google.cloud.aiplatform.v1.IEncryptionSpec|null);
+
+                    /** CustomJob webAccessUris. */
+                    public webAccessUris: { [k: string]: string };
 
                     /**
                      * Creates a new CustomJob instance using the specified properties.
@@ -2886,6 +6074,9 @@ export namespace google {
 
                     /** CustomJobSpec baseOutputDirectory */
                     baseOutputDirectory?: (google.cloud.aiplatform.v1.IGcsDestination|null);
+
+                    /** CustomJobSpec enableWebAccess */
+                    enableWebAccess?: (boolean|null);
                 }
 
                 /** Represents a CustomJobSpec. */
@@ -2911,6 +6102,9 @@ export namespace google {
 
                     /** CustomJobSpec baseOutputDirectory. */
                     public baseOutputDirectory?: (google.cloud.aiplatform.v1.IGcsDestination|null);
+
+                    /** CustomJobSpec enableWebAccess. */
+                    public enableWebAccess: boolean;
 
                     /**
                      * Creates a new CustomJobSpec instance using the specified properties.
@@ -4267,6 +7461,9 @@ export namespace google {
                     /** Dataset displayName */
                     displayName?: (string|null);
 
+                    /** Dataset description */
+                    description?: (string|null);
+
                     /** Dataset metadataSchemaUri */
                     metadataSchemaUri?: (string|null);
 
@@ -4303,6 +7500,9 @@ export namespace google {
 
                     /** Dataset displayName. */
                     public displayName: string;
+
+                    /** Dataset description. */
+                    public description: string;
 
                     /** Dataset metadataSchemaUri. */
                     public metadataSchemaUri: string;
@@ -7561,6 +10761,9 @@ export namespace google {
                     /** Model deployedModels */
                     deployedModels?: (google.cloud.aiplatform.v1.IDeployedModelRef[]|null);
 
+                    /** Model explanationSpec */
+                    explanationSpec?: (google.cloud.aiplatform.v1.IExplanationSpec|null);
+
                     /** Model etag */
                     etag?: (string|null);
 
@@ -7627,6 +10830,9 @@ export namespace google {
 
                     /** Model deployedModels. */
                     public deployedModels: google.cloud.aiplatform.v1.IDeployedModelRef[];
+
+                    /** Model explanationSpec. */
+                    public explanationSpec?: (google.cloud.aiplatform.v1.IExplanationSpec|null);
 
                     /** Model etag. */
                     public etag: string;
@@ -8251,6 +11457,102 @@ export namespace google {
                     PIPELINE_STATE_PAUSED = 8
                 }
 
+                /** Properties of a DeployedIndexRef. */
+                interface IDeployedIndexRef {
+
+                    /** DeployedIndexRef indexEndpoint */
+                    indexEndpoint?: (string|null);
+
+                    /** DeployedIndexRef deployedIndexId */
+                    deployedIndexId?: (string|null);
+                }
+
+                /** Represents a DeployedIndexRef. */
+                class DeployedIndexRef implements IDeployedIndexRef {
+
+                    /**
+                     * Constructs a new DeployedIndexRef.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IDeployedIndexRef);
+
+                    /** DeployedIndexRef indexEndpoint. */
+                    public indexEndpoint: string;
+
+                    /** DeployedIndexRef deployedIndexId. */
+                    public deployedIndexId: string;
+
+                    /**
+                     * Creates a new DeployedIndexRef instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns DeployedIndexRef instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IDeployedIndexRef): google.cloud.aiplatform.v1.DeployedIndexRef;
+
+                    /**
+                     * Encodes the specified DeployedIndexRef message. Does not implicitly {@link google.cloud.aiplatform.v1.DeployedIndexRef.verify|verify} messages.
+                     * @param message DeployedIndexRef message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IDeployedIndexRef, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified DeployedIndexRef message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.DeployedIndexRef.verify|verify} messages.
+                     * @param message DeployedIndexRef message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IDeployedIndexRef, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a DeployedIndexRef message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns DeployedIndexRef
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.DeployedIndexRef;
+
+                    /**
+                     * Decodes a DeployedIndexRef message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns DeployedIndexRef
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.DeployedIndexRef;
+
+                    /**
+                     * Verifies a DeployedIndexRef message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a DeployedIndexRef message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns DeployedIndexRef
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.DeployedIndexRef;
+
+                    /**
+                     * Creates a plain object from a DeployedIndexRef message. Also converts values to other types if specified.
+                     * @param message DeployedIndexRef
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.DeployedIndexRef, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this DeployedIndexRef to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
                 /** Properties of an Endpoint. */
                 interface IEndpoint {
 
@@ -8283,6 +11585,9 @@ export namespace google {
 
                     /** Endpoint encryptionSpec */
                     encryptionSpec?: (google.cloud.aiplatform.v1.IEncryptionSpec|null);
+
+                    /** Endpoint modelDeploymentMonitoringJob */
+                    modelDeploymentMonitoringJob?: (string|null);
                 }
 
                 /** Represents an Endpoint. */
@@ -8323,6 +11628,9 @@ export namespace google {
 
                     /** Endpoint encryptionSpec. */
                     public encryptionSpec?: (google.cloud.aiplatform.v1.IEncryptionSpec|null);
+
+                    /** Endpoint modelDeploymentMonitoringJob. */
+                    public modelDeploymentMonitoringJob: string;
 
                     /**
                      * Creates a new Endpoint instance using the specified properties.
@@ -8416,6 +11724,9 @@ export namespace google {
                     /** DeployedModel createTime */
                     createTime?: (google.protobuf.ITimestamp|null);
 
+                    /** DeployedModel explanationSpec */
+                    explanationSpec?: (google.cloud.aiplatform.v1.IExplanationSpec|null);
+
                     /** DeployedModel serviceAccount */
                     serviceAccount?: (string|null);
 
@@ -8452,6 +11763,9 @@ export namespace google {
 
                     /** DeployedModel createTime. */
                     public createTime?: (google.protobuf.ITimestamp|null);
+
+                    /** DeployedModel explanationSpec. */
+                    public explanationSpec?: (google.cloud.aiplatform.v1.IExplanationSpec|null);
 
                     /** DeployedModel serviceAccount. */
                     public serviceAccount: string;
@@ -8531,6 +11845,886 @@ export namespace google {
 
                     /**
                      * Converts this DeployedModel to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** ModelDeploymentMonitoringObjectiveType enum. */
+                enum ModelDeploymentMonitoringObjectiveType {
+                    MODEL_DEPLOYMENT_MONITORING_OBJECTIVE_TYPE_UNSPECIFIED = 0,
+                    RAW_FEATURE_SKEW = 1,
+                    RAW_FEATURE_DRIFT = 2,
+                    FEATURE_ATTRIBUTION_SKEW = 3,
+                    FEATURE_ATTRIBUTION_DRIFT = 4
+                }
+
+                /** Properties of a ModelDeploymentMonitoringJob. */
+                interface IModelDeploymentMonitoringJob {
+
+                    /** ModelDeploymentMonitoringJob name */
+                    name?: (string|null);
+
+                    /** ModelDeploymentMonitoringJob displayName */
+                    displayName?: (string|null);
+
+                    /** ModelDeploymentMonitoringJob endpoint */
+                    endpoint?: (string|null);
+
+                    /** ModelDeploymentMonitoringJob state */
+                    state?: (google.cloud.aiplatform.v1.JobState|keyof typeof google.cloud.aiplatform.v1.JobState|null);
+
+                    /** ModelDeploymentMonitoringJob scheduleState */
+                    scheduleState?: (google.cloud.aiplatform.v1.ModelDeploymentMonitoringJob.MonitoringScheduleState|keyof typeof google.cloud.aiplatform.v1.ModelDeploymentMonitoringJob.MonitoringScheduleState|null);
+
+                    /** ModelDeploymentMonitoringJob modelDeploymentMonitoringObjectiveConfigs */
+                    modelDeploymentMonitoringObjectiveConfigs?: (google.cloud.aiplatform.v1.IModelDeploymentMonitoringObjectiveConfig[]|null);
+
+                    /** ModelDeploymentMonitoringJob modelDeploymentMonitoringScheduleConfig */
+                    modelDeploymentMonitoringScheduleConfig?: (google.cloud.aiplatform.v1.IModelDeploymentMonitoringScheduleConfig|null);
+
+                    /** ModelDeploymentMonitoringJob loggingSamplingStrategy */
+                    loggingSamplingStrategy?: (google.cloud.aiplatform.v1.ISamplingStrategy|null);
+
+                    /** ModelDeploymentMonitoringJob modelMonitoringAlertConfig */
+                    modelMonitoringAlertConfig?: (google.cloud.aiplatform.v1.IModelMonitoringAlertConfig|null);
+
+                    /** ModelDeploymentMonitoringJob predictInstanceSchemaUri */
+                    predictInstanceSchemaUri?: (string|null);
+
+                    /** ModelDeploymentMonitoringJob samplePredictInstance */
+                    samplePredictInstance?: (google.protobuf.IValue|null);
+
+                    /** ModelDeploymentMonitoringJob analysisInstanceSchemaUri */
+                    analysisInstanceSchemaUri?: (string|null);
+
+                    /** ModelDeploymentMonitoringJob bigqueryTables */
+                    bigqueryTables?: (google.cloud.aiplatform.v1.IModelDeploymentMonitoringBigQueryTable[]|null);
+
+                    /** ModelDeploymentMonitoringJob logTtl */
+                    logTtl?: (google.protobuf.IDuration|null);
+
+                    /** ModelDeploymentMonitoringJob labels */
+                    labels?: ({ [k: string]: string }|null);
+
+                    /** ModelDeploymentMonitoringJob createTime */
+                    createTime?: (google.protobuf.ITimestamp|null);
+
+                    /** ModelDeploymentMonitoringJob updateTime */
+                    updateTime?: (google.protobuf.ITimestamp|null);
+
+                    /** ModelDeploymentMonitoringJob nextScheduleTime */
+                    nextScheduleTime?: (google.protobuf.ITimestamp|null);
+
+                    /** ModelDeploymentMonitoringJob statsAnomaliesBaseDirectory */
+                    statsAnomaliesBaseDirectory?: (google.cloud.aiplatform.v1.IGcsDestination|null);
+
+                    /** ModelDeploymentMonitoringJob encryptionSpec */
+                    encryptionSpec?: (google.cloud.aiplatform.v1.IEncryptionSpec|null);
+
+                    /** ModelDeploymentMonitoringJob error */
+                    error?: (google.rpc.IStatus|null);
+                }
+
+                /** Represents a ModelDeploymentMonitoringJob. */
+                class ModelDeploymentMonitoringJob implements IModelDeploymentMonitoringJob {
+
+                    /**
+                     * Constructs a new ModelDeploymentMonitoringJob.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IModelDeploymentMonitoringJob);
+
+                    /** ModelDeploymentMonitoringJob name. */
+                    public name: string;
+
+                    /** ModelDeploymentMonitoringJob displayName. */
+                    public displayName: string;
+
+                    /** ModelDeploymentMonitoringJob endpoint. */
+                    public endpoint: string;
+
+                    /** ModelDeploymentMonitoringJob state. */
+                    public state: (google.cloud.aiplatform.v1.JobState|keyof typeof google.cloud.aiplatform.v1.JobState);
+
+                    /** ModelDeploymentMonitoringJob scheduleState. */
+                    public scheduleState: (google.cloud.aiplatform.v1.ModelDeploymentMonitoringJob.MonitoringScheduleState|keyof typeof google.cloud.aiplatform.v1.ModelDeploymentMonitoringJob.MonitoringScheduleState);
+
+                    /** ModelDeploymentMonitoringJob modelDeploymentMonitoringObjectiveConfigs. */
+                    public modelDeploymentMonitoringObjectiveConfigs: google.cloud.aiplatform.v1.IModelDeploymentMonitoringObjectiveConfig[];
+
+                    /** ModelDeploymentMonitoringJob modelDeploymentMonitoringScheduleConfig. */
+                    public modelDeploymentMonitoringScheduleConfig?: (google.cloud.aiplatform.v1.IModelDeploymentMonitoringScheduleConfig|null);
+
+                    /** ModelDeploymentMonitoringJob loggingSamplingStrategy. */
+                    public loggingSamplingStrategy?: (google.cloud.aiplatform.v1.ISamplingStrategy|null);
+
+                    /** ModelDeploymentMonitoringJob modelMonitoringAlertConfig. */
+                    public modelMonitoringAlertConfig?: (google.cloud.aiplatform.v1.IModelMonitoringAlertConfig|null);
+
+                    /** ModelDeploymentMonitoringJob predictInstanceSchemaUri. */
+                    public predictInstanceSchemaUri: string;
+
+                    /** ModelDeploymentMonitoringJob samplePredictInstance. */
+                    public samplePredictInstance?: (google.protobuf.IValue|null);
+
+                    /** ModelDeploymentMonitoringJob analysisInstanceSchemaUri. */
+                    public analysisInstanceSchemaUri: string;
+
+                    /** ModelDeploymentMonitoringJob bigqueryTables. */
+                    public bigqueryTables: google.cloud.aiplatform.v1.IModelDeploymentMonitoringBigQueryTable[];
+
+                    /** ModelDeploymentMonitoringJob logTtl. */
+                    public logTtl?: (google.protobuf.IDuration|null);
+
+                    /** ModelDeploymentMonitoringJob labels. */
+                    public labels: { [k: string]: string };
+
+                    /** ModelDeploymentMonitoringJob createTime. */
+                    public createTime?: (google.protobuf.ITimestamp|null);
+
+                    /** ModelDeploymentMonitoringJob updateTime. */
+                    public updateTime?: (google.protobuf.ITimestamp|null);
+
+                    /** ModelDeploymentMonitoringJob nextScheduleTime. */
+                    public nextScheduleTime?: (google.protobuf.ITimestamp|null);
+
+                    /** ModelDeploymentMonitoringJob statsAnomaliesBaseDirectory. */
+                    public statsAnomaliesBaseDirectory?: (google.cloud.aiplatform.v1.IGcsDestination|null);
+
+                    /** ModelDeploymentMonitoringJob encryptionSpec. */
+                    public encryptionSpec?: (google.cloud.aiplatform.v1.IEncryptionSpec|null);
+
+                    /** ModelDeploymentMonitoringJob error. */
+                    public error?: (google.rpc.IStatus|null);
+
+                    /**
+                     * Creates a new ModelDeploymentMonitoringJob instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns ModelDeploymentMonitoringJob instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IModelDeploymentMonitoringJob): google.cloud.aiplatform.v1.ModelDeploymentMonitoringJob;
+
+                    /**
+                     * Encodes the specified ModelDeploymentMonitoringJob message. Does not implicitly {@link google.cloud.aiplatform.v1.ModelDeploymentMonitoringJob.verify|verify} messages.
+                     * @param message ModelDeploymentMonitoringJob message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IModelDeploymentMonitoringJob, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified ModelDeploymentMonitoringJob message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.ModelDeploymentMonitoringJob.verify|verify} messages.
+                     * @param message ModelDeploymentMonitoringJob message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IModelDeploymentMonitoringJob, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a ModelDeploymentMonitoringJob message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns ModelDeploymentMonitoringJob
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.ModelDeploymentMonitoringJob;
+
+                    /**
+                     * Decodes a ModelDeploymentMonitoringJob message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns ModelDeploymentMonitoringJob
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.ModelDeploymentMonitoringJob;
+
+                    /**
+                     * Verifies a ModelDeploymentMonitoringJob message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a ModelDeploymentMonitoringJob message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns ModelDeploymentMonitoringJob
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.ModelDeploymentMonitoringJob;
+
+                    /**
+                     * Creates a plain object from a ModelDeploymentMonitoringJob message. Also converts values to other types if specified.
+                     * @param message ModelDeploymentMonitoringJob
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.ModelDeploymentMonitoringJob, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this ModelDeploymentMonitoringJob to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                namespace ModelDeploymentMonitoringJob {
+
+                    /** MonitoringScheduleState enum. */
+                    enum MonitoringScheduleState {
+                        MONITORING_SCHEDULE_STATE_UNSPECIFIED = 0,
+                        PENDING = 1,
+                        OFFLINE = 2,
+                        RUNNING = 3
+                    }
+                }
+
+                /** Properties of a ModelDeploymentMonitoringBigQueryTable. */
+                interface IModelDeploymentMonitoringBigQueryTable {
+
+                    /** ModelDeploymentMonitoringBigQueryTable logSource */
+                    logSource?: (google.cloud.aiplatform.v1.ModelDeploymentMonitoringBigQueryTable.LogSource|keyof typeof google.cloud.aiplatform.v1.ModelDeploymentMonitoringBigQueryTable.LogSource|null);
+
+                    /** ModelDeploymentMonitoringBigQueryTable logType */
+                    logType?: (google.cloud.aiplatform.v1.ModelDeploymentMonitoringBigQueryTable.LogType|keyof typeof google.cloud.aiplatform.v1.ModelDeploymentMonitoringBigQueryTable.LogType|null);
+
+                    /** ModelDeploymentMonitoringBigQueryTable bigqueryTablePath */
+                    bigqueryTablePath?: (string|null);
+                }
+
+                /** Represents a ModelDeploymentMonitoringBigQueryTable. */
+                class ModelDeploymentMonitoringBigQueryTable implements IModelDeploymentMonitoringBigQueryTable {
+
+                    /**
+                     * Constructs a new ModelDeploymentMonitoringBigQueryTable.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IModelDeploymentMonitoringBigQueryTable);
+
+                    /** ModelDeploymentMonitoringBigQueryTable logSource. */
+                    public logSource: (google.cloud.aiplatform.v1.ModelDeploymentMonitoringBigQueryTable.LogSource|keyof typeof google.cloud.aiplatform.v1.ModelDeploymentMonitoringBigQueryTable.LogSource);
+
+                    /** ModelDeploymentMonitoringBigQueryTable logType. */
+                    public logType: (google.cloud.aiplatform.v1.ModelDeploymentMonitoringBigQueryTable.LogType|keyof typeof google.cloud.aiplatform.v1.ModelDeploymentMonitoringBigQueryTable.LogType);
+
+                    /** ModelDeploymentMonitoringBigQueryTable bigqueryTablePath. */
+                    public bigqueryTablePath: string;
+
+                    /**
+                     * Creates a new ModelDeploymentMonitoringBigQueryTable instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns ModelDeploymentMonitoringBigQueryTable instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IModelDeploymentMonitoringBigQueryTable): google.cloud.aiplatform.v1.ModelDeploymentMonitoringBigQueryTable;
+
+                    /**
+                     * Encodes the specified ModelDeploymentMonitoringBigQueryTable message. Does not implicitly {@link google.cloud.aiplatform.v1.ModelDeploymentMonitoringBigQueryTable.verify|verify} messages.
+                     * @param message ModelDeploymentMonitoringBigQueryTable message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IModelDeploymentMonitoringBigQueryTable, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified ModelDeploymentMonitoringBigQueryTable message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.ModelDeploymentMonitoringBigQueryTable.verify|verify} messages.
+                     * @param message ModelDeploymentMonitoringBigQueryTable message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IModelDeploymentMonitoringBigQueryTable, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a ModelDeploymentMonitoringBigQueryTable message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns ModelDeploymentMonitoringBigQueryTable
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.ModelDeploymentMonitoringBigQueryTable;
+
+                    /**
+                     * Decodes a ModelDeploymentMonitoringBigQueryTable message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns ModelDeploymentMonitoringBigQueryTable
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.ModelDeploymentMonitoringBigQueryTable;
+
+                    /**
+                     * Verifies a ModelDeploymentMonitoringBigQueryTable message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a ModelDeploymentMonitoringBigQueryTable message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns ModelDeploymentMonitoringBigQueryTable
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.ModelDeploymentMonitoringBigQueryTable;
+
+                    /**
+                     * Creates a plain object from a ModelDeploymentMonitoringBigQueryTable message. Also converts values to other types if specified.
+                     * @param message ModelDeploymentMonitoringBigQueryTable
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.ModelDeploymentMonitoringBigQueryTable, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this ModelDeploymentMonitoringBigQueryTable to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                namespace ModelDeploymentMonitoringBigQueryTable {
+
+                    /** LogSource enum. */
+                    enum LogSource {
+                        LOG_SOURCE_UNSPECIFIED = 0,
+                        TRAINING = 1,
+                        SERVING = 2
+                    }
+
+                    /** LogType enum. */
+                    enum LogType {
+                        LOG_TYPE_UNSPECIFIED = 0,
+                        PREDICT = 1,
+                        EXPLAIN = 2
+                    }
+                }
+
+                /** Properties of a ModelDeploymentMonitoringObjectiveConfig. */
+                interface IModelDeploymentMonitoringObjectiveConfig {
+
+                    /** ModelDeploymentMonitoringObjectiveConfig deployedModelId */
+                    deployedModelId?: (string|null);
+
+                    /** ModelDeploymentMonitoringObjectiveConfig objectiveConfig */
+                    objectiveConfig?: (google.cloud.aiplatform.v1.IModelMonitoringObjectiveConfig|null);
+                }
+
+                /** Represents a ModelDeploymentMonitoringObjectiveConfig. */
+                class ModelDeploymentMonitoringObjectiveConfig implements IModelDeploymentMonitoringObjectiveConfig {
+
+                    /**
+                     * Constructs a new ModelDeploymentMonitoringObjectiveConfig.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IModelDeploymentMonitoringObjectiveConfig);
+
+                    /** ModelDeploymentMonitoringObjectiveConfig deployedModelId. */
+                    public deployedModelId: string;
+
+                    /** ModelDeploymentMonitoringObjectiveConfig objectiveConfig. */
+                    public objectiveConfig?: (google.cloud.aiplatform.v1.IModelMonitoringObjectiveConfig|null);
+
+                    /**
+                     * Creates a new ModelDeploymentMonitoringObjectiveConfig instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns ModelDeploymentMonitoringObjectiveConfig instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IModelDeploymentMonitoringObjectiveConfig): google.cloud.aiplatform.v1.ModelDeploymentMonitoringObjectiveConfig;
+
+                    /**
+                     * Encodes the specified ModelDeploymentMonitoringObjectiveConfig message. Does not implicitly {@link google.cloud.aiplatform.v1.ModelDeploymentMonitoringObjectiveConfig.verify|verify} messages.
+                     * @param message ModelDeploymentMonitoringObjectiveConfig message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IModelDeploymentMonitoringObjectiveConfig, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified ModelDeploymentMonitoringObjectiveConfig message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.ModelDeploymentMonitoringObjectiveConfig.verify|verify} messages.
+                     * @param message ModelDeploymentMonitoringObjectiveConfig message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IModelDeploymentMonitoringObjectiveConfig, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a ModelDeploymentMonitoringObjectiveConfig message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns ModelDeploymentMonitoringObjectiveConfig
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.ModelDeploymentMonitoringObjectiveConfig;
+
+                    /**
+                     * Decodes a ModelDeploymentMonitoringObjectiveConfig message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns ModelDeploymentMonitoringObjectiveConfig
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.ModelDeploymentMonitoringObjectiveConfig;
+
+                    /**
+                     * Verifies a ModelDeploymentMonitoringObjectiveConfig message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a ModelDeploymentMonitoringObjectiveConfig message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns ModelDeploymentMonitoringObjectiveConfig
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.ModelDeploymentMonitoringObjectiveConfig;
+
+                    /**
+                     * Creates a plain object from a ModelDeploymentMonitoringObjectiveConfig message. Also converts values to other types if specified.
+                     * @param message ModelDeploymentMonitoringObjectiveConfig
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.ModelDeploymentMonitoringObjectiveConfig, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this ModelDeploymentMonitoringObjectiveConfig to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of a ModelDeploymentMonitoringScheduleConfig. */
+                interface IModelDeploymentMonitoringScheduleConfig {
+
+                    /** ModelDeploymentMonitoringScheduleConfig monitorInterval */
+                    monitorInterval?: (google.protobuf.IDuration|null);
+                }
+
+                /** Represents a ModelDeploymentMonitoringScheduleConfig. */
+                class ModelDeploymentMonitoringScheduleConfig implements IModelDeploymentMonitoringScheduleConfig {
+
+                    /**
+                     * Constructs a new ModelDeploymentMonitoringScheduleConfig.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IModelDeploymentMonitoringScheduleConfig);
+
+                    /** ModelDeploymentMonitoringScheduleConfig monitorInterval. */
+                    public monitorInterval?: (google.protobuf.IDuration|null);
+
+                    /**
+                     * Creates a new ModelDeploymentMonitoringScheduleConfig instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns ModelDeploymentMonitoringScheduleConfig instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IModelDeploymentMonitoringScheduleConfig): google.cloud.aiplatform.v1.ModelDeploymentMonitoringScheduleConfig;
+
+                    /**
+                     * Encodes the specified ModelDeploymentMonitoringScheduleConfig message. Does not implicitly {@link google.cloud.aiplatform.v1.ModelDeploymentMonitoringScheduleConfig.verify|verify} messages.
+                     * @param message ModelDeploymentMonitoringScheduleConfig message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IModelDeploymentMonitoringScheduleConfig, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified ModelDeploymentMonitoringScheduleConfig message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.ModelDeploymentMonitoringScheduleConfig.verify|verify} messages.
+                     * @param message ModelDeploymentMonitoringScheduleConfig message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IModelDeploymentMonitoringScheduleConfig, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a ModelDeploymentMonitoringScheduleConfig message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns ModelDeploymentMonitoringScheduleConfig
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.ModelDeploymentMonitoringScheduleConfig;
+
+                    /**
+                     * Decodes a ModelDeploymentMonitoringScheduleConfig message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns ModelDeploymentMonitoringScheduleConfig
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.ModelDeploymentMonitoringScheduleConfig;
+
+                    /**
+                     * Verifies a ModelDeploymentMonitoringScheduleConfig message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a ModelDeploymentMonitoringScheduleConfig message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns ModelDeploymentMonitoringScheduleConfig
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.ModelDeploymentMonitoringScheduleConfig;
+
+                    /**
+                     * Creates a plain object from a ModelDeploymentMonitoringScheduleConfig message. Also converts values to other types if specified.
+                     * @param message ModelDeploymentMonitoringScheduleConfig
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.ModelDeploymentMonitoringScheduleConfig, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this ModelDeploymentMonitoringScheduleConfig to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of a ModelMonitoringStatsAnomalies. */
+                interface IModelMonitoringStatsAnomalies {
+
+                    /** ModelMonitoringStatsAnomalies objective */
+                    objective?: (google.cloud.aiplatform.v1.ModelDeploymentMonitoringObjectiveType|keyof typeof google.cloud.aiplatform.v1.ModelDeploymentMonitoringObjectiveType|null);
+
+                    /** ModelMonitoringStatsAnomalies deployedModelId */
+                    deployedModelId?: (string|null);
+
+                    /** ModelMonitoringStatsAnomalies anomalyCount */
+                    anomalyCount?: (number|null);
+
+                    /** ModelMonitoringStatsAnomalies featureStats */
+                    featureStats?: (google.cloud.aiplatform.v1.ModelMonitoringStatsAnomalies.IFeatureHistoricStatsAnomalies[]|null);
+                }
+
+                /** Represents a ModelMonitoringStatsAnomalies. */
+                class ModelMonitoringStatsAnomalies implements IModelMonitoringStatsAnomalies {
+
+                    /**
+                     * Constructs a new ModelMonitoringStatsAnomalies.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IModelMonitoringStatsAnomalies);
+
+                    /** ModelMonitoringStatsAnomalies objective. */
+                    public objective: (google.cloud.aiplatform.v1.ModelDeploymentMonitoringObjectiveType|keyof typeof google.cloud.aiplatform.v1.ModelDeploymentMonitoringObjectiveType);
+
+                    /** ModelMonitoringStatsAnomalies deployedModelId. */
+                    public deployedModelId: string;
+
+                    /** ModelMonitoringStatsAnomalies anomalyCount. */
+                    public anomalyCount: number;
+
+                    /** ModelMonitoringStatsAnomalies featureStats. */
+                    public featureStats: google.cloud.aiplatform.v1.ModelMonitoringStatsAnomalies.IFeatureHistoricStatsAnomalies[];
+
+                    /**
+                     * Creates a new ModelMonitoringStatsAnomalies instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns ModelMonitoringStatsAnomalies instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IModelMonitoringStatsAnomalies): google.cloud.aiplatform.v1.ModelMonitoringStatsAnomalies;
+
+                    /**
+                     * Encodes the specified ModelMonitoringStatsAnomalies message. Does not implicitly {@link google.cloud.aiplatform.v1.ModelMonitoringStatsAnomalies.verify|verify} messages.
+                     * @param message ModelMonitoringStatsAnomalies message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IModelMonitoringStatsAnomalies, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified ModelMonitoringStatsAnomalies message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.ModelMonitoringStatsAnomalies.verify|verify} messages.
+                     * @param message ModelMonitoringStatsAnomalies message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IModelMonitoringStatsAnomalies, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a ModelMonitoringStatsAnomalies message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns ModelMonitoringStatsAnomalies
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.ModelMonitoringStatsAnomalies;
+
+                    /**
+                     * Decodes a ModelMonitoringStatsAnomalies message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns ModelMonitoringStatsAnomalies
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.ModelMonitoringStatsAnomalies;
+
+                    /**
+                     * Verifies a ModelMonitoringStatsAnomalies message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a ModelMonitoringStatsAnomalies message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns ModelMonitoringStatsAnomalies
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.ModelMonitoringStatsAnomalies;
+
+                    /**
+                     * Creates a plain object from a ModelMonitoringStatsAnomalies message. Also converts values to other types if specified.
+                     * @param message ModelMonitoringStatsAnomalies
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.ModelMonitoringStatsAnomalies, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this ModelMonitoringStatsAnomalies to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                namespace ModelMonitoringStatsAnomalies {
+
+                    /** Properties of a FeatureHistoricStatsAnomalies. */
+                    interface IFeatureHistoricStatsAnomalies {
+
+                        /** FeatureHistoricStatsAnomalies featureDisplayName */
+                        featureDisplayName?: (string|null);
+
+                        /** FeatureHistoricStatsAnomalies threshold */
+                        threshold?: (google.cloud.aiplatform.v1.IThresholdConfig|null);
+
+                        /** FeatureHistoricStatsAnomalies trainingStats */
+                        trainingStats?: (google.cloud.aiplatform.v1.IFeatureStatsAnomaly|null);
+
+                        /** FeatureHistoricStatsAnomalies predictionStats */
+                        predictionStats?: (google.cloud.aiplatform.v1.IFeatureStatsAnomaly[]|null);
+                    }
+
+                    /** Represents a FeatureHistoricStatsAnomalies. */
+                    class FeatureHistoricStatsAnomalies implements IFeatureHistoricStatsAnomalies {
+
+                        /**
+                         * Constructs a new FeatureHistoricStatsAnomalies.
+                         * @param [properties] Properties to set
+                         */
+                        constructor(properties?: google.cloud.aiplatform.v1.ModelMonitoringStatsAnomalies.IFeatureHistoricStatsAnomalies);
+
+                        /** FeatureHistoricStatsAnomalies featureDisplayName. */
+                        public featureDisplayName: string;
+
+                        /** FeatureHistoricStatsAnomalies threshold. */
+                        public threshold?: (google.cloud.aiplatform.v1.IThresholdConfig|null);
+
+                        /** FeatureHistoricStatsAnomalies trainingStats. */
+                        public trainingStats?: (google.cloud.aiplatform.v1.IFeatureStatsAnomaly|null);
+
+                        /** FeatureHistoricStatsAnomalies predictionStats. */
+                        public predictionStats: google.cloud.aiplatform.v1.IFeatureStatsAnomaly[];
+
+                        /**
+                         * Creates a new FeatureHistoricStatsAnomalies instance using the specified properties.
+                         * @param [properties] Properties to set
+                         * @returns FeatureHistoricStatsAnomalies instance
+                         */
+                        public static create(properties?: google.cloud.aiplatform.v1.ModelMonitoringStatsAnomalies.IFeatureHistoricStatsAnomalies): google.cloud.aiplatform.v1.ModelMonitoringStatsAnomalies.FeatureHistoricStatsAnomalies;
+
+                        /**
+                         * Encodes the specified FeatureHistoricStatsAnomalies message. Does not implicitly {@link google.cloud.aiplatform.v1.ModelMonitoringStatsAnomalies.FeatureHistoricStatsAnomalies.verify|verify} messages.
+                         * @param message FeatureHistoricStatsAnomalies message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encode(message: google.cloud.aiplatform.v1.ModelMonitoringStatsAnomalies.IFeatureHistoricStatsAnomalies, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Encodes the specified FeatureHistoricStatsAnomalies message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.ModelMonitoringStatsAnomalies.FeatureHistoricStatsAnomalies.verify|verify} messages.
+                         * @param message FeatureHistoricStatsAnomalies message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encodeDelimited(message: google.cloud.aiplatform.v1.ModelMonitoringStatsAnomalies.IFeatureHistoricStatsAnomalies, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Decodes a FeatureHistoricStatsAnomalies message from the specified reader or buffer.
+                         * @param reader Reader or buffer to decode from
+                         * @param [length] Message length if known beforehand
+                         * @returns FeatureHistoricStatsAnomalies
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.ModelMonitoringStatsAnomalies.FeatureHistoricStatsAnomalies;
+
+                        /**
+                         * Decodes a FeatureHistoricStatsAnomalies message from the specified reader or buffer, length delimited.
+                         * @param reader Reader or buffer to decode from
+                         * @returns FeatureHistoricStatsAnomalies
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.ModelMonitoringStatsAnomalies.FeatureHistoricStatsAnomalies;
+
+                        /**
+                         * Verifies a FeatureHistoricStatsAnomalies message.
+                         * @param message Plain object to verify
+                         * @returns `null` if valid, otherwise the reason why it is not
+                         */
+                        public static verify(message: { [k: string]: any }): (string|null);
+
+                        /**
+                         * Creates a FeatureHistoricStatsAnomalies message from a plain object. Also converts values to their respective internal types.
+                         * @param object Plain object
+                         * @returns FeatureHistoricStatsAnomalies
+                         */
+                        public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.ModelMonitoringStatsAnomalies.FeatureHistoricStatsAnomalies;
+
+                        /**
+                         * Creates a plain object from a FeatureHistoricStatsAnomalies message. Also converts values to other types if specified.
+                         * @param message FeatureHistoricStatsAnomalies
+                         * @param [options] Conversion options
+                         * @returns Plain object
+                         */
+                        public static toObject(message: google.cloud.aiplatform.v1.ModelMonitoringStatsAnomalies.FeatureHistoricStatsAnomalies, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                        /**
+                         * Converts this FeatureHistoricStatsAnomalies to JSON.
+                         * @returns JSON object
+                         */
+                        public toJSON(): { [k: string]: any };
+                    }
+                }
+
+                /** Properties of a FeatureStatsAnomaly. */
+                interface IFeatureStatsAnomaly {
+
+                    /** FeatureStatsAnomaly score */
+                    score?: (number|null);
+
+                    /** FeatureStatsAnomaly statsUri */
+                    statsUri?: (string|null);
+
+                    /** FeatureStatsAnomaly anomalyUri */
+                    anomalyUri?: (string|null);
+
+                    /** FeatureStatsAnomaly distributionDeviation */
+                    distributionDeviation?: (number|null);
+
+                    /** FeatureStatsAnomaly anomalyDetectionThreshold */
+                    anomalyDetectionThreshold?: (number|null);
+
+                    /** FeatureStatsAnomaly startTime */
+                    startTime?: (google.protobuf.ITimestamp|null);
+
+                    /** FeatureStatsAnomaly endTime */
+                    endTime?: (google.protobuf.ITimestamp|null);
+                }
+
+                /** Represents a FeatureStatsAnomaly. */
+                class FeatureStatsAnomaly implements IFeatureStatsAnomaly {
+
+                    /**
+                     * Constructs a new FeatureStatsAnomaly.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IFeatureStatsAnomaly);
+
+                    /** FeatureStatsAnomaly score. */
+                    public score: number;
+
+                    /** FeatureStatsAnomaly statsUri. */
+                    public statsUri: string;
+
+                    /** FeatureStatsAnomaly anomalyUri. */
+                    public anomalyUri: string;
+
+                    /** FeatureStatsAnomaly distributionDeviation. */
+                    public distributionDeviation: number;
+
+                    /** FeatureStatsAnomaly anomalyDetectionThreshold. */
+                    public anomalyDetectionThreshold: number;
+
+                    /** FeatureStatsAnomaly startTime. */
+                    public startTime?: (google.protobuf.ITimestamp|null);
+
+                    /** FeatureStatsAnomaly endTime. */
+                    public endTime?: (google.protobuf.ITimestamp|null);
+
+                    /**
+                     * Creates a new FeatureStatsAnomaly instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns FeatureStatsAnomaly instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IFeatureStatsAnomaly): google.cloud.aiplatform.v1.FeatureStatsAnomaly;
+
+                    /**
+                     * Encodes the specified FeatureStatsAnomaly message. Does not implicitly {@link google.cloud.aiplatform.v1.FeatureStatsAnomaly.verify|verify} messages.
+                     * @param message FeatureStatsAnomaly message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IFeatureStatsAnomaly, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified FeatureStatsAnomaly message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.FeatureStatsAnomaly.verify|verify} messages.
+                     * @param message FeatureStatsAnomaly message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IFeatureStatsAnomaly, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a FeatureStatsAnomaly message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns FeatureStatsAnomaly
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.FeatureStatsAnomaly;
+
+                    /**
+                     * Decodes a FeatureStatsAnomaly message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns FeatureStatsAnomaly
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.FeatureStatsAnomaly;
+
+                    /**
+                     * Verifies a FeatureStatsAnomaly message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a FeatureStatsAnomaly message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns FeatureStatsAnomaly
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.FeatureStatsAnomaly;
+
+                    /**
+                     * Creates a plain object from a FeatureStatsAnomaly message. Also converts values to other types if specified.
+                     * @param message FeatureStatsAnomaly
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.FeatureStatsAnomaly, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this FeatureStatsAnomaly to JSON.
                      * @returns JSON object
                      */
                     public toJSON(): { [k: string]: any };
@@ -9966,6 +14160,18 @@ export namespace google {
 
                     /** Execution updateTime */
                     updateTime?: (google.protobuf.ITimestamp|null);
+
+                    /** Execution schemaTitle */
+                    schemaTitle?: (string|null);
+
+                    /** Execution schemaVersion */
+                    schemaVersion?: (string|null);
+
+                    /** Execution metadata */
+                    metadata?: (google.protobuf.IStruct|null);
+
+                    /** Execution description */
+                    description?: (string|null);
                 }
 
                 /** Represents an Execution. */
@@ -9997,6 +14203,18 @@ export namespace google {
 
                     /** Execution updateTime. */
                     public updateTime?: (google.protobuf.ITimestamp|null);
+
+                    /** Execution schemaTitle. */
+                    public schemaTitle: string;
+
+                    /** Execution schemaVersion. */
+                    public schemaVersion: string;
+
+                    /** Execution metadata. */
+                    public metadata?: (google.protobuf.IStruct|null);
+
+                    /** Execution description. */
+                    public description: string;
 
                     /**
                      * Creates a new Execution instance using the specified properties.
@@ -10263,6 +14481,137 @@ export namespace google {
                     public toJSON(): { [k: string]: any };
                 }
 
+                /** Properties of a Study. */
+                interface IStudy {
+
+                    /** Study name */
+                    name?: (string|null);
+
+                    /** Study displayName */
+                    displayName?: (string|null);
+
+                    /** Study studySpec */
+                    studySpec?: (google.cloud.aiplatform.v1.IStudySpec|null);
+
+                    /** Study state */
+                    state?: (google.cloud.aiplatform.v1.Study.State|keyof typeof google.cloud.aiplatform.v1.Study.State|null);
+
+                    /** Study createTime */
+                    createTime?: (google.protobuf.ITimestamp|null);
+
+                    /** Study inactiveReason */
+                    inactiveReason?: (string|null);
+                }
+
+                /** Represents a Study. */
+                class Study implements IStudy {
+
+                    /**
+                     * Constructs a new Study.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IStudy);
+
+                    /** Study name. */
+                    public name: string;
+
+                    /** Study displayName. */
+                    public displayName: string;
+
+                    /** Study studySpec. */
+                    public studySpec?: (google.cloud.aiplatform.v1.IStudySpec|null);
+
+                    /** Study state. */
+                    public state: (google.cloud.aiplatform.v1.Study.State|keyof typeof google.cloud.aiplatform.v1.Study.State);
+
+                    /** Study createTime. */
+                    public createTime?: (google.protobuf.ITimestamp|null);
+
+                    /** Study inactiveReason. */
+                    public inactiveReason: string;
+
+                    /**
+                     * Creates a new Study instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns Study instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IStudy): google.cloud.aiplatform.v1.Study;
+
+                    /**
+                     * Encodes the specified Study message. Does not implicitly {@link google.cloud.aiplatform.v1.Study.verify|verify} messages.
+                     * @param message Study message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IStudy, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified Study message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.Study.verify|verify} messages.
+                     * @param message Study message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IStudy, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a Study message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns Study
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.Study;
+
+                    /**
+                     * Decodes a Study message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns Study
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.Study;
+
+                    /**
+                     * Verifies a Study message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a Study message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns Study
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.Study;
+
+                    /**
+                     * Creates a plain object from a Study message. Also converts values to other types if specified.
+                     * @param message Study
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.Study, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this Study to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                namespace Study {
+
+                    /** State enum. */
+                    enum State {
+                        STATE_UNSPECIFIED = 0,
+                        ACTIVE = 1,
+                        INACTIVE = 2,
+                        COMPLETED = 3
+                    }
+                }
+
                 /** Properties of a Trial. */
                 interface ITrial {
 
@@ -10298,6 +14647,9 @@ export namespace google {
 
                     /** Trial customJob */
                     customJob?: (string|null);
+
+                    /** Trial webAccessUris */
+                    webAccessUris?: ({ [k: string]: string }|null);
                 }
 
                 /** Represents a Trial. */
@@ -10341,6 +14693,9 @@ export namespace google {
 
                     /** Trial customJob. */
                     public customJob: string;
+
+                    /** Trial webAccessUris. */
+                    public webAccessUris: { [k: string]: string };
 
                     /**
                      * Creates a new Trial instance using the specified properties.
@@ -10525,6 +14880,12 @@ export namespace google {
                 /** Properties of a StudySpec. */
                 interface IStudySpec {
 
+                    /** StudySpec decayCurveStoppingSpec */
+                    decayCurveStoppingSpec?: (google.cloud.aiplatform.v1.StudySpec.IDecayCurveAutomatedStoppingSpec|null);
+
+                    /** StudySpec medianAutomatedStoppingSpec */
+                    medianAutomatedStoppingSpec?: (google.cloud.aiplatform.v1.StudySpec.IMedianAutomatedStoppingSpec|null);
+
                     /** StudySpec metrics */
                     metrics?: (google.cloud.aiplatform.v1.StudySpec.IMetricSpec[]|null);
 
@@ -10550,6 +14911,12 @@ export namespace google {
                      */
                     constructor(properties?: google.cloud.aiplatform.v1.IStudySpec);
 
+                    /** StudySpec decayCurveStoppingSpec. */
+                    public decayCurveStoppingSpec?: (google.cloud.aiplatform.v1.StudySpec.IDecayCurveAutomatedStoppingSpec|null);
+
+                    /** StudySpec medianAutomatedStoppingSpec. */
+                    public medianAutomatedStoppingSpec?: (google.cloud.aiplatform.v1.StudySpec.IMedianAutomatedStoppingSpec|null);
+
                     /** StudySpec metrics. */
                     public metrics: google.cloud.aiplatform.v1.StudySpec.IMetricSpec[];
 
@@ -10564,6 +14931,9 @@ export namespace google {
 
                     /** StudySpec measurementSelectionType. */
                     public measurementSelectionType: (google.cloud.aiplatform.v1.StudySpec.MeasurementSelectionType|keyof typeof google.cloud.aiplatform.v1.StudySpec.MeasurementSelectionType);
+
+                    /** StudySpec automatedStoppingSpec. */
+                    public automatedStoppingSpec?: ("decayCurveStoppingSpec"|"medianAutomatedStoppingSpec");
 
                     /**
                      * Creates a new StudySpec instance using the specified properties.
@@ -11676,6 +16046,186 @@ export namespace google {
                         }
                     }
 
+                    /** Properties of a DecayCurveAutomatedStoppingSpec. */
+                    interface IDecayCurveAutomatedStoppingSpec {
+
+                        /** DecayCurveAutomatedStoppingSpec useElapsedDuration */
+                        useElapsedDuration?: (boolean|null);
+                    }
+
+                    /** Represents a DecayCurveAutomatedStoppingSpec. */
+                    class DecayCurveAutomatedStoppingSpec implements IDecayCurveAutomatedStoppingSpec {
+
+                        /**
+                         * Constructs a new DecayCurveAutomatedStoppingSpec.
+                         * @param [properties] Properties to set
+                         */
+                        constructor(properties?: google.cloud.aiplatform.v1.StudySpec.IDecayCurveAutomatedStoppingSpec);
+
+                        /** DecayCurveAutomatedStoppingSpec useElapsedDuration. */
+                        public useElapsedDuration: boolean;
+
+                        /**
+                         * Creates a new DecayCurveAutomatedStoppingSpec instance using the specified properties.
+                         * @param [properties] Properties to set
+                         * @returns DecayCurveAutomatedStoppingSpec instance
+                         */
+                        public static create(properties?: google.cloud.aiplatform.v1.StudySpec.IDecayCurveAutomatedStoppingSpec): google.cloud.aiplatform.v1.StudySpec.DecayCurveAutomatedStoppingSpec;
+
+                        /**
+                         * Encodes the specified DecayCurveAutomatedStoppingSpec message. Does not implicitly {@link google.cloud.aiplatform.v1.StudySpec.DecayCurveAutomatedStoppingSpec.verify|verify} messages.
+                         * @param message DecayCurveAutomatedStoppingSpec message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encode(message: google.cloud.aiplatform.v1.StudySpec.IDecayCurveAutomatedStoppingSpec, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Encodes the specified DecayCurveAutomatedStoppingSpec message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.StudySpec.DecayCurveAutomatedStoppingSpec.verify|verify} messages.
+                         * @param message DecayCurveAutomatedStoppingSpec message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encodeDelimited(message: google.cloud.aiplatform.v1.StudySpec.IDecayCurveAutomatedStoppingSpec, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Decodes a DecayCurveAutomatedStoppingSpec message from the specified reader or buffer.
+                         * @param reader Reader or buffer to decode from
+                         * @param [length] Message length if known beforehand
+                         * @returns DecayCurveAutomatedStoppingSpec
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.StudySpec.DecayCurveAutomatedStoppingSpec;
+
+                        /**
+                         * Decodes a DecayCurveAutomatedStoppingSpec message from the specified reader or buffer, length delimited.
+                         * @param reader Reader or buffer to decode from
+                         * @returns DecayCurveAutomatedStoppingSpec
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.StudySpec.DecayCurveAutomatedStoppingSpec;
+
+                        /**
+                         * Verifies a DecayCurveAutomatedStoppingSpec message.
+                         * @param message Plain object to verify
+                         * @returns `null` if valid, otherwise the reason why it is not
+                         */
+                        public static verify(message: { [k: string]: any }): (string|null);
+
+                        /**
+                         * Creates a DecayCurveAutomatedStoppingSpec message from a plain object. Also converts values to their respective internal types.
+                         * @param object Plain object
+                         * @returns DecayCurveAutomatedStoppingSpec
+                         */
+                        public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.StudySpec.DecayCurveAutomatedStoppingSpec;
+
+                        /**
+                         * Creates a plain object from a DecayCurveAutomatedStoppingSpec message. Also converts values to other types if specified.
+                         * @param message DecayCurveAutomatedStoppingSpec
+                         * @param [options] Conversion options
+                         * @returns Plain object
+                         */
+                        public static toObject(message: google.cloud.aiplatform.v1.StudySpec.DecayCurveAutomatedStoppingSpec, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                        /**
+                         * Converts this DecayCurveAutomatedStoppingSpec to JSON.
+                         * @returns JSON object
+                         */
+                        public toJSON(): { [k: string]: any };
+                    }
+
+                    /** Properties of a MedianAutomatedStoppingSpec. */
+                    interface IMedianAutomatedStoppingSpec {
+
+                        /** MedianAutomatedStoppingSpec useElapsedDuration */
+                        useElapsedDuration?: (boolean|null);
+                    }
+
+                    /** Represents a MedianAutomatedStoppingSpec. */
+                    class MedianAutomatedStoppingSpec implements IMedianAutomatedStoppingSpec {
+
+                        /**
+                         * Constructs a new MedianAutomatedStoppingSpec.
+                         * @param [properties] Properties to set
+                         */
+                        constructor(properties?: google.cloud.aiplatform.v1.StudySpec.IMedianAutomatedStoppingSpec);
+
+                        /** MedianAutomatedStoppingSpec useElapsedDuration. */
+                        public useElapsedDuration: boolean;
+
+                        /**
+                         * Creates a new MedianAutomatedStoppingSpec instance using the specified properties.
+                         * @param [properties] Properties to set
+                         * @returns MedianAutomatedStoppingSpec instance
+                         */
+                        public static create(properties?: google.cloud.aiplatform.v1.StudySpec.IMedianAutomatedStoppingSpec): google.cloud.aiplatform.v1.StudySpec.MedianAutomatedStoppingSpec;
+
+                        /**
+                         * Encodes the specified MedianAutomatedStoppingSpec message. Does not implicitly {@link google.cloud.aiplatform.v1.StudySpec.MedianAutomatedStoppingSpec.verify|verify} messages.
+                         * @param message MedianAutomatedStoppingSpec message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encode(message: google.cloud.aiplatform.v1.StudySpec.IMedianAutomatedStoppingSpec, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Encodes the specified MedianAutomatedStoppingSpec message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.StudySpec.MedianAutomatedStoppingSpec.verify|verify} messages.
+                         * @param message MedianAutomatedStoppingSpec message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encodeDelimited(message: google.cloud.aiplatform.v1.StudySpec.IMedianAutomatedStoppingSpec, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Decodes a MedianAutomatedStoppingSpec message from the specified reader or buffer.
+                         * @param reader Reader or buffer to decode from
+                         * @param [length] Message length if known beforehand
+                         * @returns MedianAutomatedStoppingSpec
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.StudySpec.MedianAutomatedStoppingSpec;
+
+                        /**
+                         * Decodes a MedianAutomatedStoppingSpec message from the specified reader or buffer, length delimited.
+                         * @param reader Reader or buffer to decode from
+                         * @returns MedianAutomatedStoppingSpec
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.StudySpec.MedianAutomatedStoppingSpec;
+
+                        /**
+                         * Verifies a MedianAutomatedStoppingSpec message.
+                         * @param message Plain object to verify
+                         * @returns `null` if valid, otherwise the reason why it is not
+                         */
+                        public static verify(message: { [k: string]: any }): (string|null);
+
+                        /**
+                         * Creates a MedianAutomatedStoppingSpec message from a plain object. Also converts values to their respective internal types.
+                         * @param object Plain object
+                         * @returns MedianAutomatedStoppingSpec
+                         */
+                        public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.StudySpec.MedianAutomatedStoppingSpec;
+
+                        /**
+                         * Creates a plain object from a MedianAutomatedStoppingSpec message. Also converts values to other types if specified.
+                         * @param message MedianAutomatedStoppingSpec
+                         * @param [options] Conversion options
+                         * @returns Plain object
+                         */
+                        public static toObject(message: google.cloud.aiplatform.v1.StudySpec.MedianAutomatedStoppingSpec, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                        /**
+                         * Converts this MedianAutomatedStoppingSpec to JSON.
+                         * @returns JSON object
+                         */
+                        public toJSON(): { [k: string]: any };
+                    }
+
                     /** Algorithm enum. */
                     enum Algorithm {
                         ALGORITHM_UNSPECIFIED = 0,
@@ -11893,6 +16443,3351 @@ export namespace google {
 
                         /**
                          * Converts this Metric to JSON.
+                         * @returns JSON object
+                         */
+                        public toJSON(): { [k: string]: any };
+                    }
+                }
+
+                /** Properties of an Index. */
+                interface IIndex {
+
+                    /** Index name */
+                    name?: (string|null);
+
+                    /** Index displayName */
+                    displayName?: (string|null);
+
+                    /** Index description */
+                    description?: (string|null);
+
+                    /** Index metadataSchemaUri */
+                    metadataSchemaUri?: (string|null);
+
+                    /** Index metadata */
+                    metadata?: (google.protobuf.IValue|null);
+
+                    /** Index deployedIndexes */
+                    deployedIndexes?: (google.cloud.aiplatform.v1.IDeployedIndexRef[]|null);
+
+                    /** Index etag */
+                    etag?: (string|null);
+
+                    /** Index labels */
+                    labels?: ({ [k: string]: string }|null);
+
+                    /** Index createTime */
+                    createTime?: (google.protobuf.ITimestamp|null);
+
+                    /** Index updateTime */
+                    updateTime?: (google.protobuf.ITimestamp|null);
+                }
+
+                /** Represents an Index. */
+                class Index implements IIndex {
+
+                    /**
+                     * Constructs a new Index.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IIndex);
+
+                    /** Index name. */
+                    public name: string;
+
+                    /** Index displayName. */
+                    public displayName: string;
+
+                    /** Index description. */
+                    public description: string;
+
+                    /** Index metadataSchemaUri. */
+                    public metadataSchemaUri: string;
+
+                    /** Index metadata. */
+                    public metadata?: (google.protobuf.IValue|null);
+
+                    /** Index deployedIndexes. */
+                    public deployedIndexes: google.cloud.aiplatform.v1.IDeployedIndexRef[];
+
+                    /** Index etag. */
+                    public etag: string;
+
+                    /** Index labels. */
+                    public labels: { [k: string]: string };
+
+                    /** Index createTime. */
+                    public createTime?: (google.protobuf.ITimestamp|null);
+
+                    /** Index updateTime. */
+                    public updateTime?: (google.protobuf.ITimestamp|null);
+
+                    /**
+                     * Creates a new Index instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns Index instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IIndex): google.cloud.aiplatform.v1.Index;
+
+                    /**
+                     * Encodes the specified Index message. Does not implicitly {@link google.cloud.aiplatform.v1.Index.verify|verify} messages.
+                     * @param message Index message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IIndex, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified Index message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.Index.verify|verify} messages.
+                     * @param message Index message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IIndex, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes an Index message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns Index
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.Index;
+
+                    /**
+                     * Decodes an Index message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns Index
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.Index;
+
+                    /**
+                     * Verifies an Index message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates an Index message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns Index
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.Index;
+
+                    /**
+                     * Creates a plain object from an Index message. Also converts values to other types if specified.
+                     * @param message Index
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.Index, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this Index to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of an IndexEndpoint. */
+                interface IIndexEndpoint {
+
+                    /** IndexEndpoint name */
+                    name?: (string|null);
+
+                    /** IndexEndpoint displayName */
+                    displayName?: (string|null);
+
+                    /** IndexEndpoint description */
+                    description?: (string|null);
+
+                    /** IndexEndpoint deployedIndexes */
+                    deployedIndexes?: (google.cloud.aiplatform.v1.IDeployedIndex[]|null);
+
+                    /** IndexEndpoint etag */
+                    etag?: (string|null);
+
+                    /** IndexEndpoint labels */
+                    labels?: ({ [k: string]: string }|null);
+
+                    /** IndexEndpoint createTime */
+                    createTime?: (google.protobuf.ITimestamp|null);
+
+                    /** IndexEndpoint updateTime */
+                    updateTime?: (google.protobuf.ITimestamp|null);
+
+                    /** IndexEndpoint network */
+                    network?: (string|null);
+                }
+
+                /** Represents an IndexEndpoint. */
+                class IndexEndpoint implements IIndexEndpoint {
+
+                    /**
+                     * Constructs a new IndexEndpoint.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IIndexEndpoint);
+
+                    /** IndexEndpoint name. */
+                    public name: string;
+
+                    /** IndexEndpoint displayName. */
+                    public displayName: string;
+
+                    /** IndexEndpoint description. */
+                    public description: string;
+
+                    /** IndexEndpoint deployedIndexes. */
+                    public deployedIndexes: google.cloud.aiplatform.v1.IDeployedIndex[];
+
+                    /** IndexEndpoint etag. */
+                    public etag: string;
+
+                    /** IndexEndpoint labels. */
+                    public labels: { [k: string]: string };
+
+                    /** IndexEndpoint createTime. */
+                    public createTime?: (google.protobuf.ITimestamp|null);
+
+                    /** IndexEndpoint updateTime. */
+                    public updateTime?: (google.protobuf.ITimestamp|null);
+
+                    /** IndexEndpoint network. */
+                    public network: string;
+
+                    /**
+                     * Creates a new IndexEndpoint instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns IndexEndpoint instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IIndexEndpoint): google.cloud.aiplatform.v1.IndexEndpoint;
+
+                    /**
+                     * Encodes the specified IndexEndpoint message. Does not implicitly {@link google.cloud.aiplatform.v1.IndexEndpoint.verify|verify} messages.
+                     * @param message IndexEndpoint message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IIndexEndpoint, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified IndexEndpoint message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.IndexEndpoint.verify|verify} messages.
+                     * @param message IndexEndpoint message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IIndexEndpoint, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes an IndexEndpoint message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns IndexEndpoint
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.IndexEndpoint;
+
+                    /**
+                     * Decodes an IndexEndpoint message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns IndexEndpoint
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.IndexEndpoint;
+
+                    /**
+                     * Verifies an IndexEndpoint message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates an IndexEndpoint message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns IndexEndpoint
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.IndexEndpoint;
+
+                    /**
+                     * Creates a plain object from an IndexEndpoint message. Also converts values to other types if specified.
+                     * @param message IndexEndpoint
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.IndexEndpoint, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this IndexEndpoint to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of a DeployedIndex. */
+                interface IDeployedIndex {
+
+                    /** DeployedIndex id */
+                    id?: (string|null);
+
+                    /** DeployedIndex index */
+                    index?: (string|null);
+
+                    /** DeployedIndex displayName */
+                    displayName?: (string|null);
+
+                    /** DeployedIndex createTime */
+                    createTime?: (google.protobuf.ITimestamp|null);
+
+                    /** DeployedIndex privateEndpoints */
+                    privateEndpoints?: (google.cloud.aiplatform.v1.IIndexPrivateEndpoints|null);
+
+                    /** DeployedIndex indexSyncTime */
+                    indexSyncTime?: (google.protobuf.ITimestamp|null);
+
+                    /** DeployedIndex automaticResources */
+                    automaticResources?: (google.cloud.aiplatform.v1.IAutomaticResources|null);
+
+                    /** DeployedIndex enableAccessLogging */
+                    enableAccessLogging?: (boolean|null);
+
+                    /** DeployedIndex deployedIndexAuthConfig */
+                    deployedIndexAuthConfig?: (google.cloud.aiplatform.v1.IDeployedIndexAuthConfig|null);
+
+                    /** DeployedIndex reservedIpRanges */
+                    reservedIpRanges?: (string[]|null);
+
+                    /** DeployedIndex deploymentGroup */
+                    deploymentGroup?: (string|null);
+                }
+
+                /** Represents a DeployedIndex. */
+                class DeployedIndex implements IDeployedIndex {
+
+                    /**
+                     * Constructs a new DeployedIndex.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IDeployedIndex);
+
+                    /** DeployedIndex id. */
+                    public id: string;
+
+                    /** DeployedIndex index. */
+                    public index: string;
+
+                    /** DeployedIndex displayName. */
+                    public displayName: string;
+
+                    /** DeployedIndex createTime. */
+                    public createTime?: (google.protobuf.ITimestamp|null);
+
+                    /** DeployedIndex privateEndpoints. */
+                    public privateEndpoints?: (google.cloud.aiplatform.v1.IIndexPrivateEndpoints|null);
+
+                    /** DeployedIndex indexSyncTime. */
+                    public indexSyncTime?: (google.protobuf.ITimestamp|null);
+
+                    /** DeployedIndex automaticResources. */
+                    public automaticResources?: (google.cloud.aiplatform.v1.IAutomaticResources|null);
+
+                    /** DeployedIndex enableAccessLogging. */
+                    public enableAccessLogging: boolean;
+
+                    /** DeployedIndex deployedIndexAuthConfig. */
+                    public deployedIndexAuthConfig?: (google.cloud.aiplatform.v1.IDeployedIndexAuthConfig|null);
+
+                    /** DeployedIndex reservedIpRanges. */
+                    public reservedIpRanges: string[];
+
+                    /** DeployedIndex deploymentGroup. */
+                    public deploymentGroup: string;
+
+                    /**
+                     * Creates a new DeployedIndex instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns DeployedIndex instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IDeployedIndex): google.cloud.aiplatform.v1.DeployedIndex;
+
+                    /**
+                     * Encodes the specified DeployedIndex message. Does not implicitly {@link google.cloud.aiplatform.v1.DeployedIndex.verify|verify} messages.
+                     * @param message DeployedIndex message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IDeployedIndex, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified DeployedIndex message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.DeployedIndex.verify|verify} messages.
+                     * @param message DeployedIndex message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IDeployedIndex, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a DeployedIndex message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns DeployedIndex
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.DeployedIndex;
+
+                    /**
+                     * Decodes a DeployedIndex message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns DeployedIndex
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.DeployedIndex;
+
+                    /**
+                     * Verifies a DeployedIndex message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a DeployedIndex message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns DeployedIndex
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.DeployedIndex;
+
+                    /**
+                     * Creates a plain object from a DeployedIndex message. Also converts values to other types if specified.
+                     * @param message DeployedIndex
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.DeployedIndex, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this DeployedIndex to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of a DeployedIndexAuthConfig. */
+                interface IDeployedIndexAuthConfig {
+
+                    /** DeployedIndexAuthConfig authProvider */
+                    authProvider?: (google.cloud.aiplatform.v1.DeployedIndexAuthConfig.IAuthProvider|null);
+                }
+
+                /** Represents a DeployedIndexAuthConfig. */
+                class DeployedIndexAuthConfig implements IDeployedIndexAuthConfig {
+
+                    /**
+                     * Constructs a new DeployedIndexAuthConfig.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IDeployedIndexAuthConfig);
+
+                    /** DeployedIndexAuthConfig authProvider. */
+                    public authProvider?: (google.cloud.aiplatform.v1.DeployedIndexAuthConfig.IAuthProvider|null);
+
+                    /**
+                     * Creates a new DeployedIndexAuthConfig instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns DeployedIndexAuthConfig instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IDeployedIndexAuthConfig): google.cloud.aiplatform.v1.DeployedIndexAuthConfig;
+
+                    /**
+                     * Encodes the specified DeployedIndexAuthConfig message. Does not implicitly {@link google.cloud.aiplatform.v1.DeployedIndexAuthConfig.verify|verify} messages.
+                     * @param message DeployedIndexAuthConfig message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IDeployedIndexAuthConfig, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified DeployedIndexAuthConfig message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.DeployedIndexAuthConfig.verify|verify} messages.
+                     * @param message DeployedIndexAuthConfig message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IDeployedIndexAuthConfig, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a DeployedIndexAuthConfig message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns DeployedIndexAuthConfig
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.DeployedIndexAuthConfig;
+
+                    /**
+                     * Decodes a DeployedIndexAuthConfig message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns DeployedIndexAuthConfig
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.DeployedIndexAuthConfig;
+
+                    /**
+                     * Verifies a DeployedIndexAuthConfig message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a DeployedIndexAuthConfig message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns DeployedIndexAuthConfig
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.DeployedIndexAuthConfig;
+
+                    /**
+                     * Creates a plain object from a DeployedIndexAuthConfig message. Also converts values to other types if specified.
+                     * @param message DeployedIndexAuthConfig
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.DeployedIndexAuthConfig, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this DeployedIndexAuthConfig to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                namespace DeployedIndexAuthConfig {
+
+                    /** Properties of an AuthProvider. */
+                    interface IAuthProvider {
+
+                        /** AuthProvider audiences */
+                        audiences?: (string[]|null);
+
+                        /** AuthProvider allowedIssuers */
+                        allowedIssuers?: (string[]|null);
+                    }
+
+                    /** Represents an AuthProvider. */
+                    class AuthProvider implements IAuthProvider {
+
+                        /**
+                         * Constructs a new AuthProvider.
+                         * @param [properties] Properties to set
+                         */
+                        constructor(properties?: google.cloud.aiplatform.v1.DeployedIndexAuthConfig.IAuthProvider);
+
+                        /** AuthProvider audiences. */
+                        public audiences: string[];
+
+                        /** AuthProvider allowedIssuers. */
+                        public allowedIssuers: string[];
+
+                        /**
+                         * Creates a new AuthProvider instance using the specified properties.
+                         * @param [properties] Properties to set
+                         * @returns AuthProvider instance
+                         */
+                        public static create(properties?: google.cloud.aiplatform.v1.DeployedIndexAuthConfig.IAuthProvider): google.cloud.aiplatform.v1.DeployedIndexAuthConfig.AuthProvider;
+
+                        /**
+                         * Encodes the specified AuthProvider message. Does not implicitly {@link google.cloud.aiplatform.v1.DeployedIndexAuthConfig.AuthProvider.verify|verify} messages.
+                         * @param message AuthProvider message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encode(message: google.cloud.aiplatform.v1.DeployedIndexAuthConfig.IAuthProvider, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Encodes the specified AuthProvider message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.DeployedIndexAuthConfig.AuthProvider.verify|verify} messages.
+                         * @param message AuthProvider message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encodeDelimited(message: google.cloud.aiplatform.v1.DeployedIndexAuthConfig.IAuthProvider, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Decodes an AuthProvider message from the specified reader or buffer.
+                         * @param reader Reader or buffer to decode from
+                         * @param [length] Message length if known beforehand
+                         * @returns AuthProvider
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.DeployedIndexAuthConfig.AuthProvider;
+
+                        /**
+                         * Decodes an AuthProvider message from the specified reader or buffer, length delimited.
+                         * @param reader Reader or buffer to decode from
+                         * @returns AuthProvider
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.DeployedIndexAuthConfig.AuthProvider;
+
+                        /**
+                         * Verifies an AuthProvider message.
+                         * @param message Plain object to verify
+                         * @returns `null` if valid, otherwise the reason why it is not
+                         */
+                        public static verify(message: { [k: string]: any }): (string|null);
+
+                        /**
+                         * Creates an AuthProvider message from a plain object. Also converts values to their respective internal types.
+                         * @param object Plain object
+                         * @returns AuthProvider
+                         */
+                        public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.DeployedIndexAuthConfig.AuthProvider;
+
+                        /**
+                         * Creates a plain object from an AuthProvider message. Also converts values to other types if specified.
+                         * @param message AuthProvider
+                         * @param [options] Conversion options
+                         * @returns Plain object
+                         */
+                        public static toObject(message: google.cloud.aiplatform.v1.DeployedIndexAuthConfig.AuthProvider, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                        /**
+                         * Converts this AuthProvider to JSON.
+                         * @returns JSON object
+                         */
+                        public toJSON(): { [k: string]: any };
+                    }
+                }
+
+                /** Properties of an IndexPrivateEndpoints. */
+                interface IIndexPrivateEndpoints {
+
+                    /** IndexPrivateEndpoints matchGrpcAddress */
+                    matchGrpcAddress?: (string|null);
+                }
+
+                /** Represents an IndexPrivateEndpoints. */
+                class IndexPrivateEndpoints implements IIndexPrivateEndpoints {
+
+                    /**
+                     * Constructs a new IndexPrivateEndpoints.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IIndexPrivateEndpoints);
+
+                    /** IndexPrivateEndpoints matchGrpcAddress. */
+                    public matchGrpcAddress: string;
+
+                    /**
+                     * Creates a new IndexPrivateEndpoints instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns IndexPrivateEndpoints instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IIndexPrivateEndpoints): google.cloud.aiplatform.v1.IndexPrivateEndpoints;
+
+                    /**
+                     * Encodes the specified IndexPrivateEndpoints message. Does not implicitly {@link google.cloud.aiplatform.v1.IndexPrivateEndpoints.verify|verify} messages.
+                     * @param message IndexPrivateEndpoints message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IIndexPrivateEndpoints, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified IndexPrivateEndpoints message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.IndexPrivateEndpoints.verify|verify} messages.
+                     * @param message IndexPrivateEndpoints message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IIndexPrivateEndpoints, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes an IndexPrivateEndpoints message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns IndexPrivateEndpoints
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.IndexPrivateEndpoints;
+
+                    /**
+                     * Decodes an IndexPrivateEndpoints message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns IndexPrivateEndpoints
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.IndexPrivateEndpoints;
+
+                    /**
+                     * Verifies an IndexPrivateEndpoints message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates an IndexPrivateEndpoints message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns IndexPrivateEndpoints
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.IndexPrivateEndpoints;
+
+                    /**
+                     * Creates a plain object from an IndexPrivateEndpoints message. Also converts values to other types if specified.
+                     * @param message IndexPrivateEndpoints
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.IndexPrivateEndpoints, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this IndexPrivateEndpoints to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Represents an IndexEndpointService */
+                class IndexEndpointService extends $protobuf.rpc.Service {
+
+                    /**
+                     * Constructs a new IndexEndpointService service.
+                     * @param rpcImpl RPC implementation
+                     * @param [requestDelimited=false] Whether requests are length-delimited
+                     * @param [responseDelimited=false] Whether responses are length-delimited
+                     */
+                    constructor(rpcImpl: $protobuf.RPCImpl, requestDelimited?: boolean, responseDelimited?: boolean);
+
+                    /**
+                     * Creates new IndexEndpointService service using the specified rpc implementation.
+                     * @param rpcImpl RPC implementation
+                     * @param [requestDelimited=false] Whether requests are length-delimited
+                     * @param [responseDelimited=false] Whether responses are length-delimited
+                     * @returns RPC service. Useful where requests and/or responses are streamed.
+                     */
+                    public static create(rpcImpl: $protobuf.RPCImpl, requestDelimited?: boolean, responseDelimited?: boolean): IndexEndpointService;
+
+                    /**
+                     * Calls CreateIndexEndpoint.
+                     * @param request CreateIndexEndpointRequest message or plain object
+                     * @param callback Node-style callback called with the error, if any, and Operation
+                     */
+                    public createIndexEndpoint(request: google.cloud.aiplatform.v1.ICreateIndexEndpointRequest, callback: google.cloud.aiplatform.v1.IndexEndpointService.CreateIndexEndpointCallback): void;
+
+                    /**
+                     * Calls CreateIndexEndpoint.
+                     * @param request CreateIndexEndpointRequest message or plain object
+                     * @returns Promise
+                     */
+                    public createIndexEndpoint(request: google.cloud.aiplatform.v1.ICreateIndexEndpointRequest): Promise<google.longrunning.Operation>;
+
+                    /**
+                     * Calls GetIndexEndpoint.
+                     * @param request GetIndexEndpointRequest message or plain object
+                     * @param callback Node-style callback called with the error, if any, and IndexEndpoint
+                     */
+                    public getIndexEndpoint(request: google.cloud.aiplatform.v1.IGetIndexEndpointRequest, callback: google.cloud.aiplatform.v1.IndexEndpointService.GetIndexEndpointCallback): void;
+
+                    /**
+                     * Calls GetIndexEndpoint.
+                     * @param request GetIndexEndpointRequest message or plain object
+                     * @returns Promise
+                     */
+                    public getIndexEndpoint(request: google.cloud.aiplatform.v1.IGetIndexEndpointRequest): Promise<google.cloud.aiplatform.v1.IndexEndpoint>;
+
+                    /**
+                     * Calls ListIndexEndpoints.
+                     * @param request ListIndexEndpointsRequest message or plain object
+                     * @param callback Node-style callback called with the error, if any, and ListIndexEndpointsResponse
+                     */
+                    public listIndexEndpoints(request: google.cloud.aiplatform.v1.IListIndexEndpointsRequest, callback: google.cloud.aiplatform.v1.IndexEndpointService.ListIndexEndpointsCallback): void;
+
+                    /**
+                     * Calls ListIndexEndpoints.
+                     * @param request ListIndexEndpointsRequest message or plain object
+                     * @returns Promise
+                     */
+                    public listIndexEndpoints(request: google.cloud.aiplatform.v1.IListIndexEndpointsRequest): Promise<google.cloud.aiplatform.v1.ListIndexEndpointsResponse>;
+
+                    /**
+                     * Calls UpdateIndexEndpoint.
+                     * @param request UpdateIndexEndpointRequest message or plain object
+                     * @param callback Node-style callback called with the error, if any, and IndexEndpoint
+                     */
+                    public updateIndexEndpoint(request: google.cloud.aiplatform.v1.IUpdateIndexEndpointRequest, callback: google.cloud.aiplatform.v1.IndexEndpointService.UpdateIndexEndpointCallback): void;
+
+                    /**
+                     * Calls UpdateIndexEndpoint.
+                     * @param request UpdateIndexEndpointRequest message or plain object
+                     * @returns Promise
+                     */
+                    public updateIndexEndpoint(request: google.cloud.aiplatform.v1.IUpdateIndexEndpointRequest): Promise<google.cloud.aiplatform.v1.IndexEndpoint>;
+
+                    /**
+                     * Calls DeleteIndexEndpoint.
+                     * @param request DeleteIndexEndpointRequest message or plain object
+                     * @param callback Node-style callback called with the error, if any, and Operation
+                     */
+                    public deleteIndexEndpoint(request: google.cloud.aiplatform.v1.IDeleteIndexEndpointRequest, callback: google.cloud.aiplatform.v1.IndexEndpointService.DeleteIndexEndpointCallback): void;
+
+                    /**
+                     * Calls DeleteIndexEndpoint.
+                     * @param request DeleteIndexEndpointRequest message or plain object
+                     * @returns Promise
+                     */
+                    public deleteIndexEndpoint(request: google.cloud.aiplatform.v1.IDeleteIndexEndpointRequest): Promise<google.longrunning.Operation>;
+
+                    /**
+                     * Calls DeployIndex.
+                     * @param request DeployIndexRequest message or plain object
+                     * @param callback Node-style callback called with the error, if any, and Operation
+                     */
+                    public deployIndex(request: google.cloud.aiplatform.v1.IDeployIndexRequest, callback: google.cloud.aiplatform.v1.IndexEndpointService.DeployIndexCallback): void;
+
+                    /**
+                     * Calls DeployIndex.
+                     * @param request DeployIndexRequest message or plain object
+                     * @returns Promise
+                     */
+                    public deployIndex(request: google.cloud.aiplatform.v1.IDeployIndexRequest): Promise<google.longrunning.Operation>;
+
+                    /**
+                     * Calls UndeployIndex.
+                     * @param request UndeployIndexRequest message or plain object
+                     * @param callback Node-style callback called with the error, if any, and Operation
+                     */
+                    public undeployIndex(request: google.cloud.aiplatform.v1.IUndeployIndexRequest, callback: google.cloud.aiplatform.v1.IndexEndpointService.UndeployIndexCallback): void;
+
+                    /**
+                     * Calls UndeployIndex.
+                     * @param request UndeployIndexRequest message or plain object
+                     * @returns Promise
+                     */
+                    public undeployIndex(request: google.cloud.aiplatform.v1.IUndeployIndexRequest): Promise<google.longrunning.Operation>;
+                }
+
+                namespace IndexEndpointService {
+
+                    /**
+                     * Callback as used by {@link google.cloud.aiplatform.v1.IndexEndpointService#createIndexEndpoint}.
+                     * @param error Error, if any
+                     * @param [response] Operation
+                     */
+                    type CreateIndexEndpointCallback = (error: (Error|null), response?: google.longrunning.Operation) => void;
+
+                    /**
+                     * Callback as used by {@link google.cloud.aiplatform.v1.IndexEndpointService#getIndexEndpoint}.
+                     * @param error Error, if any
+                     * @param [response] IndexEndpoint
+                     */
+                    type GetIndexEndpointCallback = (error: (Error|null), response?: google.cloud.aiplatform.v1.IndexEndpoint) => void;
+
+                    /**
+                     * Callback as used by {@link google.cloud.aiplatform.v1.IndexEndpointService#listIndexEndpoints}.
+                     * @param error Error, if any
+                     * @param [response] ListIndexEndpointsResponse
+                     */
+                    type ListIndexEndpointsCallback = (error: (Error|null), response?: google.cloud.aiplatform.v1.ListIndexEndpointsResponse) => void;
+
+                    /**
+                     * Callback as used by {@link google.cloud.aiplatform.v1.IndexEndpointService#updateIndexEndpoint}.
+                     * @param error Error, if any
+                     * @param [response] IndexEndpoint
+                     */
+                    type UpdateIndexEndpointCallback = (error: (Error|null), response?: google.cloud.aiplatform.v1.IndexEndpoint) => void;
+
+                    /**
+                     * Callback as used by {@link google.cloud.aiplatform.v1.IndexEndpointService#deleteIndexEndpoint}.
+                     * @param error Error, if any
+                     * @param [response] Operation
+                     */
+                    type DeleteIndexEndpointCallback = (error: (Error|null), response?: google.longrunning.Operation) => void;
+
+                    /**
+                     * Callback as used by {@link google.cloud.aiplatform.v1.IndexEndpointService#deployIndex}.
+                     * @param error Error, if any
+                     * @param [response] Operation
+                     */
+                    type DeployIndexCallback = (error: (Error|null), response?: google.longrunning.Operation) => void;
+
+                    /**
+                     * Callback as used by {@link google.cloud.aiplatform.v1.IndexEndpointService#undeployIndex}.
+                     * @param error Error, if any
+                     * @param [response] Operation
+                     */
+                    type UndeployIndexCallback = (error: (Error|null), response?: google.longrunning.Operation) => void;
+                }
+
+                /** Properties of a CreateIndexEndpointRequest. */
+                interface ICreateIndexEndpointRequest {
+
+                    /** CreateIndexEndpointRequest parent */
+                    parent?: (string|null);
+
+                    /** CreateIndexEndpointRequest indexEndpoint */
+                    indexEndpoint?: (google.cloud.aiplatform.v1.IIndexEndpoint|null);
+                }
+
+                /** Represents a CreateIndexEndpointRequest. */
+                class CreateIndexEndpointRequest implements ICreateIndexEndpointRequest {
+
+                    /**
+                     * Constructs a new CreateIndexEndpointRequest.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.ICreateIndexEndpointRequest);
+
+                    /** CreateIndexEndpointRequest parent. */
+                    public parent: string;
+
+                    /** CreateIndexEndpointRequest indexEndpoint. */
+                    public indexEndpoint?: (google.cloud.aiplatform.v1.IIndexEndpoint|null);
+
+                    /**
+                     * Creates a new CreateIndexEndpointRequest instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns CreateIndexEndpointRequest instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.ICreateIndexEndpointRequest): google.cloud.aiplatform.v1.CreateIndexEndpointRequest;
+
+                    /**
+                     * Encodes the specified CreateIndexEndpointRequest message. Does not implicitly {@link google.cloud.aiplatform.v1.CreateIndexEndpointRequest.verify|verify} messages.
+                     * @param message CreateIndexEndpointRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.ICreateIndexEndpointRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified CreateIndexEndpointRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.CreateIndexEndpointRequest.verify|verify} messages.
+                     * @param message CreateIndexEndpointRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.ICreateIndexEndpointRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a CreateIndexEndpointRequest message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns CreateIndexEndpointRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.CreateIndexEndpointRequest;
+
+                    /**
+                     * Decodes a CreateIndexEndpointRequest message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns CreateIndexEndpointRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.CreateIndexEndpointRequest;
+
+                    /**
+                     * Verifies a CreateIndexEndpointRequest message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a CreateIndexEndpointRequest message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns CreateIndexEndpointRequest
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.CreateIndexEndpointRequest;
+
+                    /**
+                     * Creates a plain object from a CreateIndexEndpointRequest message. Also converts values to other types if specified.
+                     * @param message CreateIndexEndpointRequest
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.CreateIndexEndpointRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this CreateIndexEndpointRequest to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of a CreateIndexEndpointOperationMetadata. */
+                interface ICreateIndexEndpointOperationMetadata {
+
+                    /** CreateIndexEndpointOperationMetadata genericMetadata */
+                    genericMetadata?: (google.cloud.aiplatform.v1.IGenericOperationMetadata|null);
+                }
+
+                /** Represents a CreateIndexEndpointOperationMetadata. */
+                class CreateIndexEndpointOperationMetadata implements ICreateIndexEndpointOperationMetadata {
+
+                    /**
+                     * Constructs a new CreateIndexEndpointOperationMetadata.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.ICreateIndexEndpointOperationMetadata);
+
+                    /** CreateIndexEndpointOperationMetadata genericMetadata. */
+                    public genericMetadata?: (google.cloud.aiplatform.v1.IGenericOperationMetadata|null);
+
+                    /**
+                     * Creates a new CreateIndexEndpointOperationMetadata instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns CreateIndexEndpointOperationMetadata instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.ICreateIndexEndpointOperationMetadata): google.cloud.aiplatform.v1.CreateIndexEndpointOperationMetadata;
+
+                    /**
+                     * Encodes the specified CreateIndexEndpointOperationMetadata message. Does not implicitly {@link google.cloud.aiplatform.v1.CreateIndexEndpointOperationMetadata.verify|verify} messages.
+                     * @param message CreateIndexEndpointOperationMetadata message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.ICreateIndexEndpointOperationMetadata, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified CreateIndexEndpointOperationMetadata message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.CreateIndexEndpointOperationMetadata.verify|verify} messages.
+                     * @param message CreateIndexEndpointOperationMetadata message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.ICreateIndexEndpointOperationMetadata, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a CreateIndexEndpointOperationMetadata message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns CreateIndexEndpointOperationMetadata
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.CreateIndexEndpointOperationMetadata;
+
+                    /**
+                     * Decodes a CreateIndexEndpointOperationMetadata message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns CreateIndexEndpointOperationMetadata
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.CreateIndexEndpointOperationMetadata;
+
+                    /**
+                     * Verifies a CreateIndexEndpointOperationMetadata message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a CreateIndexEndpointOperationMetadata message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns CreateIndexEndpointOperationMetadata
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.CreateIndexEndpointOperationMetadata;
+
+                    /**
+                     * Creates a plain object from a CreateIndexEndpointOperationMetadata message. Also converts values to other types if specified.
+                     * @param message CreateIndexEndpointOperationMetadata
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.CreateIndexEndpointOperationMetadata, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this CreateIndexEndpointOperationMetadata to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of a GetIndexEndpointRequest. */
+                interface IGetIndexEndpointRequest {
+
+                    /** GetIndexEndpointRequest name */
+                    name?: (string|null);
+                }
+
+                /** Represents a GetIndexEndpointRequest. */
+                class GetIndexEndpointRequest implements IGetIndexEndpointRequest {
+
+                    /**
+                     * Constructs a new GetIndexEndpointRequest.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IGetIndexEndpointRequest);
+
+                    /** GetIndexEndpointRequest name. */
+                    public name: string;
+
+                    /**
+                     * Creates a new GetIndexEndpointRequest instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns GetIndexEndpointRequest instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IGetIndexEndpointRequest): google.cloud.aiplatform.v1.GetIndexEndpointRequest;
+
+                    /**
+                     * Encodes the specified GetIndexEndpointRequest message. Does not implicitly {@link google.cloud.aiplatform.v1.GetIndexEndpointRequest.verify|verify} messages.
+                     * @param message GetIndexEndpointRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IGetIndexEndpointRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified GetIndexEndpointRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.GetIndexEndpointRequest.verify|verify} messages.
+                     * @param message GetIndexEndpointRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IGetIndexEndpointRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a GetIndexEndpointRequest message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns GetIndexEndpointRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.GetIndexEndpointRequest;
+
+                    /**
+                     * Decodes a GetIndexEndpointRequest message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns GetIndexEndpointRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.GetIndexEndpointRequest;
+
+                    /**
+                     * Verifies a GetIndexEndpointRequest message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a GetIndexEndpointRequest message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns GetIndexEndpointRequest
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.GetIndexEndpointRequest;
+
+                    /**
+                     * Creates a plain object from a GetIndexEndpointRequest message. Also converts values to other types if specified.
+                     * @param message GetIndexEndpointRequest
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.GetIndexEndpointRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this GetIndexEndpointRequest to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of a ListIndexEndpointsRequest. */
+                interface IListIndexEndpointsRequest {
+
+                    /** ListIndexEndpointsRequest parent */
+                    parent?: (string|null);
+
+                    /** ListIndexEndpointsRequest filter */
+                    filter?: (string|null);
+
+                    /** ListIndexEndpointsRequest pageSize */
+                    pageSize?: (number|null);
+
+                    /** ListIndexEndpointsRequest pageToken */
+                    pageToken?: (string|null);
+
+                    /** ListIndexEndpointsRequest readMask */
+                    readMask?: (google.protobuf.IFieldMask|null);
+                }
+
+                /** Represents a ListIndexEndpointsRequest. */
+                class ListIndexEndpointsRequest implements IListIndexEndpointsRequest {
+
+                    /**
+                     * Constructs a new ListIndexEndpointsRequest.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IListIndexEndpointsRequest);
+
+                    /** ListIndexEndpointsRequest parent. */
+                    public parent: string;
+
+                    /** ListIndexEndpointsRequest filter. */
+                    public filter: string;
+
+                    /** ListIndexEndpointsRequest pageSize. */
+                    public pageSize: number;
+
+                    /** ListIndexEndpointsRequest pageToken. */
+                    public pageToken: string;
+
+                    /** ListIndexEndpointsRequest readMask. */
+                    public readMask?: (google.protobuf.IFieldMask|null);
+
+                    /**
+                     * Creates a new ListIndexEndpointsRequest instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns ListIndexEndpointsRequest instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IListIndexEndpointsRequest): google.cloud.aiplatform.v1.ListIndexEndpointsRequest;
+
+                    /**
+                     * Encodes the specified ListIndexEndpointsRequest message. Does not implicitly {@link google.cloud.aiplatform.v1.ListIndexEndpointsRequest.verify|verify} messages.
+                     * @param message ListIndexEndpointsRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IListIndexEndpointsRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified ListIndexEndpointsRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.ListIndexEndpointsRequest.verify|verify} messages.
+                     * @param message ListIndexEndpointsRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IListIndexEndpointsRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a ListIndexEndpointsRequest message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns ListIndexEndpointsRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.ListIndexEndpointsRequest;
+
+                    /**
+                     * Decodes a ListIndexEndpointsRequest message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns ListIndexEndpointsRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.ListIndexEndpointsRequest;
+
+                    /**
+                     * Verifies a ListIndexEndpointsRequest message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a ListIndexEndpointsRequest message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns ListIndexEndpointsRequest
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.ListIndexEndpointsRequest;
+
+                    /**
+                     * Creates a plain object from a ListIndexEndpointsRequest message. Also converts values to other types if specified.
+                     * @param message ListIndexEndpointsRequest
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.ListIndexEndpointsRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this ListIndexEndpointsRequest to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of a ListIndexEndpointsResponse. */
+                interface IListIndexEndpointsResponse {
+
+                    /** ListIndexEndpointsResponse indexEndpoints */
+                    indexEndpoints?: (google.cloud.aiplatform.v1.IIndexEndpoint[]|null);
+
+                    /** ListIndexEndpointsResponse nextPageToken */
+                    nextPageToken?: (string|null);
+                }
+
+                /** Represents a ListIndexEndpointsResponse. */
+                class ListIndexEndpointsResponse implements IListIndexEndpointsResponse {
+
+                    /**
+                     * Constructs a new ListIndexEndpointsResponse.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IListIndexEndpointsResponse);
+
+                    /** ListIndexEndpointsResponse indexEndpoints. */
+                    public indexEndpoints: google.cloud.aiplatform.v1.IIndexEndpoint[];
+
+                    /** ListIndexEndpointsResponse nextPageToken. */
+                    public nextPageToken: string;
+
+                    /**
+                     * Creates a new ListIndexEndpointsResponse instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns ListIndexEndpointsResponse instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IListIndexEndpointsResponse): google.cloud.aiplatform.v1.ListIndexEndpointsResponse;
+
+                    /**
+                     * Encodes the specified ListIndexEndpointsResponse message. Does not implicitly {@link google.cloud.aiplatform.v1.ListIndexEndpointsResponse.verify|verify} messages.
+                     * @param message ListIndexEndpointsResponse message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IListIndexEndpointsResponse, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified ListIndexEndpointsResponse message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.ListIndexEndpointsResponse.verify|verify} messages.
+                     * @param message ListIndexEndpointsResponse message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IListIndexEndpointsResponse, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a ListIndexEndpointsResponse message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns ListIndexEndpointsResponse
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.ListIndexEndpointsResponse;
+
+                    /**
+                     * Decodes a ListIndexEndpointsResponse message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns ListIndexEndpointsResponse
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.ListIndexEndpointsResponse;
+
+                    /**
+                     * Verifies a ListIndexEndpointsResponse message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a ListIndexEndpointsResponse message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns ListIndexEndpointsResponse
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.ListIndexEndpointsResponse;
+
+                    /**
+                     * Creates a plain object from a ListIndexEndpointsResponse message. Also converts values to other types if specified.
+                     * @param message ListIndexEndpointsResponse
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.ListIndexEndpointsResponse, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this ListIndexEndpointsResponse to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of an UpdateIndexEndpointRequest. */
+                interface IUpdateIndexEndpointRequest {
+
+                    /** UpdateIndexEndpointRequest indexEndpoint */
+                    indexEndpoint?: (google.cloud.aiplatform.v1.IIndexEndpoint|null);
+
+                    /** UpdateIndexEndpointRequest updateMask */
+                    updateMask?: (google.protobuf.IFieldMask|null);
+                }
+
+                /** Represents an UpdateIndexEndpointRequest. */
+                class UpdateIndexEndpointRequest implements IUpdateIndexEndpointRequest {
+
+                    /**
+                     * Constructs a new UpdateIndexEndpointRequest.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IUpdateIndexEndpointRequest);
+
+                    /** UpdateIndexEndpointRequest indexEndpoint. */
+                    public indexEndpoint?: (google.cloud.aiplatform.v1.IIndexEndpoint|null);
+
+                    /** UpdateIndexEndpointRequest updateMask. */
+                    public updateMask?: (google.protobuf.IFieldMask|null);
+
+                    /**
+                     * Creates a new UpdateIndexEndpointRequest instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns UpdateIndexEndpointRequest instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IUpdateIndexEndpointRequest): google.cloud.aiplatform.v1.UpdateIndexEndpointRequest;
+
+                    /**
+                     * Encodes the specified UpdateIndexEndpointRequest message. Does not implicitly {@link google.cloud.aiplatform.v1.UpdateIndexEndpointRequest.verify|verify} messages.
+                     * @param message UpdateIndexEndpointRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IUpdateIndexEndpointRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified UpdateIndexEndpointRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.UpdateIndexEndpointRequest.verify|verify} messages.
+                     * @param message UpdateIndexEndpointRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IUpdateIndexEndpointRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes an UpdateIndexEndpointRequest message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns UpdateIndexEndpointRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.UpdateIndexEndpointRequest;
+
+                    /**
+                     * Decodes an UpdateIndexEndpointRequest message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns UpdateIndexEndpointRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.UpdateIndexEndpointRequest;
+
+                    /**
+                     * Verifies an UpdateIndexEndpointRequest message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates an UpdateIndexEndpointRequest message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns UpdateIndexEndpointRequest
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.UpdateIndexEndpointRequest;
+
+                    /**
+                     * Creates a plain object from an UpdateIndexEndpointRequest message. Also converts values to other types if specified.
+                     * @param message UpdateIndexEndpointRequest
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.UpdateIndexEndpointRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this UpdateIndexEndpointRequest to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of a DeleteIndexEndpointRequest. */
+                interface IDeleteIndexEndpointRequest {
+
+                    /** DeleteIndexEndpointRequest name */
+                    name?: (string|null);
+                }
+
+                /** Represents a DeleteIndexEndpointRequest. */
+                class DeleteIndexEndpointRequest implements IDeleteIndexEndpointRequest {
+
+                    /**
+                     * Constructs a new DeleteIndexEndpointRequest.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IDeleteIndexEndpointRequest);
+
+                    /** DeleteIndexEndpointRequest name. */
+                    public name: string;
+
+                    /**
+                     * Creates a new DeleteIndexEndpointRequest instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns DeleteIndexEndpointRequest instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IDeleteIndexEndpointRequest): google.cloud.aiplatform.v1.DeleteIndexEndpointRequest;
+
+                    /**
+                     * Encodes the specified DeleteIndexEndpointRequest message. Does not implicitly {@link google.cloud.aiplatform.v1.DeleteIndexEndpointRequest.verify|verify} messages.
+                     * @param message DeleteIndexEndpointRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IDeleteIndexEndpointRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified DeleteIndexEndpointRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.DeleteIndexEndpointRequest.verify|verify} messages.
+                     * @param message DeleteIndexEndpointRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IDeleteIndexEndpointRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a DeleteIndexEndpointRequest message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns DeleteIndexEndpointRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.DeleteIndexEndpointRequest;
+
+                    /**
+                     * Decodes a DeleteIndexEndpointRequest message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns DeleteIndexEndpointRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.DeleteIndexEndpointRequest;
+
+                    /**
+                     * Verifies a DeleteIndexEndpointRequest message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a DeleteIndexEndpointRequest message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns DeleteIndexEndpointRequest
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.DeleteIndexEndpointRequest;
+
+                    /**
+                     * Creates a plain object from a DeleteIndexEndpointRequest message. Also converts values to other types if specified.
+                     * @param message DeleteIndexEndpointRequest
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.DeleteIndexEndpointRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this DeleteIndexEndpointRequest to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of a DeployIndexRequest. */
+                interface IDeployIndexRequest {
+
+                    /** DeployIndexRequest indexEndpoint */
+                    indexEndpoint?: (string|null);
+
+                    /** DeployIndexRequest deployedIndex */
+                    deployedIndex?: (google.cloud.aiplatform.v1.IDeployedIndex|null);
+                }
+
+                /** Represents a DeployIndexRequest. */
+                class DeployIndexRequest implements IDeployIndexRequest {
+
+                    /**
+                     * Constructs a new DeployIndexRequest.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IDeployIndexRequest);
+
+                    /** DeployIndexRequest indexEndpoint. */
+                    public indexEndpoint: string;
+
+                    /** DeployIndexRequest deployedIndex. */
+                    public deployedIndex?: (google.cloud.aiplatform.v1.IDeployedIndex|null);
+
+                    /**
+                     * Creates a new DeployIndexRequest instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns DeployIndexRequest instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IDeployIndexRequest): google.cloud.aiplatform.v1.DeployIndexRequest;
+
+                    /**
+                     * Encodes the specified DeployIndexRequest message. Does not implicitly {@link google.cloud.aiplatform.v1.DeployIndexRequest.verify|verify} messages.
+                     * @param message DeployIndexRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IDeployIndexRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified DeployIndexRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.DeployIndexRequest.verify|verify} messages.
+                     * @param message DeployIndexRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IDeployIndexRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a DeployIndexRequest message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns DeployIndexRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.DeployIndexRequest;
+
+                    /**
+                     * Decodes a DeployIndexRequest message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns DeployIndexRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.DeployIndexRequest;
+
+                    /**
+                     * Verifies a DeployIndexRequest message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a DeployIndexRequest message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns DeployIndexRequest
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.DeployIndexRequest;
+
+                    /**
+                     * Creates a plain object from a DeployIndexRequest message. Also converts values to other types if specified.
+                     * @param message DeployIndexRequest
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.DeployIndexRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this DeployIndexRequest to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of a DeployIndexResponse. */
+                interface IDeployIndexResponse {
+
+                    /** DeployIndexResponse deployedIndex */
+                    deployedIndex?: (google.cloud.aiplatform.v1.IDeployedIndex|null);
+                }
+
+                /** Represents a DeployIndexResponse. */
+                class DeployIndexResponse implements IDeployIndexResponse {
+
+                    /**
+                     * Constructs a new DeployIndexResponse.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IDeployIndexResponse);
+
+                    /** DeployIndexResponse deployedIndex. */
+                    public deployedIndex?: (google.cloud.aiplatform.v1.IDeployedIndex|null);
+
+                    /**
+                     * Creates a new DeployIndexResponse instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns DeployIndexResponse instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IDeployIndexResponse): google.cloud.aiplatform.v1.DeployIndexResponse;
+
+                    /**
+                     * Encodes the specified DeployIndexResponse message. Does not implicitly {@link google.cloud.aiplatform.v1.DeployIndexResponse.verify|verify} messages.
+                     * @param message DeployIndexResponse message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IDeployIndexResponse, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified DeployIndexResponse message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.DeployIndexResponse.verify|verify} messages.
+                     * @param message DeployIndexResponse message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IDeployIndexResponse, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a DeployIndexResponse message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns DeployIndexResponse
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.DeployIndexResponse;
+
+                    /**
+                     * Decodes a DeployIndexResponse message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns DeployIndexResponse
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.DeployIndexResponse;
+
+                    /**
+                     * Verifies a DeployIndexResponse message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a DeployIndexResponse message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns DeployIndexResponse
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.DeployIndexResponse;
+
+                    /**
+                     * Creates a plain object from a DeployIndexResponse message. Also converts values to other types if specified.
+                     * @param message DeployIndexResponse
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.DeployIndexResponse, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this DeployIndexResponse to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of a DeployIndexOperationMetadata. */
+                interface IDeployIndexOperationMetadata {
+
+                    /** DeployIndexOperationMetadata genericMetadata */
+                    genericMetadata?: (google.cloud.aiplatform.v1.IGenericOperationMetadata|null);
+
+                    /** DeployIndexOperationMetadata deployedIndexId */
+                    deployedIndexId?: (string|null);
+                }
+
+                /** Represents a DeployIndexOperationMetadata. */
+                class DeployIndexOperationMetadata implements IDeployIndexOperationMetadata {
+
+                    /**
+                     * Constructs a new DeployIndexOperationMetadata.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IDeployIndexOperationMetadata);
+
+                    /** DeployIndexOperationMetadata genericMetadata. */
+                    public genericMetadata?: (google.cloud.aiplatform.v1.IGenericOperationMetadata|null);
+
+                    /** DeployIndexOperationMetadata deployedIndexId. */
+                    public deployedIndexId: string;
+
+                    /**
+                     * Creates a new DeployIndexOperationMetadata instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns DeployIndexOperationMetadata instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IDeployIndexOperationMetadata): google.cloud.aiplatform.v1.DeployIndexOperationMetadata;
+
+                    /**
+                     * Encodes the specified DeployIndexOperationMetadata message. Does not implicitly {@link google.cloud.aiplatform.v1.DeployIndexOperationMetadata.verify|verify} messages.
+                     * @param message DeployIndexOperationMetadata message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IDeployIndexOperationMetadata, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified DeployIndexOperationMetadata message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.DeployIndexOperationMetadata.verify|verify} messages.
+                     * @param message DeployIndexOperationMetadata message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IDeployIndexOperationMetadata, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a DeployIndexOperationMetadata message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns DeployIndexOperationMetadata
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.DeployIndexOperationMetadata;
+
+                    /**
+                     * Decodes a DeployIndexOperationMetadata message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns DeployIndexOperationMetadata
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.DeployIndexOperationMetadata;
+
+                    /**
+                     * Verifies a DeployIndexOperationMetadata message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a DeployIndexOperationMetadata message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns DeployIndexOperationMetadata
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.DeployIndexOperationMetadata;
+
+                    /**
+                     * Creates a plain object from a DeployIndexOperationMetadata message. Also converts values to other types if specified.
+                     * @param message DeployIndexOperationMetadata
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.DeployIndexOperationMetadata, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this DeployIndexOperationMetadata to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of an UndeployIndexRequest. */
+                interface IUndeployIndexRequest {
+
+                    /** UndeployIndexRequest indexEndpoint */
+                    indexEndpoint?: (string|null);
+
+                    /** UndeployIndexRequest deployedIndexId */
+                    deployedIndexId?: (string|null);
+                }
+
+                /** Represents an UndeployIndexRequest. */
+                class UndeployIndexRequest implements IUndeployIndexRequest {
+
+                    /**
+                     * Constructs a new UndeployIndexRequest.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IUndeployIndexRequest);
+
+                    /** UndeployIndexRequest indexEndpoint. */
+                    public indexEndpoint: string;
+
+                    /** UndeployIndexRequest deployedIndexId. */
+                    public deployedIndexId: string;
+
+                    /**
+                     * Creates a new UndeployIndexRequest instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns UndeployIndexRequest instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IUndeployIndexRequest): google.cloud.aiplatform.v1.UndeployIndexRequest;
+
+                    /**
+                     * Encodes the specified UndeployIndexRequest message. Does not implicitly {@link google.cloud.aiplatform.v1.UndeployIndexRequest.verify|verify} messages.
+                     * @param message UndeployIndexRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IUndeployIndexRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified UndeployIndexRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.UndeployIndexRequest.verify|verify} messages.
+                     * @param message UndeployIndexRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IUndeployIndexRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes an UndeployIndexRequest message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns UndeployIndexRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.UndeployIndexRequest;
+
+                    /**
+                     * Decodes an UndeployIndexRequest message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns UndeployIndexRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.UndeployIndexRequest;
+
+                    /**
+                     * Verifies an UndeployIndexRequest message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates an UndeployIndexRequest message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns UndeployIndexRequest
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.UndeployIndexRequest;
+
+                    /**
+                     * Creates a plain object from an UndeployIndexRequest message. Also converts values to other types if specified.
+                     * @param message UndeployIndexRequest
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.UndeployIndexRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this UndeployIndexRequest to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of an UndeployIndexResponse. */
+                interface IUndeployIndexResponse {
+                }
+
+                /** Represents an UndeployIndexResponse. */
+                class UndeployIndexResponse implements IUndeployIndexResponse {
+
+                    /**
+                     * Constructs a new UndeployIndexResponse.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IUndeployIndexResponse);
+
+                    /**
+                     * Creates a new UndeployIndexResponse instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns UndeployIndexResponse instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IUndeployIndexResponse): google.cloud.aiplatform.v1.UndeployIndexResponse;
+
+                    /**
+                     * Encodes the specified UndeployIndexResponse message. Does not implicitly {@link google.cloud.aiplatform.v1.UndeployIndexResponse.verify|verify} messages.
+                     * @param message UndeployIndexResponse message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IUndeployIndexResponse, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified UndeployIndexResponse message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.UndeployIndexResponse.verify|verify} messages.
+                     * @param message UndeployIndexResponse message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IUndeployIndexResponse, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes an UndeployIndexResponse message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns UndeployIndexResponse
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.UndeployIndexResponse;
+
+                    /**
+                     * Decodes an UndeployIndexResponse message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns UndeployIndexResponse
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.UndeployIndexResponse;
+
+                    /**
+                     * Verifies an UndeployIndexResponse message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates an UndeployIndexResponse message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns UndeployIndexResponse
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.UndeployIndexResponse;
+
+                    /**
+                     * Creates a plain object from an UndeployIndexResponse message. Also converts values to other types if specified.
+                     * @param message UndeployIndexResponse
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.UndeployIndexResponse, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this UndeployIndexResponse to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of an UndeployIndexOperationMetadata. */
+                interface IUndeployIndexOperationMetadata {
+
+                    /** UndeployIndexOperationMetadata genericMetadata */
+                    genericMetadata?: (google.cloud.aiplatform.v1.IGenericOperationMetadata|null);
+                }
+
+                /** Represents an UndeployIndexOperationMetadata. */
+                class UndeployIndexOperationMetadata implements IUndeployIndexOperationMetadata {
+
+                    /**
+                     * Constructs a new UndeployIndexOperationMetadata.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IUndeployIndexOperationMetadata);
+
+                    /** UndeployIndexOperationMetadata genericMetadata. */
+                    public genericMetadata?: (google.cloud.aiplatform.v1.IGenericOperationMetadata|null);
+
+                    /**
+                     * Creates a new UndeployIndexOperationMetadata instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns UndeployIndexOperationMetadata instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IUndeployIndexOperationMetadata): google.cloud.aiplatform.v1.UndeployIndexOperationMetadata;
+
+                    /**
+                     * Encodes the specified UndeployIndexOperationMetadata message. Does not implicitly {@link google.cloud.aiplatform.v1.UndeployIndexOperationMetadata.verify|verify} messages.
+                     * @param message UndeployIndexOperationMetadata message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IUndeployIndexOperationMetadata, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified UndeployIndexOperationMetadata message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.UndeployIndexOperationMetadata.verify|verify} messages.
+                     * @param message UndeployIndexOperationMetadata message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IUndeployIndexOperationMetadata, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes an UndeployIndexOperationMetadata message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns UndeployIndexOperationMetadata
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.UndeployIndexOperationMetadata;
+
+                    /**
+                     * Decodes an UndeployIndexOperationMetadata message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns UndeployIndexOperationMetadata
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.UndeployIndexOperationMetadata;
+
+                    /**
+                     * Verifies an UndeployIndexOperationMetadata message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates an UndeployIndexOperationMetadata message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns UndeployIndexOperationMetadata
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.UndeployIndexOperationMetadata;
+
+                    /**
+                     * Creates a plain object from an UndeployIndexOperationMetadata message. Also converts values to other types if specified.
+                     * @param message UndeployIndexOperationMetadata
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.UndeployIndexOperationMetadata, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this UndeployIndexOperationMetadata to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Represents an IndexService */
+                class IndexService extends $protobuf.rpc.Service {
+
+                    /**
+                     * Constructs a new IndexService service.
+                     * @param rpcImpl RPC implementation
+                     * @param [requestDelimited=false] Whether requests are length-delimited
+                     * @param [responseDelimited=false] Whether responses are length-delimited
+                     */
+                    constructor(rpcImpl: $protobuf.RPCImpl, requestDelimited?: boolean, responseDelimited?: boolean);
+
+                    /**
+                     * Creates new IndexService service using the specified rpc implementation.
+                     * @param rpcImpl RPC implementation
+                     * @param [requestDelimited=false] Whether requests are length-delimited
+                     * @param [responseDelimited=false] Whether responses are length-delimited
+                     * @returns RPC service. Useful where requests and/or responses are streamed.
+                     */
+                    public static create(rpcImpl: $protobuf.RPCImpl, requestDelimited?: boolean, responseDelimited?: boolean): IndexService;
+
+                    /**
+                     * Calls CreateIndex.
+                     * @param request CreateIndexRequest message or plain object
+                     * @param callback Node-style callback called with the error, if any, and Operation
+                     */
+                    public createIndex(request: google.cloud.aiplatform.v1.ICreateIndexRequest, callback: google.cloud.aiplatform.v1.IndexService.CreateIndexCallback): void;
+
+                    /**
+                     * Calls CreateIndex.
+                     * @param request CreateIndexRequest message or plain object
+                     * @returns Promise
+                     */
+                    public createIndex(request: google.cloud.aiplatform.v1.ICreateIndexRequest): Promise<google.longrunning.Operation>;
+
+                    /**
+                     * Calls GetIndex.
+                     * @param request GetIndexRequest message or plain object
+                     * @param callback Node-style callback called with the error, if any, and Index
+                     */
+                    public getIndex(request: google.cloud.aiplatform.v1.IGetIndexRequest, callback: google.cloud.aiplatform.v1.IndexService.GetIndexCallback): void;
+
+                    /**
+                     * Calls GetIndex.
+                     * @param request GetIndexRequest message or plain object
+                     * @returns Promise
+                     */
+                    public getIndex(request: google.cloud.aiplatform.v1.IGetIndexRequest): Promise<google.cloud.aiplatform.v1.Index>;
+
+                    /**
+                     * Calls ListIndexes.
+                     * @param request ListIndexesRequest message or plain object
+                     * @param callback Node-style callback called with the error, if any, and ListIndexesResponse
+                     */
+                    public listIndexes(request: google.cloud.aiplatform.v1.IListIndexesRequest, callback: google.cloud.aiplatform.v1.IndexService.ListIndexesCallback): void;
+
+                    /**
+                     * Calls ListIndexes.
+                     * @param request ListIndexesRequest message or plain object
+                     * @returns Promise
+                     */
+                    public listIndexes(request: google.cloud.aiplatform.v1.IListIndexesRequest): Promise<google.cloud.aiplatform.v1.ListIndexesResponse>;
+
+                    /**
+                     * Calls UpdateIndex.
+                     * @param request UpdateIndexRequest message or plain object
+                     * @param callback Node-style callback called with the error, if any, and Operation
+                     */
+                    public updateIndex(request: google.cloud.aiplatform.v1.IUpdateIndexRequest, callback: google.cloud.aiplatform.v1.IndexService.UpdateIndexCallback): void;
+
+                    /**
+                     * Calls UpdateIndex.
+                     * @param request UpdateIndexRequest message or plain object
+                     * @returns Promise
+                     */
+                    public updateIndex(request: google.cloud.aiplatform.v1.IUpdateIndexRequest): Promise<google.longrunning.Operation>;
+
+                    /**
+                     * Calls DeleteIndex.
+                     * @param request DeleteIndexRequest message or plain object
+                     * @param callback Node-style callback called with the error, if any, and Operation
+                     */
+                    public deleteIndex(request: google.cloud.aiplatform.v1.IDeleteIndexRequest, callback: google.cloud.aiplatform.v1.IndexService.DeleteIndexCallback): void;
+
+                    /**
+                     * Calls DeleteIndex.
+                     * @param request DeleteIndexRequest message or plain object
+                     * @returns Promise
+                     */
+                    public deleteIndex(request: google.cloud.aiplatform.v1.IDeleteIndexRequest): Promise<google.longrunning.Operation>;
+                }
+
+                namespace IndexService {
+
+                    /**
+                     * Callback as used by {@link google.cloud.aiplatform.v1.IndexService#createIndex}.
+                     * @param error Error, if any
+                     * @param [response] Operation
+                     */
+                    type CreateIndexCallback = (error: (Error|null), response?: google.longrunning.Operation) => void;
+
+                    /**
+                     * Callback as used by {@link google.cloud.aiplatform.v1.IndexService#getIndex}.
+                     * @param error Error, if any
+                     * @param [response] Index
+                     */
+                    type GetIndexCallback = (error: (Error|null), response?: google.cloud.aiplatform.v1.Index) => void;
+
+                    /**
+                     * Callback as used by {@link google.cloud.aiplatform.v1.IndexService#listIndexes}.
+                     * @param error Error, if any
+                     * @param [response] ListIndexesResponse
+                     */
+                    type ListIndexesCallback = (error: (Error|null), response?: google.cloud.aiplatform.v1.ListIndexesResponse) => void;
+
+                    /**
+                     * Callback as used by {@link google.cloud.aiplatform.v1.IndexService#updateIndex}.
+                     * @param error Error, if any
+                     * @param [response] Operation
+                     */
+                    type UpdateIndexCallback = (error: (Error|null), response?: google.longrunning.Operation) => void;
+
+                    /**
+                     * Callback as used by {@link google.cloud.aiplatform.v1.IndexService#deleteIndex}.
+                     * @param error Error, if any
+                     * @param [response] Operation
+                     */
+                    type DeleteIndexCallback = (error: (Error|null), response?: google.longrunning.Operation) => void;
+                }
+
+                /** Properties of a CreateIndexRequest. */
+                interface ICreateIndexRequest {
+
+                    /** CreateIndexRequest parent */
+                    parent?: (string|null);
+
+                    /** CreateIndexRequest index */
+                    index?: (google.cloud.aiplatform.v1.IIndex|null);
+                }
+
+                /** Represents a CreateIndexRequest. */
+                class CreateIndexRequest implements ICreateIndexRequest {
+
+                    /**
+                     * Constructs a new CreateIndexRequest.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.ICreateIndexRequest);
+
+                    /** CreateIndexRequest parent. */
+                    public parent: string;
+
+                    /** CreateIndexRequest index. */
+                    public index?: (google.cloud.aiplatform.v1.IIndex|null);
+
+                    /**
+                     * Creates a new CreateIndexRequest instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns CreateIndexRequest instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.ICreateIndexRequest): google.cloud.aiplatform.v1.CreateIndexRequest;
+
+                    /**
+                     * Encodes the specified CreateIndexRequest message. Does not implicitly {@link google.cloud.aiplatform.v1.CreateIndexRequest.verify|verify} messages.
+                     * @param message CreateIndexRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.ICreateIndexRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified CreateIndexRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.CreateIndexRequest.verify|verify} messages.
+                     * @param message CreateIndexRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.ICreateIndexRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a CreateIndexRequest message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns CreateIndexRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.CreateIndexRequest;
+
+                    /**
+                     * Decodes a CreateIndexRequest message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns CreateIndexRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.CreateIndexRequest;
+
+                    /**
+                     * Verifies a CreateIndexRequest message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a CreateIndexRequest message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns CreateIndexRequest
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.CreateIndexRequest;
+
+                    /**
+                     * Creates a plain object from a CreateIndexRequest message. Also converts values to other types if specified.
+                     * @param message CreateIndexRequest
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.CreateIndexRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this CreateIndexRequest to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of a CreateIndexOperationMetadata. */
+                interface ICreateIndexOperationMetadata {
+
+                    /** CreateIndexOperationMetadata genericMetadata */
+                    genericMetadata?: (google.cloud.aiplatform.v1.IGenericOperationMetadata|null);
+
+                    /** CreateIndexOperationMetadata nearestNeighborSearchOperationMetadata */
+                    nearestNeighborSearchOperationMetadata?: (google.cloud.aiplatform.v1.INearestNeighborSearchOperationMetadata|null);
+                }
+
+                /** Represents a CreateIndexOperationMetadata. */
+                class CreateIndexOperationMetadata implements ICreateIndexOperationMetadata {
+
+                    /**
+                     * Constructs a new CreateIndexOperationMetadata.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.ICreateIndexOperationMetadata);
+
+                    /** CreateIndexOperationMetadata genericMetadata. */
+                    public genericMetadata?: (google.cloud.aiplatform.v1.IGenericOperationMetadata|null);
+
+                    /** CreateIndexOperationMetadata nearestNeighborSearchOperationMetadata. */
+                    public nearestNeighborSearchOperationMetadata?: (google.cloud.aiplatform.v1.INearestNeighborSearchOperationMetadata|null);
+
+                    /**
+                     * Creates a new CreateIndexOperationMetadata instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns CreateIndexOperationMetadata instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.ICreateIndexOperationMetadata): google.cloud.aiplatform.v1.CreateIndexOperationMetadata;
+
+                    /**
+                     * Encodes the specified CreateIndexOperationMetadata message. Does not implicitly {@link google.cloud.aiplatform.v1.CreateIndexOperationMetadata.verify|verify} messages.
+                     * @param message CreateIndexOperationMetadata message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.ICreateIndexOperationMetadata, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified CreateIndexOperationMetadata message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.CreateIndexOperationMetadata.verify|verify} messages.
+                     * @param message CreateIndexOperationMetadata message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.ICreateIndexOperationMetadata, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a CreateIndexOperationMetadata message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns CreateIndexOperationMetadata
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.CreateIndexOperationMetadata;
+
+                    /**
+                     * Decodes a CreateIndexOperationMetadata message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns CreateIndexOperationMetadata
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.CreateIndexOperationMetadata;
+
+                    /**
+                     * Verifies a CreateIndexOperationMetadata message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a CreateIndexOperationMetadata message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns CreateIndexOperationMetadata
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.CreateIndexOperationMetadata;
+
+                    /**
+                     * Creates a plain object from a CreateIndexOperationMetadata message. Also converts values to other types if specified.
+                     * @param message CreateIndexOperationMetadata
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.CreateIndexOperationMetadata, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this CreateIndexOperationMetadata to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of a GetIndexRequest. */
+                interface IGetIndexRequest {
+
+                    /** GetIndexRequest name */
+                    name?: (string|null);
+                }
+
+                /** Represents a GetIndexRequest. */
+                class GetIndexRequest implements IGetIndexRequest {
+
+                    /**
+                     * Constructs a new GetIndexRequest.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IGetIndexRequest);
+
+                    /** GetIndexRequest name. */
+                    public name: string;
+
+                    /**
+                     * Creates a new GetIndexRequest instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns GetIndexRequest instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IGetIndexRequest): google.cloud.aiplatform.v1.GetIndexRequest;
+
+                    /**
+                     * Encodes the specified GetIndexRequest message. Does not implicitly {@link google.cloud.aiplatform.v1.GetIndexRequest.verify|verify} messages.
+                     * @param message GetIndexRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IGetIndexRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified GetIndexRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.GetIndexRequest.verify|verify} messages.
+                     * @param message GetIndexRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IGetIndexRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a GetIndexRequest message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns GetIndexRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.GetIndexRequest;
+
+                    /**
+                     * Decodes a GetIndexRequest message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns GetIndexRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.GetIndexRequest;
+
+                    /**
+                     * Verifies a GetIndexRequest message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a GetIndexRequest message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns GetIndexRequest
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.GetIndexRequest;
+
+                    /**
+                     * Creates a plain object from a GetIndexRequest message. Also converts values to other types if specified.
+                     * @param message GetIndexRequest
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.GetIndexRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this GetIndexRequest to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of a ListIndexesRequest. */
+                interface IListIndexesRequest {
+
+                    /** ListIndexesRequest parent */
+                    parent?: (string|null);
+
+                    /** ListIndexesRequest filter */
+                    filter?: (string|null);
+
+                    /** ListIndexesRequest pageSize */
+                    pageSize?: (number|null);
+
+                    /** ListIndexesRequest pageToken */
+                    pageToken?: (string|null);
+
+                    /** ListIndexesRequest readMask */
+                    readMask?: (google.protobuf.IFieldMask|null);
+                }
+
+                /** Represents a ListIndexesRequest. */
+                class ListIndexesRequest implements IListIndexesRequest {
+
+                    /**
+                     * Constructs a new ListIndexesRequest.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IListIndexesRequest);
+
+                    /** ListIndexesRequest parent. */
+                    public parent: string;
+
+                    /** ListIndexesRequest filter. */
+                    public filter: string;
+
+                    /** ListIndexesRequest pageSize. */
+                    public pageSize: number;
+
+                    /** ListIndexesRequest pageToken. */
+                    public pageToken: string;
+
+                    /** ListIndexesRequest readMask. */
+                    public readMask?: (google.protobuf.IFieldMask|null);
+
+                    /**
+                     * Creates a new ListIndexesRequest instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns ListIndexesRequest instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IListIndexesRequest): google.cloud.aiplatform.v1.ListIndexesRequest;
+
+                    /**
+                     * Encodes the specified ListIndexesRequest message. Does not implicitly {@link google.cloud.aiplatform.v1.ListIndexesRequest.verify|verify} messages.
+                     * @param message ListIndexesRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IListIndexesRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified ListIndexesRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.ListIndexesRequest.verify|verify} messages.
+                     * @param message ListIndexesRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IListIndexesRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a ListIndexesRequest message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns ListIndexesRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.ListIndexesRequest;
+
+                    /**
+                     * Decodes a ListIndexesRequest message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns ListIndexesRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.ListIndexesRequest;
+
+                    /**
+                     * Verifies a ListIndexesRequest message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a ListIndexesRequest message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns ListIndexesRequest
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.ListIndexesRequest;
+
+                    /**
+                     * Creates a plain object from a ListIndexesRequest message. Also converts values to other types if specified.
+                     * @param message ListIndexesRequest
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.ListIndexesRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this ListIndexesRequest to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of a ListIndexesResponse. */
+                interface IListIndexesResponse {
+
+                    /** ListIndexesResponse indexes */
+                    indexes?: (google.cloud.aiplatform.v1.IIndex[]|null);
+
+                    /** ListIndexesResponse nextPageToken */
+                    nextPageToken?: (string|null);
+                }
+
+                /** Represents a ListIndexesResponse. */
+                class ListIndexesResponse implements IListIndexesResponse {
+
+                    /**
+                     * Constructs a new ListIndexesResponse.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IListIndexesResponse);
+
+                    /** ListIndexesResponse indexes. */
+                    public indexes: google.cloud.aiplatform.v1.IIndex[];
+
+                    /** ListIndexesResponse nextPageToken. */
+                    public nextPageToken: string;
+
+                    /**
+                     * Creates a new ListIndexesResponse instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns ListIndexesResponse instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IListIndexesResponse): google.cloud.aiplatform.v1.ListIndexesResponse;
+
+                    /**
+                     * Encodes the specified ListIndexesResponse message. Does not implicitly {@link google.cloud.aiplatform.v1.ListIndexesResponse.verify|verify} messages.
+                     * @param message ListIndexesResponse message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IListIndexesResponse, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified ListIndexesResponse message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.ListIndexesResponse.verify|verify} messages.
+                     * @param message ListIndexesResponse message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IListIndexesResponse, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a ListIndexesResponse message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns ListIndexesResponse
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.ListIndexesResponse;
+
+                    /**
+                     * Decodes a ListIndexesResponse message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns ListIndexesResponse
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.ListIndexesResponse;
+
+                    /**
+                     * Verifies a ListIndexesResponse message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a ListIndexesResponse message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns ListIndexesResponse
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.ListIndexesResponse;
+
+                    /**
+                     * Creates a plain object from a ListIndexesResponse message. Also converts values to other types if specified.
+                     * @param message ListIndexesResponse
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.ListIndexesResponse, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this ListIndexesResponse to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of an UpdateIndexRequest. */
+                interface IUpdateIndexRequest {
+
+                    /** UpdateIndexRequest index */
+                    index?: (google.cloud.aiplatform.v1.IIndex|null);
+
+                    /** UpdateIndexRequest updateMask */
+                    updateMask?: (google.protobuf.IFieldMask|null);
+                }
+
+                /** Represents an UpdateIndexRequest. */
+                class UpdateIndexRequest implements IUpdateIndexRequest {
+
+                    /**
+                     * Constructs a new UpdateIndexRequest.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IUpdateIndexRequest);
+
+                    /** UpdateIndexRequest index. */
+                    public index?: (google.cloud.aiplatform.v1.IIndex|null);
+
+                    /** UpdateIndexRequest updateMask. */
+                    public updateMask?: (google.protobuf.IFieldMask|null);
+
+                    /**
+                     * Creates a new UpdateIndexRequest instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns UpdateIndexRequest instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IUpdateIndexRequest): google.cloud.aiplatform.v1.UpdateIndexRequest;
+
+                    /**
+                     * Encodes the specified UpdateIndexRequest message. Does not implicitly {@link google.cloud.aiplatform.v1.UpdateIndexRequest.verify|verify} messages.
+                     * @param message UpdateIndexRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IUpdateIndexRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified UpdateIndexRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.UpdateIndexRequest.verify|verify} messages.
+                     * @param message UpdateIndexRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IUpdateIndexRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes an UpdateIndexRequest message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns UpdateIndexRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.UpdateIndexRequest;
+
+                    /**
+                     * Decodes an UpdateIndexRequest message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns UpdateIndexRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.UpdateIndexRequest;
+
+                    /**
+                     * Verifies an UpdateIndexRequest message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates an UpdateIndexRequest message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns UpdateIndexRequest
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.UpdateIndexRequest;
+
+                    /**
+                     * Creates a plain object from an UpdateIndexRequest message. Also converts values to other types if specified.
+                     * @param message UpdateIndexRequest
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.UpdateIndexRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this UpdateIndexRequest to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of an UpdateIndexOperationMetadata. */
+                interface IUpdateIndexOperationMetadata {
+
+                    /** UpdateIndexOperationMetadata genericMetadata */
+                    genericMetadata?: (google.cloud.aiplatform.v1.IGenericOperationMetadata|null);
+
+                    /** UpdateIndexOperationMetadata nearestNeighborSearchOperationMetadata */
+                    nearestNeighborSearchOperationMetadata?: (google.cloud.aiplatform.v1.INearestNeighborSearchOperationMetadata|null);
+                }
+
+                /** Represents an UpdateIndexOperationMetadata. */
+                class UpdateIndexOperationMetadata implements IUpdateIndexOperationMetadata {
+
+                    /**
+                     * Constructs a new UpdateIndexOperationMetadata.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IUpdateIndexOperationMetadata);
+
+                    /** UpdateIndexOperationMetadata genericMetadata. */
+                    public genericMetadata?: (google.cloud.aiplatform.v1.IGenericOperationMetadata|null);
+
+                    /** UpdateIndexOperationMetadata nearestNeighborSearchOperationMetadata. */
+                    public nearestNeighborSearchOperationMetadata?: (google.cloud.aiplatform.v1.INearestNeighborSearchOperationMetadata|null);
+
+                    /**
+                     * Creates a new UpdateIndexOperationMetadata instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns UpdateIndexOperationMetadata instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IUpdateIndexOperationMetadata): google.cloud.aiplatform.v1.UpdateIndexOperationMetadata;
+
+                    /**
+                     * Encodes the specified UpdateIndexOperationMetadata message. Does not implicitly {@link google.cloud.aiplatform.v1.UpdateIndexOperationMetadata.verify|verify} messages.
+                     * @param message UpdateIndexOperationMetadata message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IUpdateIndexOperationMetadata, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified UpdateIndexOperationMetadata message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.UpdateIndexOperationMetadata.verify|verify} messages.
+                     * @param message UpdateIndexOperationMetadata message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IUpdateIndexOperationMetadata, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes an UpdateIndexOperationMetadata message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns UpdateIndexOperationMetadata
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.UpdateIndexOperationMetadata;
+
+                    /**
+                     * Decodes an UpdateIndexOperationMetadata message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns UpdateIndexOperationMetadata
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.UpdateIndexOperationMetadata;
+
+                    /**
+                     * Verifies an UpdateIndexOperationMetadata message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates an UpdateIndexOperationMetadata message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns UpdateIndexOperationMetadata
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.UpdateIndexOperationMetadata;
+
+                    /**
+                     * Creates a plain object from an UpdateIndexOperationMetadata message. Also converts values to other types if specified.
+                     * @param message UpdateIndexOperationMetadata
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.UpdateIndexOperationMetadata, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this UpdateIndexOperationMetadata to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of a DeleteIndexRequest. */
+                interface IDeleteIndexRequest {
+
+                    /** DeleteIndexRequest name */
+                    name?: (string|null);
+                }
+
+                /** Represents a DeleteIndexRequest. */
+                class DeleteIndexRequest implements IDeleteIndexRequest {
+
+                    /**
+                     * Constructs a new DeleteIndexRequest.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IDeleteIndexRequest);
+
+                    /** DeleteIndexRequest name. */
+                    public name: string;
+
+                    /**
+                     * Creates a new DeleteIndexRequest instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns DeleteIndexRequest instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IDeleteIndexRequest): google.cloud.aiplatform.v1.DeleteIndexRequest;
+
+                    /**
+                     * Encodes the specified DeleteIndexRequest message. Does not implicitly {@link google.cloud.aiplatform.v1.DeleteIndexRequest.verify|verify} messages.
+                     * @param message DeleteIndexRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IDeleteIndexRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified DeleteIndexRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.DeleteIndexRequest.verify|verify} messages.
+                     * @param message DeleteIndexRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IDeleteIndexRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a DeleteIndexRequest message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns DeleteIndexRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.DeleteIndexRequest;
+
+                    /**
+                     * Decodes a DeleteIndexRequest message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns DeleteIndexRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.DeleteIndexRequest;
+
+                    /**
+                     * Verifies a DeleteIndexRequest message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a DeleteIndexRequest message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns DeleteIndexRequest
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.DeleteIndexRequest;
+
+                    /**
+                     * Creates a plain object from a DeleteIndexRequest message. Also converts values to other types if specified.
+                     * @param message DeleteIndexRequest
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.DeleteIndexRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this DeleteIndexRequest to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of a NearestNeighborSearchOperationMetadata. */
+                interface INearestNeighborSearchOperationMetadata {
+
+                    /** NearestNeighborSearchOperationMetadata contentValidationStats */
+                    contentValidationStats?: (google.cloud.aiplatform.v1.NearestNeighborSearchOperationMetadata.IContentValidationStats[]|null);
+
+                    /** NearestNeighborSearchOperationMetadata dataBytesCount */
+                    dataBytesCount?: (number|Long|string|null);
+                }
+
+                /** Represents a NearestNeighborSearchOperationMetadata. */
+                class NearestNeighborSearchOperationMetadata implements INearestNeighborSearchOperationMetadata {
+
+                    /**
+                     * Constructs a new NearestNeighborSearchOperationMetadata.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.INearestNeighborSearchOperationMetadata);
+
+                    /** NearestNeighborSearchOperationMetadata contentValidationStats. */
+                    public contentValidationStats: google.cloud.aiplatform.v1.NearestNeighborSearchOperationMetadata.IContentValidationStats[];
+
+                    /** NearestNeighborSearchOperationMetadata dataBytesCount. */
+                    public dataBytesCount: (number|Long|string);
+
+                    /**
+                     * Creates a new NearestNeighborSearchOperationMetadata instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns NearestNeighborSearchOperationMetadata instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.INearestNeighborSearchOperationMetadata): google.cloud.aiplatform.v1.NearestNeighborSearchOperationMetadata;
+
+                    /**
+                     * Encodes the specified NearestNeighborSearchOperationMetadata message. Does not implicitly {@link google.cloud.aiplatform.v1.NearestNeighborSearchOperationMetadata.verify|verify} messages.
+                     * @param message NearestNeighborSearchOperationMetadata message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.INearestNeighborSearchOperationMetadata, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified NearestNeighborSearchOperationMetadata message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.NearestNeighborSearchOperationMetadata.verify|verify} messages.
+                     * @param message NearestNeighborSearchOperationMetadata message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.INearestNeighborSearchOperationMetadata, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a NearestNeighborSearchOperationMetadata message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns NearestNeighborSearchOperationMetadata
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.NearestNeighborSearchOperationMetadata;
+
+                    /**
+                     * Decodes a NearestNeighborSearchOperationMetadata message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns NearestNeighborSearchOperationMetadata
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.NearestNeighborSearchOperationMetadata;
+
+                    /**
+                     * Verifies a NearestNeighborSearchOperationMetadata message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a NearestNeighborSearchOperationMetadata message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns NearestNeighborSearchOperationMetadata
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.NearestNeighborSearchOperationMetadata;
+
+                    /**
+                     * Creates a plain object from a NearestNeighborSearchOperationMetadata message. Also converts values to other types if specified.
+                     * @param message NearestNeighborSearchOperationMetadata
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.NearestNeighborSearchOperationMetadata, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this NearestNeighborSearchOperationMetadata to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                namespace NearestNeighborSearchOperationMetadata {
+
+                    /** Properties of a RecordError. */
+                    interface IRecordError {
+
+                        /** RecordError errorType */
+                        errorType?: (google.cloud.aiplatform.v1.NearestNeighborSearchOperationMetadata.RecordError.RecordErrorType|keyof typeof google.cloud.aiplatform.v1.NearestNeighborSearchOperationMetadata.RecordError.RecordErrorType|null);
+
+                        /** RecordError errorMessage */
+                        errorMessage?: (string|null);
+
+                        /** RecordError sourceGcsUri */
+                        sourceGcsUri?: (string|null);
+
+                        /** RecordError embeddingId */
+                        embeddingId?: (string|null);
+
+                        /** RecordError rawRecord */
+                        rawRecord?: (string|null);
+                    }
+
+                    /** Represents a RecordError. */
+                    class RecordError implements IRecordError {
+
+                        /**
+                         * Constructs a new RecordError.
+                         * @param [properties] Properties to set
+                         */
+                        constructor(properties?: google.cloud.aiplatform.v1.NearestNeighborSearchOperationMetadata.IRecordError);
+
+                        /** RecordError errorType. */
+                        public errorType: (google.cloud.aiplatform.v1.NearestNeighborSearchOperationMetadata.RecordError.RecordErrorType|keyof typeof google.cloud.aiplatform.v1.NearestNeighborSearchOperationMetadata.RecordError.RecordErrorType);
+
+                        /** RecordError errorMessage. */
+                        public errorMessage: string;
+
+                        /** RecordError sourceGcsUri. */
+                        public sourceGcsUri: string;
+
+                        /** RecordError embeddingId. */
+                        public embeddingId: string;
+
+                        /** RecordError rawRecord. */
+                        public rawRecord: string;
+
+                        /**
+                         * Creates a new RecordError instance using the specified properties.
+                         * @param [properties] Properties to set
+                         * @returns RecordError instance
+                         */
+                        public static create(properties?: google.cloud.aiplatform.v1.NearestNeighborSearchOperationMetadata.IRecordError): google.cloud.aiplatform.v1.NearestNeighborSearchOperationMetadata.RecordError;
+
+                        /**
+                         * Encodes the specified RecordError message. Does not implicitly {@link google.cloud.aiplatform.v1.NearestNeighborSearchOperationMetadata.RecordError.verify|verify} messages.
+                         * @param message RecordError message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encode(message: google.cloud.aiplatform.v1.NearestNeighborSearchOperationMetadata.IRecordError, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Encodes the specified RecordError message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.NearestNeighborSearchOperationMetadata.RecordError.verify|verify} messages.
+                         * @param message RecordError message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encodeDelimited(message: google.cloud.aiplatform.v1.NearestNeighborSearchOperationMetadata.IRecordError, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Decodes a RecordError message from the specified reader or buffer.
+                         * @param reader Reader or buffer to decode from
+                         * @param [length] Message length if known beforehand
+                         * @returns RecordError
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.NearestNeighborSearchOperationMetadata.RecordError;
+
+                        /**
+                         * Decodes a RecordError message from the specified reader or buffer, length delimited.
+                         * @param reader Reader or buffer to decode from
+                         * @returns RecordError
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.NearestNeighborSearchOperationMetadata.RecordError;
+
+                        /**
+                         * Verifies a RecordError message.
+                         * @param message Plain object to verify
+                         * @returns `null` if valid, otherwise the reason why it is not
+                         */
+                        public static verify(message: { [k: string]: any }): (string|null);
+
+                        /**
+                         * Creates a RecordError message from a plain object. Also converts values to their respective internal types.
+                         * @param object Plain object
+                         * @returns RecordError
+                         */
+                        public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.NearestNeighborSearchOperationMetadata.RecordError;
+
+                        /**
+                         * Creates a plain object from a RecordError message. Also converts values to other types if specified.
+                         * @param message RecordError
+                         * @param [options] Conversion options
+                         * @returns Plain object
+                         */
+                        public static toObject(message: google.cloud.aiplatform.v1.NearestNeighborSearchOperationMetadata.RecordError, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                        /**
+                         * Converts this RecordError to JSON.
+                         * @returns JSON object
+                         */
+                        public toJSON(): { [k: string]: any };
+                    }
+
+                    namespace RecordError {
+
+                        /** RecordErrorType enum. */
+                        enum RecordErrorType {
+                            ERROR_TYPE_UNSPECIFIED = 0,
+                            EMPTY_LINE = 1,
+                            INVALID_JSON_SYNTAX = 2,
+                            INVALID_CSV_SYNTAX = 3,
+                            INVALID_AVRO_SYNTAX = 4,
+                            INVALID_EMBEDDING_ID = 5,
+                            EMBEDDING_SIZE_MISMATCH = 6,
+                            NAMESPACE_MISSING = 7
+                        }
+                    }
+
+                    /** Properties of a ContentValidationStats. */
+                    interface IContentValidationStats {
+
+                        /** ContentValidationStats sourceGcsUri */
+                        sourceGcsUri?: (string|null);
+
+                        /** ContentValidationStats validRecordCount */
+                        validRecordCount?: (number|Long|string|null);
+
+                        /** ContentValidationStats invalidRecordCount */
+                        invalidRecordCount?: (number|Long|string|null);
+
+                        /** ContentValidationStats partialErrors */
+                        partialErrors?: (google.cloud.aiplatform.v1.NearestNeighborSearchOperationMetadata.IRecordError[]|null);
+                    }
+
+                    /** Represents a ContentValidationStats. */
+                    class ContentValidationStats implements IContentValidationStats {
+
+                        /**
+                         * Constructs a new ContentValidationStats.
+                         * @param [properties] Properties to set
+                         */
+                        constructor(properties?: google.cloud.aiplatform.v1.NearestNeighborSearchOperationMetadata.IContentValidationStats);
+
+                        /** ContentValidationStats sourceGcsUri. */
+                        public sourceGcsUri: string;
+
+                        /** ContentValidationStats validRecordCount. */
+                        public validRecordCount: (number|Long|string);
+
+                        /** ContentValidationStats invalidRecordCount. */
+                        public invalidRecordCount: (number|Long|string);
+
+                        /** ContentValidationStats partialErrors. */
+                        public partialErrors: google.cloud.aiplatform.v1.NearestNeighborSearchOperationMetadata.IRecordError[];
+
+                        /**
+                         * Creates a new ContentValidationStats instance using the specified properties.
+                         * @param [properties] Properties to set
+                         * @returns ContentValidationStats instance
+                         */
+                        public static create(properties?: google.cloud.aiplatform.v1.NearestNeighborSearchOperationMetadata.IContentValidationStats): google.cloud.aiplatform.v1.NearestNeighborSearchOperationMetadata.ContentValidationStats;
+
+                        /**
+                         * Encodes the specified ContentValidationStats message. Does not implicitly {@link google.cloud.aiplatform.v1.NearestNeighborSearchOperationMetadata.ContentValidationStats.verify|verify} messages.
+                         * @param message ContentValidationStats message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encode(message: google.cloud.aiplatform.v1.NearestNeighborSearchOperationMetadata.IContentValidationStats, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Encodes the specified ContentValidationStats message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.NearestNeighborSearchOperationMetadata.ContentValidationStats.verify|verify} messages.
+                         * @param message ContentValidationStats message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encodeDelimited(message: google.cloud.aiplatform.v1.NearestNeighborSearchOperationMetadata.IContentValidationStats, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Decodes a ContentValidationStats message from the specified reader or buffer.
+                         * @param reader Reader or buffer to decode from
+                         * @param [length] Message length if known beforehand
+                         * @returns ContentValidationStats
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.NearestNeighborSearchOperationMetadata.ContentValidationStats;
+
+                        /**
+                         * Decodes a ContentValidationStats message from the specified reader or buffer, length delimited.
+                         * @param reader Reader or buffer to decode from
+                         * @returns ContentValidationStats
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.NearestNeighborSearchOperationMetadata.ContentValidationStats;
+
+                        /**
+                         * Verifies a ContentValidationStats message.
+                         * @param message Plain object to verify
+                         * @returns `null` if valid, otherwise the reason why it is not
+                         */
+                        public static verify(message: { [k: string]: any }): (string|null);
+
+                        /**
+                         * Creates a ContentValidationStats message from a plain object. Also converts values to their respective internal types.
+                         * @param object Plain object
+                         * @returns ContentValidationStats
+                         */
+                        public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.NearestNeighborSearchOperationMetadata.ContentValidationStats;
+
+                        /**
+                         * Creates a plain object from a ContentValidationStats message. Also converts values to other types if specified.
+                         * @param message ContentValidationStats
+                         * @param [options] Conversion options
+                         * @returns Plain object
+                         */
+                        public static toObject(message: google.cloud.aiplatform.v1.NearestNeighborSearchOperationMetadata.ContentValidationStats, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                        /**
+                         * Converts this ContentValidationStats to JSON.
                          * @returns JSON object
                          */
                         public toJSON(): { [k: string]: any };
@@ -12198,6 +20093,118 @@ export namespace google {
                      * @returns Promise
                      */
                     public cancelBatchPredictionJob(request: google.cloud.aiplatform.v1.ICancelBatchPredictionJobRequest): Promise<google.protobuf.Empty>;
+
+                    /**
+                     * Calls CreateModelDeploymentMonitoringJob.
+                     * @param request CreateModelDeploymentMonitoringJobRequest message or plain object
+                     * @param callback Node-style callback called with the error, if any, and ModelDeploymentMonitoringJob
+                     */
+                    public createModelDeploymentMonitoringJob(request: google.cloud.aiplatform.v1.ICreateModelDeploymentMonitoringJobRequest, callback: google.cloud.aiplatform.v1.JobService.CreateModelDeploymentMonitoringJobCallback): void;
+
+                    /**
+                     * Calls CreateModelDeploymentMonitoringJob.
+                     * @param request CreateModelDeploymentMonitoringJobRequest message or plain object
+                     * @returns Promise
+                     */
+                    public createModelDeploymentMonitoringJob(request: google.cloud.aiplatform.v1.ICreateModelDeploymentMonitoringJobRequest): Promise<google.cloud.aiplatform.v1.ModelDeploymentMonitoringJob>;
+
+                    /**
+                     * Calls SearchModelDeploymentMonitoringStatsAnomalies.
+                     * @param request SearchModelDeploymentMonitoringStatsAnomaliesRequest message or plain object
+                     * @param callback Node-style callback called with the error, if any, and SearchModelDeploymentMonitoringStatsAnomaliesResponse
+                     */
+                    public searchModelDeploymentMonitoringStatsAnomalies(request: google.cloud.aiplatform.v1.ISearchModelDeploymentMonitoringStatsAnomaliesRequest, callback: google.cloud.aiplatform.v1.JobService.SearchModelDeploymentMonitoringStatsAnomaliesCallback): void;
+
+                    /**
+                     * Calls SearchModelDeploymentMonitoringStatsAnomalies.
+                     * @param request SearchModelDeploymentMonitoringStatsAnomaliesRequest message or plain object
+                     * @returns Promise
+                     */
+                    public searchModelDeploymentMonitoringStatsAnomalies(request: google.cloud.aiplatform.v1.ISearchModelDeploymentMonitoringStatsAnomaliesRequest): Promise<google.cloud.aiplatform.v1.SearchModelDeploymentMonitoringStatsAnomaliesResponse>;
+
+                    /**
+                     * Calls GetModelDeploymentMonitoringJob.
+                     * @param request GetModelDeploymentMonitoringJobRequest message or plain object
+                     * @param callback Node-style callback called with the error, if any, and ModelDeploymentMonitoringJob
+                     */
+                    public getModelDeploymentMonitoringJob(request: google.cloud.aiplatform.v1.IGetModelDeploymentMonitoringJobRequest, callback: google.cloud.aiplatform.v1.JobService.GetModelDeploymentMonitoringJobCallback): void;
+
+                    /**
+                     * Calls GetModelDeploymentMonitoringJob.
+                     * @param request GetModelDeploymentMonitoringJobRequest message or plain object
+                     * @returns Promise
+                     */
+                    public getModelDeploymentMonitoringJob(request: google.cloud.aiplatform.v1.IGetModelDeploymentMonitoringJobRequest): Promise<google.cloud.aiplatform.v1.ModelDeploymentMonitoringJob>;
+
+                    /**
+                     * Calls ListModelDeploymentMonitoringJobs.
+                     * @param request ListModelDeploymentMonitoringJobsRequest message or plain object
+                     * @param callback Node-style callback called with the error, if any, and ListModelDeploymentMonitoringJobsResponse
+                     */
+                    public listModelDeploymentMonitoringJobs(request: google.cloud.aiplatform.v1.IListModelDeploymentMonitoringJobsRequest, callback: google.cloud.aiplatform.v1.JobService.ListModelDeploymentMonitoringJobsCallback): void;
+
+                    /**
+                     * Calls ListModelDeploymentMonitoringJobs.
+                     * @param request ListModelDeploymentMonitoringJobsRequest message or plain object
+                     * @returns Promise
+                     */
+                    public listModelDeploymentMonitoringJobs(request: google.cloud.aiplatform.v1.IListModelDeploymentMonitoringJobsRequest): Promise<google.cloud.aiplatform.v1.ListModelDeploymentMonitoringJobsResponse>;
+
+                    /**
+                     * Calls UpdateModelDeploymentMonitoringJob.
+                     * @param request UpdateModelDeploymentMonitoringJobRequest message or plain object
+                     * @param callback Node-style callback called with the error, if any, and Operation
+                     */
+                    public updateModelDeploymentMonitoringJob(request: google.cloud.aiplatform.v1.IUpdateModelDeploymentMonitoringJobRequest, callback: google.cloud.aiplatform.v1.JobService.UpdateModelDeploymentMonitoringJobCallback): void;
+
+                    /**
+                     * Calls UpdateModelDeploymentMonitoringJob.
+                     * @param request UpdateModelDeploymentMonitoringJobRequest message or plain object
+                     * @returns Promise
+                     */
+                    public updateModelDeploymentMonitoringJob(request: google.cloud.aiplatform.v1.IUpdateModelDeploymentMonitoringJobRequest): Promise<google.longrunning.Operation>;
+
+                    /**
+                     * Calls DeleteModelDeploymentMonitoringJob.
+                     * @param request DeleteModelDeploymentMonitoringJobRequest message or plain object
+                     * @param callback Node-style callback called with the error, if any, and Operation
+                     */
+                    public deleteModelDeploymentMonitoringJob(request: google.cloud.aiplatform.v1.IDeleteModelDeploymentMonitoringJobRequest, callback: google.cloud.aiplatform.v1.JobService.DeleteModelDeploymentMonitoringJobCallback): void;
+
+                    /**
+                     * Calls DeleteModelDeploymentMonitoringJob.
+                     * @param request DeleteModelDeploymentMonitoringJobRequest message or plain object
+                     * @returns Promise
+                     */
+                    public deleteModelDeploymentMonitoringJob(request: google.cloud.aiplatform.v1.IDeleteModelDeploymentMonitoringJobRequest): Promise<google.longrunning.Operation>;
+
+                    /**
+                     * Calls PauseModelDeploymentMonitoringJob.
+                     * @param request PauseModelDeploymentMonitoringJobRequest message or plain object
+                     * @param callback Node-style callback called with the error, if any, and Empty
+                     */
+                    public pauseModelDeploymentMonitoringJob(request: google.cloud.aiplatform.v1.IPauseModelDeploymentMonitoringJobRequest, callback: google.cloud.aiplatform.v1.JobService.PauseModelDeploymentMonitoringJobCallback): void;
+
+                    /**
+                     * Calls PauseModelDeploymentMonitoringJob.
+                     * @param request PauseModelDeploymentMonitoringJobRequest message or plain object
+                     * @returns Promise
+                     */
+                    public pauseModelDeploymentMonitoringJob(request: google.cloud.aiplatform.v1.IPauseModelDeploymentMonitoringJobRequest): Promise<google.protobuf.Empty>;
+
+                    /**
+                     * Calls ResumeModelDeploymentMonitoringJob.
+                     * @param request ResumeModelDeploymentMonitoringJobRequest message or plain object
+                     * @param callback Node-style callback called with the error, if any, and Empty
+                     */
+                    public resumeModelDeploymentMonitoringJob(request: google.cloud.aiplatform.v1.IResumeModelDeploymentMonitoringJobRequest, callback: google.cloud.aiplatform.v1.JobService.ResumeModelDeploymentMonitoringJobCallback): void;
+
+                    /**
+                     * Calls ResumeModelDeploymentMonitoringJob.
+                     * @param request ResumeModelDeploymentMonitoringJobRequest message or plain object
+                     * @returns Promise
+                     */
+                    public resumeModelDeploymentMonitoringJob(request: google.cloud.aiplatform.v1.IResumeModelDeploymentMonitoringJobRequest): Promise<google.protobuf.Empty>;
                 }
 
                 namespace JobService {
@@ -12341,6 +20348,62 @@ export namespace google {
                      * @param [response] Empty
                      */
                     type CancelBatchPredictionJobCallback = (error: (Error|null), response?: google.protobuf.Empty) => void;
+
+                    /**
+                     * Callback as used by {@link google.cloud.aiplatform.v1.JobService#createModelDeploymentMonitoringJob}.
+                     * @param error Error, if any
+                     * @param [response] ModelDeploymentMonitoringJob
+                     */
+                    type CreateModelDeploymentMonitoringJobCallback = (error: (Error|null), response?: google.cloud.aiplatform.v1.ModelDeploymentMonitoringJob) => void;
+
+                    /**
+                     * Callback as used by {@link google.cloud.aiplatform.v1.JobService#searchModelDeploymentMonitoringStatsAnomalies}.
+                     * @param error Error, if any
+                     * @param [response] SearchModelDeploymentMonitoringStatsAnomaliesResponse
+                     */
+                    type SearchModelDeploymentMonitoringStatsAnomaliesCallback = (error: (Error|null), response?: google.cloud.aiplatform.v1.SearchModelDeploymentMonitoringStatsAnomaliesResponse) => void;
+
+                    /**
+                     * Callback as used by {@link google.cloud.aiplatform.v1.JobService#getModelDeploymentMonitoringJob}.
+                     * @param error Error, if any
+                     * @param [response] ModelDeploymentMonitoringJob
+                     */
+                    type GetModelDeploymentMonitoringJobCallback = (error: (Error|null), response?: google.cloud.aiplatform.v1.ModelDeploymentMonitoringJob) => void;
+
+                    /**
+                     * Callback as used by {@link google.cloud.aiplatform.v1.JobService#listModelDeploymentMonitoringJobs}.
+                     * @param error Error, if any
+                     * @param [response] ListModelDeploymentMonitoringJobsResponse
+                     */
+                    type ListModelDeploymentMonitoringJobsCallback = (error: (Error|null), response?: google.cloud.aiplatform.v1.ListModelDeploymentMonitoringJobsResponse) => void;
+
+                    /**
+                     * Callback as used by {@link google.cloud.aiplatform.v1.JobService#updateModelDeploymentMonitoringJob}.
+                     * @param error Error, if any
+                     * @param [response] Operation
+                     */
+                    type UpdateModelDeploymentMonitoringJobCallback = (error: (Error|null), response?: google.longrunning.Operation) => void;
+
+                    /**
+                     * Callback as used by {@link google.cloud.aiplatform.v1.JobService#deleteModelDeploymentMonitoringJob}.
+                     * @param error Error, if any
+                     * @param [response] Operation
+                     */
+                    type DeleteModelDeploymentMonitoringJobCallback = (error: (Error|null), response?: google.longrunning.Operation) => void;
+
+                    /**
+                     * Callback as used by {@link google.cloud.aiplatform.v1.JobService#pauseModelDeploymentMonitoringJob}.
+                     * @param error Error, if any
+                     * @param [response] Empty
+                     */
+                    type PauseModelDeploymentMonitoringJobCallback = (error: (Error|null), response?: google.protobuf.Empty) => void;
+
+                    /**
+                     * Callback as used by {@link google.cloud.aiplatform.v1.JobService#resumeModelDeploymentMonitoringJob}.
+                     * @param error Error, if any
+                     * @param [response] Empty
+                     */
+                    type ResumeModelDeploymentMonitoringJobCallback = (error: (Error|null), response?: google.protobuf.Empty) => void;
                 }
 
                 /** Properties of a CreateCustomJobRequest. */
@@ -14653,6 +22716,1185 @@ export namespace google {
                     public toJSON(): { [k: string]: any };
                 }
 
+                /** Properties of a CreateModelDeploymentMonitoringJobRequest. */
+                interface ICreateModelDeploymentMonitoringJobRequest {
+
+                    /** CreateModelDeploymentMonitoringJobRequest parent */
+                    parent?: (string|null);
+
+                    /** CreateModelDeploymentMonitoringJobRequest modelDeploymentMonitoringJob */
+                    modelDeploymentMonitoringJob?: (google.cloud.aiplatform.v1.IModelDeploymentMonitoringJob|null);
+                }
+
+                /** Represents a CreateModelDeploymentMonitoringJobRequest. */
+                class CreateModelDeploymentMonitoringJobRequest implements ICreateModelDeploymentMonitoringJobRequest {
+
+                    /**
+                     * Constructs a new CreateModelDeploymentMonitoringJobRequest.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.ICreateModelDeploymentMonitoringJobRequest);
+
+                    /** CreateModelDeploymentMonitoringJobRequest parent. */
+                    public parent: string;
+
+                    /** CreateModelDeploymentMonitoringJobRequest modelDeploymentMonitoringJob. */
+                    public modelDeploymentMonitoringJob?: (google.cloud.aiplatform.v1.IModelDeploymentMonitoringJob|null);
+
+                    /**
+                     * Creates a new CreateModelDeploymentMonitoringJobRequest instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns CreateModelDeploymentMonitoringJobRequest instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.ICreateModelDeploymentMonitoringJobRequest): google.cloud.aiplatform.v1.CreateModelDeploymentMonitoringJobRequest;
+
+                    /**
+                     * Encodes the specified CreateModelDeploymentMonitoringJobRequest message. Does not implicitly {@link google.cloud.aiplatform.v1.CreateModelDeploymentMonitoringJobRequest.verify|verify} messages.
+                     * @param message CreateModelDeploymentMonitoringJobRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.ICreateModelDeploymentMonitoringJobRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified CreateModelDeploymentMonitoringJobRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.CreateModelDeploymentMonitoringJobRequest.verify|verify} messages.
+                     * @param message CreateModelDeploymentMonitoringJobRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.ICreateModelDeploymentMonitoringJobRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a CreateModelDeploymentMonitoringJobRequest message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns CreateModelDeploymentMonitoringJobRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.CreateModelDeploymentMonitoringJobRequest;
+
+                    /**
+                     * Decodes a CreateModelDeploymentMonitoringJobRequest message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns CreateModelDeploymentMonitoringJobRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.CreateModelDeploymentMonitoringJobRequest;
+
+                    /**
+                     * Verifies a CreateModelDeploymentMonitoringJobRequest message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a CreateModelDeploymentMonitoringJobRequest message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns CreateModelDeploymentMonitoringJobRequest
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.CreateModelDeploymentMonitoringJobRequest;
+
+                    /**
+                     * Creates a plain object from a CreateModelDeploymentMonitoringJobRequest message. Also converts values to other types if specified.
+                     * @param message CreateModelDeploymentMonitoringJobRequest
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.CreateModelDeploymentMonitoringJobRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this CreateModelDeploymentMonitoringJobRequest to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of a SearchModelDeploymentMonitoringStatsAnomaliesRequest. */
+                interface ISearchModelDeploymentMonitoringStatsAnomaliesRequest {
+
+                    /** SearchModelDeploymentMonitoringStatsAnomaliesRequest modelDeploymentMonitoringJob */
+                    modelDeploymentMonitoringJob?: (string|null);
+
+                    /** SearchModelDeploymentMonitoringStatsAnomaliesRequest deployedModelId */
+                    deployedModelId?: (string|null);
+
+                    /** SearchModelDeploymentMonitoringStatsAnomaliesRequest featureDisplayName */
+                    featureDisplayName?: (string|null);
+
+                    /** SearchModelDeploymentMonitoringStatsAnomaliesRequest objectives */
+                    objectives?: (google.cloud.aiplatform.v1.SearchModelDeploymentMonitoringStatsAnomaliesRequest.IStatsAnomaliesObjective[]|null);
+
+                    /** SearchModelDeploymentMonitoringStatsAnomaliesRequest pageSize */
+                    pageSize?: (number|null);
+
+                    /** SearchModelDeploymentMonitoringStatsAnomaliesRequest pageToken */
+                    pageToken?: (string|null);
+
+                    /** SearchModelDeploymentMonitoringStatsAnomaliesRequest startTime */
+                    startTime?: (google.protobuf.ITimestamp|null);
+
+                    /** SearchModelDeploymentMonitoringStatsAnomaliesRequest endTime */
+                    endTime?: (google.protobuf.ITimestamp|null);
+                }
+
+                /** Represents a SearchModelDeploymentMonitoringStatsAnomaliesRequest. */
+                class SearchModelDeploymentMonitoringStatsAnomaliesRequest implements ISearchModelDeploymentMonitoringStatsAnomaliesRequest {
+
+                    /**
+                     * Constructs a new SearchModelDeploymentMonitoringStatsAnomaliesRequest.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.ISearchModelDeploymentMonitoringStatsAnomaliesRequest);
+
+                    /** SearchModelDeploymentMonitoringStatsAnomaliesRequest modelDeploymentMonitoringJob. */
+                    public modelDeploymentMonitoringJob: string;
+
+                    /** SearchModelDeploymentMonitoringStatsAnomaliesRequest deployedModelId. */
+                    public deployedModelId: string;
+
+                    /** SearchModelDeploymentMonitoringStatsAnomaliesRequest featureDisplayName. */
+                    public featureDisplayName: string;
+
+                    /** SearchModelDeploymentMonitoringStatsAnomaliesRequest objectives. */
+                    public objectives: google.cloud.aiplatform.v1.SearchModelDeploymentMonitoringStatsAnomaliesRequest.IStatsAnomaliesObjective[];
+
+                    /** SearchModelDeploymentMonitoringStatsAnomaliesRequest pageSize. */
+                    public pageSize: number;
+
+                    /** SearchModelDeploymentMonitoringStatsAnomaliesRequest pageToken. */
+                    public pageToken: string;
+
+                    /** SearchModelDeploymentMonitoringStatsAnomaliesRequest startTime. */
+                    public startTime?: (google.protobuf.ITimestamp|null);
+
+                    /** SearchModelDeploymentMonitoringStatsAnomaliesRequest endTime. */
+                    public endTime?: (google.protobuf.ITimestamp|null);
+
+                    /**
+                     * Creates a new SearchModelDeploymentMonitoringStatsAnomaliesRequest instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns SearchModelDeploymentMonitoringStatsAnomaliesRequest instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.ISearchModelDeploymentMonitoringStatsAnomaliesRequest): google.cloud.aiplatform.v1.SearchModelDeploymentMonitoringStatsAnomaliesRequest;
+
+                    /**
+                     * Encodes the specified SearchModelDeploymentMonitoringStatsAnomaliesRequest message. Does not implicitly {@link google.cloud.aiplatform.v1.SearchModelDeploymentMonitoringStatsAnomaliesRequest.verify|verify} messages.
+                     * @param message SearchModelDeploymentMonitoringStatsAnomaliesRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.ISearchModelDeploymentMonitoringStatsAnomaliesRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified SearchModelDeploymentMonitoringStatsAnomaliesRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.SearchModelDeploymentMonitoringStatsAnomaliesRequest.verify|verify} messages.
+                     * @param message SearchModelDeploymentMonitoringStatsAnomaliesRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.ISearchModelDeploymentMonitoringStatsAnomaliesRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a SearchModelDeploymentMonitoringStatsAnomaliesRequest message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns SearchModelDeploymentMonitoringStatsAnomaliesRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.SearchModelDeploymentMonitoringStatsAnomaliesRequest;
+
+                    /**
+                     * Decodes a SearchModelDeploymentMonitoringStatsAnomaliesRequest message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns SearchModelDeploymentMonitoringStatsAnomaliesRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.SearchModelDeploymentMonitoringStatsAnomaliesRequest;
+
+                    /**
+                     * Verifies a SearchModelDeploymentMonitoringStatsAnomaliesRequest message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a SearchModelDeploymentMonitoringStatsAnomaliesRequest message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns SearchModelDeploymentMonitoringStatsAnomaliesRequest
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.SearchModelDeploymentMonitoringStatsAnomaliesRequest;
+
+                    /**
+                     * Creates a plain object from a SearchModelDeploymentMonitoringStatsAnomaliesRequest message. Also converts values to other types if specified.
+                     * @param message SearchModelDeploymentMonitoringStatsAnomaliesRequest
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.SearchModelDeploymentMonitoringStatsAnomaliesRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this SearchModelDeploymentMonitoringStatsAnomaliesRequest to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                namespace SearchModelDeploymentMonitoringStatsAnomaliesRequest {
+
+                    /** Properties of a StatsAnomaliesObjective. */
+                    interface IStatsAnomaliesObjective {
+
+                        /** StatsAnomaliesObjective type */
+                        type?: (google.cloud.aiplatform.v1.ModelDeploymentMonitoringObjectiveType|keyof typeof google.cloud.aiplatform.v1.ModelDeploymentMonitoringObjectiveType|null);
+
+                        /** StatsAnomaliesObjective topFeatureCount */
+                        topFeatureCount?: (number|null);
+                    }
+
+                    /** Represents a StatsAnomaliesObjective. */
+                    class StatsAnomaliesObjective implements IStatsAnomaliesObjective {
+
+                        /**
+                         * Constructs a new StatsAnomaliesObjective.
+                         * @param [properties] Properties to set
+                         */
+                        constructor(properties?: google.cloud.aiplatform.v1.SearchModelDeploymentMonitoringStatsAnomaliesRequest.IStatsAnomaliesObjective);
+
+                        /** StatsAnomaliesObjective type. */
+                        public type: (google.cloud.aiplatform.v1.ModelDeploymentMonitoringObjectiveType|keyof typeof google.cloud.aiplatform.v1.ModelDeploymentMonitoringObjectiveType);
+
+                        /** StatsAnomaliesObjective topFeatureCount. */
+                        public topFeatureCount: number;
+
+                        /**
+                         * Creates a new StatsAnomaliesObjective instance using the specified properties.
+                         * @param [properties] Properties to set
+                         * @returns StatsAnomaliesObjective instance
+                         */
+                        public static create(properties?: google.cloud.aiplatform.v1.SearchModelDeploymentMonitoringStatsAnomaliesRequest.IStatsAnomaliesObjective): google.cloud.aiplatform.v1.SearchModelDeploymentMonitoringStatsAnomaliesRequest.StatsAnomaliesObjective;
+
+                        /**
+                         * Encodes the specified StatsAnomaliesObjective message. Does not implicitly {@link google.cloud.aiplatform.v1.SearchModelDeploymentMonitoringStatsAnomaliesRequest.StatsAnomaliesObjective.verify|verify} messages.
+                         * @param message StatsAnomaliesObjective message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encode(message: google.cloud.aiplatform.v1.SearchModelDeploymentMonitoringStatsAnomaliesRequest.IStatsAnomaliesObjective, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Encodes the specified StatsAnomaliesObjective message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.SearchModelDeploymentMonitoringStatsAnomaliesRequest.StatsAnomaliesObjective.verify|verify} messages.
+                         * @param message StatsAnomaliesObjective message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encodeDelimited(message: google.cloud.aiplatform.v1.SearchModelDeploymentMonitoringStatsAnomaliesRequest.IStatsAnomaliesObjective, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Decodes a StatsAnomaliesObjective message from the specified reader or buffer.
+                         * @param reader Reader or buffer to decode from
+                         * @param [length] Message length if known beforehand
+                         * @returns StatsAnomaliesObjective
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.SearchModelDeploymentMonitoringStatsAnomaliesRequest.StatsAnomaliesObjective;
+
+                        /**
+                         * Decodes a StatsAnomaliesObjective message from the specified reader or buffer, length delimited.
+                         * @param reader Reader or buffer to decode from
+                         * @returns StatsAnomaliesObjective
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.SearchModelDeploymentMonitoringStatsAnomaliesRequest.StatsAnomaliesObjective;
+
+                        /**
+                         * Verifies a StatsAnomaliesObjective message.
+                         * @param message Plain object to verify
+                         * @returns `null` if valid, otherwise the reason why it is not
+                         */
+                        public static verify(message: { [k: string]: any }): (string|null);
+
+                        /**
+                         * Creates a StatsAnomaliesObjective message from a plain object. Also converts values to their respective internal types.
+                         * @param object Plain object
+                         * @returns StatsAnomaliesObjective
+                         */
+                        public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.SearchModelDeploymentMonitoringStatsAnomaliesRequest.StatsAnomaliesObjective;
+
+                        /**
+                         * Creates a plain object from a StatsAnomaliesObjective message. Also converts values to other types if specified.
+                         * @param message StatsAnomaliesObjective
+                         * @param [options] Conversion options
+                         * @returns Plain object
+                         */
+                        public static toObject(message: google.cloud.aiplatform.v1.SearchModelDeploymentMonitoringStatsAnomaliesRequest.StatsAnomaliesObjective, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                        /**
+                         * Converts this StatsAnomaliesObjective to JSON.
+                         * @returns JSON object
+                         */
+                        public toJSON(): { [k: string]: any };
+                    }
+                }
+
+                /** Properties of a SearchModelDeploymentMonitoringStatsAnomaliesResponse. */
+                interface ISearchModelDeploymentMonitoringStatsAnomaliesResponse {
+
+                    /** SearchModelDeploymentMonitoringStatsAnomaliesResponse monitoringStats */
+                    monitoringStats?: (google.cloud.aiplatform.v1.IModelMonitoringStatsAnomalies[]|null);
+
+                    /** SearchModelDeploymentMonitoringStatsAnomaliesResponse nextPageToken */
+                    nextPageToken?: (string|null);
+                }
+
+                /** Represents a SearchModelDeploymentMonitoringStatsAnomaliesResponse. */
+                class SearchModelDeploymentMonitoringStatsAnomaliesResponse implements ISearchModelDeploymentMonitoringStatsAnomaliesResponse {
+
+                    /**
+                     * Constructs a new SearchModelDeploymentMonitoringStatsAnomaliesResponse.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.ISearchModelDeploymentMonitoringStatsAnomaliesResponse);
+
+                    /** SearchModelDeploymentMonitoringStatsAnomaliesResponse monitoringStats. */
+                    public monitoringStats: google.cloud.aiplatform.v1.IModelMonitoringStatsAnomalies[];
+
+                    /** SearchModelDeploymentMonitoringStatsAnomaliesResponse nextPageToken. */
+                    public nextPageToken: string;
+
+                    /**
+                     * Creates a new SearchModelDeploymentMonitoringStatsAnomaliesResponse instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns SearchModelDeploymentMonitoringStatsAnomaliesResponse instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.ISearchModelDeploymentMonitoringStatsAnomaliesResponse): google.cloud.aiplatform.v1.SearchModelDeploymentMonitoringStatsAnomaliesResponse;
+
+                    /**
+                     * Encodes the specified SearchModelDeploymentMonitoringStatsAnomaliesResponse message. Does not implicitly {@link google.cloud.aiplatform.v1.SearchModelDeploymentMonitoringStatsAnomaliesResponse.verify|verify} messages.
+                     * @param message SearchModelDeploymentMonitoringStatsAnomaliesResponse message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.ISearchModelDeploymentMonitoringStatsAnomaliesResponse, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified SearchModelDeploymentMonitoringStatsAnomaliesResponse message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.SearchModelDeploymentMonitoringStatsAnomaliesResponse.verify|verify} messages.
+                     * @param message SearchModelDeploymentMonitoringStatsAnomaliesResponse message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.ISearchModelDeploymentMonitoringStatsAnomaliesResponse, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a SearchModelDeploymentMonitoringStatsAnomaliesResponse message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns SearchModelDeploymentMonitoringStatsAnomaliesResponse
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.SearchModelDeploymentMonitoringStatsAnomaliesResponse;
+
+                    /**
+                     * Decodes a SearchModelDeploymentMonitoringStatsAnomaliesResponse message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns SearchModelDeploymentMonitoringStatsAnomaliesResponse
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.SearchModelDeploymentMonitoringStatsAnomaliesResponse;
+
+                    /**
+                     * Verifies a SearchModelDeploymentMonitoringStatsAnomaliesResponse message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a SearchModelDeploymentMonitoringStatsAnomaliesResponse message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns SearchModelDeploymentMonitoringStatsAnomaliesResponse
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.SearchModelDeploymentMonitoringStatsAnomaliesResponse;
+
+                    /**
+                     * Creates a plain object from a SearchModelDeploymentMonitoringStatsAnomaliesResponse message. Also converts values to other types if specified.
+                     * @param message SearchModelDeploymentMonitoringStatsAnomaliesResponse
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.SearchModelDeploymentMonitoringStatsAnomaliesResponse, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this SearchModelDeploymentMonitoringStatsAnomaliesResponse to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of a GetModelDeploymentMonitoringJobRequest. */
+                interface IGetModelDeploymentMonitoringJobRequest {
+
+                    /** GetModelDeploymentMonitoringJobRequest name */
+                    name?: (string|null);
+                }
+
+                /** Represents a GetModelDeploymentMonitoringJobRequest. */
+                class GetModelDeploymentMonitoringJobRequest implements IGetModelDeploymentMonitoringJobRequest {
+
+                    /**
+                     * Constructs a new GetModelDeploymentMonitoringJobRequest.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IGetModelDeploymentMonitoringJobRequest);
+
+                    /** GetModelDeploymentMonitoringJobRequest name. */
+                    public name: string;
+
+                    /**
+                     * Creates a new GetModelDeploymentMonitoringJobRequest instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns GetModelDeploymentMonitoringJobRequest instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IGetModelDeploymentMonitoringJobRequest): google.cloud.aiplatform.v1.GetModelDeploymentMonitoringJobRequest;
+
+                    /**
+                     * Encodes the specified GetModelDeploymentMonitoringJobRequest message. Does not implicitly {@link google.cloud.aiplatform.v1.GetModelDeploymentMonitoringJobRequest.verify|verify} messages.
+                     * @param message GetModelDeploymentMonitoringJobRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IGetModelDeploymentMonitoringJobRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified GetModelDeploymentMonitoringJobRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.GetModelDeploymentMonitoringJobRequest.verify|verify} messages.
+                     * @param message GetModelDeploymentMonitoringJobRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IGetModelDeploymentMonitoringJobRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a GetModelDeploymentMonitoringJobRequest message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns GetModelDeploymentMonitoringJobRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.GetModelDeploymentMonitoringJobRequest;
+
+                    /**
+                     * Decodes a GetModelDeploymentMonitoringJobRequest message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns GetModelDeploymentMonitoringJobRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.GetModelDeploymentMonitoringJobRequest;
+
+                    /**
+                     * Verifies a GetModelDeploymentMonitoringJobRequest message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a GetModelDeploymentMonitoringJobRequest message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns GetModelDeploymentMonitoringJobRequest
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.GetModelDeploymentMonitoringJobRequest;
+
+                    /**
+                     * Creates a plain object from a GetModelDeploymentMonitoringJobRequest message. Also converts values to other types if specified.
+                     * @param message GetModelDeploymentMonitoringJobRequest
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.GetModelDeploymentMonitoringJobRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this GetModelDeploymentMonitoringJobRequest to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of a ListModelDeploymentMonitoringJobsRequest. */
+                interface IListModelDeploymentMonitoringJobsRequest {
+
+                    /** ListModelDeploymentMonitoringJobsRequest parent */
+                    parent?: (string|null);
+
+                    /** ListModelDeploymentMonitoringJobsRequest filter */
+                    filter?: (string|null);
+
+                    /** ListModelDeploymentMonitoringJobsRequest pageSize */
+                    pageSize?: (number|null);
+
+                    /** ListModelDeploymentMonitoringJobsRequest pageToken */
+                    pageToken?: (string|null);
+
+                    /** ListModelDeploymentMonitoringJobsRequest readMask */
+                    readMask?: (google.protobuf.IFieldMask|null);
+                }
+
+                /** Represents a ListModelDeploymentMonitoringJobsRequest. */
+                class ListModelDeploymentMonitoringJobsRequest implements IListModelDeploymentMonitoringJobsRequest {
+
+                    /**
+                     * Constructs a new ListModelDeploymentMonitoringJobsRequest.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IListModelDeploymentMonitoringJobsRequest);
+
+                    /** ListModelDeploymentMonitoringJobsRequest parent. */
+                    public parent: string;
+
+                    /** ListModelDeploymentMonitoringJobsRequest filter. */
+                    public filter: string;
+
+                    /** ListModelDeploymentMonitoringJobsRequest pageSize. */
+                    public pageSize: number;
+
+                    /** ListModelDeploymentMonitoringJobsRequest pageToken. */
+                    public pageToken: string;
+
+                    /** ListModelDeploymentMonitoringJobsRequest readMask. */
+                    public readMask?: (google.protobuf.IFieldMask|null);
+
+                    /**
+                     * Creates a new ListModelDeploymentMonitoringJobsRequest instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns ListModelDeploymentMonitoringJobsRequest instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IListModelDeploymentMonitoringJobsRequest): google.cloud.aiplatform.v1.ListModelDeploymentMonitoringJobsRequest;
+
+                    /**
+                     * Encodes the specified ListModelDeploymentMonitoringJobsRequest message. Does not implicitly {@link google.cloud.aiplatform.v1.ListModelDeploymentMonitoringJobsRequest.verify|verify} messages.
+                     * @param message ListModelDeploymentMonitoringJobsRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IListModelDeploymentMonitoringJobsRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified ListModelDeploymentMonitoringJobsRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.ListModelDeploymentMonitoringJobsRequest.verify|verify} messages.
+                     * @param message ListModelDeploymentMonitoringJobsRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IListModelDeploymentMonitoringJobsRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a ListModelDeploymentMonitoringJobsRequest message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns ListModelDeploymentMonitoringJobsRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.ListModelDeploymentMonitoringJobsRequest;
+
+                    /**
+                     * Decodes a ListModelDeploymentMonitoringJobsRequest message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns ListModelDeploymentMonitoringJobsRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.ListModelDeploymentMonitoringJobsRequest;
+
+                    /**
+                     * Verifies a ListModelDeploymentMonitoringJobsRequest message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a ListModelDeploymentMonitoringJobsRequest message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns ListModelDeploymentMonitoringJobsRequest
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.ListModelDeploymentMonitoringJobsRequest;
+
+                    /**
+                     * Creates a plain object from a ListModelDeploymentMonitoringJobsRequest message. Also converts values to other types if specified.
+                     * @param message ListModelDeploymentMonitoringJobsRequest
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.ListModelDeploymentMonitoringJobsRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this ListModelDeploymentMonitoringJobsRequest to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of a ListModelDeploymentMonitoringJobsResponse. */
+                interface IListModelDeploymentMonitoringJobsResponse {
+
+                    /** ListModelDeploymentMonitoringJobsResponse modelDeploymentMonitoringJobs */
+                    modelDeploymentMonitoringJobs?: (google.cloud.aiplatform.v1.IModelDeploymentMonitoringJob[]|null);
+
+                    /** ListModelDeploymentMonitoringJobsResponse nextPageToken */
+                    nextPageToken?: (string|null);
+                }
+
+                /** Represents a ListModelDeploymentMonitoringJobsResponse. */
+                class ListModelDeploymentMonitoringJobsResponse implements IListModelDeploymentMonitoringJobsResponse {
+
+                    /**
+                     * Constructs a new ListModelDeploymentMonitoringJobsResponse.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IListModelDeploymentMonitoringJobsResponse);
+
+                    /** ListModelDeploymentMonitoringJobsResponse modelDeploymentMonitoringJobs. */
+                    public modelDeploymentMonitoringJobs: google.cloud.aiplatform.v1.IModelDeploymentMonitoringJob[];
+
+                    /** ListModelDeploymentMonitoringJobsResponse nextPageToken. */
+                    public nextPageToken: string;
+
+                    /**
+                     * Creates a new ListModelDeploymentMonitoringJobsResponse instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns ListModelDeploymentMonitoringJobsResponse instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IListModelDeploymentMonitoringJobsResponse): google.cloud.aiplatform.v1.ListModelDeploymentMonitoringJobsResponse;
+
+                    /**
+                     * Encodes the specified ListModelDeploymentMonitoringJobsResponse message. Does not implicitly {@link google.cloud.aiplatform.v1.ListModelDeploymentMonitoringJobsResponse.verify|verify} messages.
+                     * @param message ListModelDeploymentMonitoringJobsResponse message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IListModelDeploymentMonitoringJobsResponse, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified ListModelDeploymentMonitoringJobsResponse message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.ListModelDeploymentMonitoringJobsResponse.verify|verify} messages.
+                     * @param message ListModelDeploymentMonitoringJobsResponse message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IListModelDeploymentMonitoringJobsResponse, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a ListModelDeploymentMonitoringJobsResponse message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns ListModelDeploymentMonitoringJobsResponse
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.ListModelDeploymentMonitoringJobsResponse;
+
+                    /**
+                     * Decodes a ListModelDeploymentMonitoringJobsResponse message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns ListModelDeploymentMonitoringJobsResponse
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.ListModelDeploymentMonitoringJobsResponse;
+
+                    /**
+                     * Verifies a ListModelDeploymentMonitoringJobsResponse message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a ListModelDeploymentMonitoringJobsResponse message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns ListModelDeploymentMonitoringJobsResponse
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.ListModelDeploymentMonitoringJobsResponse;
+
+                    /**
+                     * Creates a plain object from a ListModelDeploymentMonitoringJobsResponse message. Also converts values to other types if specified.
+                     * @param message ListModelDeploymentMonitoringJobsResponse
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.ListModelDeploymentMonitoringJobsResponse, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this ListModelDeploymentMonitoringJobsResponse to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of an UpdateModelDeploymentMonitoringJobRequest. */
+                interface IUpdateModelDeploymentMonitoringJobRequest {
+
+                    /** UpdateModelDeploymentMonitoringJobRequest modelDeploymentMonitoringJob */
+                    modelDeploymentMonitoringJob?: (google.cloud.aiplatform.v1.IModelDeploymentMonitoringJob|null);
+
+                    /** UpdateModelDeploymentMonitoringJobRequest updateMask */
+                    updateMask?: (google.protobuf.IFieldMask|null);
+                }
+
+                /** Represents an UpdateModelDeploymentMonitoringJobRequest. */
+                class UpdateModelDeploymentMonitoringJobRequest implements IUpdateModelDeploymentMonitoringJobRequest {
+
+                    /**
+                     * Constructs a new UpdateModelDeploymentMonitoringJobRequest.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IUpdateModelDeploymentMonitoringJobRequest);
+
+                    /** UpdateModelDeploymentMonitoringJobRequest modelDeploymentMonitoringJob. */
+                    public modelDeploymentMonitoringJob?: (google.cloud.aiplatform.v1.IModelDeploymentMonitoringJob|null);
+
+                    /** UpdateModelDeploymentMonitoringJobRequest updateMask. */
+                    public updateMask?: (google.protobuf.IFieldMask|null);
+
+                    /**
+                     * Creates a new UpdateModelDeploymentMonitoringJobRequest instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns UpdateModelDeploymentMonitoringJobRequest instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IUpdateModelDeploymentMonitoringJobRequest): google.cloud.aiplatform.v1.UpdateModelDeploymentMonitoringJobRequest;
+
+                    /**
+                     * Encodes the specified UpdateModelDeploymentMonitoringJobRequest message. Does not implicitly {@link google.cloud.aiplatform.v1.UpdateModelDeploymentMonitoringJobRequest.verify|verify} messages.
+                     * @param message UpdateModelDeploymentMonitoringJobRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IUpdateModelDeploymentMonitoringJobRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified UpdateModelDeploymentMonitoringJobRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.UpdateModelDeploymentMonitoringJobRequest.verify|verify} messages.
+                     * @param message UpdateModelDeploymentMonitoringJobRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IUpdateModelDeploymentMonitoringJobRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes an UpdateModelDeploymentMonitoringJobRequest message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns UpdateModelDeploymentMonitoringJobRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.UpdateModelDeploymentMonitoringJobRequest;
+
+                    /**
+                     * Decodes an UpdateModelDeploymentMonitoringJobRequest message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns UpdateModelDeploymentMonitoringJobRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.UpdateModelDeploymentMonitoringJobRequest;
+
+                    /**
+                     * Verifies an UpdateModelDeploymentMonitoringJobRequest message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates an UpdateModelDeploymentMonitoringJobRequest message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns UpdateModelDeploymentMonitoringJobRequest
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.UpdateModelDeploymentMonitoringJobRequest;
+
+                    /**
+                     * Creates a plain object from an UpdateModelDeploymentMonitoringJobRequest message. Also converts values to other types if specified.
+                     * @param message UpdateModelDeploymentMonitoringJobRequest
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.UpdateModelDeploymentMonitoringJobRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this UpdateModelDeploymentMonitoringJobRequest to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of a DeleteModelDeploymentMonitoringJobRequest. */
+                interface IDeleteModelDeploymentMonitoringJobRequest {
+
+                    /** DeleteModelDeploymentMonitoringJobRequest name */
+                    name?: (string|null);
+                }
+
+                /** Represents a DeleteModelDeploymentMonitoringJobRequest. */
+                class DeleteModelDeploymentMonitoringJobRequest implements IDeleteModelDeploymentMonitoringJobRequest {
+
+                    /**
+                     * Constructs a new DeleteModelDeploymentMonitoringJobRequest.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IDeleteModelDeploymentMonitoringJobRequest);
+
+                    /** DeleteModelDeploymentMonitoringJobRequest name. */
+                    public name: string;
+
+                    /**
+                     * Creates a new DeleteModelDeploymentMonitoringJobRequest instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns DeleteModelDeploymentMonitoringJobRequest instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IDeleteModelDeploymentMonitoringJobRequest): google.cloud.aiplatform.v1.DeleteModelDeploymentMonitoringJobRequest;
+
+                    /**
+                     * Encodes the specified DeleteModelDeploymentMonitoringJobRequest message. Does not implicitly {@link google.cloud.aiplatform.v1.DeleteModelDeploymentMonitoringJobRequest.verify|verify} messages.
+                     * @param message DeleteModelDeploymentMonitoringJobRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IDeleteModelDeploymentMonitoringJobRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified DeleteModelDeploymentMonitoringJobRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.DeleteModelDeploymentMonitoringJobRequest.verify|verify} messages.
+                     * @param message DeleteModelDeploymentMonitoringJobRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IDeleteModelDeploymentMonitoringJobRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a DeleteModelDeploymentMonitoringJobRequest message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns DeleteModelDeploymentMonitoringJobRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.DeleteModelDeploymentMonitoringJobRequest;
+
+                    /**
+                     * Decodes a DeleteModelDeploymentMonitoringJobRequest message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns DeleteModelDeploymentMonitoringJobRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.DeleteModelDeploymentMonitoringJobRequest;
+
+                    /**
+                     * Verifies a DeleteModelDeploymentMonitoringJobRequest message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a DeleteModelDeploymentMonitoringJobRequest message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns DeleteModelDeploymentMonitoringJobRequest
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.DeleteModelDeploymentMonitoringJobRequest;
+
+                    /**
+                     * Creates a plain object from a DeleteModelDeploymentMonitoringJobRequest message. Also converts values to other types if specified.
+                     * @param message DeleteModelDeploymentMonitoringJobRequest
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.DeleteModelDeploymentMonitoringJobRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this DeleteModelDeploymentMonitoringJobRequest to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of a PauseModelDeploymentMonitoringJobRequest. */
+                interface IPauseModelDeploymentMonitoringJobRequest {
+
+                    /** PauseModelDeploymentMonitoringJobRequest name */
+                    name?: (string|null);
+                }
+
+                /** Represents a PauseModelDeploymentMonitoringJobRequest. */
+                class PauseModelDeploymentMonitoringJobRequest implements IPauseModelDeploymentMonitoringJobRequest {
+
+                    /**
+                     * Constructs a new PauseModelDeploymentMonitoringJobRequest.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IPauseModelDeploymentMonitoringJobRequest);
+
+                    /** PauseModelDeploymentMonitoringJobRequest name. */
+                    public name: string;
+
+                    /**
+                     * Creates a new PauseModelDeploymentMonitoringJobRequest instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns PauseModelDeploymentMonitoringJobRequest instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IPauseModelDeploymentMonitoringJobRequest): google.cloud.aiplatform.v1.PauseModelDeploymentMonitoringJobRequest;
+
+                    /**
+                     * Encodes the specified PauseModelDeploymentMonitoringJobRequest message. Does not implicitly {@link google.cloud.aiplatform.v1.PauseModelDeploymentMonitoringJobRequest.verify|verify} messages.
+                     * @param message PauseModelDeploymentMonitoringJobRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IPauseModelDeploymentMonitoringJobRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified PauseModelDeploymentMonitoringJobRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.PauseModelDeploymentMonitoringJobRequest.verify|verify} messages.
+                     * @param message PauseModelDeploymentMonitoringJobRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IPauseModelDeploymentMonitoringJobRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a PauseModelDeploymentMonitoringJobRequest message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns PauseModelDeploymentMonitoringJobRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.PauseModelDeploymentMonitoringJobRequest;
+
+                    /**
+                     * Decodes a PauseModelDeploymentMonitoringJobRequest message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns PauseModelDeploymentMonitoringJobRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.PauseModelDeploymentMonitoringJobRequest;
+
+                    /**
+                     * Verifies a PauseModelDeploymentMonitoringJobRequest message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a PauseModelDeploymentMonitoringJobRequest message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns PauseModelDeploymentMonitoringJobRequest
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.PauseModelDeploymentMonitoringJobRequest;
+
+                    /**
+                     * Creates a plain object from a PauseModelDeploymentMonitoringJobRequest message. Also converts values to other types if specified.
+                     * @param message PauseModelDeploymentMonitoringJobRequest
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.PauseModelDeploymentMonitoringJobRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this PauseModelDeploymentMonitoringJobRequest to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of a ResumeModelDeploymentMonitoringJobRequest. */
+                interface IResumeModelDeploymentMonitoringJobRequest {
+
+                    /** ResumeModelDeploymentMonitoringJobRequest name */
+                    name?: (string|null);
+                }
+
+                /** Represents a ResumeModelDeploymentMonitoringJobRequest. */
+                class ResumeModelDeploymentMonitoringJobRequest implements IResumeModelDeploymentMonitoringJobRequest {
+
+                    /**
+                     * Constructs a new ResumeModelDeploymentMonitoringJobRequest.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IResumeModelDeploymentMonitoringJobRequest);
+
+                    /** ResumeModelDeploymentMonitoringJobRequest name. */
+                    public name: string;
+
+                    /**
+                     * Creates a new ResumeModelDeploymentMonitoringJobRequest instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns ResumeModelDeploymentMonitoringJobRequest instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IResumeModelDeploymentMonitoringJobRequest): google.cloud.aiplatform.v1.ResumeModelDeploymentMonitoringJobRequest;
+
+                    /**
+                     * Encodes the specified ResumeModelDeploymentMonitoringJobRequest message. Does not implicitly {@link google.cloud.aiplatform.v1.ResumeModelDeploymentMonitoringJobRequest.verify|verify} messages.
+                     * @param message ResumeModelDeploymentMonitoringJobRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IResumeModelDeploymentMonitoringJobRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified ResumeModelDeploymentMonitoringJobRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.ResumeModelDeploymentMonitoringJobRequest.verify|verify} messages.
+                     * @param message ResumeModelDeploymentMonitoringJobRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IResumeModelDeploymentMonitoringJobRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a ResumeModelDeploymentMonitoringJobRequest message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns ResumeModelDeploymentMonitoringJobRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.ResumeModelDeploymentMonitoringJobRequest;
+
+                    /**
+                     * Decodes a ResumeModelDeploymentMonitoringJobRequest message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns ResumeModelDeploymentMonitoringJobRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.ResumeModelDeploymentMonitoringJobRequest;
+
+                    /**
+                     * Verifies a ResumeModelDeploymentMonitoringJobRequest message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a ResumeModelDeploymentMonitoringJobRequest message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns ResumeModelDeploymentMonitoringJobRequest
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.ResumeModelDeploymentMonitoringJobRequest;
+
+                    /**
+                     * Creates a plain object from a ResumeModelDeploymentMonitoringJobRequest message. Also converts values to other types if specified.
+                     * @param message ResumeModelDeploymentMonitoringJobRequest
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.ResumeModelDeploymentMonitoringJobRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this ResumeModelDeploymentMonitoringJobRequest to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of an UpdateModelDeploymentMonitoringJobOperationMetadata. */
+                interface IUpdateModelDeploymentMonitoringJobOperationMetadata {
+
+                    /** UpdateModelDeploymentMonitoringJobOperationMetadata genericMetadata */
+                    genericMetadata?: (google.cloud.aiplatform.v1.IGenericOperationMetadata|null);
+                }
+
+                /** Represents an UpdateModelDeploymentMonitoringJobOperationMetadata. */
+                class UpdateModelDeploymentMonitoringJobOperationMetadata implements IUpdateModelDeploymentMonitoringJobOperationMetadata {
+
+                    /**
+                     * Constructs a new UpdateModelDeploymentMonitoringJobOperationMetadata.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IUpdateModelDeploymentMonitoringJobOperationMetadata);
+
+                    /** UpdateModelDeploymentMonitoringJobOperationMetadata genericMetadata. */
+                    public genericMetadata?: (google.cloud.aiplatform.v1.IGenericOperationMetadata|null);
+
+                    /**
+                     * Creates a new UpdateModelDeploymentMonitoringJobOperationMetadata instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns UpdateModelDeploymentMonitoringJobOperationMetadata instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IUpdateModelDeploymentMonitoringJobOperationMetadata): google.cloud.aiplatform.v1.UpdateModelDeploymentMonitoringJobOperationMetadata;
+
+                    /**
+                     * Encodes the specified UpdateModelDeploymentMonitoringJobOperationMetadata message. Does not implicitly {@link google.cloud.aiplatform.v1.UpdateModelDeploymentMonitoringJobOperationMetadata.verify|verify} messages.
+                     * @param message UpdateModelDeploymentMonitoringJobOperationMetadata message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IUpdateModelDeploymentMonitoringJobOperationMetadata, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified UpdateModelDeploymentMonitoringJobOperationMetadata message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.UpdateModelDeploymentMonitoringJobOperationMetadata.verify|verify} messages.
+                     * @param message UpdateModelDeploymentMonitoringJobOperationMetadata message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IUpdateModelDeploymentMonitoringJobOperationMetadata, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes an UpdateModelDeploymentMonitoringJobOperationMetadata message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns UpdateModelDeploymentMonitoringJobOperationMetadata
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.UpdateModelDeploymentMonitoringJobOperationMetadata;
+
+                    /**
+                     * Decodes an UpdateModelDeploymentMonitoringJobOperationMetadata message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns UpdateModelDeploymentMonitoringJobOperationMetadata
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.UpdateModelDeploymentMonitoringJobOperationMetadata;
+
+                    /**
+                     * Verifies an UpdateModelDeploymentMonitoringJobOperationMetadata message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates an UpdateModelDeploymentMonitoringJobOperationMetadata message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns UpdateModelDeploymentMonitoringJobOperationMetadata
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.UpdateModelDeploymentMonitoringJobOperationMetadata;
+
+                    /**
+                     * Creates a plain object from an UpdateModelDeploymentMonitoringJobOperationMetadata message. Also converts values to other types if specified.
+                     * @param message UpdateModelDeploymentMonitoringJobOperationMetadata
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.UpdateModelDeploymentMonitoringJobOperationMetadata, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this UpdateModelDeploymentMonitoringJobOperationMetadata to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
                 /** Properties of a MigratableResource. */
                 interface IMigratableResource {
 
@@ -16659,6 +25901,9 @@ export namespace google {
 
                     /** ModelEvaluation sliceDimensions */
                     sliceDimensions?: (string[]|null);
+
+                    /** ModelEvaluation modelExplanation */
+                    modelExplanation?: (google.cloud.aiplatform.v1.IModelExplanation|null);
                 }
 
                 /** Represents a ModelEvaluation. */
@@ -16684,6 +25929,9 @@ export namespace google {
 
                     /** ModelEvaluation sliceDimensions. */
                     public sliceDimensions: string[];
+
+                    /** ModelEvaluation modelExplanation. */
+                    public modelExplanation?: (google.cloud.aiplatform.v1.IModelExplanation|null);
 
                     /**
                      * Creates a new ModelEvaluation instance using the specified properties.
@@ -21396,6 +30644,34 @@ export namespace google {
                      * @returns Promise
                      */
                     public predict(request: google.cloud.aiplatform.v1.IPredictRequest): Promise<google.cloud.aiplatform.v1.PredictResponse>;
+
+                    /**
+                     * Calls RawPredict.
+                     * @param request RawPredictRequest message or plain object
+                     * @param callback Node-style callback called with the error, if any, and HttpBody
+                     */
+                    public rawPredict(request: google.cloud.aiplatform.v1.IRawPredictRequest, callback: google.cloud.aiplatform.v1.PredictionService.RawPredictCallback): void;
+
+                    /**
+                     * Calls RawPredict.
+                     * @param request RawPredictRequest message or plain object
+                     * @returns Promise
+                     */
+                    public rawPredict(request: google.cloud.aiplatform.v1.IRawPredictRequest): Promise<google.api.HttpBody>;
+
+                    /**
+                     * Calls Explain.
+                     * @param request ExplainRequest message or plain object
+                     * @param callback Node-style callback called with the error, if any, and ExplainResponse
+                     */
+                    public explain(request: google.cloud.aiplatform.v1.IExplainRequest, callback: google.cloud.aiplatform.v1.PredictionService.ExplainCallback): void;
+
+                    /**
+                     * Calls Explain.
+                     * @param request ExplainRequest message or plain object
+                     * @returns Promise
+                     */
+                    public explain(request: google.cloud.aiplatform.v1.IExplainRequest): Promise<google.cloud.aiplatform.v1.ExplainResponse>;
                 }
 
                 namespace PredictionService {
@@ -21406,6 +30682,20 @@ export namespace google {
                      * @param [response] PredictResponse
                      */
                     type PredictCallback = (error: (Error|null), response?: google.cloud.aiplatform.v1.PredictResponse) => void;
+
+                    /**
+                     * Callback as used by {@link google.cloud.aiplatform.v1.PredictionService#rawPredict}.
+                     * @param error Error, if any
+                     * @param [response] HttpBody
+                     */
+                    type RawPredictCallback = (error: (Error|null), response?: google.api.HttpBody) => void;
+
+                    /**
+                     * Callback as used by {@link google.cloud.aiplatform.v1.PredictionService#explain}.
+                     * @param error Error, if any
+                     * @param [response] ExplainResponse
+                     */
+                    type ExplainCallback = (error: (Error|null), response?: google.cloud.aiplatform.v1.ExplainResponse) => void;
                 }
 
                 /** Properties of a PredictRequest. */
@@ -21601,6 +30891,318 @@ export namespace google {
 
                     /**
                      * Converts this PredictResponse to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of a RawPredictRequest. */
+                interface IRawPredictRequest {
+
+                    /** RawPredictRequest endpoint */
+                    endpoint?: (string|null);
+
+                    /** RawPredictRequest httpBody */
+                    httpBody?: (google.api.IHttpBody|null);
+                }
+
+                /** Represents a RawPredictRequest. */
+                class RawPredictRequest implements IRawPredictRequest {
+
+                    /**
+                     * Constructs a new RawPredictRequest.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IRawPredictRequest);
+
+                    /** RawPredictRequest endpoint. */
+                    public endpoint: string;
+
+                    /** RawPredictRequest httpBody. */
+                    public httpBody?: (google.api.IHttpBody|null);
+
+                    /**
+                     * Creates a new RawPredictRequest instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns RawPredictRequest instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IRawPredictRequest): google.cloud.aiplatform.v1.RawPredictRequest;
+
+                    /**
+                     * Encodes the specified RawPredictRequest message. Does not implicitly {@link google.cloud.aiplatform.v1.RawPredictRequest.verify|verify} messages.
+                     * @param message RawPredictRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IRawPredictRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified RawPredictRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.RawPredictRequest.verify|verify} messages.
+                     * @param message RawPredictRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IRawPredictRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a RawPredictRequest message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns RawPredictRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.RawPredictRequest;
+
+                    /**
+                     * Decodes a RawPredictRequest message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns RawPredictRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.RawPredictRequest;
+
+                    /**
+                     * Verifies a RawPredictRequest message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a RawPredictRequest message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns RawPredictRequest
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.RawPredictRequest;
+
+                    /**
+                     * Creates a plain object from a RawPredictRequest message. Also converts values to other types if specified.
+                     * @param message RawPredictRequest
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.RawPredictRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this RawPredictRequest to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of an ExplainRequest. */
+                interface IExplainRequest {
+
+                    /** ExplainRequest endpoint */
+                    endpoint?: (string|null);
+
+                    /** ExplainRequest instances */
+                    instances?: (google.protobuf.IValue[]|null);
+
+                    /** ExplainRequest parameters */
+                    parameters?: (google.protobuf.IValue|null);
+
+                    /** ExplainRequest explanationSpecOverride */
+                    explanationSpecOverride?: (google.cloud.aiplatform.v1.IExplanationSpecOverride|null);
+
+                    /** ExplainRequest deployedModelId */
+                    deployedModelId?: (string|null);
+                }
+
+                /** Represents an ExplainRequest. */
+                class ExplainRequest implements IExplainRequest {
+
+                    /**
+                     * Constructs a new ExplainRequest.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IExplainRequest);
+
+                    /** ExplainRequest endpoint. */
+                    public endpoint: string;
+
+                    /** ExplainRequest instances. */
+                    public instances: google.protobuf.IValue[];
+
+                    /** ExplainRequest parameters. */
+                    public parameters?: (google.protobuf.IValue|null);
+
+                    /** ExplainRequest explanationSpecOverride. */
+                    public explanationSpecOverride?: (google.cloud.aiplatform.v1.IExplanationSpecOverride|null);
+
+                    /** ExplainRequest deployedModelId. */
+                    public deployedModelId: string;
+
+                    /**
+                     * Creates a new ExplainRequest instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns ExplainRequest instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IExplainRequest): google.cloud.aiplatform.v1.ExplainRequest;
+
+                    /**
+                     * Encodes the specified ExplainRequest message. Does not implicitly {@link google.cloud.aiplatform.v1.ExplainRequest.verify|verify} messages.
+                     * @param message ExplainRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IExplainRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified ExplainRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.ExplainRequest.verify|verify} messages.
+                     * @param message ExplainRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IExplainRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes an ExplainRequest message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns ExplainRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.ExplainRequest;
+
+                    /**
+                     * Decodes an ExplainRequest message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns ExplainRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.ExplainRequest;
+
+                    /**
+                     * Verifies an ExplainRequest message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates an ExplainRequest message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns ExplainRequest
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.ExplainRequest;
+
+                    /**
+                     * Creates a plain object from an ExplainRequest message. Also converts values to other types if specified.
+                     * @param message ExplainRequest
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.ExplainRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this ExplainRequest to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of an ExplainResponse. */
+                interface IExplainResponse {
+
+                    /** ExplainResponse explanations */
+                    explanations?: (google.cloud.aiplatform.v1.IExplanation[]|null);
+
+                    /** ExplainResponse deployedModelId */
+                    deployedModelId?: (string|null);
+
+                    /** ExplainResponse predictions */
+                    predictions?: (google.protobuf.IValue[]|null);
+                }
+
+                /** Represents an ExplainResponse. */
+                class ExplainResponse implements IExplainResponse {
+
+                    /**
+                     * Constructs a new ExplainResponse.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IExplainResponse);
+
+                    /** ExplainResponse explanations. */
+                    public explanations: google.cloud.aiplatform.v1.IExplanation[];
+
+                    /** ExplainResponse deployedModelId. */
+                    public deployedModelId: string;
+
+                    /** ExplainResponse predictions. */
+                    public predictions: google.protobuf.IValue[];
+
+                    /**
+                     * Creates a new ExplainResponse instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns ExplainResponse instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IExplainResponse): google.cloud.aiplatform.v1.ExplainResponse;
+
+                    /**
+                     * Encodes the specified ExplainResponse message. Does not implicitly {@link google.cloud.aiplatform.v1.ExplainResponse.verify|verify} messages.
+                     * @param message ExplainResponse message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IExplainResponse, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified ExplainResponse message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.ExplainResponse.verify|verify} messages.
+                     * @param message ExplainResponse message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IExplainResponse, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes an ExplainResponse message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns ExplainResponse
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.ExplainResponse;
+
+                    /**
+                     * Decodes an ExplainResponse message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns ExplainResponse
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.ExplainResponse;
+
+                    /**
+                     * Verifies an ExplainResponse message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates an ExplainResponse message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns ExplainResponse
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.ExplainResponse;
+
+                    /**
+                     * Creates a plain object from an ExplainResponse message. Also converts values to other types if specified.
+                     * @param message ExplainResponse
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.ExplainResponse, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this ExplainResponse to JSON.
                      * @returns JSON object
                      */
                     public toJSON(): { [k: string]: any };
