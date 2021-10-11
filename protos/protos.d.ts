@@ -42425,6 +42425,9 @@ export namespace google {
                     /** ExplanationParameters xraiAttribution */
                     xraiAttribution?: (google.cloud.aiplatform.v1beta1.IXraiAttribution|null);
 
+                    /** ExplanationParameters similarity */
+                    similarity?: (google.cloud.aiplatform.v1beta1.ISimilarity|null);
+
                     /** ExplanationParameters topK */
                     topK?: (number|null);
 
@@ -42450,6 +42453,9 @@ export namespace google {
                     /** ExplanationParameters xraiAttribution. */
                     public xraiAttribution?: (google.cloud.aiplatform.v1beta1.IXraiAttribution|null);
 
+                    /** ExplanationParameters similarity. */
+                    public similarity?: (google.cloud.aiplatform.v1beta1.ISimilarity|null);
+
                     /** ExplanationParameters topK. */
                     public topK: number;
 
@@ -42457,7 +42463,7 @@ export namespace google {
                     public outputIndices?: (google.protobuf.IListValue|null);
 
                     /** ExplanationParameters method. */
-                    public method?: ("sampledShapleyAttribution"|"integratedGradientsAttribution"|"xraiAttribution");
+                    public method?: ("sampledShapleyAttribution"|"integratedGradientsAttribution"|"xraiAttribution"|"similarity");
 
                     /**
                      * Creates a new ExplanationParameters instance using the specified properties.
@@ -43104,6 +43110,102 @@ export namespace google {
                          */
                         public toJSON(): { [k: string]: any };
                     }
+                }
+
+                /** Properties of a Similarity. */
+                interface ISimilarity {
+
+                    /** Similarity gcsSource */
+                    gcsSource?: (google.cloud.aiplatform.v1beta1.IGcsSource|null);
+
+                    /** Similarity nearestNeighborSearchConfig */
+                    nearestNeighborSearchConfig?: (google.protobuf.IValue|null);
+                }
+
+                /** Represents a Similarity. */
+                class Similarity implements ISimilarity {
+
+                    /**
+                     * Constructs a new Similarity.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1beta1.ISimilarity);
+
+                    /** Similarity gcsSource. */
+                    public gcsSource?: (google.cloud.aiplatform.v1beta1.IGcsSource|null);
+
+                    /** Similarity nearestNeighborSearchConfig. */
+                    public nearestNeighborSearchConfig?: (google.protobuf.IValue|null);
+
+                    /**
+                     * Creates a new Similarity instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns Similarity instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1beta1.ISimilarity): google.cloud.aiplatform.v1beta1.Similarity;
+
+                    /**
+                     * Encodes the specified Similarity message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.Similarity.verify|verify} messages.
+                     * @param message Similarity message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1beta1.ISimilarity, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified Similarity message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.Similarity.verify|verify} messages.
+                     * @param message Similarity message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1beta1.ISimilarity, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a Similarity message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns Similarity
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1beta1.Similarity;
+
+                    /**
+                     * Decodes a Similarity message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns Similarity
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1beta1.Similarity;
+
+                    /**
+                     * Verifies a Similarity message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a Similarity message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns Similarity
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1beta1.Similarity;
+
+                    /**
+                     * Creates a plain object from a Similarity message. Also converts values to other types if specified.
+                     * @param message Similarity
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1beta1.Similarity, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this Similarity to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
                 }
 
                 /** Properties of an ExplanationSpecOverride. */
@@ -48335,6 +48437,9 @@ export namespace google {
 
                     /** SpecialistPool pendingDataLabelingJobs */
                     pendingDataLabelingJobs?: (string[]|null);
+
+                    /** SpecialistPool specialistWorkerEmails */
+                    specialistWorkerEmails?: (string[]|null);
                 }
 
                 /** Represents a SpecialistPool. */
@@ -48360,6 +48465,9 @@ export namespace google {
 
                     /** SpecialistPool pendingDataLabelingJobs. */
                     public pendingDataLabelingJobs: string[];
+
+                    /** SpecialistPool specialistWorkerEmails. */
+                    public specialistWorkerEmails: string[];
 
                     /**
                      * Creates a new SpecialistPool instance using the specified properties.
@@ -53016,6 +53124,9 @@ export namespace google {
                     /** ModelDeploymentMonitoringJob encryptionSpec */
                     encryptionSpec?: (google.cloud.aiplatform.v1beta1.IEncryptionSpec|null);
 
+                    /** ModelDeploymentMonitoringJob enableMonitoringPipelineLogs */
+                    enableMonitoringPipelineLogs?: (boolean|null);
+
                     /** ModelDeploymentMonitoringJob error */
                     error?: (google.rpc.IStatus|null);
                 }
@@ -53088,6 +53199,9 @@ export namespace google {
 
                     /** ModelDeploymentMonitoringJob encryptionSpec. */
                     public encryptionSpec?: (google.cloud.aiplatform.v1beta1.IEncryptionSpec|null);
+
+                    /** ModelDeploymentMonitoringJob enableMonitoringPipelineLogs. */
+                    public enableMonitoringPipelineLogs: boolean;
 
                     /** ModelDeploymentMonitoringJob error. */
                     public error?: (google.rpc.IStatus|null);
@@ -56192,6 +56306,9 @@ export namespace google {
 
                     /** Featurestore state */
                     state?: (google.cloud.aiplatform.v1beta1.Featurestore.State|keyof typeof google.cloud.aiplatform.v1beta1.Featurestore.State|null);
+
+                    /** Featurestore encryptionSpec */
+                    encryptionSpec?: (google.cloud.aiplatform.v1beta1.IEncryptionSpec|null);
                 }
 
                 /** Represents a Featurestore. */
@@ -56223,6 +56340,9 @@ export namespace google {
 
                     /** Featurestore state. */
                     public state: (google.cloud.aiplatform.v1beta1.Featurestore.State|keyof typeof google.cloud.aiplatform.v1beta1.Featurestore.State);
+
+                    /** Featurestore encryptionSpec. */
+                    public encryptionSpec?: (google.cloud.aiplatform.v1beta1.IEncryptionSpec|null);
 
                     /**
                      * Creates a new Featurestore instance using the specified properties.
@@ -82746,6 +82866,9 @@ export namespace google {
                     /** PipelineTaskDetail error */
                     error?: (google.rpc.IStatus|null);
 
+                    /** PipelineTaskDetail pipelineTaskStatus */
+                    pipelineTaskStatus?: (google.cloud.aiplatform.v1beta1.PipelineTaskDetail.IPipelineTaskStatus[]|null);
+
                     /** PipelineTaskDetail inputs */
                     inputs?: ({ [k: string]: google.cloud.aiplatform.v1beta1.PipelineTaskDetail.IArtifactList }|null);
 
@@ -82791,6 +82914,9 @@ export namespace google {
 
                     /** PipelineTaskDetail error. */
                     public error?: (google.rpc.IStatus|null);
+
+                    /** PipelineTaskDetail pipelineTaskStatus. */
+                    public pipelineTaskStatus: google.cloud.aiplatform.v1beta1.PipelineTaskDetail.IPipelineTaskStatus[];
 
                     /** PipelineTaskDetail inputs. */
                     public inputs: { [k: string]: google.cloud.aiplatform.v1beta1.PipelineTaskDetail.IArtifactList };
@@ -82870,6 +82996,108 @@ export namespace google {
                 }
 
                 namespace PipelineTaskDetail {
+
+                    /** Properties of a PipelineTaskStatus. */
+                    interface IPipelineTaskStatus {
+
+                        /** PipelineTaskStatus updateTime */
+                        updateTime?: (google.protobuf.ITimestamp|null);
+
+                        /** PipelineTaskStatus state */
+                        state?: (google.cloud.aiplatform.v1beta1.PipelineTaskDetail.State|keyof typeof google.cloud.aiplatform.v1beta1.PipelineTaskDetail.State|null);
+
+                        /** PipelineTaskStatus error */
+                        error?: (google.rpc.IStatus|null);
+                    }
+
+                    /** Represents a PipelineTaskStatus. */
+                    class PipelineTaskStatus implements IPipelineTaskStatus {
+
+                        /**
+                         * Constructs a new PipelineTaskStatus.
+                         * @param [properties] Properties to set
+                         */
+                        constructor(properties?: google.cloud.aiplatform.v1beta1.PipelineTaskDetail.IPipelineTaskStatus);
+
+                        /** PipelineTaskStatus updateTime. */
+                        public updateTime?: (google.protobuf.ITimestamp|null);
+
+                        /** PipelineTaskStatus state. */
+                        public state: (google.cloud.aiplatform.v1beta1.PipelineTaskDetail.State|keyof typeof google.cloud.aiplatform.v1beta1.PipelineTaskDetail.State);
+
+                        /** PipelineTaskStatus error. */
+                        public error?: (google.rpc.IStatus|null);
+
+                        /**
+                         * Creates a new PipelineTaskStatus instance using the specified properties.
+                         * @param [properties] Properties to set
+                         * @returns PipelineTaskStatus instance
+                         */
+                        public static create(properties?: google.cloud.aiplatform.v1beta1.PipelineTaskDetail.IPipelineTaskStatus): google.cloud.aiplatform.v1beta1.PipelineTaskDetail.PipelineTaskStatus;
+
+                        /**
+                         * Encodes the specified PipelineTaskStatus message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.PipelineTaskDetail.PipelineTaskStatus.verify|verify} messages.
+                         * @param message PipelineTaskStatus message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encode(message: google.cloud.aiplatform.v1beta1.PipelineTaskDetail.IPipelineTaskStatus, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Encodes the specified PipelineTaskStatus message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.PipelineTaskDetail.PipelineTaskStatus.verify|verify} messages.
+                         * @param message PipelineTaskStatus message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encodeDelimited(message: google.cloud.aiplatform.v1beta1.PipelineTaskDetail.IPipelineTaskStatus, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Decodes a PipelineTaskStatus message from the specified reader or buffer.
+                         * @param reader Reader or buffer to decode from
+                         * @param [length] Message length if known beforehand
+                         * @returns PipelineTaskStatus
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1beta1.PipelineTaskDetail.PipelineTaskStatus;
+
+                        /**
+                         * Decodes a PipelineTaskStatus message from the specified reader or buffer, length delimited.
+                         * @param reader Reader or buffer to decode from
+                         * @returns PipelineTaskStatus
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1beta1.PipelineTaskDetail.PipelineTaskStatus;
+
+                        /**
+                         * Verifies a PipelineTaskStatus message.
+                         * @param message Plain object to verify
+                         * @returns `null` if valid, otherwise the reason why it is not
+                         */
+                        public static verify(message: { [k: string]: any }): (string|null);
+
+                        /**
+                         * Creates a PipelineTaskStatus message from a plain object. Also converts values to their respective internal types.
+                         * @param object Plain object
+                         * @returns PipelineTaskStatus
+                         */
+                        public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1beta1.PipelineTaskDetail.PipelineTaskStatus;
+
+                        /**
+                         * Creates a plain object from a PipelineTaskStatus message. Also converts values to other types if specified.
+                         * @param message PipelineTaskStatus
+                         * @param [options] Conversion options
+                         * @returns Plain object
+                         */
+                        public static toObject(message: google.cloud.aiplatform.v1beta1.PipelineTaskDetail.PipelineTaskStatus, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                        /**
+                         * Converts this PipelineTaskStatus to JSON.
+                         * @returns JSON object
+                         */
+                        public toJSON(): { [k: string]: any };
+                    }
 
                     /** Properties of an ArtifactList. */
                     interface IArtifactList {
@@ -84280,6 +84508,9 @@ export namespace google {
 
                     /** ListPipelineJobsRequest pageToken */
                     pageToken?: (string|null);
+
+                    /** ListPipelineJobsRequest orderBy */
+                    orderBy?: (string|null);
                 }
 
                 /** Represents a ListPipelineJobsRequest. */
@@ -84302,6 +84533,9 @@ export namespace google {
 
                     /** ListPipelineJobsRequest pageToken. */
                     public pageToken: string;
+
+                    /** ListPipelineJobsRequest orderBy. */
+                    public orderBy: string;
 
                     /**
                      * Creates a new ListPipelineJobsRequest instance using the specified properties.
@@ -84847,6 +85081,12 @@ export namespace google {
 
                     /** PredictResponse deployedModelId */
                     deployedModelId?: (string|null);
+
+                    /** PredictResponse model */
+                    model?: (string|null);
+
+                    /** PredictResponse modelDisplayName */
+                    modelDisplayName?: (string|null);
                 }
 
                 /** Represents a PredictResponse. */
@@ -84863,6 +85103,12 @@ export namespace google {
 
                     /** PredictResponse deployedModelId. */
                     public deployedModelId: string;
+
+                    /** PredictResponse model. */
+                    public model: string;
+
+                    /** PredictResponse modelDisplayName. */
+                    public modelDisplayName: string;
 
                     /**
                      * Creates a new PredictResponse instance using the specified properties.
@@ -97946,6 +98192,20 @@ export namespace google {
                     public deleteTensorboardTimeSeries(request: google.cloud.aiplatform.v1beta1.IDeleteTensorboardTimeSeriesRequest): Promise<google.longrunning.Operation>;
 
                     /**
+                     * Calls BatchReadTensorboardTimeSeriesData.
+                     * @param request BatchReadTensorboardTimeSeriesDataRequest message or plain object
+                     * @param callback Node-style callback called with the error, if any, and BatchReadTensorboardTimeSeriesDataResponse
+                     */
+                    public batchReadTensorboardTimeSeriesData(request: google.cloud.aiplatform.v1beta1.IBatchReadTensorboardTimeSeriesDataRequest, callback: google.cloud.aiplatform.v1beta1.TensorboardService.BatchReadTensorboardTimeSeriesDataCallback): void;
+
+                    /**
+                     * Calls BatchReadTensorboardTimeSeriesData.
+                     * @param request BatchReadTensorboardTimeSeriesDataRequest message or plain object
+                     * @returns Promise
+                     */
+                    public batchReadTensorboardTimeSeriesData(request: google.cloud.aiplatform.v1beta1.IBatchReadTensorboardTimeSeriesDataRequest): Promise<google.cloud.aiplatform.v1beta1.BatchReadTensorboardTimeSeriesDataResponse>;
+
+                    /**
                      * Calls ReadTensorboardTimeSeriesData.
                      * @param request ReadTensorboardTimeSeriesDataRequest message or plain object
                      * @param callback Node-style callback called with the error, if any, and ReadTensorboardTimeSeriesDataResponse
@@ -98171,6 +98431,13 @@ export namespace google {
                      * @param [response] Operation
                      */
                     type DeleteTensorboardTimeSeriesCallback = (error: (Error|null), response?: google.longrunning.Operation) => void;
+
+                    /**
+                     * Callback as used by {@link google.cloud.aiplatform.v1beta1.TensorboardService#batchReadTensorboardTimeSeriesData}.
+                     * @param error Error, if any
+                     * @param [response] BatchReadTensorboardTimeSeriesDataResponse
+                     */
+                    type BatchReadTensorboardTimeSeriesDataCallback = (error: (Error|null), response?: google.cloud.aiplatform.v1beta1.BatchReadTensorboardTimeSeriesDataResponse) => void;
 
                     /**
                      * Callback as used by {@link google.cloud.aiplatform.v1beta1.TensorboardService#readTensorboardTimeSeriesData}.
@@ -101131,6 +101398,192 @@ export namespace google {
 
                     /**
                      * Converts this DeleteTensorboardTimeSeriesRequest to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of a BatchReadTensorboardTimeSeriesDataRequest. */
+                interface IBatchReadTensorboardTimeSeriesDataRequest {
+
+                    /** BatchReadTensorboardTimeSeriesDataRequest tensorboard */
+                    tensorboard?: (string|null);
+
+                    /** BatchReadTensorboardTimeSeriesDataRequest timeSeries */
+                    timeSeries?: (string[]|null);
+                }
+
+                /** Represents a BatchReadTensorboardTimeSeriesDataRequest. */
+                class BatchReadTensorboardTimeSeriesDataRequest implements IBatchReadTensorboardTimeSeriesDataRequest {
+
+                    /**
+                     * Constructs a new BatchReadTensorboardTimeSeriesDataRequest.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1beta1.IBatchReadTensorboardTimeSeriesDataRequest);
+
+                    /** BatchReadTensorboardTimeSeriesDataRequest tensorboard. */
+                    public tensorboard: string;
+
+                    /** BatchReadTensorboardTimeSeriesDataRequest timeSeries. */
+                    public timeSeries: string[];
+
+                    /**
+                     * Creates a new BatchReadTensorboardTimeSeriesDataRequest instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns BatchReadTensorboardTimeSeriesDataRequest instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1beta1.IBatchReadTensorboardTimeSeriesDataRequest): google.cloud.aiplatform.v1beta1.BatchReadTensorboardTimeSeriesDataRequest;
+
+                    /**
+                     * Encodes the specified BatchReadTensorboardTimeSeriesDataRequest message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.BatchReadTensorboardTimeSeriesDataRequest.verify|verify} messages.
+                     * @param message BatchReadTensorboardTimeSeriesDataRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1beta1.IBatchReadTensorboardTimeSeriesDataRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified BatchReadTensorboardTimeSeriesDataRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.BatchReadTensorboardTimeSeriesDataRequest.verify|verify} messages.
+                     * @param message BatchReadTensorboardTimeSeriesDataRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1beta1.IBatchReadTensorboardTimeSeriesDataRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a BatchReadTensorboardTimeSeriesDataRequest message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns BatchReadTensorboardTimeSeriesDataRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1beta1.BatchReadTensorboardTimeSeriesDataRequest;
+
+                    /**
+                     * Decodes a BatchReadTensorboardTimeSeriesDataRequest message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns BatchReadTensorboardTimeSeriesDataRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1beta1.BatchReadTensorboardTimeSeriesDataRequest;
+
+                    /**
+                     * Verifies a BatchReadTensorboardTimeSeriesDataRequest message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a BatchReadTensorboardTimeSeriesDataRequest message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns BatchReadTensorboardTimeSeriesDataRequest
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1beta1.BatchReadTensorboardTimeSeriesDataRequest;
+
+                    /**
+                     * Creates a plain object from a BatchReadTensorboardTimeSeriesDataRequest message. Also converts values to other types if specified.
+                     * @param message BatchReadTensorboardTimeSeriesDataRequest
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1beta1.BatchReadTensorboardTimeSeriesDataRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this BatchReadTensorboardTimeSeriesDataRequest to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of a BatchReadTensorboardTimeSeriesDataResponse. */
+                interface IBatchReadTensorboardTimeSeriesDataResponse {
+
+                    /** BatchReadTensorboardTimeSeriesDataResponse timeSeriesData */
+                    timeSeriesData?: (google.cloud.aiplatform.v1beta1.ITimeSeriesData[]|null);
+                }
+
+                /** Represents a BatchReadTensorboardTimeSeriesDataResponse. */
+                class BatchReadTensorboardTimeSeriesDataResponse implements IBatchReadTensorboardTimeSeriesDataResponse {
+
+                    /**
+                     * Constructs a new BatchReadTensorboardTimeSeriesDataResponse.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1beta1.IBatchReadTensorboardTimeSeriesDataResponse);
+
+                    /** BatchReadTensorboardTimeSeriesDataResponse timeSeriesData. */
+                    public timeSeriesData: google.cloud.aiplatform.v1beta1.ITimeSeriesData[];
+
+                    /**
+                     * Creates a new BatchReadTensorboardTimeSeriesDataResponse instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns BatchReadTensorboardTimeSeriesDataResponse instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1beta1.IBatchReadTensorboardTimeSeriesDataResponse): google.cloud.aiplatform.v1beta1.BatchReadTensorboardTimeSeriesDataResponse;
+
+                    /**
+                     * Encodes the specified BatchReadTensorboardTimeSeriesDataResponse message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.BatchReadTensorboardTimeSeriesDataResponse.verify|verify} messages.
+                     * @param message BatchReadTensorboardTimeSeriesDataResponse message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1beta1.IBatchReadTensorboardTimeSeriesDataResponse, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified BatchReadTensorboardTimeSeriesDataResponse message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.BatchReadTensorboardTimeSeriesDataResponse.verify|verify} messages.
+                     * @param message BatchReadTensorboardTimeSeriesDataResponse message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1beta1.IBatchReadTensorboardTimeSeriesDataResponse, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a BatchReadTensorboardTimeSeriesDataResponse message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns BatchReadTensorboardTimeSeriesDataResponse
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1beta1.BatchReadTensorboardTimeSeriesDataResponse;
+
+                    /**
+                     * Decodes a BatchReadTensorboardTimeSeriesDataResponse message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns BatchReadTensorboardTimeSeriesDataResponse
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1beta1.BatchReadTensorboardTimeSeriesDataResponse;
+
+                    /**
+                     * Verifies a BatchReadTensorboardTimeSeriesDataResponse message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a BatchReadTensorboardTimeSeriesDataResponse message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns BatchReadTensorboardTimeSeriesDataResponse
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1beta1.BatchReadTensorboardTimeSeriesDataResponse;
+
+                    /**
+                     * Creates a plain object from a BatchReadTensorboardTimeSeriesDataResponse message. Also converts values to other types if specified.
+                     * @param message BatchReadTensorboardTimeSeriesDataResponse
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1beta1.BatchReadTensorboardTimeSeriesDataResponse, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this BatchReadTensorboardTimeSeriesDataResponse to JSON.
                      * @returns JSON object
                      */
                     public toJSON(): { [k: string]: any };
