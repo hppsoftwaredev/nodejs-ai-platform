@@ -99734,6 +99734,7 @@
                              * @interface IRuntimeConfig
                              * @property {Object.<string,google.cloud.aiplatform.v1.IValue>|null} [parameters] RuntimeConfig parameters
                              * @property {string|null} [gcsOutputDirectory] RuntimeConfig gcsOutputDirectory
+                             * @property {Object.<string,google.protobuf.IValue>|null} [parameterValues] RuntimeConfig parameterValues
                              */
     
                             /**
@@ -99746,6 +99747,7 @@
                              */
                             function RuntimeConfig(properties) {
                                 this.parameters = {};
+                                this.parameterValues = {};
                                 if (properties)
                                     for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
                                         if (properties[keys[i]] != null)
@@ -99767,6 +99769,14 @@
                              * @instance
                              */
                             RuntimeConfig.prototype.gcsOutputDirectory = "";
+    
+                            /**
+                             * RuntimeConfig parameterValues.
+                             * @member {Object.<string,google.protobuf.IValue>} parameterValues
+                             * @memberof google.cloud.aiplatform.v1.PipelineJob.RuntimeConfig
+                             * @instance
+                             */
+                            RuntimeConfig.prototype.parameterValues = $util.emptyObject;
     
                             /**
                              * Creates a new RuntimeConfig instance using the specified properties.
@@ -99799,6 +99809,11 @@
                                     }
                                 if (message.gcsOutputDirectory != null && Object.hasOwnProperty.call(message, "gcsOutputDirectory"))
                                     writer.uint32(/* id 2, wireType 2 =*/18).string(message.gcsOutputDirectory);
+                                if (message.parameterValues != null && Object.hasOwnProperty.call(message, "parameterValues"))
+                                    for (var keys = Object.keys(message.parameterValues), i = 0; i < keys.length; ++i) {
+                                        writer.uint32(/* id 3, wireType 2 =*/26).fork().uint32(/* id 1, wireType 2 =*/10).string(keys[i]);
+                                        $root.google.protobuf.Value.encode(message.parameterValues[keys[i]], writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim().ldelim();
+                                    }
                                 return writer;
                             };
     
@@ -99858,6 +99873,28 @@
                                     case 2:
                                         message.gcsOutputDirectory = reader.string();
                                         break;
+                                    case 3:
+                                        if (message.parameterValues === $util.emptyObject)
+                                            message.parameterValues = {};
+                                        var end2 = reader.uint32() + reader.pos;
+                                        key = "";
+                                        value = null;
+                                        while (reader.pos < end2) {
+                                            var tag2 = reader.uint32();
+                                            switch (tag2 >>> 3) {
+                                            case 1:
+                                                key = reader.string();
+                                                break;
+                                            case 2:
+                                                value = $root.google.protobuf.Value.decode(reader, reader.uint32());
+                                                break;
+                                            default:
+                                                reader.skipType(tag2 & 7);
+                                                break;
+                                            }
+                                        }
+                                        message.parameterValues[key] = value;
+                                        break;
                                     default:
                                         reader.skipType(tag & 7);
                                         break;
@@ -99906,6 +99943,16 @@
                                 if (message.gcsOutputDirectory != null && message.hasOwnProperty("gcsOutputDirectory"))
                                     if (!$util.isString(message.gcsOutputDirectory))
                                         return "gcsOutputDirectory: string expected";
+                                if (message.parameterValues != null && message.hasOwnProperty("parameterValues")) {
+                                    if (!$util.isObject(message.parameterValues))
+                                        return "parameterValues: object expected";
+                                    var key = Object.keys(message.parameterValues);
+                                    for (var i = 0; i < key.length; ++i) {
+                                        var error = $root.google.protobuf.Value.verify(message.parameterValues[key[i]]);
+                                        if (error)
+                                            return "parameterValues." + error;
+                                    }
+                                }
                                 return null;
                             };
     
@@ -99933,6 +99980,16 @@
                                 }
                                 if (object.gcsOutputDirectory != null)
                                     message.gcsOutputDirectory = String(object.gcsOutputDirectory);
+                                if (object.parameterValues) {
+                                    if (typeof object.parameterValues !== "object")
+                                        throw TypeError(".google.cloud.aiplatform.v1.PipelineJob.RuntimeConfig.parameterValues: object expected");
+                                    message.parameterValues = {};
+                                    for (var keys = Object.keys(object.parameterValues), i = 0; i < keys.length; ++i) {
+                                        if (typeof object.parameterValues[keys[i]] !== "object")
+                                            throw TypeError(".google.cloud.aiplatform.v1.PipelineJob.RuntimeConfig.parameterValues: object expected");
+                                        message.parameterValues[keys[i]] = $root.google.protobuf.Value.fromObject(object.parameterValues[keys[i]]);
+                                    }
+                                }
                                 return message;
                             };
     
@@ -99949,8 +100006,10 @@
                                 if (!options)
                                     options = {};
                                 var object = {};
-                                if (options.objects || options.defaults)
+                                if (options.objects || options.defaults) {
                                     object.parameters = {};
+                                    object.parameterValues = {};
+                                }
                                 if (options.defaults)
                                     object.gcsOutputDirectory = "";
                                 var keys2;
@@ -99961,6 +100020,11 @@
                                 }
                                 if (message.gcsOutputDirectory != null && message.hasOwnProperty("gcsOutputDirectory"))
                                     object.gcsOutputDirectory = message.gcsOutputDirectory;
+                                if (message.parameterValues && (keys2 = Object.keys(message.parameterValues)).length) {
+                                    object.parameterValues = {};
+                                    for (var j = 0; j < keys2.length; ++j)
+                                        object.parameterValues[keys2[j]] = $root.google.protobuf.Value.toObject(message.parameterValues[keys2[j]], options);
+                                }
                                 return object;
                             };
     
@@ -100261,6 +100325,7 @@
                          * @property {google.cloud.aiplatform.v1.PipelineTaskDetail.State|null} [state] PipelineTaskDetail state
                          * @property {google.cloud.aiplatform.v1.IExecution|null} [execution] PipelineTaskDetail execution
                          * @property {google.rpc.IStatus|null} [error] PipelineTaskDetail error
+                         * @property {Array.<google.cloud.aiplatform.v1.PipelineTaskDetail.IPipelineTaskStatus>|null} [pipelineTaskStatus] PipelineTaskDetail pipelineTaskStatus
                          * @property {Object.<string,google.cloud.aiplatform.v1.PipelineTaskDetail.IArtifactList>|null} [inputs] PipelineTaskDetail inputs
                          * @property {Object.<string,google.cloud.aiplatform.v1.PipelineTaskDetail.IArtifactList>|null} [outputs] PipelineTaskDetail outputs
                          */
@@ -100274,6 +100339,7 @@
                          * @param {google.cloud.aiplatform.v1.IPipelineTaskDetail=} [properties] Properties to set
                          */
                         function PipelineTaskDetail(properties) {
+                            this.pipelineTaskStatus = [];
                             this.inputs = {};
                             this.outputs = {};
                             if (properties)
@@ -100363,6 +100429,14 @@
                         PipelineTaskDetail.prototype.error = null;
     
                         /**
+                         * PipelineTaskDetail pipelineTaskStatus.
+                         * @member {Array.<google.cloud.aiplatform.v1.PipelineTaskDetail.IPipelineTaskStatus>} pipelineTaskStatus
+                         * @memberof google.cloud.aiplatform.v1.PipelineTaskDetail
+                         * @instance
+                         */
+                        PipelineTaskDetail.prototype.pipelineTaskStatus = $util.emptyArray;
+    
+                        /**
                          * PipelineTaskDetail inputs.
                          * @member {Object.<string,google.cloud.aiplatform.v1.PipelineTaskDetail.IArtifactList>} inputs
                          * @memberof google.cloud.aiplatform.v1.PipelineTaskDetail
@@ -100432,6 +100506,9 @@
                                 }
                             if (message.parentTaskId != null && Object.hasOwnProperty.call(message, "parentTaskId"))
                                 writer.uint32(/* id 12, wireType 0 =*/96).int64(message.parentTaskId);
+                            if (message.pipelineTaskStatus != null && message.pipelineTaskStatus.length)
+                                for (var i = 0; i < message.pipelineTaskStatus.length; ++i)
+                                    $root.google.cloud.aiplatform.v1.PipelineTaskDetail.PipelineTaskStatus.encode(message.pipelineTaskStatus[i], writer.uint32(/* id 13, wireType 2 =*/106).fork()).ldelim();
                             return writer;
                         };
     
@@ -100495,6 +100572,11 @@
                                     break;
                                 case 9:
                                     message.error = $root.google.rpc.Status.decode(reader, reader.uint32());
+                                    break;
+                                case 13:
+                                    if (!(message.pipelineTaskStatus && message.pipelineTaskStatus.length))
+                                        message.pipelineTaskStatus = [];
+                                    message.pipelineTaskStatus.push($root.google.cloud.aiplatform.v1.PipelineTaskDetail.PipelineTaskStatus.decode(reader, reader.uint32()));
                                     break;
                                 case 10:
                                     if (message.inputs === $util.emptyObject)
@@ -100630,6 +100712,15 @@
                                 if (error)
                                     return "error." + error;
                             }
+                            if (message.pipelineTaskStatus != null && message.hasOwnProperty("pipelineTaskStatus")) {
+                                if (!Array.isArray(message.pipelineTaskStatus))
+                                    return "pipelineTaskStatus: array expected";
+                                for (var i = 0; i < message.pipelineTaskStatus.length; ++i) {
+                                    var error = $root.google.cloud.aiplatform.v1.PipelineTaskDetail.PipelineTaskStatus.verify(message.pipelineTaskStatus[i]);
+                                    if (error)
+                                        return "pipelineTaskStatus." + error;
+                                }
+                            }
                             if (message.inputs != null && message.hasOwnProperty("inputs")) {
                                 if (!$util.isObject(message.inputs))
                                     return "inputs: object expected";
@@ -100757,6 +100848,16 @@
                                     throw TypeError(".google.cloud.aiplatform.v1.PipelineTaskDetail.error: object expected");
                                 message.error = $root.google.rpc.Status.fromObject(object.error);
                             }
+                            if (object.pipelineTaskStatus) {
+                                if (!Array.isArray(object.pipelineTaskStatus))
+                                    throw TypeError(".google.cloud.aiplatform.v1.PipelineTaskDetail.pipelineTaskStatus: array expected");
+                                message.pipelineTaskStatus = [];
+                                for (var i = 0; i < object.pipelineTaskStatus.length; ++i) {
+                                    if (typeof object.pipelineTaskStatus[i] !== "object")
+                                        throw TypeError(".google.cloud.aiplatform.v1.PipelineTaskDetail.pipelineTaskStatus: object expected");
+                                    message.pipelineTaskStatus[i] = $root.google.cloud.aiplatform.v1.PipelineTaskDetail.PipelineTaskStatus.fromObject(object.pipelineTaskStatus[i]);
+                                }
+                            }
                             if (object.inputs) {
                                 if (typeof object.inputs !== "object")
                                     throw TypeError(".google.cloud.aiplatform.v1.PipelineTaskDetail.inputs: object expected");
@@ -100793,6 +100894,8 @@
                             if (!options)
                                 options = {};
                             var object = {};
+                            if (options.arrays || options.defaults)
+                                object.pipelineTaskStatus = [];
                             if (options.objects || options.defaults) {
                                 object.inputs = {};
                                 object.outputs = {};
@@ -100854,6 +100957,11 @@
                                     object.parentTaskId = options.longs === String ? String(message.parentTaskId) : message.parentTaskId;
                                 else
                                     object.parentTaskId = options.longs === String ? $util.Long.prototype.toString.call(message.parentTaskId) : options.longs === Number ? new $util.LongBits(message.parentTaskId.low >>> 0, message.parentTaskId.high >>> 0).toNumber() : message.parentTaskId;
+                            if (message.pipelineTaskStatus && message.pipelineTaskStatus.length) {
+                                object.pipelineTaskStatus = [];
+                                for (var j = 0; j < message.pipelineTaskStatus.length; ++j)
+                                    object.pipelineTaskStatus[j] = $root.google.cloud.aiplatform.v1.PipelineTaskDetail.PipelineTaskStatus.toObject(message.pipelineTaskStatus[j], options);
+                            }
                             return object;
                         };
     
@@ -100867,6 +100975,301 @@
                         PipelineTaskDetail.prototype.toJSON = function toJSON() {
                             return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
                         };
+    
+                        PipelineTaskDetail.PipelineTaskStatus = (function() {
+    
+                            /**
+                             * Properties of a PipelineTaskStatus.
+                             * @memberof google.cloud.aiplatform.v1.PipelineTaskDetail
+                             * @interface IPipelineTaskStatus
+                             * @property {google.protobuf.ITimestamp|null} [updateTime] PipelineTaskStatus updateTime
+                             * @property {google.cloud.aiplatform.v1.PipelineTaskDetail.State|null} [state] PipelineTaskStatus state
+                             * @property {google.rpc.IStatus|null} [error] PipelineTaskStatus error
+                             */
+    
+                            /**
+                             * Constructs a new PipelineTaskStatus.
+                             * @memberof google.cloud.aiplatform.v1.PipelineTaskDetail
+                             * @classdesc Represents a PipelineTaskStatus.
+                             * @implements IPipelineTaskStatus
+                             * @constructor
+                             * @param {google.cloud.aiplatform.v1.PipelineTaskDetail.IPipelineTaskStatus=} [properties] Properties to set
+                             */
+                            function PipelineTaskStatus(properties) {
+                                if (properties)
+                                    for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                        if (properties[keys[i]] != null)
+                                            this[keys[i]] = properties[keys[i]];
+                            }
+    
+                            /**
+                             * PipelineTaskStatus updateTime.
+                             * @member {google.protobuf.ITimestamp|null|undefined} updateTime
+                             * @memberof google.cloud.aiplatform.v1.PipelineTaskDetail.PipelineTaskStatus
+                             * @instance
+                             */
+                            PipelineTaskStatus.prototype.updateTime = null;
+    
+                            /**
+                             * PipelineTaskStatus state.
+                             * @member {google.cloud.aiplatform.v1.PipelineTaskDetail.State} state
+                             * @memberof google.cloud.aiplatform.v1.PipelineTaskDetail.PipelineTaskStatus
+                             * @instance
+                             */
+                            PipelineTaskStatus.prototype.state = 0;
+    
+                            /**
+                             * PipelineTaskStatus error.
+                             * @member {google.rpc.IStatus|null|undefined} error
+                             * @memberof google.cloud.aiplatform.v1.PipelineTaskDetail.PipelineTaskStatus
+                             * @instance
+                             */
+                            PipelineTaskStatus.prototype.error = null;
+    
+                            /**
+                             * Creates a new PipelineTaskStatus instance using the specified properties.
+                             * @function create
+                             * @memberof google.cloud.aiplatform.v1.PipelineTaskDetail.PipelineTaskStatus
+                             * @static
+                             * @param {google.cloud.aiplatform.v1.PipelineTaskDetail.IPipelineTaskStatus=} [properties] Properties to set
+                             * @returns {google.cloud.aiplatform.v1.PipelineTaskDetail.PipelineTaskStatus} PipelineTaskStatus instance
+                             */
+                            PipelineTaskStatus.create = function create(properties) {
+                                return new PipelineTaskStatus(properties);
+                            };
+    
+                            /**
+                             * Encodes the specified PipelineTaskStatus message. Does not implicitly {@link google.cloud.aiplatform.v1.PipelineTaskDetail.PipelineTaskStatus.verify|verify} messages.
+                             * @function encode
+                             * @memberof google.cloud.aiplatform.v1.PipelineTaskDetail.PipelineTaskStatus
+                             * @static
+                             * @param {google.cloud.aiplatform.v1.PipelineTaskDetail.IPipelineTaskStatus} message PipelineTaskStatus message or plain object to encode
+                             * @param {$protobuf.Writer} [writer] Writer to encode to
+                             * @returns {$protobuf.Writer} Writer
+                             */
+                            PipelineTaskStatus.encode = function encode(message, writer) {
+                                if (!writer)
+                                    writer = $Writer.create();
+                                if (message.updateTime != null && Object.hasOwnProperty.call(message, "updateTime"))
+                                    $root.google.protobuf.Timestamp.encode(message.updateTime, writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+                                if (message.state != null && Object.hasOwnProperty.call(message, "state"))
+                                    writer.uint32(/* id 2, wireType 0 =*/16).int32(message.state);
+                                if (message.error != null && Object.hasOwnProperty.call(message, "error"))
+                                    $root.google.rpc.Status.encode(message.error, writer.uint32(/* id 3, wireType 2 =*/26).fork()).ldelim();
+                                return writer;
+                            };
+    
+                            /**
+                             * Encodes the specified PipelineTaskStatus message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.PipelineTaskDetail.PipelineTaskStatus.verify|verify} messages.
+                             * @function encodeDelimited
+                             * @memberof google.cloud.aiplatform.v1.PipelineTaskDetail.PipelineTaskStatus
+                             * @static
+                             * @param {google.cloud.aiplatform.v1.PipelineTaskDetail.IPipelineTaskStatus} message PipelineTaskStatus message or plain object to encode
+                             * @param {$protobuf.Writer} [writer] Writer to encode to
+                             * @returns {$protobuf.Writer} Writer
+                             */
+                            PipelineTaskStatus.encodeDelimited = function encodeDelimited(message, writer) {
+                                return this.encode(message, writer).ldelim();
+                            };
+    
+                            /**
+                             * Decodes a PipelineTaskStatus message from the specified reader or buffer.
+                             * @function decode
+                             * @memberof google.cloud.aiplatform.v1.PipelineTaskDetail.PipelineTaskStatus
+                             * @static
+                             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                             * @param {number} [length] Message length if known beforehand
+                             * @returns {google.cloud.aiplatform.v1.PipelineTaskDetail.PipelineTaskStatus} PipelineTaskStatus
+                             * @throws {Error} If the payload is not a reader or valid buffer
+                             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                             */
+                            PipelineTaskStatus.decode = function decode(reader, length) {
+                                if (!(reader instanceof $Reader))
+                                    reader = $Reader.create(reader);
+                                var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.PipelineTaskDetail.PipelineTaskStatus();
+                                while (reader.pos < end) {
+                                    var tag = reader.uint32();
+                                    switch (tag >>> 3) {
+                                    case 1:
+                                        message.updateTime = $root.google.protobuf.Timestamp.decode(reader, reader.uint32());
+                                        break;
+                                    case 2:
+                                        message.state = reader.int32();
+                                        break;
+                                    case 3:
+                                        message.error = $root.google.rpc.Status.decode(reader, reader.uint32());
+                                        break;
+                                    default:
+                                        reader.skipType(tag & 7);
+                                        break;
+                                    }
+                                }
+                                return message;
+                            };
+    
+                            /**
+                             * Decodes a PipelineTaskStatus message from the specified reader or buffer, length delimited.
+                             * @function decodeDelimited
+                             * @memberof google.cloud.aiplatform.v1.PipelineTaskDetail.PipelineTaskStatus
+                             * @static
+                             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                             * @returns {google.cloud.aiplatform.v1.PipelineTaskDetail.PipelineTaskStatus} PipelineTaskStatus
+                             * @throws {Error} If the payload is not a reader or valid buffer
+                             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                             */
+                            PipelineTaskStatus.decodeDelimited = function decodeDelimited(reader) {
+                                if (!(reader instanceof $Reader))
+                                    reader = new $Reader(reader);
+                                return this.decode(reader, reader.uint32());
+                            };
+    
+                            /**
+                             * Verifies a PipelineTaskStatus message.
+                             * @function verify
+                             * @memberof google.cloud.aiplatform.v1.PipelineTaskDetail.PipelineTaskStatus
+                             * @static
+                             * @param {Object.<string,*>} message Plain object to verify
+                             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                             */
+                            PipelineTaskStatus.verify = function verify(message) {
+                                if (typeof message !== "object" || message === null)
+                                    return "object expected";
+                                if (message.updateTime != null && message.hasOwnProperty("updateTime")) {
+                                    var error = $root.google.protobuf.Timestamp.verify(message.updateTime);
+                                    if (error)
+                                        return "updateTime." + error;
+                                }
+                                if (message.state != null && message.hasOwnProperty("state"))
+                                    switch (message.state) {
+                                    default:
+                                        return "state: enum value expected";
+                                    case 0:
+                                    case 1:
+                                    case 2:
+                                    case 3:
+                                    case 4:
+                                    case 5:
+                                    case 6:
+                                    case 7:
+                                    case 8:
+                                    case 9:
+                                        break;
+                                    }
+                                if (message.error != null && message.hasOwnProperty("error")) {
+                                    var error = $root.google.rpc.Status.verify(message.error);
+                                    if (error)
+                                        return "error." + error;
+                                }
+                                return null;
+                            };
+    
+                            /**
+                             * Creates a PipelineTaskStatus message from a plain object. Also converts values to their respective internal types.
+                             * @function fromObject
+                             * @memberof google.cloud.aiplatform.v1.PipelineTaskDetail.PipelineTaskStatus
+                             * @static
+                             * @param {Object.<string,*>} object Plain object
+                             * @returns {google.cloud.aiplatform.v1.PipelineTaskDetail.PipelineTaskStatus} PipelineTaskStatus
+                             */
+                            PipelineTaskStatus.fromObject = function fromObject(object) {
+                                if (object instanceof $root.google.cloud.aiplatform.v1.PipelineTaskDetail.PipelineTaskStatus)
+                                    return object;
+                                var message = new $root.google.cloud.aiplatform.v1.PipelineTaskDetail.PipelineTaskStatus();
+                                if (object.updateTime != null) {
+                                    if (typeof object.updateTime !== "object")
+                                        throw TypeError(".google.cloud.aiplatform.v1.PipelineTaskDetail.PipelineTaskStatus.updateTime: object expected");
+                                    message.updateTime = $root.google.protobuf.Timestamp.fromObject(object.updateTime);
+                                }
+                                switch (object.state) {
+                                case "STATE_UNSPECIFIED":
+                                case 0:
+                                    message.state = 0;
+                                    break;
+                                case "PENDING":
+                                case 1:
+                                    message.state = 1;
+                                    break;
+                                case "RUNNING":
+                                case 2:
+                                    message.state = 2;
+                                    break;
+                                case "SUCCEEDED":
+                                case 3:
+                                    message.state = 3;
+                                    break;
+                                case "CANCEL_PENDING":
+                                case 4:
+                                    message.state = 4;
+                                    break;
+                                case "CANCELLING":
+                                case 5:
+                                    message.state = 5;
+                                    break;
+                                case "CANCELLED":
+                                case 6:
+                                    message.state = 6;
+                                    break;
+                                case "FAILED":
+                                case 7:
+                                    message.state = 7;
+                                    break;
+                                case "SKIPPED":
+                                case 8:
+                                    message.state = 8;
+                                    break;
+                                case "NOT_TRIGGERED":
+                                case 9:
+                                    message.state = 9;
+                                    break;
+                                }
+                                if (object.error != null) {
+                                    if (typeof object.error !== "object")
+                                        throw TypeError(".google.cloud.aiplatform.v1.PipelineTaskDetail.PipelineTaskStatus.error: object expected");
+                                    message.error = $root.google.rpc.Status.fromObject(object.error);
+                                }
+                                return message;
+                            };
+    
+                            /**
+                             * Creates a plain object from a PipelineTaskStatus message. Also converts values to other types if specified.
+                             * @function toObject
+                             * @memberof google.cloud.aiplatform.v1.PipelineTaskDetail.PipelineTaskStatus
+                             * @static
+                             * @param {google.cloud.aiplatform.v1.PipelineTaskDetail.PipelineTaskStatus} message PipelineTaskStatus
+                             * @param {$protobuf.IConversionOptions} [options] Conversion options
+                             * @returns {Object.<string,*>} Plain object
+                             */
+                            PipelineTaskStatus.toObject = function toObject(message, options) {
+                                if (!options)
+                                    options = {};
+                                var object = {};
+                                if (options.defaults) {
+                                    object.updateTime = null;
+                                    object.state = options.enums === String ? "STATE_UNSPECIFIED" : 0;
+                                    object.error = null;
+                                }
+                                if (message.updateTime != null && message.hasOwnProperty("updateTime"))
+                                    object.updateTime = $root.google.protobuf.Timestamp.toObject(message.updateTime, options);
+                                if (message.state != null && message.hasOwnProperty("state"))
+                                    object.state = options.enums === String ? $root.google.cloud.aiplatform.v1.PipelineTaskDetail.State[message.state] : message.state;
+                                if (message.error != null && message.hasOwnProperty("error"))
+                                    object.error = $root.google.rpc.Status.toObject(message.error, options);
+                                return object;
+                            };
+    
+                            /**
+                             * Converts this PipelineTaskStatus to JSON.
+                             * @function toJSON
+                             * @memberof google.cloud.aiplatform.v1.PipelineTaskDetail.PipelineTaskStatus
+                             * @instance
+                             * @returns {Object.<string,*>} JSON object
+                             */
+                            PipelineTaskStatus.prototype.toJSON = function toJSON() {
+                                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                            };
+    
+                            return PipelineTaskStatus;
+                        })();
     
                         PipelineTaskDetail.ArtifactList = (function() {
     
@@ -228897,6 +229300,7 @@
                              * @interface IRuntimeConfig
                              * @property {Object.<string,google.cloud.aiplatform.v1beta1.IValue>|null} [parameters] RuntimeConfig parameters
                              * @property {string|null} [gcsOutputDirectory] RuntimeConfig gcsOutputDirectory
+                             * @property {Object.<string,google.protobuf.IValue>|null} [parameterValues] RuntimeConfig parameterValues
                              */
     
                             /**
@@ -228909,6 +229313,7 @@
                              */
                             function RuntimeConfig(properties) {
                                 this.parameters = {};
+                                this.parameterValues = {};
                                 if (properties)
                                     for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
                                         if (properties[keys[i]] != null)
@@ -228930,6 +229335,14 @@
                              * @instance
                              */
                             RuntimeConfig.prototype.gcsOutputDirectory = "";
+    
+                            /**
+                             * RuntimeConfig parameterValues.
+                             * @member {Object.<string,google.protobuf.IValue>} parameterValues
+                             * @memberof google.cloud.aiplatform.v1beta1.PipelineJob.RuntimeConfig
+                             * @instance
+                             */
+                            RuntimeConfig.prototype.parameterValues = $util.emptyObject;
     
                             /**
                              * Creates a new RuntimeConfig instance using the specified properties.
@@ -228962,6 +229375,11 @@
                                     }
                                 if (message.gcsOutputDirectory != null && Object.hasOwnProperty.call(message, "gcsOutputDirectory"))
                                     writer.uint32(/* id 2, wireType 2 =*/18).string(message.gcsOutputDirectory);
+                                if (message.parameterValues != null && Object.hasOwnProperty.call(message, "parameterValues"))
+                                    for (var keys = Object.keys(message.parameterValues), i = 0; i < keys.length; ++i) {
+                                        writer.uint32(/* id 3, wireType 2 =*/26).fork().uint32(/* id 1, wireType 2 =*/10).string(keys[i]);
+                                        $root.google.protobuf.Value.encode(message.parameterValues[keys[i]], writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim().ldelim();
+                                    }
                                 return writer;
                             };
     
@@ -229021,6 +229439,28 @@
                                     case 2:
                                         message.gcsOutputDirectory = reader.string();
                                         break;
+                                    case 3:
+                                        if (message.parameterValues === $util.emptyObject)
+                                            message.parameterValues = {};
+                                        var end2 = reader.uint32() + reader.pos;
+                                        key = "";
+                                        value = null;
+                                        while (reader.pos < end2) {
+                                            var tag2 = reader.uint32();
+                                            switch (tag2 >>> 3) {
+                                            case 1:
+                                                key = reader.string();
+                                                break;
+                                            case 2:
+                                                value = $root.google.protobuf.Value.decode(reader, reader.uint32());
+                                                break;
+                                            default:
+                                                reader.skipType(tag2 & 7);
+                                                break;
+                                            }
+                                        }
+                                        message.parameterValues[key] = value;
+                                        break;
                                     default:
                                         reader.skipType(tag & 7);
                                         break;
@@ -229069,6 +229509,16 @@
                                 if (message.gcsOutputDirectory != null && message.hasOwnProperty("gcsOutputDirectory"))
                                     if (!$util.isString(message.gcsOutputDirectory))
                                         return "gcsOutputDirectory: string expected";
+                                if (message.parameterValues != null && message.hasOwnProperty("parameterValues")) {
+                                    if (!$util.isObject(message.parameterValues))
+                                        return "parameterValues: object expected";
+                                    var key = Object.keys(message.parameterValues);
+                                    for (var i = 0; i < key.length; ++i) {
+                                        var error = $root.google.protobuf.Value.verify(message.parameterValues[key[i]]);
+                                        if (error)
+                                            return "parameterValues." + error;
+                                    }
+                                }
                                 return null;
                             };
     
@@ -229096,6 +229546,16 @@
                                 }
                                 if (object.gcsOutputDirectory != null)
                                     message.gcsOutputDirectory = String(object.gcsOutputDirectory);
+                                if (object.parameterValues) {
+                                    if (typeof object.parameterValues !== "object")
+                                        throw TypeError(".google.cloud.aiplatform.v1beta1.PipelineJob.RuntimeConfig.parameterValues: object expected");
+                                    message.parameterValues = {};
+                                    for (var keys = Object.keys(object.parameterValues), i = 0; i < keys.length; ++i) {
+                                        if (typeof object.parameterValues[keys[i]] !== "object")
+                                            throw TypeError(".google.cloud.aiplatform.v1beta1.PipelineJob.RuntimeConfig.parameterValues: object expected");
+                                        message.parameterValues[keys[i]] = $root.google.protobuf.Value.fromObject(object.parameterValues[keys[i]]);
+                                    }
+                                }
                                 return message;
                             };
     
@@ -229112,8 +229572,10 @@
                                 if (!options)
                                     options = {};
                                 var object = {};
-                                if (options.objects || options.defaults)
+                                if (options.objects || options.defaults) {
                                     object.parameters = {};
+                                    object.parameterValues = {};
+                                }
                                 if (options.defaults)
                                     object.gcsOutputDirectory = "";
                                 var keys2;
@@ -229124,6 +229586,11 @@
                                 }
                                 if (message.gcsOutputDirectory != null && message.hasOwnProperty("gcsOutputDirectory"))
                                     object.gcsOutputDirectory = message.gcsOutputDirectory;
+                                if (message.parameterValues && (keys2 = Object.keys(message.parameterValues)).length) {
+                                    object.parameterValues = {};
+                                    for (var j = 0; j < keys2.length; ++j)
+                                        object.parameterValues[keys2[j]] = $root.google.protobuf.Value.toObject(message.parameterValues[keys2[j]], options);
+                                }
                                 return object;
                             };
     
