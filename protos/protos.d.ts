@@ -95671,6 +95671,9 @@ export namespace google {
 
                         /** RuntimeConfig gcsOutputDirectory */
                         gcsOutputDirectory?: (string|null);
+
+                        /** RuntimeConfig parameterValues */
+                        parameterValues?: ({ [k: string]: google.protobuf.IValue }|null);
                     }
 
                     /** Represents a RuntimeConfig. */
@@ -95687,6 +95690,9 @@ export namespace google {
 
                         /** RuntimeConfig gcsOutputDirectory. */
                         public gcsOutputDirectory: string;
+
+                        /** RuntimeConfig parameterValues. */
+                        public parameterValues: { [k: string]: google.protobuf.IValue };
 
                         /**
                          * Creates a new RuntimeConfig instance using the specified properties.

@@ -228897,6 +228897,7 @@
                              * @interface IRuntimeConfig
                              * @property {Object.<string,google.cloud.aiplatform.v1beta1.IValue>|null} [parameters] RuntimeConfig parameters
                              * @property {string|null} [gcsOutputDirectory] RuntimeConfig gcsOutputDirectory
+                             * @property {Object.<string,google.protobuf.IValue>|null} [parameterValues] RuntimeConfig parameterValues
                              */
     
                             /**
@@ -228909,6 +228910,7 @@
                              */
                             function RuntimeConfig(properties) {
                                 this.parameters = {};
+                                this.parameterValues = {};
                                 if (properties)
                                     for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
                                         if (properties[keys[i]] != null)
@@ -228930,6 +228932,14 @@
                              * @instance
                              */
                             RuntimeConfig.prototype.gcsOutputDirectory = "";
+    
+                            /**
+                             * RuntimeConfig parameterValues.
+                             * @member {Object.<string,google.protobuf.IValue>} parameterValues
+                             * @memberof google.cloud.aiplatform.v1beta1.PipelineJob.RuntimeConfig
+                             * @instance
+                             */
+                            RuntimeConfig.prototype.parameterValues = $util.emptyObject;
     
                             /**
                              * Creates a new RuntimeConfig instance using the specified properties.
@@ -228962,6 +228972,11 @@
                                     }
                                 if (message.gcsOutputDirectory != null && Object.hasOwnProperty.call(message, "gcsOutputDirectory"))
                                     writer.uint32(/* id 2, wireType 2 =*/18).string(message.gcsOutputDirectory);
+                                if (message.parameterValues != null && Object.hasOwnProperty.call(message, "parameterValues"))
+                                    for (var keys = Object.keys(message.parameterValues), i = 0; i < keys.length; ++i) {
+                                        writer.uint32(/* id 3, wireType 2 =*/26).fork().uint32(/* id 1, wireType 2 =*/10).string(keys[i]);
+                                        $root.google.protobuf.Value.encode(message.parameterValues[keys[i]], writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim().ldelim();
+                                    }
                                 return writer;
                             };
     
@@ -229021,6 +229036,28 @@
                                     case 2:
                                         message.gcsOutputDirectory = reader.string();
                                         break;
+                                    case 3:
+                                        if (message.parameterValues === $util.emptyObject)
+                                            message.parameterValues = {};
+                                        var end2 = reader.uint32() + reader.pos;
+                                        key = "";
+                                        value = null;
+                                        while (reader.pos < end2) {
+                                            var tag2 = reader.uint32();
+                                            switch (tag2 >>> 3) {
+                                            case 1:
+                                                key = reader.string();
+                                                break;
+                                            case 2:
+                                                value = $root.google.protobuf.Value.decode(reader, reader.uint32());
+                                                break;
+                                            default:
+                                                reader.skipType(tag2 & 7);
+                                                break;
+                                            }
+                                        }
+                                        message.parameterValues[key] = value;
+                                        break;
                                     default:
                                         reader.skipType(tag & 7);
                                         break;
@@ -229069,6 +229106,16 @@
                                 if (message.gcsOutputDirectory != null && message.hasOwnProperty("gcsOutputDirectory"))
                                     if (!$util.isString(message.gcsOutputDirectory))
                                         return "gcsOutputDirectory: string expected";
+                                if (message.parameterValues != null && message.hasOwnProperty("parameterValues")) {
+                                    if (!$util.isObject(message.parameterValues))
+                                        return "parameterValues: object expected";
+                                    var key = Object.keys(message.parameterValues);
+                                    for (var i = 0; i < key.length; ++i) {
+                                        var error = $root.google.protobuf.Value.verify(message.parameterValues[key[i]]);
+                                        if (error)
+                                            return "parameterValues." + error;
+                                    }
+                                }
                                 return null;
                             };
     
@@ -229096,6 +229143,16 @@
                                 }
                                 if (object.gcsOutputDirectory != null)
                                     message.gcsOutputDirectory = String(object.gcsOutputDirectory);
+                                if (object.parameterValues) {
+                                    if (typeof object.parameterValues !== "object")
+                                        throw TypeError(".google.cloud.aiplatform.v1beta1.PipelineJob.RuntimeConfig.parameterValues: object expected");
+                                    message.parameterValues = {};
+                                    for (var keys = Object.keys(object.parameterValues), i = 0; i < keys.length; ++i) {
+                                        if (typeof object.parameterValues[keys[i]] !== "object")
+                                            throw TypeError(".google.cloud.aiplatform.v1beta1.PipelineJob.RuntimeConfig.parameterValues: object expected");
+                                        message.parameterValues[keys[i]] = $root.google.protobuf.Value.fromObject(object.parameterValues[keys[i]]);
+                                    }
+                                }
                                 return message;
                             };
     
@@ -229112,8 +229169,10 @@
                                 if (!options)
                                     options = {};
                                 var object = {};
-                                if (options.objects || options.defaults)
+                                if (options.objects || options.defaults) {
                                     object.parameters = {};
+                                    object.parameterValues = {};
+                                }
                                 if (options.defaults)
                                     object.gcsOutputDirectory = "";
                                 var keys2;
@@ -229124,6 +229183,11 @@
                                 }
                                 if (message.gcsOutputDirectory != null && message.hasOwnProperty("gcsOutputDirectory"))
                                     object.gcsOutputDirectory = message.gcsOutputDirectory;
+                                if (message.parameterValues && (keys2 = Object.keys(message.parameterValues)).length) {
+                                    object.parameterValues = {};
+                                    for (var j = 0; j < keys2.length; ++j)
+                                        object.parameterValues[keys2[j]] = $root.google.protobuf.Value.toObject(message.parameterValues[keys2[j]], options);
+                                }
                                 return object;
                             };
     
