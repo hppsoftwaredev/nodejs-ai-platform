@@ -16390,6 +16390,7 @@
                          * @property {string|null} [serviceAccount] CustomJobSpec serviceAccount
                          * @property {string|null} [network] CustomJobSpec network
                          * @property {google.cloud.aiplatform.v1.IGcsDestination|null} [baseOutputDirectory] CustomJobSpec baseOutputDirectory
+                         * @property {string|null} [tensorboard] CustomJobSpec tensorboard
                          * @property {boolean|null} [enableWebAccess] CustomJobSpec enableWebAccess
                          */
     
@@ -16450,6 +16451,14 @@
                         CustomJobSpec.prototype.baseOutputDirectory = null;
     
                         /**
+                         * CustomJobSpec tensorboard.
+                         * @member {string} tensorboard
+                         * @memberof google.cloud.aiplatform.v1.CustomJobSpec
+                         * @instance
+                         */
+                        CustomJobSpec.prototype.tensorboard = "";
+    
+                        /**
                          * CustomJobSpec enableWebAccess.
                          * @member {boolean} enableWebAccess
                          * @memberof google.cloud.aiplatform.v1.CustomJobSpec
@@ -16492,6 +16501,8 @@
                                 writer.uint32(/* id 5, wireType 2 =*/42).string(message.network);
                             if (message.baseOutputDirectory != null && Object.hasOwnProperty.call(message, "baseOutputDirectory"))
                                 $root.google.cloud.aiplatform.v1.GcsDestination.encode(message.baseOutputDirectory, writer.uint32(/* id 6, wireType 2 =*/50).fork()).ldelim();
+                            if (message.tensorboard != null && Object.hasOwnProperty.call(message, "tensorboard"))
+                                writer.uint32(/* id 7, wireType 2 =*/58).string(message.tensorboard);
                             if (message.enableWebAccess != null && Object.hasOwnProperty.call(message, "enableWebAccess"))
                                 writer.uint32(/* id 10, wireType 0 =*/80).bool(message.enableWebAccess);
                             return writer;
@@ -16544,6 +16555,9 @@
                                     break;
                                 case 6:
                                     message.baseOutputDirectory = $root.google.cloud.aiplatform.v1.GcsDestination.decode(reader, reader.uint32());
+                                    break;
+                                case 7:
+                                    message.tensorboard = reader.string();
                                     break;
                                 case 10:
                                     message.enableWebAccess = reader.bool();
@@ -16608,6 +16622,9 @@
                                 if (error)
                                     return "baseOutputDirectory." + error;
                             }
+                            if (message.tensorboard != null && message.hasOwnProperty("tensorboard"))
+                                if (!$util.isString(message.tensorboard))
+                                    return "tensorboard: string expected";
                             if (message.enableWebAccess != null && message.hasOwnProperty("enableWebAccess"))
                                 if (typeof message.enableWebAccess !== "boolean")
                                     return "enableWebAccess: boolean expected";
@@ -16650,6 +16667,8 @@
                                     throw TypeError(".google.cloud.aiplatform.v1.CustomJobSpec.baseOutputDirectory: object expected");
                                 message.baseOutputDirectory = $root.google.cloud.aiplatform.v1.GcsDestination.fromObject(object.baseOutputDirectory);
                             }
+                            if (object.tensorboard != null)
+                                message.tensorboard = String(object.tensorboard);
                             if (object.enableWebAccess != null)
                                 message.enableWebAccess = Boolean(object.enableWebAccess);
                             return message;
@@ -16675,6 +16694,7 @@
                                 object.serviceAccount = "";
                                 object.network = "";
                                 object.baseOutputDirectory = null;
+                                object.tensorboard = "";
                                 object.enableWebAccess = false;
                             }
                             if (message.workerPoolSpecs && message.workerPoolSpecs.length) {
@@ -16690,6 +16710,8 @@
                                 object.network = message.network;
                             if (message.baseOutputDirectory != null && message.hasOwnProperty("baseOutputDirectory"))
                                 object.baseOutputDirectory = $root.google.cloud.aiplatform.v1.GcsDestination.toObject(message.baseOutputDirectory, options);
+                            if (message.tensorboard != null && message.hasOwnProperty("tensorboard"))
+                                object.tensorboard = message.tensorboard;
                             if (message.enableWebAccess != null && message.hasOwnProperty("enableWebAccess"))
                                 object.enableWebAccess = message.enableWebAccess;
                             return object;
@@ -123067,6 +123089,13607 @@
                         };
     
                         return UpdateSpecialistPoolOperationMetadata;
+                    })();
+    
+                    v1.Tensorboard = (function() {
+    
+                        /**
+                         * Properties of a Tensorboard.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface ITensorboard
+                         * @property {string|null} [name] Tensorboard name
+                         * @property {string|null} [displayName] Tensorboard displayName
+                         * @property {string|null} [description] Tensorboard description
+                         * @property {google.cloud.aiplatform.v1.IEncryptionSpec|null} [encryptionSpec] Tensorboard encryptionSpec
+                         * @property {string|null} [blobStoragePathPrefix] Tensorboard blobStoragePathPrefix
+                         * @property {number|null} [runCount] Tensorboard runCount
+                         * @property {google.protobuf.ITimestamp|null} [createTime] Tensorboard createTime
+                         * @property {google.protobuf.ITimestamp|null} [updateTime] Tensorboard updateTime
+                         * @property {Object.<string,string>|null} [labels] Tensorboard labels
+                         * @property {string|null} [etag] Tensorboard etag
+                         */
+    
+                        /**
+                         * Constructs a new Tensorboard.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents a Tensorboard.
+                         * @implements ITensorboard
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.ITensorboard=} [properties] Properties to set
+                         */
+                        function Tensorboard(properties) {
+                            this.labels = {};
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * Tensorboard name.
+                         * @member {string} name
+                         * @memberof google.cloud.aiplatform.v1.Tensorboard
+                         * @instance
+                         */
+                        Tensorboard.prototype.name = "";
+    
+                        /**
+                         * Tensorboard displayName.
+                         * @member {string} displayName
+                         * @memberof google.cloud.aiplatform.v1.Tensorboard
+                         * @instance
+                         */
+                        Tensorboard.prototype.displayName = "";
+    
+                        /**
+                         * Tensorboard description.
+                         * @member {string} description
+                         * @memberof google.cloud.aiplatform.v1.Tensorboard
+                         * @instance
+                         */
+                        Tensorboard.prototype.description = "";
+    
+                        /**
+                         * Tensorboard encryptionSpec.
+                         * @member {google.cloud.aiplatform.v1.IEncryptionSpec|null|undefined} encryptionSpec
+                         * @memberof google.cloud.aiplatform.v1.Tensorboard
+                         * @instance
+                         */
+                        Tensorboard.prototype.encryptionSpec = null;
+    
+                        /**
+                         * Tensorboard blobStoragePathPrefix.
+                         * @member {string} blobStoragePathPrefix
+                         * @memberof google.cloud.aiplatform.v1.Tensorboard
+                         * @instance
+                         */
+                        Tensorboard.prototype.blobStoragePathPrefix = "";
+    
+                        /**
+                         * Tensorboard runCount.
+                         * @member {number} runCount
+                         * @memberof google.cloud.aiplatform.v1.Tensorboard
+                         * @instance
+                         */
+                        Tensorboard.prototype.runCount = 0;
+    
+                        /**
+                         * Tensorboard createTime.
+                         * @member {google.protobuf.ITimestamp|null|undefined} createTime
+                         * @memberof google.cloud.aiplatform.v1.Tensorboard
+                         * @instance
+                         */
+                        Tensorboard.prototype.createTime = null;
+    
+                        /**
+                         * Tensorboard updateTime.
+                         * @member {google.protobuf.ITimestamp|null|undefined} updateTime
+                         * @memberof google.cloud.aiplatform.v1.Tensorboard
+                         * @instance
+                         */
+                        Tensorboard.prototype.updateTime = null;
+    
+                        /**
+                         * Tensorboard labels.
+                         * @member {Object.<string,string>} labels
+                         * @memberof google.cloud.aiplatform.v1.Tensorboard
+                         * @instance
+                         */
+                        Tensorboard.prototype.labels = $util.emptyObject;
+    
+                        /**
+                         * Tensorboard etag.
+                         * @member {string} etag
+                         * @memberof google.cloud.aiplatform.v1.Tensorboard
+                         * @instance
+                         */
+                        Tensorboard.prototype.etag = "";
+    
+                        /**
+                         * Creates a new Tensorboard instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.Tensorboard
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.ITensorboard=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.Tensorboard} Tensorboard instance
+                         */
+                        Tensorboard.create = function create(properties) {
+                            return new Tensorboard(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified Tensorboard message. Does not implicitly {@link google.cloud.aiplatform.v1.Tensorboard.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.Tensorboard
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.ITensorboard} message Tensorboard message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        Tensorboard.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.name != null && Object.hasOwnProperty.call(message, "name"))
+                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.name);
+                            if (message.displayName != null && Object.hasOwnProperty.call(message, "displayName"))
+                                writer.uint32(/* id 2, wireType 2 =*/18).string(message.displayName);
+                            if (message.description != null && Object.hasOwnProperty.call(message, "description"))
+                                writer.uint32(/* id 3, wireType 2 =*/26).string(message.description);
+                            if (message.runCount != null && Object.hasOwnProperty.call(message, "runCount"))
+                                writer.uint32(/* id 5, wireType 0 =*/40).int32(message.runCount);
+                            if (message.createTime != null && Object.hasOwnProperty.call(message, "createTime"))
+                                $root.google.protobuf.Timestamp.encode(message.createTime, writer.uint32(/* id 6, wireType 2 =*/50).fork()).ldelim();
+                            if (message.updateTime != null && Object.hasOwnProperty.call(message, "updateTime"))
+                                $root.google.protobuf.Timestamp.encode(message.updateTime, writer.uint32(/* id 7, wireType 2 =*/58).fork()).ldelim();
+                            if (message.labels != null && Object.hasOwnProperty.call(message, "labels"))
+                                for (var keys = Object.keys(message.labels), i = 0; i < keys.length; ++i)
+                                    writer.uint32(/* id 8, wireType 2 =*/66).fork().uint32(/* id 1, wireType 2 =*/10).string(keys[i]).uint32(/* id 2, wireType 2 =*/18).string(message.labels[keys[i]]).ldelim();
+                            if (message.etag != null && Object.hasOwnProperty.call(message, "etag"))
+                                writer.uint32(/* id 9, wireType 2 =*/74).string(message.etag);
+                            if (message.blobStoragePathPrefix != null && Object.hasOwnProperty.call(message, "blobStoragePathPrefix"))
+                                writer.uint32(/* id 10, wireType 2 =*/82).string(message.blobStoragePathPrefix);
+                            if (message.encryptionSpec != null && Object.hasOwnProperty.call(message, "encryptionSpec"))
+                                $root.google.cloud.aiplatform.v1.EncryptionSpec.encode(message.encryptionSpec, writer.uint32(/* id 11, wireType 2 =*/90).fork()).ldelim();
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified Tensorboard message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.Tensorboard.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.Tensorboard
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.ITensorboard} message Tensorboard message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        Tensorboard.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a Tensorboard message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.Tensorboard
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.Tensorboard} Tensorboard
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        Tensorboard.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.Tensorboard(), key, value;
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.name = reader.string();
+                                    break;
+                                case 2:
+                                    message.displayName = reader.string();
+                                    break;
+                                case 3:
+                                    message.description = reader.string();
+                                    break;
+                                case 11:
+                                    message.encryptionSpec = $root.google.cloud.aiplatform.v1.EncryptionSpec.decode(reader, reader.uint32());
+                                    break;
+                                case 10:
+                                    message.blobStoragePathPrefix = reader.string();
+                                    break;
+                                case 5:
+                                    message.runCount = reader.int32();
+                                    break;
+                                case 6:
+                                    message.createTime = $root.google.protobuf.Timestamp.decode(reader, reader.uint32());
+                                    break;
+                                case 7:
+                                    message.updateTime = $root.google.protobuf.Timestamp.decode(reader, reader.uint32());
+                                    break;
+                                case 8:
+                                    if (message.labels === $util.emptyObject)
+                                        message.labels = {};
+                                    var end2 = reader.uint32() + reader.pos;
+                                    key = "";
+                                    value = "";
+                                    while (reader.pos < end2) {
+                                        var tag2 = reader.uint32();
+                                        switch (tag2 >>> 3) {
+                                        case 1:
+                                            key = reader.string();
+                                            break;
+                                        case 2:
+                                            value = reader.string();
+                                            break;
+                                        default:
+                                            reader.skipType(tag2 & 7);
+                                            break;
+                                        }
+                                    }
+                                    message.labels[key] = value;
+                                    break;
+                                case 9:
+                                    message.etag = reader.string();
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a Tensorboard message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.Tensorboard
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.Tensorboard} Tensorboard
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        Tensorboard.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a Tensorboard message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.Tensorboard
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        Tensorboard.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.name != null && message.hasOwnProperty("name"))
+                                if (!$util.isString(message.name))
+                                    return "name: string expected";
+                            if (message.displayName != null && message.hasOwnProperty("displayName"))
+                                if (!$util.isString(message.displayName))
+                                    return "displayName: string expected";
+                            if (message.description != null && message.hasOwnProperty("description"))
+                                if (!$util.isString(message.description))
+                                    return "description: string expected";
+                            if (message.encryptionSpec != null && message.hasOwnProperty("encryptionSpec")) {
+                                var error = $root.google.cloud.aiplatform.v1.EncryptionSpec.verify(message.encryptionSpec);
+                                if (error)
+                                    return "encryptionSpec." + error;
+                            }
+                            if (message.blobStoragePathPrefix != null && message.hasOwnProperty("blobStoragePathPrefix"))
+                                if (!$util.isString(message.blobStoragePathPrefix))
+                                    return "blobStoragePathPrefix: string expected";
+                            if (message.runCount != null && message.hasOwnProperty("runCount"))
+                                if (!$util.isInteger(message.runCount))
+                                    return "runCount: integer expected";
+                            if (message.createTime != null && message.hasOwnProperty("createTime")) {
+                                var error = $root.google.protobuf.Timestamp.verify(message.createTime);
+                                if (error)
+                                    return "createTime." + error;
+                            }
+                            if (message.updateTime != null && message.hasOwnProperty("updateTime")) {
+                                var error = $root.google.protobuf.Timestamp.verify(message.updateTime);
+                                if (error)
+                                    return "updateTime." + error;
+                            }
+                            if (message.labels != null && message.hasOwnProperty("labels")) {
+                                if (!$util.isObject(message.labels))
+                                    return "labels: object expected";
+                                var key = Object.keys(message.labels);
+                                for (var i = 0; i < key.length; ++i)
+                                    if (!$util.isString(message.labels[key[i]]))
+                                        return "labels: string{k:string} expected";
+                            }
+                            if (message.etag != null && message.hasOwnProperty("etag"))
+                                if (!$util.isString(message.etag))
+                                    return "etag: string expected";
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a Tensorboard message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.Tensorboard
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.Tensorboard} Tensorboard
+                         */
+                        Tensorboard.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.Tensorboard)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.Tensorboard();
+                            if (object.name != null)
+                                message.name = String(object.name);
+                            if (object.displayName != null)
+                                message.displayName = String(object.displayName);
+                            if (object.description != null)
+                                message.description = String(object.description);
+                            if (object.encryptionSpec != null) {
+                                if (typeof object.encryptionSpec !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.Tensorboard.encryptionSpec: object expected");
+                                message.encryptionSpec = $root.google.cloud.aiplatform.v1.EncryptionSpec.fromObject(object.encryptionSpec);
+                            }
+                            if (object.blobStoragePathPrefix != null)
+                                message.blobStoragePathPrefix = String(object.blobStoragePathPrefix);
+                            if (object.runCount != null)
+                                message.runCount = object.runCount | 0;
+                            if (object.createTime != null) {
+                                if (typeof object.createTime !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.Tensorboard.createTime: object expected");
+                                message.createTime = $root.google.protobuf.Timestamp.fromObject(object.createTime);
+                            }
+                            if (object.updateTime != null) {
+                                if (typeof object.updateTime !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.Tensorboard.updateTime: object expected");
+                                message.updateTime = $root.google.protobuf.Timestamp.fromObject(object.updateTime);
+                            }
+                            if (object.labels) {
+                                if (typeof object.labels !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.Tensorboard.labels: object expected");
+                                message.labels = {};
+                                for (var keys = Object.keys(object.labels), i = 0; i < keys.length; ++i)
+                                    message.labels[keys[i]] = String(object.labels[keys[i]]);
+                            }
+                            if (object.etag != null)
+                                message.etag = String(object.etag);
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a Tensorboard message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.Tensorboard
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.Tensorboard} message Tensorboard
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        Tensorboard.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.objects || options.defaults)
+                                object.labels = {};
+                            if (options.defaults) {
+                                object.name = "";
+                                object.displayName = "";
+                                object.description = "";
+                                object.runCount = 0;
+                                object.createTime = null;
+                                object.updateTime = null;
+                                object.etag = "";
+                                object.blobStoragePathPrefix = "";
+                                object.encryptionSpec = null;
+                            }
+                            if (message.name != null && message.hasOwnProperty("name"))
+                                object.name = message.name;
+                            if (message.displayName != null && message.hasOwnProperty("displayName"))
+                                object.displayName = message.displayName;
+                            if (message.description != null && message.hasOwnProperty("description"))
+                                object.description = message.description;
+                            if (message.runCount != null && message.hasOwnProperty("runCount"))
+                                object.runCount = message.runCount;
+                            if (message.createTime != null && message.hasOwnProperty("createTime"))
+                                object.createTime = $root.google.protobuf.Timestamp.toObject(message.createTime, options);
+                            if (message.updateTime != null && message.hasOwnProperty("updateTime"))
+                                object.updateTime = $root.google.protobuf.Timestamp.toObject(message.updateTime, options);
+                            var keys2;
+                            if (message.labels && (keys2 = Object.keys(message.labels)).length) {
+                                object.labels = {};
+                                for (var j = 0; j < keys2.length; ++j)
+                                    object.labels[keys2[j]] = message.labels[keys2[j]];
+                            }
+                            if (message.etag != null && message.hasOwnProperty("etag"))
+                                object.etag = message.etag;
+                            if (message.blobStoragePathPrefix != null && message.hasOwnProperty("blobStoragePathPrefix"))
+                                object.blobStoragePathPrefix = message.blobStoragePathPrefix;
+                            if (message.encryptionSpec != null && message.hasOwnProperty("encryptionSpec"))
+                                object.encryptionSpec = $root.google.cloud.aiplatform.v1.EncryptionSpec.toObject(message.encryptionSpec, options);
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this Tensorboard to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.Tensorboard
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        Tensorboard.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return Tensorboard;
+                    })();
+    
+                    v1.TimeSeriesData = (function() {
+    
+                        /**
+                         * Properties of a TimeSeriesData.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface ITimeSeriesData
+                         * @property {string|null} [tensorboardTimeSeriesId] TimeSeriesData tensorboardTimeSeriesId
+                         * @property {google.cloud.aiplatform.v1.TensorboardTimeSeries.ValueType|null} [valueType] TimeSeriesData valueType
+                         * @property {Array.<google.cloud.aiplatform.v1.ITimeSeriesDataPoint>|null} [values] TimeSeriesData values
+                         */
+    
+                        /**
+                         * Constructs a new TimeSeriesData.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents a TimeSeriesData.
+                         * @implements ITimeSeriesData
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.ITimeSeriesData=} [properties] Properties to set
+                         */
+                        function TimeSeriesData(properties) {
+                            this.values = [];
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * TimeSeriesData tensorboardTimeSeriesId.
+                         * @member {string} tensorboardTimeSeriesId
+                         * @memberof google.cloud.aiplatform.v1.TimeSeriesData
+                         * @instance
+                         */
+                        TimeSeriesData.prototype.tensorboardTimeSeriesId = "";
+    
+                        /**
+                         * TimeSeriesData valueType.
+                         * @member {google.cloud.aiplatform.v1.TensorboardTimeSeries.ValueType} valueType
+                         * @memberof google.cloud.aiplatform.v1.TimeSeriesData
+                         * @instance
+                         */
+                        TimeSeriesData.prototype.valueType = 0;
+    
+                        /**
+                         * TimeSeriesData values.
+                         * @member {Array.<google.cloud.aiplatform.v1.ITimeSeriesDataPoint>} values
+                         * @memberof google.cloud.aiplatform.v1.TimeSeriesData
+                         * @instance
+                         */
+                        TimeSeriesData.prototype.values = $util.emptyArray;
+    
+                        /**
+                         * Creates a new TimeSeriesData instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.TimeSeriesData
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.ITimeSeriesData=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.TimeSeriesData} TimeSeriesData instance
+                         */
+                        TimeSeriesData.create = function create(properties) {
+                            return new TimeSeriesData(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified TimeSeriesData message. Does not implicitly {@link google.cloud.aiplatform.v1.TimeSeriesData.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.TimeSeriesData
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.ITimeSeriesData} message TimeSeriesData message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        TimeSeriesData.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.tensorboardTimeSeriesId != null && Object.hasOwnProperty.call(message, "tensorboardTimeSeriesId"))
+                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.tensorboardTimeSeriesId);
+                            if (message.valueType != null && Object.hasOwnProperty.call(message, "valueType"))
+                                writer.uint32(/* id 2, wireType 0 =*/16).int32(message.valueType);
+                            if (message.values != null && message.values.length)
+                                for (var i = 0; i < message.values.length; ++i)
+                                    $root.google.cloud.aiplatform.v1.TimeSeriesDataPoint.encode(message.values[i], writer.uint32(/* id 3, wireType 2 =*/26).fork()).ldelim();
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified TimeSeriesData message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.TimeSeriesData.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.TimeSeriesData
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.ITimeSeriesData} message TimeSeriesData message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        TimeSeriesData.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a TimeSeriesData message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.TimeSeriesData
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.TimeSeriesData} TimeSeriesData
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        TimeSeriesData.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.TimeSeriesData();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.tensorboardTimeSeriesId = reader.string();
+                                    break;
+                                case 2:
+                                    message.valueType = reader.int32();
+                                    break;
+                                case 3:
+                                    if (!(message.values && message.values.length))
+                                        message.values = [];
+                                    message.values.push($root.google.cloud.aiplatform.v1.TimeSeriesDataPoint.decode(reader, reader.uint32()));
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a TimeSeriesData message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.TimeSeriesData
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.TimeSeriesData} TimeSeriesData
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        TimeSeriesData.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a TimeSeriesData message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.TimeSeriesData
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        TimeSeriesData.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.tensorboardTimeSeriesId != null && message.hasOwnProperty("tensorboardTimeSeriesId"))
+                                if (!$util.isString(message.tensorboardTimeSeriesId))
+                                    return "tensorboardTimeSeriesId: string expected";
+                            if (message.valueType != null && message.hasOwnProperty("valueType"))
+                                switch (message.valueType) {
+                                default:
+                                    return "valueType: enum value expected";
+                                case 0:
+                                case 1:
+                                case 2:
+                                case 3:
+                                    break;
+                                }
+                            if (message.values != null && message.hasOwnProperty("values")) {
+                                if (!Array.isArray(message.values))
+                                    return "values: array expected";
+                                for (var i = 0; i < message.values.length; ++i) {
+                                    var error = $root.google.cloud.aiplatform.v1.TimeSeriesDataPoint.verify(message.values[i]);
+                                    if (error)
+                                        return "values." + error;
+                                }
+                            }
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a TimeSeriesData message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.TimeSeriesData
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.TimeSeriesData} TimeSeriesData
+                         */
+                        TimeSeriesData.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.TimeSeriesData)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.TimeSeriesData();
+                            if (object.tensorboardTimeSeriesId != null)
+                                message.tensorboardTimeSeriesId = String(object.tensorboardTimeSeriesId);
+                            switch (object.valueType) {
+                            case "VALUE_TYPE_UNSPECIFIED":
+                            case 0:
+                                message.valueType = 0;
+                                break;
+                            case "SCALAR":
+                            case 1:
+                                message.valueType = 1;
+                                break;
+                            case "TENSOR":
+                            case 2:
+                                message.valueType = 2;
+                                break;
+                            case "BLOB_SEQUENCE":
+                            case 3:
+                                message.valueType = 3;
+                                break;
+                            }
+                            if (object.values) {
+                                if (!Array.isArray(object.values))
+                                    throw TypeError(".google.cloud.aiplatform.v1.TimeSeriesData.values: array expected");
+                                message.values = [];
+                                for (var i = 0; i < object.values.length; ++i) {
+                                    if (typeof object.values[i] !== "object")
+                                        throw TypeError(".google.cloud.aiplatform.v1.TimeSeriesData.values: object expected");
+                                    message.values[i] = $root.google.cloud.aiplatform.v1.TimeSeriesDataPoint.fromObject(object.values[i]);
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a TimeSeriesData message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.TimeSeriesData
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.TimeSeriesData} message TimeSeriesData
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        TimeSeriesData.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.arrays || options.defaults)
+                                object.values = [];
+                            if (options.defaults) {
+                                object.tensorboardTimeSeriesId = "";
+                                object.valueType = options.enums === String ? "VALUE_TYPE_UNSPECIFIED" : 0;
+                            }
+                            if (message.tensorboardTimeSeriesId != null && message.hasOwnProperty("tensorboardTimeSeriesId"))
+                                object.tensorboardTimeSeriesId = message.tensorboardTimeSeriesId;
+                            if (message.valueType != null && message.hasOwnProperty("valueType"))
+                                object.valueType = options.enums === String ? $root.google.cloud.aiplatform.v1.TensorboardTimeSeries.ValueType[message.valueType] : message.valueType;
+                            if (message.values && message.values.length) {
+                                object.values = [];
+                                for (var j = 0; j < message.values.length; ++j)
+                                    object.values[j] = $root.google.cloud.aiplatform.v1.TimeSeriesDataPoint.toObject(message.values[j], options);
+                            }
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this TimeSeriesData to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.TimeSeriesData
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        TimeSeriesData.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return TimeSeriesData;
+                    })();
+    
+                    v1.TimeSeriesDataPoint = (function() {
+    
+                        /**
+                         * Properties of a TimeSeriesDataPoint.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface ITimeSeriesDataPoint
+                         * @property {google.cloud.aiplatform.v1.IScalar|null} [scalar] TimeSeriesDataPoint scalar
+                         * @property {google.cloud.aiplatform.v1.ITensorboardTensor|null} [tensor] TimeSeriesDataPoint tensor
+                         * @property {google.cloud.aiplatform.v1.ITensorboardBlobSequence|null} [blobs] TimeSeriesDataPoint blobs
+                         * @property {google.protobuf.ITimestamp|null} [wallTime] TimeSeriesDataPoint wallTime
+                         * @property {number|Long|null} [step] TimeSeriesDataPoint step
+                         */
+    
+                        /**
+                         * Constructs a new TimeSeriesDataPoint.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents a TimeSeriesDataPoint.
+                         * @implements ITimeSeriesDataPoint
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.ITimeSeriesDataPoint=} [properties] Properties to set
+                         */
+                        function TimeSeriesDataPoint(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * TimeSeriesDataPoint scalar.
+                         * @member {google.cloud.aiplatform.v1.IScalar|null|undefined} scalar
+                         * @memberof google.cloud.aiplatform.v1.TimeSeriesDataPoint
+                         * @instance
+                         */
+                        TimeSeriesDataPoint.prototype.scalar = null;
+    
+                        /**
+                         * TimeSeriesDataPoint tensor.
+                         * @member {google.cloud.aiplatform.v1.ITensorboardTensor|null|undefined} tensor
+                         * @memberof google.cloud.aiplatform.v1.TimeSeriesDataPoint
+                         * @instance
+                         */
+                        TimeSeriesDataPoint.prototype.tensor = null;
+    
+                        /**
+                         * TimeSeriesDataPoint blobs.
+                         * @member {google.cloud.aiplatform.v1.ITensorboardBlobSequence|null|undefined} blobs
+                         * @memberof google.cloud.aiplatform.v1.TimeSeriesDataPoint
+                         * @instance
+                         */
+                        TimeSeriesDataPoint.prototype.blobs = null;
+    
+                        /**
+                         * TimeSeriesDataPoint wallTime.
+                         * @member {google.protobuf.ITimestamp|null|undefined} wallTime
+                         * @memberof google.cloud.aiplatform.v1.TimeSeriesDataPoint
+                         * @instance
+                         */
+                        TimeSeriesDataPoint.prototype.wallTime = null;
+    
+                        /**
+                         * TimeSeriesDataPoint step.
+                         * @member {number|Long} step
+                         * @memberof google.cloud.aiplatform.v1.TimeSeriesDataPoint
+                         * @instance
+                         */
+                        TimeSeriesDataPoint.prototype.step = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+    
+                        // OneOf field names bound to virtual getters and setters
+                        var $oneOfFields;
+    
+                        /**
+                         * TimeSeriesDataPoint value.
+                         * @member {"scalar"|"tensor"|"blobs"|undefined} value
+                         * @memberof google.cloud.aiplatform.v1.TimeSeriesDataPoint
+                         * @instance
+                         */
+                        Object.defineProperty(TimeSeriesDataPoint.prototype, "value", {
+                            get: $util.oneOfGetter($oneOfFields = ["scalar", "tensor", "blobs"]),
+                            set: $util.oneOfSetter($oneOfFields)
+                        });
+    
+                        /**
+                         * Creates a new TimeSeriesDataPoint instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.TimeSeriesDataPoint
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.ITimeSeriesDataPoint=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.TimeSeriesDataPoint} TimeSeriesDataPoint instance
+                         */
+                        TimeSeriesDataPoint.create = function create(properties) {
+                            return new TimeSeriesDataPoint(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified TimeSeriesDataPoint message. Does not implicitly {@link google.cloud.aiplatform.v1.TimeSeriesDataPoint.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.TimeSeriesDataPoint
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.ITimeSeriesDataPoint} message TimeSeriesDataPoint message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        TimeSeriesDataPoint.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.wallTime != null && Object.hasOwnProperty.call(message, "wallTime"))
+                                $root.google.protobuf.Timestamp.encode(message.wallTime, writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+                            if (message.step != null && Object.hasOwnProperty.call(message, "step"))
+                                writer.uint32(/* id 2, wireType 0 =*/16).int64(message.step);
+                            if (message.scalar != null && Object.hasOwnProperty.call(message, "scalar"))
+                                $root.google.cloud.aiplatform.v1.Scalar.encode(message.scalar, writer.uint32(/* id 3, wireType 2 =*/26).fork()).ldelim();
+                            if (message.tensor != null && Object.hasOwnProperty.call(message, "tensor"))
+                                $root.google.cloud.aiplatform.v1.TensorboardTensor.encode(message.tensor, writer.uint32(/* id 4, wireType 2 =*/34).fork()).ldelim();
+                            if (message.blobs != null && Object.hasOwnProperty.call(message, "blobs"))
+                                $root.google.cloud.aiplatform.v1.TensorboardBlobSequence.encode(message.blobs, writer.uint32(/* id 5, wireType 2 =*/42).fork()).ldelim();
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified TimeSeriesDataPoint message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.TimeSeriesDataPoint.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.TimeSeriesDataPoint
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.ITimeSeriesDataPoint} message TimeSeriesDataPoint message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        TimeSeriesDataPoint.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a TimeSeriesDataPoint message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.TimeSeriesDataPoint
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.TimeSeriesDataPoint} TimeSeriesDataPoint
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        TimeSeriesDataPoint.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.TimeSeriesDataPoint();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 3:
+                                    message.scalar = $root.google.cloud.aiplatform.v1.Scalar.decode(reader, reader.uint32());
+                                    break;
+                                case 4:
+                                    message.tensor = $root.google.cloud.aiplatform.v1.TensorboardTensor.decode(reader, reader.uint32());
+                                    break;
+                                case 5:
+                                    message.blobs = $root.google.cloud.aiplatform.v1.TensorboardBlobSequence.decode(reader, reader.uint32());
+                                    break;
+                                case 1:
+                                    message.wallTime = $root.google.protobuf.Timestamp.decode(reader, reader.uint32());
+                                    break;
+                                case 2:
+                                    message.step = reader.int64();
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a TimeSeriesDataPoint message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.TimeSeriesDataPoint
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.TimeSeriesDataPoint} TimeSeriesDataPoint
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        TimeSeriesDataPoint.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a TimeSeriesDataPoint message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.TimeSeriesDataPoint
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        TimeSeriesDataPoint.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            var properties = {};
+                            if (message.scalar != null && message.hasOwnProperty("scalar")) {
+                                properties.value = 1;
+                                {
+                                    var error = $root.google.cloud.aiplatform.v1.Scalar.verify(message.scalar);
+                                    if (error)
+                                        return "scalar." + error;
+                                }
+                            }
+                            if (message.tensor != null && message.hasOwnProperty("tensor")) {
+                                if (properties.value === 1)
+                                    return "value: multiple values";
+                                properties.value = 1;
+                                {
+                                    var error = $root.google.cloud.aiplatform.v1.TensorboardTensor.verify(message.tensor);
+                                    if (error)
+                                        return "tensor." + error;
+                                }
+                            }
+                            if (message.blobs != null && message.hasOwnProperty("blobs")) {
+                                if (properties.value === 1)
+                                    return "value: multiple values";
+                                properties.value = 1;
+                                {
+                                    var error = $root.google.cloud.aiplatform.v1.TensorboardBlobSequence.verify(message.blobs);
+                                    if (error)
+                                        return "blobs." + error;
+                                }
+                            }
+                            if (message.wallTime != null && message.hasOwnProperty("wallTime")) {
+                                var error = $root.google.protobuf.Timestamp.verify(message.wallTime);
+                                if (error)
+                                    return "wallTime." + error;
+                            }
+                            if (message.step != null && message.hasOwnProperty("step"))
+                                if (!$util.isInteger(message.step) && !(message.step && $util.isInteger(message.step.low) && $util.isInteger(message.step.high)))
+                                    return "step: integer|Long expected";
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a TimeSeriesDataPoint message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.TimeSeriesDataPoint
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.TimeSeriesDataPoint} TimeSeriesDataPoint
+                         */
+                        TimeSeriesDataPoint.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.TimeSeriesDataPoint)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.TimeSeriesDataPoint();
+                            if (object.scalar != null) {
+                                if (typeof object.scalar !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.TimeSeriesDataPoint.scalar: object expected");
+                                message.scalar = $root.google.cloud.aiplatform.v1.Scalar.fromObject(object.scalar);
+                            }
+                            if (object.tensor != null) {
+                                if (typeof object.tensor !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.TimeSeriesDataPoint.tensor: object expected");
+                                message.tensor = $root.google.cloud.aiplatform.v1.TensorboardTensor.fromObject(object.tensor);
+                            }
+                            if (object.blobs != null) {
+                                if (typeof object.blobs !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.TimeSeriesDataPoint.blobs: object expected");
+                                message.blobs = $root.google.cloud.aiplatform.v1.TensorboardBlobSequence.fromObject(object.blobs);
+                            }
+                            if (object.wallTime != null) {
+                                if (typeof object.wallTime !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.TimeSeriesDataPoint.wallTime: object expected");
+                                message.wallTime = $root.google.protobuf.Timestamp.fromObject(object.wallTime);
+                            }
+                            if (object.step != null)
+                                if ($util.Long)
+                                    (message.step = $util.Long.fromValue(object.step)).unsigned = false;
+                                else if (typeof object.step === "string")
+                                    message.step = parseInt(object.step, 10);
+                                else if (typeof object.step === "number")
+                                    message.step = object.step;
+                                else if (typeof object.step === "object")
+                                    message.step = new $util.LongBits(object.step.low >>> 0, object.step.high >>> 0).toNumber();
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a TimeSeriesDataPoint message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.TimeSeriesDataPoint
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.TimeSeriesDataPoint} message TimeSeriesDataPoint
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        TimeSeriesDataPoint.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults) {
+                                object.wallTime = null;
+                                if ($util.Long) {
+                                    var long = new $util.Long(0, 0, false);
+                                    object.step = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                                } else
+                                    object.step = options.longs === String ? "0" : 0;
+                            }
+                            if (message.wallTime != null && message.hasOwnProperty("wallTime"))
+                                object.wallTime = $root.google.protobuf.Timestamp.toObject(message.wallTime, options);
+                            if (message.step != null && message.hasOwnProperty("step"))
+                                if (typeof message.step === "number")
+                                    object.step = options.longs === String ? String(message.step) : message.step;
+                                else
+                                    object.step = options.longs === String ? $util.Long.prototype.toString.call(message.step) : options.longs === Number ? new $util.LongBits(message.step.low >>> 0, message.step.high >>> 0).toNumber() : message.step;
+                            if (message.scalar != null && message.hasOwnProperty("scalar")) {
+                                object.scalar = $root.google.cloud.aiplatform.v1.Scalar.toObject(message.scalar, options);
+                                if (options.oneofs)
+                                    object.value = "scalar";
+                            }
+                            if (message.tensor != null && message.hasOwnProperty("tensor")) {
+                                object.tensor = $root.google.cloud.aiplatform.v1.TensorboardTensor.toObject(message.tensor, options);
+                                if (options.oneofs)
+                                    object.value = "tensor";
+                            }
+                            if (message.blobs != null && message.hasOwnProperty("blobs")) {
+                                object.blobs = $root.google.cloud.aiplatform.v1.TensorboardBlobSequence.toObject(message.blobs, options);
+                                if (options.oneofs)
+                                    object.value = "blobs";
+                            }
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this TimeSeriesDataPoint to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.TimeSeriesDataPoint
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        TimeSeriesDataPoint.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return TimeSeriesDataPoint;
+                    })();
+    
+                    v1.Scalar = (function() {
+    
+                        /**
+                         * Properties of a Scalar.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface IScalar
+                         * @property {number|null} [value] Scalar value
+                         */
+    
+                        /**
+                         * Constructs a new Scalar.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents a Scalar.
+                         * @implements IScalar
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.IScalar=} [properties] Properties to set
+                         */
+                        function Scalar(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * Scalar value.
+                         * @member {number} value
+                         * @memberof google.cloud.aiplatform.v1.Scalar
+                         * @instance
+                         */
+                        Scalar.prototype.value = 0;
+    
+                        /**
+                         * Creates a new Scalar instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.Scalar
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IScalar=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.Scalar} Scalar instance
+                         */
+                        Scalar.create = function create(properties) {
+                            return new Scalar(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified Scalar message. Does not implicitly {@link google.cloud.aiplatform.v1.Scalar.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.Scalar
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IScalar} message Scalar message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        Scalar.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.value != null && Object.hasOwnProperty.call(message, "value"))
+                                writer.uint32(/* id 1, wireType 1 =*/9).double(message.value);
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified Scalar message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.Scalar.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.Scalar
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IScalar} message Scalar message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        Scalar.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a Scalar message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.Scalar
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.Scalar} Scalar
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        Scalar.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.Scalar();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.value = reader.double();
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a Scalar message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.Scalar
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.Scalar} Scalar
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        Scalar.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a Scalar message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.Scalar
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        Scalar.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.value != null && message.hasOwnProperty("value"))
+                                if (typeof message.value !== "number")
+                                    return "value: number expected";
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a Scalar message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.Scalar
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.Scalar} Scalar
+                         */
+                        Scalar.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.Scalar)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.Scalar();
+                            if (object.value != null)
+                                message.value = Number(object.value);
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a Scalar message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.Scalar
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.Scalar} message Scalar
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        Scalar.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults)
+                                object.value = 0;
+                            if (message.value != null && message.hasOwnProperty("value"))
+                                object.value = options.json && !isFinite(message.value) ? String(message.value) : message.value;
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this Scalar to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.Scalar
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        Scalar.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return Scalar;
+                    })();
+    
+                    v1.TensorboardTensor = (function() {
+    
+                        /**
+                         * Properties of a TensorboardTensor.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface ITensorboardTensor
+                         * @property {Uint8Array|null} [value] TensorboardTensor value
+                         * @property {number|null} [versionNumber] TensorboardTensor versionNumber
+                         */
+    
+                        /**
+                         * Constructs a new TensorboardTensor.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents a TensorboardTensor.
+                         * @implements ITensorboardTensor
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.ITensorboardTensor=} [properties] Properties to set
+                         */
+                        function TensorboardTensor(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * TensorboardTensor value.
+                         * @member {Uint8Array} value
+                         * @memberof google.cloud.aiplatform.v1.TensorboardTensor
+                         * @instance
+                         */
+                        TensorboardTensor.prototype.value = $util.newBuffer([]);
+    
+                        /**
+                         * TensorboardTensor versionNumber.
+                         * @member {number} versionNumber
+                         * @memberof google.cloud.aiplatform.v1.TensorboardTensor
+                         * @instance
+                         */
+                        TensorboardTensor.prototype.versionNumber = 0;
+    
+                        /**
+                         * Creates a new TensorboardTensor instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.TensorboardTensor
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.ITensorboardTensor=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.TensorboardTensor} TensorboardTensor instance
+                         */
+                        TensorboardTensor.create = function create(properties) {
+                            return new TensorboardTensor(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified TensorboardTensor message. Does not implicitly {@link google.cloud.aiplatform.v1.TensorboardTensor.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.TensorboardTensor
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.ITensorboardTensor} message TensorboardTensor message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        TensorboardTensor.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.value != null && Object.hasOwnProperty.call(message, "value"))
+                                writer.uint32(/* id 1, wireType 2 =*/10).bytes(message.value);
+                            if (message.versionNumber != null && Object.hasOwnProperty.call(message, "versionNumber"))
+                                writer.uint32(/* id 2, wireType 0 =*/16).int32(message.versionNumber);
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified TensorboardTensor message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.TensorboardTensor.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.TensorboardTensor
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.ITensorboardTensor} message TensorboardTensor message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        TensorboardTensor.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a TensorboardTensor message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.TensorboardTensor
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.TensorboardTensor} TensorboardTensor
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        TensorboardTensor.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.TensorboardTensor();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.value = reader.bytes();
+                                    break;
+                                case 2:
+                                    message.versionNumber = reader.int32();
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a TensorboardTensor message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.TensorboardTensor
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.TensorboardTensor} TensorboardTensor
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        TensorboardTensor.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a TensorboardTensor message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.TensorboardTensor
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        TensorboardTensor.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.value != null && message.hasOwnProperty("value"))
+                                if (!(message.value && typeof message.value.length === "number" || $util.isString(message.value)))
+                                    return "value: buffer expected";
+                            if (message.versionNumber != null && message.hasOwnProperty("versionNumber"))
+                                if (!$util.isInteger(message.versionNumber))
+                                    return "versionNumber: integer expected";
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a TensorboardTensor message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.TensorboardTensor
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.TensorboardTensor} TensorboardTensor
+                         */
+                        TensorboardTensor.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.TensorboardTensor)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.TensorboardTensor();
+                            if (object.value != null)
+                                if (typeof object.value === "string")
+                                    $util.base64.decode(object.value, message.value = $util.newBuffer($util.base64.length(object.value)), 0);
+                                else if (object.value.length)
+                                    message.value = object.value;
+                            if (object.versionNumber != null)
+                                message.versionNumber = object.versionNumber | 0;
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a TensorboardTensor message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.TensorboardTensor
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.TensorboardTensor} message TensorboardTensor
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        TensorboardTensor.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults) {
+                                if (options.bytes === String)
+                                    object.value = "";
+                                else {
+                                    object.value = [];
+                                    if (options.bytes !== Array)
+                                        object.value = $util.newBuffer(object.value);
+                                }
+                                object.versionNumber = 0;
+                            }
+                            if (message.value != null && message.hasOwnProperty("value"))
+                                object.value = options.bytes === String ? $util.base64.encode(message.value, 0, message.value.length) : options.bytes === Array ? Array.prototype.slice.call(message.value) : message.value;
+                            if (message.versionNumber != null && message.hasOwnProperty("versionNumber"))
+                                object.versionNumber = message.versionNumber;
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this TensorboardTensor to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.TensorboardTensor
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        TensorboardTensor.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return TensorboardTensor;
+                    })();
+    
+                    v1.TensorboardBlobSequence = (function() {
+    
+                        /**
+                         * Properties of a TensorboardBlobSequence.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface ITensorboardBlobSequence
+                         * @property {Array.<google.cloud.aiplatform.v1.ITensorboardBlob>|null} [values] TensorboardBlobSequence values
+                         */
+    
+                        /**
+                         * Constructs a new TensorboardBlobSequence.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents a TensorboardBlobSequence.
+                         * @implements ITensorboardBlobSequence
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.ITensorboardBlobSequence=} [properties] Properties to set
+                         */
+                        function TensorboardBlobSequence(properties) {
+                            this.values = [];
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * TensorboardBlobSequence values.
+                         * @member {Array.<google.cloud.aiplatform.v1.ITensorboardBlob>} values
+                         * @memberof google.cloud.aiplatform.v1.TensorboardBlobSequence
+                         * @instance
+                         */
+                        TensorboardBlobSequence.prototype.values = $util.emptyArray;
+    
+                        /**
+                         * Creates a new TensorboardBlobSequence instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.TensorboardBlobSequence
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.ITensorboardBlobSequence=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.TensorboardBlobSequence} TensorboardBlobSequence instance
+                         */
+                        TensorboardBlobSequence.create = function create(properties) {
+                            return new TensorboardBlobSequence(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified TensorboardBlobSequence message. Does not implicitly {@link google.cloud.aiplatform.v1.TensorboardBlobSequence.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.TensorboardBlobSequence
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.ITensorboardBlobSequence} message TensorboardBlobSequence message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        TensorboardBlobSequence.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.values != null && message.values.length)
+                                for (var i = 0; i < message.values.length; ++i)
+                                    $root.google.cloud.aiplatform.v1.TensorboardBlob.encode(message.values[i], writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified TensorboardBlobSequence message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.TensorboardBlobSequence.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.TensorboardBlobSequence
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.ITensorboardBlobSequence} message TensorboardBlobSequence message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        TensorboardBlobSequence.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a TensorboardBlobSequence message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.TensorboardBlobSequence
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.TensorboardBlobSequence} TensorboardBlobSequence
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        TensorboardBlobSequence.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.TensorboardBlobSequence();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    if (!(message.values && message.values.length))
+                                        message.values = [];
+                                    message.values.push($root.google.cloud.aiplatform.v1.TensorboardBlob.decode(reader, reader.uint32()));
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a TensorboardBlobSequence message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.TensorboardBlobSequence
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.TensorboardBlobSequence} TensorboardBlobSequence
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        TensorboardBlobSequence.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a TensorboardBlobSequence message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.TensorboardBlobSequence
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        TensorboardBlobSequence.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.values != null && message.hasOwnProperty("values")) {
+                                if (!Array.isArray(message.values))
+                                    return "values: array expected";
+                                for (var i = 0; i < message.values.length; ++i) {
+                                    var error = $root.google.cloud.aiplatform.v1.TensorboardBlob.verify(message.values[i]);
+                                    if (error)
+                                        return "values." + error;
+                                }
+                            }
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a TensorboardBlobSequence message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.TensorboardBlobSequence
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.TensorboardBlobSequence} TensorboardBlobSequence
+                         */
+                        TensorboardBlobSequence.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.TensorboardBlobSequence)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.TensorboardBlobSequence();
+                            if (object.values) {
+                                if (!Array.isArray(object.values))
+                                    throw TypeError(".google.cloud.aiplatform.v1.TensorboardBlobSequence.values: array expected");
+                                message.values = [];
+                                for (var i = 0; i < object.values.length; ++i) {
+                                    if (typeof object.values[i] !== "object")
+                                        throw TypeError(".google.cloud.aiplatform.v1.TensorboardBlobSequence.values: object expected");
+                                    message.values[i] = $root.google.cloud.aiplatform.v1.TensorboardBlob.fromObject(object.values[i]);
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a TensorboardBlobSequence message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.TensorboardBlobSequence
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.TensorboardBlobSequence} message TensorboardBlobSequence
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        TensorboardBlobSequence.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.arrays || options.defaults)
+                                object.values = [];
+                            if (message.values && message.values.length) {
+                                object.values = [];
+                                for (var j = 0; j < message.values.length; ++j)
+                                    object.values[j] = $root.google.cloud.aiplatform.v1.TensorboardBlob.toObject(message.values[j], options);
+                            }
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this TensorboardBlobSequence to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.TensorboardBlobSequence
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        TensorboardBlobSequence.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return TensorboardBlobSequence;
+                    })();
+    
+                    v1.TensorboardBlob = (function() {
+    
+                        /**
+                         * Properties of a TensorboardBlob.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface ITensorboardBlob
+                         * @property {string|null} [id] TensorboardBlob id
+                         * @property {Uint8Array|null} [data] TensorboardBlob data
+                         */
+    
+                        /**
+                         * Constructs a new TensorboardBlob.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents a TensorboardBlob.
+                         * @implements ITensorboardBlob
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.ITensorboardBlob=} [properties] Properties to set
+                         */
+                        function TensorboardBlob(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * TensorboardBlob id.
+                         * @member {string} id
+                         * @memberof google.cloud.aiplatform.v1.TensorboardBlob
+                         * @instance
+                         */
+                        TensorboardBlob.prototype.id = "";
+    
+                        /**
+                         * TensorboardBlob data.
+                         * @member {Uint8Array} data
+                         * @memberof google.cloud.aiplatform.v1.TensorboardBlob
+                         * @instance
+                         */
+                        TensorboardBlob.prototype.data = $util.newBuffer([]);
+    
+                        /**
+                         * Creates a new TensorboardBlob instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.TensorboardBlob
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.ITensorboardBlob=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.TensorboardBlob} TensorboardBlob instance
+                         */
+                        TensorboardBlob.create = function create(properties) {
+                            return new TensorboardBlob(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified TensorboardBlob message. Does not implicitly {@link google.cloud.aiplatform.v1.TensorboardBlob.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.TensorboardBlob
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.ITensorboardBlob} message TensorboardBlob message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        TensorboardBlob.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.id != null && Object.hasOwnProperty.call(message, "id"))
+                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.id);
+                            if (message.data != null && Object.hasOwnProperty.call(message, "data"))
+                                writer.uint32(/* id 2, wireType 2 =*/18).bytes(message.data);
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified TensorboardBlob message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.TensorboardBlob.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.TensorboardBlob
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.ITensorboardBlob} message TensorboardBlob message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        TensorboardBlob.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a TensorboardBlob message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.TensorboardBlob
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.TensorboardBlob} TensorboardBlob
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        TensorboardBlob.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.TensorboardBlob();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.id = reader.string();
+                                    break;
+                                case 2:
+                                    message.data = reader.bytes();
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a TensorboardBlob message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.TensorboardBlob
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.TensorboardBlob} TensorboardBlob
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        TensorboardBlob.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a TensorboardBlob message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.TensorboardBlob
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        TensorboardBlob.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.id != null && message.hasOwnProperty("id"))
+                                if (!$util.isString(message.id))
+                                    return "id: string expected";
+                            if (message.data != null && message.hasOwnProperty("data"))
+                                if (!(message.data && typeof message.data.length === "number" || $util.isString(message.data)))
+                                    return "data: buffer expected";
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a TensorboardBlob message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.TensorboardBlob
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.TensorboardBlob} TensorboardBlob
+                         */
+                        TensorboardBlob.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.TensorboardBlob)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.TensorboardBlob();
+                            if (object.id != null)
+                                message.id = String(object.id);
+                            if (object.data != null)
+                                if (typeof object.data === "string")
+                                    $util.base64.decode(object.data, message.data = $util.newBuffer($util.base64.length(object.data)), 0);
+                                else if (object.data.length)
+                                    message.data = object.data;
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a TensorboardBlob message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.TensorboardBlob
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.TensorboardBlob} message TensorboardBlob
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        TensorboardBlob.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults) {
+                                object.id = "";
+                                if (options.bytes === String)
+                                    object.data = "";
+                                else {
+                                    object.data = [];
+                                    if (options.bytes !== Array)
+                                        object.data = $util.newBuffer(object.data);
+                                }
+                            }
+                            if (message.id != null && message.hasOwnProperty("id"))
+                                object.id = message.id;
+                            if (message.data != null && message.hasOwnProperty("data"))
+                                object.data = options.bytes === String ? $util.base64.encode(message.data, 0, message.data.length) : options.bytes === Array ? Array.prototype.slice.call(message.data) : message.data;
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this TensorboardBlob to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.TensorboardBlob
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        TensorboardBlob.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return TensorboardBlob;
+                    })();
+    
+                    v1.TensorboardTimeSeries = (function() {
+    
+                        /**
+                         * Properties of a TensorboardTimeSeries.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface ITensorboardTimeSeries
+                         * @property {string|null} [name] TensorboardTimeSeries name
+                         * @property {string|null} [displayName] TensorboardTimeSeries displayName
+                         * @property {string|null} [description] TensorboardTimeSeries description
+                         * @property {google.cloud.aiplatform.v1.TensorboardTimeSeries.ValueType|null} [valueType] TensorboardTimeSeries valueType
+                         * @property {google.protobuf.ITimestamp|null} [createTime] TensorboardTimeSeries createTime
+                         * @property {google.protobuf.ITimestamp|null} [updateTime] TensorboardTimeSeries updateTime
+                         * @property {string|null} [etag] TensorboardTimeSeries etag
+                         * @property {string|null} [pluginName] TensorboardTimeSeries pluginName
+                         * @property {Uint8Array|null} [pluginData] TensorboardTimeSeries pluginData
+                         * @property {google.cloud.aiplatform.v1.TensorboardTimeSeries.IMetadata|null} [metadata] TensorboardTimeSeries metadata
+                         */
+    
+                        /**
+                         * Constructs a new TensorboardTimeSeries.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents a TensorboardTimeSeries.
+                         * @implements ITensorboardTimeSeries
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.ITensorboardTimeSeries=} [properties] Properties to set
+                         */
+                        function TensorboardTimeSeries(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * TensorboardTimeSeries name.
+                         * @member {string} name
+                         * @memberof google.cloud.aiplatform.v1.TensorboardTimeSeries
+                         * @instance
+                         */
+                        TensorboardTimeSeries.prototype.name = "";
+    
+                        /**
+                         * TensorboardTimeSeries displayName.
+                         * @member {string} displayName
+                         * @memberof google.cloud.aiplatform.v1.TensorboardTimeSeries
+                         * @instance
+                         */
+                        TensorboardTimeSeries.prototype.displayName = "";
+    
+                        /**
+                         * TensorboardTimeSeries description.
+                         * @member {string} description
+                         * @memberof google.cloud.aiplatform.v1.TensorboardTimeSeries
+                         * @instance
+                         */
+                        TensorboardTimeSeries.prototype.description = "";
+    
+                        /**
+                         * TensorboardTimeSeries valueType.
+                         * @member {google.cloud.aiplatform.v1.TensorboardTimeSeries.ValueType} valueType
+                         * @memberof google.cloud.aiplatform.v1.TensorboardTimeSeries
+                         * @instance
+                         */
+                        TensorboardTimeSeries.prototype.valueType = 0;
+    
+                        /**
+                         * TensorboardTimeSeries createTime.
+                         * @member {google.protobuf.ITimestamp|null|undefined} createTime
+                         * @memberof google.cloud.aiplatform.v1.TensorboardTimeSeries
+                         * @instance
+                         */
+                        TensorboardTimeSeries.prototype.createTime = null;
+    
+                        /**
+                         * TensorboardTimeSeries updateTime.
+                         * @member {google.protobuf.ITimestamp|null|undefined} updateTime
+                         * @memberof google.cloud.aiplatform.v1.TensorboardTimeSeries
+                         * @instance
+                         */
+                        TensorboardTimeSeries.prototype.updateTime = null;
+    
+                        /**
+                         * TensorboardTimeSeries etag.
+                         * @member {string} etag
+                         * @memberof google.cloud.aiplatform.v1.TensorboardTimeSeries
+                         * @instance
+                         */
+                        TensorboardTimeSeries.prototype.etag = "";
+    
+                        /**
+                         * TensorboardTimeSeries pluginName.
+                         * @member {string} pluginName
+                         * @memberof google.cloud.aiplatform.v1.TensorboardTimeSeries
+                         * @instance
+                         */
+                        TensorboardTimeSeries.prototype.pluginName = "";
+    
+                        /**
+                         * TensorboardTimeSeries pluginData.
+                         * @member {Uint8Array} pluginData
+                         * @memberof google.cloud.aiplatform.v1.TensorboardTimeSeries
+                         * @instance
+                         */
+                        TensorboardTimeSeries.prototype.pluginData = $util.newBuffer([]);
+    
+                        /**
+                         * TensorboardTimeSeries metadata.
+                         * @member {google.cloud.aiplatform.v1.TensorboardTimeSeries.IMetadata|null|undefined} metadata
+                         * @memberof google.cloud.aiplatform.v1.TensorboardTimeSeries
+                         * @instance
+                         */
+                        TensorboardTimeSeries.prototype.metadata = null;
+    
+                        /**
+                         * Creates a new TensorboardTimeSeries instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.TensorboardTimeSeries
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.ITensorboardTimeSeries=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.TensorboardTimeSeries} TensorboardTimeSeries instance
+                         */
+                        TensorboardTimeSeries.create = function create(properties) {
+                            return new TensorboardTimeSeries(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified TensorboardTimeSeries message. Does not implicitly {@link google.cloud.aiplatform.v1.TensorboardTimeSeries.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.TensorboardTimeSeries
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.ITensorboardTimeSeries} message TensorboardTimeSeries message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        TensorboardTimeSeries.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.name != null && Object.hasOwnProperty.call(message, "name"))
+                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.name);
+                            if (message.displayName != null && Object.hasOwnProperty.call(message, "displayName"))
+                                writer.uint32(/* id 2, wireType 2 =*/18).string(message.displayName);
+                            if (message.description != null && Object.hasOwnProperty.call(message, "description"))
+                                writer.uint32(/* id 3, wireType 2 =*/26).string(message.description);
+                            if (message.valueType != null && Object.hasOwnProperty.call(message, "valueType"))
+                                writer.uint32(/* id 4, wireType 0 =*/32).int32(message.valueType);
+                            if (message.createTime != null && Object.hasOwnProperty.call(message, "createTime"))
+                                $root.google.protobuf.Timestamp.encode(message.createTime, writer.uint32(/* id 5, wireType 2 =*/42).fork()).ldelim();
+                            if (message.updateTime != null && Object.hasOwnProperty.call(message, "updateTime"))
+                                $root.google.protobuf.Timestamp.encode(message.updateTime, writer.uint32(/* id 6, wireType 2 =*/50).fork()).ldelim();
+                            if (message.etag != null && Object.hasOwnProperty.call(message, "etag"))
+                                writer.uint32(/* id 7, wireType 2 =*/58).string(message.etag);
+                            if (message.pluginName != null && Object.hasOwnProperty.call(message, "pluginName"))
+                                writer.uint32(/* id 8, wireType 2 =*/66).string(message.pluginName);
+                            if (message.pluginData != null && Object.hasOwnProperty.call(message, "pluginData"))
+                                writer.uint32(/* id 9, wireType 2 =*/74).bytes(message.pluginData);
+                            if (message.metadata != null && Object.hasOwnProperty.call(message, "metadata"))
+                                $root.google.cloud.aiplatform.v1.TensorboardTimeSeries.Metadata.encode(message.metadata, writer.uint32(/* id 10, wireType 2 =*/82).fork()).ldelim();
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified TensorboardTimeSeries message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.TensorboardTimeSeries.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.TensorboardTimeSeries
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.ITensorboardTimeSeries} message TensorboardTimeSeries message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        TensorboardTimeSeries.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a TensorboardTimeSeries message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.TensorboardTimeSeries
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.TensorboardTimeSeries} TensorboardTimeSeries
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        TensorboardTimeSeries.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.TensorboardTimeSeries();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.name = reader.string();
+                                    break;
+                                case 2:
+                                    message.displayName = reader.string();
+                                    break;
+                                case 3:
+                                    message.description = reader.string();
+                                    break;
+                                case 4:
+                                    message.valueType = reader.int32();
+                                    break;
+                                case 5:
+                                    message.createTime = $root.google.protobuf.Timestamp.decode(reader, reader.uint32());
+                                    break;
+                                case 6:
+                                    message.updateTime = $root.google.protobuf.Timestamp.decode(reader, reader.uint32());
+                                    break;
+                                case 7:
+                                    message.etag = reader.string();
+                                    break;
+                                case 8:
+                                    message.pluginName = reader.string();
+                                    break;
+                                case 9:
+                                    message.pluginData = reader.bytes();
+                                    break;
+                                case 10:
+                                    message.metadata = $root.google.cloud.aiplatform.v1.TensorboardTimeSeries.Metadata.decode(reader, reader.uint32());
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a TensorboardTimeSeries message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.TensorboardTimeSeries
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.TensorboardTimeSeries} TensorboardTimeSeries
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        TensorboardTimeSeries.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a TensorboardTimeSeries message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.TensorboardTimeSeries
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        TensorboardTimeSeries.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.name != null && message.hasOwnProperty("name"))
+                                if (!$util.isString(message.name))
+                                    return "name: string expected";
+                            if (message.displayName != null && message.hasOwnProperty("displayName"))
+                                if (!$util.isString(message.displayName))
+                                    return "displayName: string expected";
+                            if (message.description != null && message.hasOwnProperty("description"))
+                                if (!$util.isString(message.description))
+                                    return "description: string expected";
+                            if (message.valueType != null && message.hasOwnProperty("valueType"))
+                                switch (message.valueType) {
+                                default:
+                                    return "valueType: enum value expected";
+                                case 0:
+                                case 1:
+                                case 2:
+                                case 3:
+                                    break;
+                                }
+                            if (message.createTime != null && message.hasOwnProperty("createTime")) {
+                                var error = $root.google.protobuf.Timestamp.verify(message.createTime);
+                                if (error)
+                                    return "createTime." + error;
+                            }
+                            if (message.updateTime != null && message.hasOwnProperty("updateTime")) {
+                                var error = $root.google.protobuf.Timestamp.verify(message.updateTime);
+                                if (error)
+                                    return "updateTime." + error;
+                            }
+                            if (message.etag != null && message.hasOwnProperty("etag"))
+                                if (!$util.isString(message.etag))
+                                    return "etag: string expected";
+                            if (message.pluginName != null && message.hasOwnProperty("pluginName"))
+                                if (!$util.isString(message.pluginName))
+                                    return "pluginName: string expected";
+                            if (message.pluginData != null && message.hasOwnProperty("pluginData"))
+                                if (!(message.pluginData && typeof message.pluginData.length === "number" || $util.isString(message.pluginData)))
+                                    return "pluginData: buffer expected";
+                            if (message.metadata != null && message.hasOwnProperty("metadata")) {
+                                var error = $root.google.cloud.aiplatform.v1.TensorboardTimeSeries.Metadata.verify(message.metadata);
+                                if (error)
+                                    return "metadata." + error;
+                            }
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a TensorboardTimeSeries message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.TensorboardTimeSeries
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.TensorboardTimeSeries} TensorboardTimeSeries
+                         */
+                        TensorboardTimeSeries.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.TensorboardTimeSeries)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.TensorboardTimeSeries();
+                            if (object.name != null)
+                                message.name = String(object.name);
+                            if (object.displayName != null)
+                                message.displayName = String(object.displayName);
+                            if (object.description != null)
+                                message.description = String(object.description);
+                            switch (object.valueType) {
+                            case "VALUE_TYPE_UNSPECIFIED":
+                            case 0:
+                                message.valueType = 0;
+                                break;
+                            case "SCALAR":
+                            case 1:
+                                message.valueType = 1;
+                                break;
+                            case "TENSOR":
+                            case 2:
+                                message.valueType = 2;
+                                break;
+                            case "BLOB_SEQUENCE":
+                            case 3:
+                                message.valueType = 3;
+                                break;
+                            }
+                            if (object.createTime != null) {
+                                if (typeof object.createTime !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.TensorboardTimeSeries.createTime: object expected");
+                                message.createTime = $root.google.protobuf.Timestamp.fromObject(object.createTime);
+                            }
+                            if (object.updateTime != null) {
+                                if (typeof object.updateTime !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.TensorboardTimeSeries.updateTime: object expected");
+                                message.updateTime = $root.google.protobuf.Timestamp.fromObject(object.updateTime);
+                            }
+                            if (object.etag != null)
+                                message.etag = String(object.etag);
+                            if (object.pluginName != null)
+                                message.pluginName = String(object.pluginName);
+                            if (object.pluginData != null)
+                                if (typeof object.pluginData === "string")
+                                    $util.base64.decode(object.pluginData, message.pluginData = $util.newBuffer($util.base64.length(object.pluginData)), 0);
+                                else if (object.pluginData.length)
+                                    message.pluginData = object.pluginData;
+                            if (object.metadata != null) {
+                                if (typeof object.metadata !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.TensorboardTimeSeries.metadata: object expected");
+                                message.metadata = $root.google.cloud.aiplatform.v1.TensorboardTimeSeries.Metadata.fromObject(object.metadata);
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a TensorboardTimeSeries message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.TensorboardTimeSeries
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.TensorboardTimeSeries} message TensorboardTimeSeries
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        TensorboardTimeSeries.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults) {
+                                object.name = "";
+                                object.displayName = "";
+                                object.description = "";
+                                object.valueType = options.enums === String ? "VALUE_TYPE_UNSPECIFIED" : 0;
+                                object.createTime = null;
+                                object.updateTime = null;
+                                object.etag = "";
+                                object.pluginName = "";
+                                if (options.bytes === String)
+                                    object.pluginData = "";
+                                else {
+                                    object.pluginData = [];
+                                    if (options.bytes !== Array)
+                                        object.pluginData = $util.newBuffer(object.pluginData);
+                                }
+                                object.metadata = null;
+                            }
+                            if (message.name != null && message.hasOwnProperty("name"))
+                                object.name = message.name;
+                            if (message.displayName != null && message.hasOwnProperty("displayName"))
+                                object.displayName = message.displayName;
+                            if (message.description != null && message.hasOwnProperty("description"))
+                                object.description = message.description;
+                            if (message.valueType != null && message.hasOwnProperty("valueType"))
+                                object.valueType = options.enums === String ? $root.google.cloud.aiplatform.v1.TensorboardTimeSeries.ValueType[message.valueType] : message.valueType;
+                            if (message.createTime != null && message.hasOwnProperty("createTime"))
+                                object.createTime = $root.google.protobuf.Timestamp.toObject(message.createTime, options);
+                            if (message.updateTime != null && message.hasOwnProperty("updateTime"))
+                                object.updateTime = $root.google.protobuf.Timestamp.toObject(message.updateTime, options);
+                            if (message.etag != null && message.hasOwnProperty("etag"))
+                                object.etag = message.etag;
+                            if (message.pluginName != null && message.hasOwnProperty("pluginName"))
+                                object.pluginName = message.pluginName;
+                            if (message.pluginData != null && message.hasOwnProperty("pluginData"))
+                                object.pluginData = options.bytes === String ? $util.base64.encode(message.pluginData, 0, message.pluginData.length) : options.bytes === Array ? Array.prototype.slice.call(message.pluginData) : message.pluginData;
+                            if (message.metadata != null && message.hasOwnProperty("metadata"))
+                                object.metadata = $root.google.cloud.aiplatform.v1.TensorboardTimeSeries.Metadata.toObject(message.metadata, options);
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this TensorboardTimeSeries to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.TensorboardTimeSeries
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        TensorboardTimeSeries.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        TensorboardTimeSeries.Metadata = (function() {
+    
+                            /**
+                             * Properties of a Metadata.
+                             * @memberof google.cloud.aiplatform.v1.TensorboardTimeSeries
+                             * @interface IMetadata
+                             * @property {number|Long|null} [maxStep] Metadata maxStep
+                             * @property {google.protobuf.ITimestamp|null} [maxWallTime] Metadata maxWallTime
+                             * @property {number|Long|null} [maxBlobSequenceLength] Metadata maxBlobSequenceLength
+                             */
+    
+                            /**
+                             * Constructs a new Metadata.
+                             * @memberof google.cloud.aiplatform.v1.TensorboardTimeSeries
+                             * @classdesc Represents a Metadata.
+                             * @implements IMetadata
+                             * @constructor
+                             * @param {google.cloud.aiplatform.v1.TensorboardTimeSeries.IMetadata=} [properties] Properties to set
+                             */
+                            function Metadata(properties) {
+                                if (properties)
+                                    for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                        if (properties[keys[i]] != null)
+                                            this[keys[i]] = properties[keys[i]];
+                            }
+    
+                            /**
+                             * Metadata maxStep.
+                             * @member {number|Long} maxStep
+                             * @memberof google.cloud.aiplatform.v1.TensorboardTimeSeries.Metadata
+                             * @instance
+                             */
+                            Metadata.prototype.maxStep = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+    
+                            /**
+                             * Metadata maxWallTime.
+                             * @member {google.protobuf.ITimestamp|null|undefined} maxWallTime
+                             * @memberof google.cloud.aiplatform.v1.TensorboardTimeSeries.Metadata
+                             * @instance
+                             */
+                            Metadata.prototype.maxWallTime = null;
+    
+                            /**
+                             * Metadata maxBlobSequenceLength.
+                             * @member {number|Long} maxBlobSequenceLength
+                             * @memberof google.cloud.aiplatform.v1.TensorboardTimeSeries.Metadata
+                             * @instance
+                             */
+                            Metadata.prototype.maxBlobSequenceLength = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+    
+                            /**
+                             * Creates a new Metadata instance using the specified properties.
+                             * @function create
+                             * @memberof google.cloud.aiplatform.v1.TensorboardTimeSeries.Metadata
+                             * @static
+                             * @param {google.cloud.aiplatform.v1.TensorboardTimeSeries.IMetadata=} [properties] Properties to set
+                             * @returns {google.cloud.aiplatform.v1.TensorboardTimeSeries.Metadata} Metadata instance
+                             */
+                            Metadata.create = function create(properties) {
+                                return new Metadata(properties);
+                            };
+    
+                            /**
+                             * Encodes the specified Metadata message. Does not implicitly {@link google.cloud.aiplatform.v1.TensorboardTimeSeries.Metadata.verify|verify} messages.
+                             * @function encode
+                             * @memberof google.cloud.aiplatform.v1.TensorboardTimeSeries.Metadata
+                             * @static
+                             * @param {google.cloud.aiplatform.v1.TensorboardTimeSeries.IMetadata} message Metadata message or plain object to encode
+                             * @param {$protobuf.Writer} [writer] Writer to encode to
+                             * @returns {$protobuf.Writer} Writer
+                             */
+                            Metadata.encode = function encode(message, writer) {
+                                if (!writer)
+                                    writer = $Writer.create();
+                                if (message.maxStep != null && Object.hasOwnProperty.call(message, "maxStep"))
+                                    writer.uint32(/* id 1, wireType 0 =*/8).int64(message.maxStep);
+                                if (message.maxWallTime != null && Object.hasOwnProperty.call(message, "maxWallTime"))
+                                    $root.google.protobuf.Timestamp.encode(message.maxWallTime, writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim();
+                                if (message.maxBlobSequenceLength != null && Object.hasOwnProperty.call(message, "maxBlobSequenceLength"))
+                                    writer.uint32(/* id 3, wireType 0 =*/24).int64(message.maxBlobSequenceLength);
+                                return writer;
+                            };
+    
+                            /**
+                             * Encodes the specified Metadata message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.TensorboardTimeSeries.Metadata.verify|verify} messages.
+                             * @function encodeDelimited
+                             * @memberof google.cloud.aiplatform.v1.TensorboardTimeSeries.Metadata
+                             * @static
+                             * @param {google.cloud.aiplatform.v1.TensorboardTimeSeries.IMetadata} message Metadata message or plain object to encode
+                             * @param {$protobuf.Writer} [writer] Writer to encode to
+                             * @returns {$protobuf.Writer} Writer
+                             */
+                            Metadata.encodeDelimited = function encodeDelimited(message, writer) {
+                                return this.encode(message, writer).ldelim();
+                            };
+    
+                            /**
+                             * Decodes a Metadata message from the specified reader or buffer.
+                             * @function decode
+                             * @memberof google.cloud.aiplatform.v1.TensorboardTimeSeries.Metadata
+                             * @static
+                             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                             * @param {number} [length] Message length if known beforehand
+                             * @returns {google.cloud.aiplatform.v1.TensorboardTimeSeries.Metadata} Metadata
+                             * @throws {Error} If the payload is not a reader or valid buffer
+                             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                             */
+                            Metadata.decode = function decode(reader, length) {
+                                if (!(reader instanceof $Reader))
+                                    reader = $Reader.create(reader);
+                                var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.TensorboardTimeSeries.Metadata();
+                                while (reader.pos < end) {
+                                    var tag = reader.uint32();
+                                    switch (tag >>> 3) {
+                                    case 1:
+                                        message.maxStep = reader.int64();
+                                        break;
+                                    case 2:
+                                        message.maxWallTime = $root.google.protobuf.Timestamp.decode(reader, reader.uint32());
+                                        break;
+                                    case 3:
+                                        message.maxBlobSequenceLength = reader.int64();
+                                        break;
+                                    default:
+                                        reader.skipType(tag & 7);
+                                        break;
+                                    }
+                                }
+                                return message;
+                            };
+    
+                            /**
+                             * Decodes a Metadata message from the specified reader or buffer, length delimited.
+                             * @function decodeDelimited
+                             * @memberof google.cloud.aiplatform.v1.TensorboardTimeSeries.Metadata
+                             * @static
+                             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                             * @returns {google.cloud.aiplatform.v1.TensorboardTimeSeries.Metadata} Metadata
+                             * @throws {Error} If the payload is not a reader or valid buffer
+                             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                             */
+                            Metadata.decodeDelimited = function decodeDelimited(reader) {
+                                if (!(reader instanceof $Reader))
+                                    reader = new $Reader(reader);
+                                return this.decode(reader, reader.uint32());
+                            };
+    
+                            /**
+                             * Verifies a Metadata message.
+                             * @function verify
+                             * @memberof google.cloud.aiplatform.v1.TensorboardTimeSeries.Metadata
+                             * @static
+                             * @param {Object.<string,*>} message Plain object to verify
+                             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                             */
+                            Metadata.verify = function verify(message) {
+                                if (typeof message !== "object" || message === null)
+                                    return "object expected";
+                                if (message.maxStep != null && message.hasOwnProperty("maxStep"))
+                                    if (!$util.isInteger(message.maxStep) && !(message.maxStep && $util.isInteger(message.maxStep.low) && $util.isInteger(message.maxStep.high)))
+                                        return "maxStep: integer|Long expected";
+                                if (message.maxWallTime != null && message.hasOwnProperty("maxWallTime")) {
+                                    var error = $root.google.protobuf.Timestamp.verify(message.maxWallTime);
+                                    if (error)
+                                        return "maxWallTime." + error;
+                                }
+                                if (message.maxBlobSequenceLength != null && message.hasOwnProperty("maxBlobSequenceLength"))
+                                    if (!$util.isInteger(message.maxBlobSequenceLength) && !(message.maxBlobSequenceLength && $util.isInteger(message.maxBlobSequenceLength.low) && $util.isInteger(message.maxBlobSequenceLength.high)))
+                                        return "maxBlobSequenceLength: integer|Long expected";
+                                return null;
+                            };
+    
+                            /**
+                             * Creates a Metadata message from a plain object. Also converts values to their respective internal types.
+                             * @function fromObject
+                             * @memberof google.cloud.aiplatform.v1.TensorboardTimeSeries.Metadata
+                             * @static
+                             * @param {Object.<string,*>} object Plain object
+                             * @returns {google.cloud.aiplatform.v1.TensorboardTimeSeries.Metadata} Metadata
+                             */
+                            Metadata.fromObject = function fromObject(object) {
+                                if (object instanceof $root.google.cloud.aiplatform.v1.TensorboardTimeSeries.Metadata)
+                                    return object;
+                                var message = new $root.google.cloud.aiplatform.v1.TensorboardTimeSeries.Metadata();
+                                if (object.maxStep != null)
+                                    if ($util.Long)
+                                        (message.maxStep = $util.Long.fromValue(object.maxStep)).unsigned = false;
+                                    else if (typeof object.maxStep === "string")
+                                        message.maxStep = parseInt(object.maxStep, 10);
+                                    else if (typeof object.maxStep === "number")
+                                        message.maxStep = object.maxStep;
+                                    else if (typeof object.maxStep === "object")
+                                        message.maxStep = new $util.LongBits(object.maxStep.low >>> 0, object.maxStep.high >>> 0).toNumber();
+                                if (object.maxWallTime != null) {
+                                    if (typeof object.maxWallTime !== "object")
+                                        throw TypeError(".google.cloud.aiplatform.v1.TensorboardTimeSeries.Metadata.maxWallTime: object expected");
+                                    message.maxWallTime = $root.google.protobuf.Timestamp.fromObject(object.maxWallTime);
+                                }
+                                if (object.maxBlobSequenceLength != null)
+                                    if ($util.Long)
+                                        (message.maxBlobSequenceLength = $util.Long.fromValue(object.maxBlobSequenceLength)).unsigned = false;
+                                    else if (typeof object.maxBlobSequenceLength === "string")
+                                        message.maxBlobSequenceLength = parseInt(object.maxBlobSequenceLength, 10);
+                                    else if (typeof object.maxBlobSequenceLength === "number")
+                                        message.maxBlobSequenceLength = object.maxBlobSequenceLength;
+                                    else if (typeof object.maxBlobSequenceLength === "object")
+                                        message.maxBlobSequenceLength = new $util.LongBits(object.maxBlobSequenceLength.low >>> 0, object.maxBlobSequenceLength.high >>> 0).toNumber();
+                                return message;
+                            };
+    
+                            /**
+                             * Creates a plain object from a Metadata message. Also converts values to other types if specified.
+                             * @function toObject
+                             * @memberof google.cloud.aiplatform.v1.TensorboardTimeSeries.Metadata
+                             * @static
+                             * @param {google.cloud.aiplatform.v1.TensorboardTimeSeries.Metadata} message Metadata
+                             * @param {$protobuf.IConversionOptions} [options] Conversion options
+                             * @returns {Object.<string,*>} Plain object
+                             */
+                            Metadata.toObject = function toObject(message, options) {
+                                if (!options)
+                                    options = {};
+                                var object = {};
+                                if (options.defaults) {
+                                    if ($util.Long) {
+                                        var long = new $util.Long(0, 0, false);
+                                        object.maxStep = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                                    } else
+                                        object.maxStep = options.longs === String ? "0" : 0;
+                                    object.maxWallTime = null;
+                                    if ($util.Long) {
+                                        var long = new $util.Long(0, 0, false);
+                                        object.maxBlobSequenceLength = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                                    } else
+                                        object.maxBlobSequenceLength = options.longs === String ? "0" : 0;
+                                }
+                                if (message.maxStep != null && message.hasOwnProperty("maxStep"))
+                                    if (typeof message.maxStep === "number")
+                                        object.maxStep = options.longs === String ? String(message.maxStep) : message.maxStep;
+                                    else
+                                        object.maxStep = options.longs === String ? $util.Long.prototype.toString.call(message.maxStep) : options.longs === Number ? new $util.LongBits(message.maxStep.low >>> 0, message.maxStep.high >>> 0).toNumber() : message.maxStep;
+                                if (message.maxWallTime != null && message.hasOwnProperty("maxWallTime"))
+                                    object.maxWallTime = $root.google.protobuf.Timestamp.toObject(message.maxWallTime, options);
+                                if (message.maxBlobSequenceLength != null && message.hasOwnProperty("maxBlobSequenceLength"))
+                                    if (typeof message.maxBlobSequenceLength === "number")
+                                        object.maxBlobSequenceLength = options.longs === String ? String(message.maxBlobSequenceLength) : message.maxBlobSequenceLength;
+                                    else
+                                        object.maxBlobSequenceLength = options.longs === String ? $util.Long.prototype.toString.call(message.maxBlobSequenceLength) : options.longs === Number ? new $util.LongBits(message.maxBlobSequenceLength.low >>> 0, message.maxBlobSequenceLength.high >>> 0).toNumber() : message.maxBlobSequenceLength;
+                                return object;
+                            };
+    
+                            /**
+                             * Converts this Metadata to JSON.
+                             * @function toJSON
+                             * @memberof google.cloud.aiplatform.v1.TensorboardTimeSeries.Metadata
+                             * @instance
+                             * @returns {Object.<string,*>} JSON object
+                             */
+                            Metadata.prototype.toJSON = function toJSON() {
+                                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                            };
+    
+                            return Metadata;
+                        })();
+    
+                        /**
+                         * ValueType enum.
+                         * @name google.cloud.aiplatform.v1.TensorboardTimeSeries.ValueType
+                         * @enum {number}
+                         * @property {number} VALUE_TYPE_UNSPECIFIED=0 VALUE_TYPE_UNSPECIFIED value
+                         * @property {number} SCALAR=1 SCALAR value
+                         * @property {number} TENSOR=2 TENSOR value
+                         * @property {number} BLOB_SEQUENCE=3 BLOB_SEQUENCE value
+                         */
+                        TensorboardTimeSeries.ValueType = (function() {
+                            var valuesById = {}, values = Object.create(valuesById);
+                            values[valuesById[0] = "VALUE_TYPE_UNSPECIFIED"] = 0;
+                            values[valuesById[1] = "SCALAR"] = 1;
+                            values[valuesById[2] = "TENSOR"] = 2;
+                            values[valuesById[3] = "BLOB_SEQUENCE"] = 3;
+                            return values;
+                        })();
+    
+                        return TensorboardTimeSeries;
+                    })();
+    
+                    v1.TensorboardExperiment = (function() {
+    
+                        /**
+                         * Properties of a TensorboardExperiment.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface ITensorboardExperiment
+                         * @property {string|null} [name] TensorboardExperiment name
+                         * @property {string|null} [displayName] TensorboardExperiment displayName
+                         * @property {string|null} [description] TensorboardExperiment description
+                         * @property {google.protobuf.ITimestamp|null} [createTime] TensorboardExperiment createTime
+                         * @property {google.protobuf.ITimestamp|null} [updateTime] TensorboardExperiment updateTime
+                         * @property {Object.<string,string>|null} [labels] TensorboardExperiment labels
+                         * @property {string|null} [etag] TensorboardExperiment etag
+                         * @property {string|null} [source] TensorboardExperiment source
+                         */
+    
+                        /**
+                         * Constructs a new TensorboardExperiment.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents a TensorboardExperiment.
+                         * @implements ITensorboardExperiment
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.ITensorboardExperiment=} [properties] Properties to set
+                         */
+                        function TensorboardExperiment(properties) {
+                            this.labels = {};
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * TensorboardExperiment name.
+                         * @member {string} name
+                         * @memberof google.cloud.aiplatform.v1.TensorboardExperiment
+                         * @instance
+                         */
+                        TensorboardExperiment.prototype.name = "";
+    
+                        /**
+                         * TensorboardExperiment displayName.
+                         * @member {string} displayName
+                         * @memberof google.cloud.aiplatform.v1.TensorboardExperiment
+                         * @instance
+                         */
+                        TensorboardExperiment.prototype.displayName = "";
+    
+                        /**
+                         * TensorboardExperiment description.
+                         * @member {string} description
+                         * @memberof google.cloud.aiplatform.v1.TensorboardExperiment
+                         * @instance
+                         */
+                        TensorboardExperiment.prototype.description = "";
+    
+                        /**
+                         * TensorboardExperiment createTime.
+                         * @member {google.protobuf.ITimestamp|null|undefined} createTime
+                         * @memberof google.cloud.aiplatform.v1.TensorboardExperiment
+                         * @instance
+                         */
+                        TensorboardExperiment.prototype.createTime = null;
+    
+                        /**
+                         * TensorboardExperiment updateTime.
+                         * @member {google.protobuf.ITimestamp|null|undefined} updateTime
+                         * @memberof google.cloud.aiplatform.v1.TensorboardExperiment
+                         * @instance
+                         */
+                        TensorboardExperiment.prototype.updateTime = null;
+    
+                        /**
+                         * TensorboardExperiment labels.
+                         * @member {Object.<string,string>} labels
+                         * @memberof google.cloud.aiplatform.v1.TensorboardExperiment
+                         * @instance
+                         */
+                        TensorboardExperiment.prototype.labels = $util.emptyObject;
+    
+                        /**
+                         * TensorboardExperiment etag.
+                         * @member {string} etag
+                         * @memberof google.cloud.aiplatform.v1.TensorboardExperiment
+                         * @instance
+                         */
+                        TensorboardExperiment.prototype.etag = "";
+    
+                        /**
+                         * TensorboardExperiment source.
+                         * @member {string} source
+                         * @memberof google.cloud.aiplatform.v1.TensorboardExperiment
+                         * @instance
+                         */
+                        TensorboardExperiment.prototype.source = "";
+    
+                        /**
+                         * Creates a new TensorboardExperiment instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.TensorboardExperiment
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.ITensorboardExperiment=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.TensorboardExperiment} TensorboardExperiment instance
+                         */
+                        TensorboardExperiment.create = function create(properties) {
+                            return new TensorboardExperiment(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified TensorboardExperiment message. Does not implicitly {@link google.cloud.aiplatform.v1.TensorboardExperiment.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.TensorboardExperiment
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.ITensorboardExperiment} message TensorboardExperiment message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        TensorboardExperiment.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.name != null && Object.hasOwnProperty.call(message, "name"))
+                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.name);
+                            if (message.displayName != null && Object.hasOwnProperty.call(message, "displayName"))
+                                writer.uint32(/* id 2, wireType 2 =*/18).string(message.displayName);
+                            if (message.description != null && Object.hasOwnProperty.call(message, "description"))
+                                writer.uint32(/* id 3, wireType 2 =*/26).string(message.description);
+                            if (message.createTime != null && Object.hasOwnProperty.call(message, "createTime"))
+                                $root.google.protobuf.Timestamp.encode(message.createTime, writer.uint32(/* id 4, wireType 2 =*/34).fork()).ldelim();
+                            if (message.updateTime != null && Object.hasOwnProperty.call(message, "updateTime"))
+                                $root.google.protobuf.Timestamp.encode(message.updateTime, writer.uint32(/* id 5, wireType 2 =*/42).fork()).ldelim();
+                            if (message.labels != null && Object.hasOwnProperty.call(message, "labels"))
+                                for (var keys = Object.keys(message.labels), i = 0; i < keys.length; ++i)
+                                    writer.uint32(/* id 6, wireType 2 =*/50).fork().uint32(/* id 1, wireType 2 =*/10).string(keys[i]).uint32(/* id 2, wireType 2 =*/18).string(message.labels[keys[i]]).ldelim();
+                            if (message.etag != null && Object.hasOwnProperty.call(message, "etag"))
+                                writer.uint32(/* id 7, wireType 2 =*/58).string(message.etag);
+                            if (message.source != null && Object.hasOwnProperty.call(message, "source"))
+                                writer.uint32(/* id 8, wireType 2 =*/66).string(message.source);
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified TensorboardExperiment message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.TensorboardExperiment.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.TensorboardExperiment
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.ITensorboardExperiment} message TensorboardExperiment message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        TensorboardExperiment.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a TensorboardExperiment message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.TensorboardExperiment
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.TensorboardExperiment} TensorboardExperiment
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        TensorboardExperiment.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.TensorboardExperiment(), key, value;
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.name = reader.string();
+                                    break;
+                                case 2:
+                                    message.displayName = reader.string();
+                                    break;
+                                case 3:
+                                    message.description = reader.string();
+                                    break;
+                                case 4:
+                                    message.createTime = $root.google.protobuf.Timestamp.decode(reader, reader.uint32());
+                                    break;
+                                case 5:
+                                    message.updateTime = $root.google.protobuf.Timestamp.decode(reader, reader.uint32());
+                                    break;
+                                case 6:
+                                    if (message.labels === $util.emptyObject)
+                                        message.labels = {};
+                                    var end2 = reader.uint32() + reader.pos;
+                                    key = "";
+                                    value = "";
+                                    while (reader.pos < end2) {
+                                        var tag2 = reader.uint32();
+                                        switch (tag2 >>> 3) {
+                                        case 1:
+                                            key = reader.string();
+                                            break;
+                                        case 2:
+                                            value = reader.string();
+                                            break;
+                                        default:
+                                            reader.skipType(tag2 & 7);
+                                            break;
+                                        }
+                                    }
+                                    message.labels[key] = value;
+                                    break;
+                                case 7:
+                                    message.etag = reader.string();
+                                    break;
+                                case 8:
+                                    message.source = reader.string();
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a TensorboardExperiment message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.TensorboardExperiment
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.TensorboardExperiment} TensorboardExperiment
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        TensorboardExperiment.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a TensorboardExperiment message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.TensorboardExperiment
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        TensorboardExperiment.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.name != null && message.hasOwnProperty("name"))
+                                if (!$util.isString(message.name))
+                                    return "name: string expected";
+                            if (message.displayName != null && message.hasOwnProperty("displayName"))
+                                if (!$util.isString(message.displayName))
+                                    return "displayName: string expected";
+                            if (message.description != null && message.hasOwnProperty("description"))
+                                if (!$util.isString(message.description))
+                                    return "description: string expected";
+                            if (message.createTime != null && message.hasOwnProperty("createTime")) {
+                                var error = $root.google.protobuf.Timestamp.verify(message.createTime);
+                                if (error)
+                                    return "createTime." + error;
+                            }
+                            if (message.updateTime != null && message.hasOwnProperty("updateTime")) {
+                                var error = $root.google.protobuf.Timestamp.verify(message.updateTime);
+                                if (error)
+                                    return "updateTime." + error;
+                            }
+                            if (message.labels != null && message.hasOwnProperty("labels")) {
+                                if (!$util.isObject(message.labels))
+                                    return "labels: object expected";
+                                var key = Object.keys(message.labels);
+                                for (var i = 0; i < key.length; ++i)
+                                    if (!$util.isString(message.labels[key[i]]))
+                                        return "labels: string{k:string} expected";
+                            }
+                            if (message.etag != null && message.hasOwnProperty("etag"))
+                                if (!$util.isString(message.etag))
+                                    return "etag: string expected";
+                            if (message.source != null && message.hasOwnProperty("source"))
+                                if (!$util.isString(message.source))
+                                    return "source: string expected";
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a TensorboardExperiment message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.TensorboardExperiment
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.TensorboardExperiment} TensorboardExperiment
+                         */
+                        TensorboardExperiment.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.TensorboardExperiment)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.TensorboardExperiment();
+                            if (object.name != null)
+                                message.name = String(object.name);
+                            if (object.displayName != null)
+                                message.displayName = String(object.displayName);
+                            if (object.description != null)
+                                message.description = String(object.description);
+                            if (object.createTime != null) {
+                                if (typeof object.createTime !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.TensorboardExperiment.createTime: object expected");
+                                message.createTime = $root.google.protobuf.Timestamp.fromObject(object.createTime);
+                            }
+                            if (object.updateTime != null) {
+                                if (typeof object.updateTime !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.TensorboardExperiment.updateTime: object expected");
+                                message.updateTime = $root.google.protobuf.Timestamp.fromObject(object.updateTime);
+                            }
+                            if (object.labels) {
+                                if (typeof object.labels !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.TensorboardExperiment.labels: object expected");
+                                message.labels = {};
+                                for (var keys = Object.keys(object.labels), i = 0; i < keys.length; ++i)
+                                    message.labels[keys[i]] = String(object.labels[keys[i]]);
+                            }
+                            if (object.etag != null)
+                                message.etag = String(object.etag);
+                            if (object.source != null)
+                                message.source = String(object.source);
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a TensorboardExperiment message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.TensorboardExperiment
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.TensorboardExperiment} message TensorboardExperiment
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        TensorboardExperiment.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.objects || options.defaults)
+                                object.labels = {};
+                            if (options.defaults) {
+                                object.name = "";
+                                object.displayName = "";
+                                object.description = "";
+                                object.createTime = null;
+                                object.updateTime = null;
+                                object.etag = "";
+                                object.source = "";
+                            }
+                            if (message.name != null && message.hasOwnProperty("name"))
+                                object.name = message.name;
+                            if (message.displayName != null && message.hasOwnProperty("displayName"))
+                                object.displayName = message.displayName;
+                            if (message.description != null && message.hasOwnProperty("description"))
+                                object.description = message.description;
+                            if (message.createTime != null && message.hasOwnProperty("createTime"))
+                                object.createTime = $root.google.protobuf.Timestamp.toObject(message.createTime, options);
+                            if (message.updateTime != null && message.hasOwnProperty("updateTime"))
+                                object.updateTime = $root.google.protobuf.Timestamp.toObject(message.updateTime, options);
+                            var keys2;
+                            if (message.labels && (keys2 = Object.keys(message.labels)).length) {
+                                object.labels = {};
+                                for (var j = 0; j < keys2.length; ++j)
+                                    object.labels[keys2[j]] = message.labels[keys2[j]];
+                            }
+                            if (message.etag != null && message.hasOwnProperty("etag"))
+                                object.etag = message.etag;
+                            if (message.source != null && message.hasOwnProperty("source"))
+                                object.source = message.source;
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this TensorboardExperiment to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.TensorboardExperiment
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        TensorboardExperiment.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return TensorboardExperiment;
+                    })();
+    
+                    v1.TensorboardRun = (function() {
+    
+                        /**
+                         * Properties of a TensorboardRun.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface ITensorboardRun
+                         * @property {string|null} [name] TensorboardRun name
+                         * @property {string|null} [displayName] TensorboardRun displayName
+                         * @property {string|null} [description] TensorboardRun description
+                         * @property {google.protobuf.ITimestamp|null} [createTime] TensorboardRun createTime
+                         * @property {google.protobuf.ITimestamp|null} [updateTime] TensorboardRun updateTime
+                         * @property {Object.<string,string>|null} [labels] TensorboardRun labels
+                         * @property {string|null} [etag] TensorboardRun etag
+                         */
+    
+                        /**
+                         * Constructs a new TensorboardRun.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents a TensorboardRun.
+                         * @implements ITensorboardRun
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.ITensorboardRun=} [properties] Properties to set
+                         */
+                        function TensorboardRun(properties) {
+                            this.labels = {};
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * TensorboardRun name.
+                         * @member {string} name
+                         * @memberof google.cloud.aiplatform.v1.TensorboardRun
+                         * @instance
+                         */
+                        TensorboardRun.prototype.name = "";
+    
+                        /**
+                         * TensorboardRun displayName.
+                         * @member {string} displayName
+                         * @memberof google.cloud.aiplatform.v1.TensorboardRun
+                         * @instance
+                         */
+                        TensorboardRun.prototype.displayName = "";
+    
+                        /**
+                         * TensorboardRun description.
+                         * @member {string} description
+                         * @memberof google.cloud.aiplatform.v1.TensorboardRun
+                         * @instance
+                         */
+                        TensorboardRun.prototype.description = "";
+    
+                        /**
+                         * TensorboardRun createTime.
+                         * @member {google.protobuf.ITimestamp|null|undefined} createTime
+                         * @memberof google.cloud.aiplatform.v1.TensorboardRun
+                         * @instance
+                         */
+                        TensorboardRun.prototype.createTime = null;
+    
+                        /**
+                         * TensorboardRun updateTime.
+                         * @member {google.protobuf.ITimestamp|null|undefined} updateTime
+                         * @memberof google.cloud.aiplatform.v1.TensorboardRun
+                         * @instance
+                         */
+                        TensorboardRun.prototype.updateTime = null;
+    
+                        /**
+                         * TensorboardRun labels.
+                         * @member {Object.<string,string>} labels
+                         * @memberof google.cloud.aiplatform.v1.TensorboardRun
+                         * @instance
+                         */
+                        TensorboardRun.prototype.labels = $util.emptyObject;
+    
+                        /**
+                         * TensorboardRun etag.
+                         * @member {string} etag
+                         * @memberof google.cloud.aiplatform.v1.TensorboardRun
+                         * @instance
+                         */
+                        TensorboardRun.prototype.etag = "";
+    
+                        /**
+                         * Creates a new TensorboardRun instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.TensorboardRun
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.ITensorboardRun=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.TensorboardRun} TensorboardRun instance
+                         */
+                        TensorboardRun.create = function create(properties) {
+                            return new TensorboardRun(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified TensorboardRun message. Does not implicitly {@link google.cloud.aiplatform.v1.TensorboardRun.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.TensorboardRun
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.ITensorboardRun} message TensorboardRun message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        TensorboardRun.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.name != null && Object.hasOwnProperty.call(message, "name"))
+                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.name);
+                            if (message.displayName != null && Object.hasOwnProperty.call(message, "displayName"))
+                                writer.uint32(/* id 2, wireType 2 =*/18).string(message.displayName);
+                            if (message.description != null && Object.hasOwnProperty.call(message, "description"))
+                                writer.uint32(/* id 3, wireType 2 =*/26).string(message.description);
+                            if (message.createTime != null && Object.hasOwnProperty.call(message, "createTime"))
+                                $root.google.protobuf.Timestamp.encode(message.createTime, writer.uint32(/* id 6, wireType 2 =*/50).fork()).ldelim();
+                            if (message.updateTime != null && Object.hasOwnProperty.call(message, "updateTime"))
+                                $root.google.protobuf.Timestamp.encode(message.updateTime, writer.uint32(/* id 7, wireType 2 =*/58).fork()).ldelim();
+                            if (message.labels != null && Object.hasOwnProperty.call(message, "labels"))
+                                for (var keys = Object.keys(message.labels), i = 0; i < keys.length; ++i)
+                                    writer.uint32(/* id 8, wireType 2 =*/66).fork().uint32(/* id 1, wireType 2 =*/10).string(keys[i]).uint32(/* id 2, wireType 2 =*/18).string(message.labels[keys[i]]).ldelim();
+                            if (message.etag != null && Object.hasOwnProperty.call(message, "etag"))
+                                writer.uint32(/* id 9, wireType 2 =*/74).string(message.etag);
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified TensorboardRun message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.TensorboardRun.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.TensorboardRun
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.ITensorboardRun} message TensorboardRun message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        TensorboardRun.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a TensorboardRun message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.TensorboardRun
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.TensorboardRun} TensorboardRun
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        TensorboardRun.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.TensorboardRun(), key, value;
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.name = reader.string();
+                                    break;
+                                case 2:
+                                    message.displayName = reader.string();
+                                    break;
+                                case 3:
+                                    message.description = reader.string();
+                                    break;
+                                case 6:
+                                    message.createTime = $root.google.protobuf.Timestamp.decode(reader, reader.uint32());
+                                    break;
+                                case 7:
+                                    message.updateTime = $root.google.protobuf.Timestamp.decode(reader, reader.uint32());
+                                    break;
+                                case 8:
+                                    if (message.labels === $util.emptyObject)
+                                        message.labels = {};
+                                    var end2 = reader.uint32() + reader.pos;
+                                    key = "";
+                                    value = "";
+                                    while (reader.pos < end2) {
+                                        var tag2 = reader.uint32();
+                                        switch (tag2 >>> 3) {
+                                        case 1:
+                                            key = reader.string();
+                                            break;
+                                        case 2:
+                                            value = reader.string();
+                                            break;
+                                        default:
+                                            reader.skipType(tag2 & 7);
+                                            break;
+                                        }
+                                    }
+                                    message.labels[key] = value;
+                                    break;
+                                case 9:
+                                    message.etag = reader.string();
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a TensorboardRun message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.TensorboardRun
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.TensorboardRun} TensorboardRun
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        TensorboardRun.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a TensorboardRun message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.TensorboardRun
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        TensorboardRun.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.name != null && message.hasOwnProperty("name"))
+                                if (!$util.isString(message.name))
+                                    return "name: string expected";
+                            if (message.displayName != null && message.hasOwnProperty("displayName"))
+                                if (!$util.isString(message.displayName))
+                                    return "displayName: string expected";
+                            if (message.description != null && message.hasOwnProperty("description"))
+                                if (!$util.isString(message.description))
+                                    return "description: string expected";
+                            if (message.createTime != null && message.hasOwnProperty("createTime")) {
+                                var error = $root.google.protobuf.Timestamp.verify(message.createTime);
+                                if (error)
+                                    return "createTime." + error;
+                            }
+                            if (message.updateTime != null && message.hasOwnProperty("updateTime")) {
+                                var error = $root.google.protobuf.Timestamp.verify(message.updateTime);
+                                if (error)
+                                    return "updateTime." + error;
+                            }
+                            if (message.labels != null && message.hasOwnProperty("labels")) {
+                                if (!$util.isObject(message.labels))
+                                    return "labels: object expected";
+                                var key = Object.keys(message.labels);
+                                for (var i = 0; i < key.length; ++i)
+                                    if (!$util.isString(message.labels[key[i]]))
+                                        return "labels: string{k:string} expected";
+                            }
+                            if (message.etag != null && message.hasOwnProperty("etag"))
+                                if (!$util.isString(message.etag))
+                                    return "etag: string expected";
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a TensorboardRun message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.TensorboardRun
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.TensorboardRun} TensorboardRun
+                         */
+                        TensorboardRun.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.TensorboardRun)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.TensorboardRun();
+                            if (object.name != null)
+                                message.name = String(object.name);
+                            if (object.displayName != null)
+                                message.displayName = String(object.displayName);
+                            if (object.description != null)
+                                message.description = String(object.description);
+                            if (object.createTime != null) {
+                                if (typeof object.createTime !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.TensorboardRun.createTime: object expected");
+                                message.createTime = $root.google.protobuf.Timestamp.fromObject(object.createTime);
+                            }
+                            if (object.updateTime != null) {
+                                if (typeof object.updateTime !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.TensorboardRun.updateTime: object expected");
+                                message.updateTime = $root.google.protobuf.Timestamp.fromObject(object.updateTime);
+                            }
+                            if (object.labels) {
+                                if (typeof object.labels !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.TensorboardRun.labels: object expected");
+                                message.labels = {};
+                                for (var keys = Object.keys(object.labels), i = 0; i < keys.length; ++i)
+                                    message.labels[keys[i]] = String(object.labels[keys[i]]);
+                            }
+                            if (object.etag != null)
+                                message.etag = String(object.etag);
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a TensorboardRun message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.TensorboardRun
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.TensorboardRun} message TensorboardRun
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        TensorboardRun.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.objects || options.defaults)
+                                object.labels = {};
+                            if (options.defaults) {
+                                object.name = "";
+                                object.displayName = "";
+                                object.description = "";
+                                object.createTime = null;
+                                object.updateTime = null;
+                                object.etag = "";
+                            }
+                            if (message.name != null && message.hasOwnProperty("name"))
+                                object.name = message.name;
+                            if (message.displayName != null && message.hasOwnProperty("displayName"))
+                                object.displayName = message.displayName;
+                            if (message.description != null && message.hasOwnProperty("description"))
+                                object.description = message.description;
+                            if (message.createTime != null && message.hasOwnProperty("createTime"))
+                                object.createTime = $root.google.protobuf.Timestamp.toObject(message.createTime, options);
+                            if (message.updateTime != null && message.hasOwnProperty("updateTime"))
+                                object.updateTime = $root.google.protobuf.Timestamp.toObject(message.updateTime, options);
+                            var keys2;
+                            if (message.labels && (keys2 = Object.keys(message.labels)).length) {
+                                object.labels = {};
+                                for (var j = 0; j < keys2.length; ++j)
+                                    object.labels[keys2[j]] = message.labels[keys2[j]];
+                            }
+                            if (message.etag != null && message.hasOwnProperty("etag"))
+                                object.etag = message.etag;
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this TensorboardRun to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.TensorboardRun
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        TensorboardRun.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return TensorboardRun;
+                    })();
+    
+                    v1.TensorboardService = (function() {
+    
+                        /**
+                         * Constructs a new TensorboardService service.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents a TensorboardService
+                         * @extends $protobuf.rpc.Service
+                         * @constructor
+                         * @param {$protobuf.RPCImpl} rpcImpl RPC implementation
+                         * @param {boolean} [requestDelimited=false] Whether requests are length-delimited
+                         * @param {boolean} [responseDelimited=false] Whether responses are length-delimited
+                         */
+                        function TensorboardService(rpcImpl, requestDelimited, responseDelimited) {
+                            $protobuf.rpc.Service.call(this, rpcImpl, requestDelimited, responseDelimited);
+                        }
+    
+                        (TensorboardService.prototype = Object.create($protobuf.rpc.Service.prototype)).constructor = TensorboardService;
+    
+                        /**
+                         * Creates new TensorboardService service using the specified rpc implementation.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @static
+                         * @param {$protobuf.RPCImpl} rpcImpl RPC implementation
+                         * @param {boolean} [requestDelimited=false] Whether requests are length-delimited
+                         * @param {boolean} [responseDelimited=false] Whether responses are length-delimited
+                         * @returns {TensorboardService} RPC service. Useful where requests and/or responses are streamed.
+                         */
+                        TensorboardService.create = function create(rpcImpl, requestDelimited, responseDelimited) {
+                            return new this(rpcImpl, requestDelimited, responseDelimited);
+                        };
+    
+                        /**
+                         * Callback as used by {@link google.cloud.aiplatform.v1.TensorboardService#createTensorboard}.
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @typedef CreateTensorboardCallback
+                         * @type {function}
+                         * @param {Error|null} error Error, if any
+                         * @param {google.longrunning.Operation} [response] Operation
+                         */
+    
+                        /**
+                         * Calls CreateTensorboard.
+                         * @function createTensorboard
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1.ICreateTensorboardRequest} request CreateTensorboardRequest message or plain object
+                         * @param {google.cloud.aiplatform.v1.TensorboardService.CreateTensorboardCallback} callback Node-style callback called with the error, if any, and Operation
+                         * @returns {undefined}
+                         * @variation 1
+                         */
+                        Object.defineProperty(TensorboardService.prototype.createTensorboard = function createTensorboard(request, callback) {
+                            return this.rpcCall(createTensorboard, $root.google.cloud.aiplatform.v1.CreateTensorboardRequest, $root.google.longrunning.Operation, request, callback);
+                        }, "name", { value: "CreateTensorboard" });
+    
+                        /**
+                         * Calls CreateTensorboard.
+                         * @function createTensorboard
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1.ICreateTensorboardRequest} request CreateTensorboardRequest message or plain object
+                         * @returns {Promise<google.longrunning.Operation>} Promise
+                         * @variation 2
+                         */
+    
+                        /**
+                         * Callback as used by {@link google.cloud.aiplatform.v1.TensorboardService#getTensorboard}.
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @typedef GetTensorboardCallback
+                         * @type {function}
+                         * @param {Error|null} error Error, if any
+                         * @param {google.cloud.aiplatform.v1.Tensorboard} [response] Tensorboard
+                         */
+    
+                        /**
+                         * Calls GetTensorboard.
+                         * @function getTensorboard
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1.IGetTensorboardRequest} request GetTensorboardRequest message or plain object
+                         * @param {google.cloud.aiplatform.v1.TensorboardService.GetTensorboardCallback} callback Node-style callback called with the error, if any, and Tensorboard
+                         * @returns {undefined}
+                         * @variation 1
+                         */
+                        Object.defineProperty(TensorboardService.prototype.getTensorboard = function getTensorboard(request, callback) {
+                            return this.rpcCall(getTensorboard, $root.google.cloud.aiplatform.v1.GetTensorboardRequest, $root.google.cloud.aiplatform.v1.Tensorboard, request, callback);
+                        }, "name", { value: "GetTensorboard" });
+    
+                        /**
+                         * Calls GetTensorboard.
+                         * @function getTensorboard
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1.IGetTensorboardRequest} request GetTensorboardRequest message or plain object
+                         * @returns {Promise<google.cloud.aiplatform.v1.Tensorboard>} Promise
+                         * @variation 2
+                         */
+    
+                        /**
+                         * Callback as used by {@link google.cloud.aiplatform.v1.TensorboardService#updateTensorboard}.
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @typedef UpdateTensorboardCallback
+                         * @type {function}
+                         * @param {Error|null} error Error, if any
+                         * @param {google.longrunning.Operation} [response] Operation
+                         */
+    
+                        /**
+                         * Calls UpdateTensorboard.
+                         * @function updateTensorboard
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1.IUpdateTensorboardRequest} request UpdateTensorboardRequest message or plain object
+                         * @param {google.cloud.aiplatform.v1.TensorboardService.UpdateTensorboardCallback} callback Node-style callback called with the error, if any, and Operation
+                         * @returns {undefined}
+                         * @variation 1
+                         */
+                        Object.defineProperty(TensorboardService.prototype.updateTensorboard = function updateTensorboard(request, callback) {
+                            return this.rpcCall(updateTensorboard, $root.google.cloud.aiplatform.v1.UpdateTensorboardRequest, $root.google.longrunning.Operation, request, callback);
+                        }, "name", { value: "UpdateTensorboard" });
+    
+                        /**
+                         * Calls UpdateTensorboard.
+                         * @function updateTensorboard
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1.IUpdateTensorboardRequest} request UpdateTensorboardRequest message or plain object
+                         * @returns {Promise<google.longrunning.Operation>} Promise
+                         * @variation 2
+                         */
+    
+                        /**
+                         * Callback as used by {@link google.cloud.aiplatform.v1.TensorboardService#listTensorboards}.
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @typedef ListTensorboardsCallback
+                         * @type {function}
+                         * @param {Error|null} error Error, if any
+                         * @param {google.cloud.aiplatform.v1.ListTensorboardsResponse} [response] ListTensorboardsResponse
+                         */
+    
+                        /**
+                         * Calls ListTensorboards.
+                         * @function listTensorboards
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1.IListTensorboardsRequest} request ListTensorboardsRequest message or plain object
+                         * @param {google.cloud.aiplatform.v1.TensorboardService.ListTensorboardsCallback} callback Node-style callback called with the error, if any, and ListTensorboardsResponse
+                         * @returns {undefined}
+                         * @variation 1
+                         */
+                        Object.defineProperty(TensorboardService.prototype.listTensorboards = function listTensorboards(request, callback) {
+                            return this.rpcCall(listTensorboards, $root.google.cloud.aiplatform.v1.ListTensorboardsRequest, $root.google.cloud.aiplatform.v1.ListTensorboardsResponse, request, callback);
+                        }, "name", { value: "ListTensorboards" });
+    
+                        /**
+                         * Calls ListTensorboards.
+                         * @function listTensorboards
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1.IListTensorboardsRequest} request ListTensorboardsRequest message or plain object
+                         * @returns {Promise<google.cloud.aiplatform.v1.ListTensorboardsResponse>} Promise
+                         * @variation 2
+                         */
+    
+                        /**
+                         * Callback as used by {@link google.cloud.aiplatform.v1.TensorboardService#deleteTensorboard}.
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @typedef DeleteTensorboardCallback
+                         * @type {function}
+                         * @param {Error|null} error Error, if any
+                         * @param {google.longrunning.Operation} [response] Operation
+                         */
+    
+                        /**
+                         * Calls DeleteTensorboard.
+                         * @function deleteTensorboard
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1.IDeleteTensorboardRequest} request DeleteTensorboardRequest message or plain object
+                         * @param {google.cloud.aiplatform.v1.TensorboardService.DeleteTensorboardCallback} callback Node-style callback called with the error, if any, and Operation
+                         * @returns {undefined}
+                         * @variation 1
+                         */
+                        Object.defineProperty(TensorboardService.prototype.deleteTensorboard = function deleteTensorboard(request, callback) {
+                            return this.rpcCall(deleteTensorboard, $root.google.cloud.aiplatform.v1.DeleteTensorboardRequest, $root.google.longrunning.Operation, request, callback);
+                        }, "name", { value: "DeleteTensorboard" });
+    
+                        /**
+                         * Calls DeleteTensorboard.
+                         * @function deleteTensorboard
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1.IDeleteTensorboardRequest} request DeleteTensorboardRequest message or plain object
+                         * @returns {Promise<google.longrunning.Operation>} Promise
+                         * @variation 2
+                         */
+    
+                        /**
+                         * Callback as used by {@link google.cloud.aiplatform.v1.TensorboardService#createTensorboardExperiment}.
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @typedef CreateTensorboardExperimentCallback
+                         * @type {function}
+                         * @param {Error|null} error Error, if any
+                         * @param {google.cloud.aiplatform.v1.TensorboardExperiment} [response] TensorboardExperiment
+                         */
+    
+                        /**
+                         * Calls CreateTensorboardExperiment.
+                         * @function createTensorboardExperiment
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1.ICreateTensorboardExperimentRequest} request CreateTensorboardExperimentRequest message or plain object
+                         * @param {google.cloud.aiplatform.v1.TensorboardService.CreateTensorboardExperimentCallback} callback Node-style callback called with the error, if any, and TensorboardExperiment
+                         * @returns {undefined}
+                         * @variation 1
+                         */
+                        Object.defineProperty(TensorboardService.prototype.createTensorboardExperiment = function createTensorboardExperiment(request, callback) {
+                            return this.rpcCall(createTensorboardExperiment, $root.google.cloud.aiplatform.v1.CreateTensorboardExperimentRequest, $root.google.cloud.aiplatform.v1.TensorboardExperiment, request, callback);
+                        }, "name", { value: "CreateTensorboardExperiment" });
+    
+                        /**
+                         * Calls CreateTensorboardExperiment.
+                         * @function createTensorboardExperiment
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1.ICreateTensorboardExperimentRequest} request CreateTensorboardExperimentRequest message or plain object
+                         * @returns {Promise<google.cloud.aiplatform.v1.TensorboardExperiment>} Promise
+                         * @variation 2
+                         */
+    
+                        /**
+                         * Callback as used by {@link google.cloud.aiplatform.v1.TensorboardService#getTensorboardExperiment}.
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @typedef GetTensorboardExperimentCallback
+                         * @type {function}
+                         * @param {Error|null} error Error, if any
+                         * @param {google.cloud.aiplatform.v1.TensorboardExperiment} [response] TensorboardExperiment
+                         */
+    
+                        /**
+                         * Calls GetTensorboardExperiment.
+                         * @function getTensorboardExperiment
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1.IGetTensorboardExperimentRequest} request GetTensorboardExperimentRequest message or plain object
+                         * @param {google.cloud.aiplatform.v1.TensorboardService.GetTensorboardExperimentCallback} callback Node-style callback called with the error, if any, and TensorboardExperiment
+                         * @returns {undefined}
+                         * @variation 1
+                         */
+                        Object.defineProperty(TensorboardService.prototype.getTensorboardExperiment = function getTensorboardExperiment(request, callback) {
+                            return this.rpcCall(getTensorboardExperiment, $root.google.cloud.aiplatform.v1.GetTensorboardExperimentRequest, $root.google.cloud.aiplatform.v1.TensorboardExperiment, request, callback);
+                        }, "name", { value: "GetTensorboardExperiment" });
+    
+                        /**
+                         * Calls GetTensorboardExperiment.
+                         * @function getTensorboardExperiment
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1.IGetTensorboardExperimentRequest} request GetTensorboardExperimentRequest message or plain object
+                         * @returns {Promise<google.cloud.aiplatform.v1.TensorboardExperiment>} Promise
+                         * @variation 2
+                         */
+    
+                        /**
+                         * Callback as used by {@link google.cloud.aiplatform.v1.TensorboardService#updateTensorboardExperiment}.
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @typedef UpdateTensorboardExperimentCallback
+                         * @type {function}
+                         * @param {Error|null} error Error, if any
+                         * @param {google.cloud.aiplatform.v1.TensorboardExperiment} [response] TensorboardExperiment
+                         */
+    
+                        /**
+                         * Calls UpdateTensorboardExperiment.
+                         * @function updateTensorboardExperiment
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1.IUpdateTensorboardExperimentRequest} request UpdateTensorboardExperimentRequest message or plain object
+                         * @param {google.cloud.aiplatform.v1.TensorboardService.UpdateTensorboardExperimentCallback} callback Node-style callback called with the error, if any, and TensorboardExperiment
+                         * @returns {undefined}
+                         * @variation 1
+                         */
+                        Object.defineProperty(TensorboardService.prototype.updateTensorboardExperiment = function updateTensorboardExperiment(request, callback) {
+                            return this.rpcCall(updateTensorboardExperiment, $root.google.cloud.aiplatform.v1.UpdateTensorboardExperimentRequest, $root.google.cloud.aiplatform.v1.TensorboardExperiment, request, callback);
+                        }, "name", { value: "UpdateTensorboardExperiment" });
+    
+                        /**
+                         * Calls UpdateTensorboardExperiment.
+                         * @function updateTensorboardExperiment
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1.IUpdateTensorboardExperimentRequest} request UpdateTensorboardExperimentRequest message or plain object
+                         * @returns {Promise<google.cloud.aiplatform.v1.TensorboardExperiment>} Promise
+                         * @variation 2
+                         */
+    
+                        /**
+                         * Callback as used by {@link google.cloud.aiplatform.v1.TensorboardService#listTensorboardExperiments}.
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @typedef ListTensorboardExperimentsCallback
+                         * @type {function}
+                         * @param {Error|null} error Error, if any
+                         * @param {google.cloud.aiplatform.v1.ListTensorboardExperimentsResponse} [response] ListTensorboardExperimentsResponse
+                         */
+    
+                        /**
+                         * Calls ListTensorboardExperiments.
+                         * @function listTensorboardExperiments
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1.IListTensorboardExperimentsRequest} request ListTensorboardExperimentsRequest message or plain object
+                         * @param {google.cloud.aiplatform.v1.TensorboardService.ListTensorboardExperimentsCallback} callback Node-style callback called with the error, if any, and ListTensorboardExperimentsResponse
+                         * @returns {undefined}
+                         * @variation 1
+                         */
+                        Object.defineProperty(TensorboardService.prototype.listTensorboardExperiments = function listTensorboardExperiments(request, callback) {
+                            return this.rpcCall(listTensorboardExperiments, $root.google.cloud.aiplatform.v1.ListTensorboardExperimentsRequest, $root.google.cloud.aiplatform.v1.ListTensorboardExperimentsResponse, request, callback);
+                        }, "name", { value: "ListTensorboardExperiments" });
+    
+                        /**
+                         * Calls ListTensorboardExperiments.
+                         * @function listTensorboardExperiments
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1.IListTensorboardExperimentsRequest} request ListTensorboardExperimentsRequest message or plain object
+                         * @returns {Promise<google.cloud.aiplatform.v1.ListTensorboardExperimentsResponse>} Promise
+                         * @variation 2
+                         */
+    
+                        /**
+                         * Callback as used by {@link google.cloud.aiplatform.v1.TensorboardService#deleteTensorboardExperiment}.
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @typedef DeleteTensorboardExperimentCallback
+                         * @type {function}
+                         * @param {Error|null} error Error, if any
+                         * @param {google.longrunning.Operation} [response] Operation
+                         */
+    
+                        /**
+                         * Calls DeleteTensorboardExperiment.
+                         * @function deleteTensorboardExperiment
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1.IDeleteTensorboardExperimentRequest} request DeleteTensorboardExperimentRequest message or plain object
+                         * @param {google.cloud.aiplatform.v1.TensorboardService.DeleteTensorboardExperimentCallback} callback Node-style callback called with the error, if any, and Operation
+                         * @returns {undefined}
+                         * @variation 1
+                         */
+                        Object.defineProperty(TensorboardService.prototype.deleteTensorboardExperiment = function deleteTensorboardExperiment(request, callback) {
+                            return this.rpcCall(deleteTensorboardExperiment, $root.google.cloud.aiplatform.v1.DeleteTensorboardExperimentRequest, $root.google.longrunning.Operation, request, callback);
+                        }, "name", { value: "DeleteTensorboardExperiment" });
+    
+                        /**
+                         * Calls DeleteTensorboardExperiment.
+                         * @function deleteTensorboardExperiment
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1.IDeleteTensorboardExperimentRequest} request DeleteTensorboardExperimentRequest message or plain object
+                         * @returns {Promise<google.longrunning.Operation>} Promise
+                         * @variation 2
+                         */
+    
+                        /**
+                         * Callback as used by {@link google.cloud.aiplatform.v1.TensorboardService#createTensorboardRun}.
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @typedef CreateTensorboardRunCallback
+                         * @type {function}
+                         * @param {Error|null} error Error, if any
+                         * @param {google.cloud.aiplatform.v1.TensorboardRun} [response] TensorboardRun
+                         */
+    
+                        /**
+                         * Calls CreateTensorboardRun.
+                         * @function createTensorboardRun
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1.ICreateTensorboardRunRequest} request CreateTensorboardRunRequest message or plain object
+                         * @param {google.cloud.aiplatform.v1.TensorboardService.CreateTensorboardRunCallback} callback Node-style callback called with the error, if any, and TensorboardRun
+                         * @returns {undefined}
+                         * @variation 1
+                         */
+                        Object.defineProperty(TensorboardService.prototype.createTensorboardRun = function createTensorboardRun(request, callback) {
+                            return this.rpcCall(createTensorboardRun, $root.google.cloud.aiplatform.v1.CreateTensorboardRunRequest, $root.google.cloud.aiplatform.v1.TensorboardRun, request, callback);
+                        }, "name", { value: "CreateTensorboardRun" });
+    
+                        /**
+                         * Calls CreateTensorboardRun.
+                         * @function createTensorboardRun
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1.ICreateTensorboardRunRequest} request CreateTensorboardRunRequest message or plain object
+                         * @returns {Promise<google.cloud.aiplatform.v1.TensorboardRun>} Promise
+                         * @variation 2
+                         */
+    
+                        /**
+                         * Callback as used by {@link google.cloud.aiplatform.v1.TensorboardService#batchCreateTensorboardRuns}.
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @typedef BatchCreateTensorboardRunsCallback
+                         * @type {function}
+                         * @param {Error|null} error Error, if any
+                         * @param {google.cloud.aiplatform.v1.BatchCreateTensorboardRunsResponse} [response] BatchCreateTensorboardRunsResponse
+                         */
+    
+                        /**
+                         * Calls BatchCreateTensorboardRuns.
+                         * @function batchCreateTensorboardRuns
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1.IBatchCreateTensorboardRunsRequest} request BatchCreateTensorboardRunsRequest message or plain object
+                         * @param {google.cloud.aiplatform.v1.TensorboardService.BatchCreateTensorboardRunsCallback} callback Node-style callback called with the error, if any, and BatchCreateTensorboardRunsResponse
+                         * @returns {undefined}
+                         * @variation 1
+                         */
+                        Object.defineProperty(TensorboardService.prototype.batchCreateTensorboardRuns = function batchCreateTensorboardRuns(request, callback) {
+                            return this.rpcCall(batchCreateTensorboardRuns, $root.google.cloud.aiplatform.v1.BatchCreateTensorboardRunsRequest, $root.google.cloud.aiplatform.v1.BatchCreateTensorboardRunsResponse, request, callback);
+                        }, "name", { value: "BatchCreateTensorboardRuns" });
+    
+                        /**
+                         * Calls BatchCreateTensorboardRuns.
+                         * @function batchCreateTensorboardRuns
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1.IBatchCreateTensorboardRunsRequest} request BatchCreateTensorboardRunsRequest message or plain object
+                         * @returns {Promise<google.cloud.aiplatform.v1.BatchCreateTensorboardRunsResponse>} Promise
+                         * @variation 2
+                         */
+    
+                        /**
+                         * Callback as used by {@link google.cloud.aiplatform.v1.TensorboardService#getTensorboardRun}.
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @typedef GetTensorboardRunCallback
+                         * @type {function}
+                         * @param {Error|null} error Error, if any
+                         * @param {google.cloud.aiplatform.v1.TensorboardRun} [response] TensorboardRun
+                         */
+    
+                        /**
+                         * Calls GetTensorboardRun.
+                         * @function getTensorboardRun
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1.IGetTensorboardRunRequest} request GetTensorboardRunRequest message or plain object
+                         * @param {google.cloud.aiplatform.v1.TensorboardService.GetTensorboardRunCallback} callback Node-style callback called with the error, if any, and TensorboardRun
+                         * @returns {undefined}
+                         * @variation 1
+                         */
+                        Object.defineProperty(TensorboardService.prototype.getTensorboardRun = function getTensorboardRun(request, callback) {
+                            return this.rpcCall(getTensorboardRun, $root.google.cloud.aiplatform.v1.GetTensorboardRunRequest, $root.google.cloud.aiplatform.v1.TensorboardRun, request, callback);
+                        }, "name", { value: "GetTensorboardRun" });
+    
+                        /**
+                         * Calls GetTensorboardRun.
+                         * @function getTensorboardRun
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1.IGetTensorboardRunRequest} request GetTensorboardRunRequest message or plain object
+                         * @returns {Promise<google.cloud.aiplatform.v1.TensorboardRun>} Promise
+                         * @variation 2
+                         */
+    
+                        /**
+                         * Callback as used by {@link google.cloud.aiplatform.v1.TensorboardService#updateTensorboardRun}.
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @typedef UpdateTensorboardRunCallback
+                         * @type {function}
+                         * @param {Error|null} error Error, if any
+                         * @param {google.cloud.aiplatform.v1.TensorboardRun} [response] TensorboardRun
+                         */
+    
+                        /**
+                         * Calls UpdateTensorboardRun.
+                         * @function updateTensorboardRun
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1.IUpdateTensorboardRunRequest} request UpdateTensorboardRunRequest message or plain object
+                         * @param {google.cloud.aiplatform.v1.TensorboardService.UpdateTensorboardRunCallback} callback Node-style callback called with the error, if any, and TensorboardRun
+                         * @returns {undefined}
+                         * @variation 1
+                         */
+                        Object.defineProperty(TensorboardService.prototype.updateTensorboardRun = function updateTensorboardRun(request, callback) {
+                            return this.rpcCall(updateTensorboardRun, $root.google.cloud.aiplatform.v1.UpdateTensorboardRunRequest, $root.google.cloud.aiplatform.v1.TensorboardRun, request, callback);
+                        }, "name", { value: "UpdateTensorboardRun" });
+    
+                        /**
+                         * Calls UpdateTensorboardRun.
+                         * @function updateTensorboardRun
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1.IUpdateTensorboardRunRequest} request UpdateTensorboardRunRequest message or plain object
+                         * @returns {Promise<google.cloud.aiplatform.v1.TensorboardRun>} Promise
+                         * @variation 2
+                         */
+    
+                        /**
+                         * Callback as used by {@link google.cloud.aiplatform.v1.TensorboardService#listTensorboardRuns}.
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @typedef ListTensorboardRunsCallback
+                         * @type {function}
+                         * @param {Error|null} error Error, if any
+                         * @param {google.cloud.aiplatform.v1.ListTensorboardRunsResponse} [response] ListTensorboardRunsResponse
+                         */
+    
+                        /**
+                         * Calls ListTensorboardRuns.
+                         * @function listTensorboardRuns
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1.IListTensorboardRunsRequest} request ListTensorboardRunsRequest message or plain object
+                         * @param {google.cloud.aiplatform.v1.TensorboardService.ListTensorboardRunsCallback} callback Node-style callback called with the error, if any, and ListTensorboardRunsResponse
+                         * @returns {undefined}
+                         * @variation 1
+                         */
+                        Object.defineProperty(TensorboardService.prototype.listTensorboardRuns = function listTensorboardRuns(request, callback) {
+                            return this.rpcCall(listTensorboardRuns, $root.google.cloud.aiplatform.v1.ListTensorboardRunsRequest, $root.google.cloud.aiplatform.v1.ListTensorboardRunsResponse, request, callback);
+                        }, "name", { value: "ListTensorboardRuns" });
+    
+                        /**
+                         * Calls ListTensorboardRuns.
+                         * @function listTensorboardRuns
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1.IListTensorboardRunsRequest} request ListTensorboardRunsRequest message or plain object
+                         * @returns {Promise<google.cloud.aiplatform.v1.ListTensorboardRunsResponse>} Promise
+                         * @variation 2
+                         */
+    
+                        /**
+                         * Callback as used by {@link google.cloud.aiplatform.v1.TensorboardService#deleteTensorboardRun}.
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @typedef DeleteTensorboardRunCallback
+                         * @type {function}
+                         * @param {Error|null} error Error, if any
+                         * @param {google.longrunning.Operation} [response] Operation
+                         */
+    
+                        /**
+                         * Calls DeleteTensorboardRun.
+                         * @function deleteTensorboardRun
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1.IDeleteTensorboardRunRequest} request DeleteTensorboardRunRequest message or plain object
+                         * @param {google.cloud.aiplatform.v1.TensorboardService.DeleteTensorboardRunCallback} callback Node-style callback called with the error, if any, and Operation
+                         * @returns {undefined}
+                         * @variation 1
+                         */
+                        Object.defineProperty(TensorboardService.prototype.deleteTensorboardRun = function deleteTensorboardRun(request, callback) {
+                            return this.rpcCall(deleteTensorboardRun, $root.google.cloud.aiplatform.v1.DeleteTensorboardRunRequest, $root.google.longrunning.Operation, request, callback);
+                        }, "name", { value: "DeleteTensorboardRun" });
+    
+                        /**
+                         * Calls DeleteTensorboardRun.
+                         * @function deleteTensorboardRun
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1.IDeleteTensorboardRunRequest} request DeleteTensorboardRunRequest message or plain object
+                         * @returns {Promise<google.longrunning.Operation>} Promise
+                         * @variation 2
+                         */
+    
+                        /**
+                         * Callback as used by {@link google.cloud.aiplatform.v1.TensorboardService#batchCreateTensorboardTimeSeries}.
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @typedef BatchCreateTensorboardTimeSeriesCallback
+                         * @type {function}
+                         * @param {Error|null} error Error, if any
+                         * @param {google.cloud.aiplatform.v1.BatchCreateTensorboardTimeSeriesResponse} [response] BatchCreateTensorboardTimeSeriesResponse
+                         */
+    
+                        /**
+                         * Calls BatchCreateTensorboardTimeSeries.
+                         * @function batchCreateTensorboardTimeSeries
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1.IBatchCreateTensorboardTimeSeriesRequest} request BatchCreateTensorboardTimeSeriesRequest message or plain object
+                         * @param {google.cloud.aiplatform.v1.TensorboardService.BatchCreateTensorboardTimeSeriesCallback} callback Node-style callback called with the error, if any, and BatchCreateTensorboardTimeSeriesResponse
+                         * @returns {undefined}
+                         * @variation 1
+                         */
+                        Object.defineProperty(TensorboardService.prototype.batchCreateTensorboardTimeSeries = function batchCreateTensorboardTimeSeries(request, callback) {
+                            return this.rpcCall(batchCreateTensorboardTimeSeries, $root.google.cloud.aiplatform.v1.BatchCreateTensorboardTimeSeriesRequest, $root.google.cloud.aiplatform.v1.BatchCreateTensorboardTimeSeriesResponse, request, callback);
+                        }, "name", { value: "BatchCreateTensorboardTimeSeries" });
+    
+                        /**
+                         * Calls BatchCreateTensorboardTimeSeries.
+                         * @function batchCreateTensorboardTimeSeries
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1.IBatchCreateTensorboardTimeSeriesRequest} request BatchCreateTensorboardTimeSeriesRequest message or plain object
+                         * @returns {Promise<google.cloud.aiplatform.v1.BatchCreateTensorboardTimeSeriesResponse>} Promise
+                         * @variation 2
+                         */
+    
+                        /**
+                         * Callback as used by {@link google.cloud.aiplatform.v1.TensorboardService#createTensorboardTimeSeries}.
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @typedef CreateTensorboardTimeSeriesCallback
+                         * @type {function}
+                         * @param {Error|null} error Error, if any
+                         * @param {google.cloud.aiplatform.v1.TensorboardTimeSeries} [response] TensorboardTimeSeries
+                         */
+    
+                        /**
+                         * Calls CreateTensorboardTimeSeries.
+                         * @function createTensorboardTimeSeries
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1.ICreateTensorboardTimeSeriesRequest} request CreateTensorboardTimeSeriesRequest message or plain object
+                         * @param {google.cloud.aiplatform.v1.TensorboardService.CreateTensorboardTimeSeriesCallback} callback Node-style callback called with the error, if any, and TensorboardTimeSeries
+                         * @returns {undefined}
+                         * @variation 1
+                         */
+                        Object.defineProperty(TensorboardService.prototype.createTensorboardTimeSeries = function createTensorboardTimeSeries(request, callback) {
+                            return this.rpcCall(createTensorboardTimeSeries, $root.google.cloud.aiplatform.v1.CreateTensorboardTimeSeriesRequest, $root.google.cloud.aiplatform.v1.TensorboardTimeSeries, request, callback);
+                        }, "name", { value: "CreateTensorboardTimeSeries" });
+    
+                        /**
+                         * Calls CreateTensorboardTimeSeries.
+                         * @function createTensorboardTimeSeries
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1.ICreateTensorboardTimeSeriesRequest} request CreateTensorboardTimeSeriesRequest message or plain object
+                         * @returns {Promise<google.cloud.aiplatform.v1.TensorboardTimeSeries>} Promise
+                         * @variation 2
+                         */
+    
+                        /**
+                         * Callback as used by {@link google.cloud.aiplatform.v1.TensorboardService#getTensorboardTimeSeries}.
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @typedef GetTensorboardTimeSeriesCallback
+                         * @type {function}
+                         * @param {Error|null} error Error, if any
+                         * @param {google.cloud.aiplatform.v1.TensorboardTimeSeries} [response] TensorboardTimeSeries
+                         */
+    
+                        /**
+                         * Calls GetTensorboardTimeSeries.
+                         * @function getTensorboardTimeSeries
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1.IGetTensorboardTimeSeriesRequest} request GetTensorboardTimeSeriesRequest message or plain object
+                         * @param {google.cloud.aiplatform.v1.TensorboardService.GetTensorboardTimeSeriesCallback} callback Node-style callback called with the error, if any, and TensorboardTimeSeries
+                         * @returns {undefined}
+                         * @variation 1
+                         */
+                        Object.defineProperty(TensorboardService.prototype.getTensorboardTimeSeries = function getTensorboardTimeSeries(request, callback) {
+                            return this.rpcCall(getTensorboardTimeSeries, $root.google.cloud.aiplatform.v1.GetTensorboardTimeSeriesRequest, $root.google.cloud.aiplatform.v1.TensorboardTimeSeries, request, callback);
+                        }, "name", { value: "GetTensorboardTimeSeries" });
+    
+                        /**
+                         * Calls GetTensorboardTimeSeries.
+                         * @function getTensorboardTimeSeries
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1.IGetTensorboardTimeSeriesRequest} request GetTensorboardTimeSeriesRequest message or plain object
+                         * @returns {Promise<google.cloud.aiplatform.v1.TensorboardTimeSeries>} Promise
+                         * @variation 2
+                         */
+    
+                        /**
+                         * Callback as used by {@link google.cloud.aiplatform.v1.TensorboardService#updateTensorboardTimeSeries}.
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @typedef UpdateTensorboardTimeSeriesCallback
+                         * @type {function}
+                         * @param {Error|null} error Error, if any
+                         * @param {google.cloud.aiplatform.v1.TensorboardTimeSeries} [response] TensorboardTimeSeries
+                         */
+    
+                        /**
+                         * Calls UpdateTensorboardTimeSeries.
+                         * @function updateTensorboardTimeSeries
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1.IUpdateTensorboardTimeSeriesRequest} request UpdateTensorboardTimeSeriesRequest message or plain object
+                         * @param {google.cloud.aiplatform.v1.TensorboardService.UpdateTensorboardTimeSeriesCallback} callback Node-style callback called with the error, if any, and TensorboardTimeSeries
+                         * @returns {undefined}
+                         * @variation 1
+                         */
+                        Object.defineProperty(TensorboardService.prototype.updateTensorboardTimeSeries = function updateTensorboardTimeSeries(request, callback) {
+                            return this.rpcCall(updateTensorboardTimeSeries, $root.google.cloud.aiplatform.v1.UpdateTensorboardTimeSeriesRequest, $root.google.cloud.aiplatform.v1.TensorboardTimeSeries, request, callback);
+                        }, "name", { value: "UpdateTensorboardTimeSeries" });
+    
+                        /**
+                         * Calls UpdateTensorboardTimeSeries.
+                         * @function updateTensorboardTimeSeries
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1.IUpdateTensorboardTimeSeriesRequest} request UpdateTensorboardTimeSeriesRequest message or plain object
+                         * @returns {Promise<google.cloud.aiplatform.v1.TensorboardTimeSeries>} Promise
+                         * @variation 2
+                         */
+    
+                        /**
+                         * Callback as used by {@link google.cloud.aiplatform.v1.TensorboardService#listTensorboardTimeSeries}.
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @typedef ListTensorboardTimeSeriesCallback
+                         * @type {function}
+                         * @param {Error|null} error Error, if any
+                         * @param {google.cloud.aiplatform.v1.ListTensorboardTimeSeriesResponse} [response] ListTensorboardTimeSeriesResponse
+                         */
+    
+                        /**
+                         * Calls ListTensorboardTimeSeries.
+                         * @function listTensorboardTimeSeries
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1.IListTensorboardTimeSeriesRequest} request ListTensorboardTimeSeriesRequest message or plain object
+                         * @param {google.cloud.aiplatform.v1.TensorboardService.ListTensorboardTimeSeriesCallback} callback Node-style callback called with the error, if any, and ListTensorboardTimeSeriesResponse
+                         * @returns {undefined}
+                         * @variation 1
+                         */
+                        Object.defineProperty(TensorboardService.prototype.listTensorboardTimeSeries = function listTensorboardTimeSeries(request, callback) {
+                            return this.rpcCall(listTensorboardTimeSeries, $root.google.cloud.aiplatform.v1.ListTensorboardTimeSeriesRequest, $root.google.cloud.aiplatform.v1.ListTensorboardTimeSeriesResponse, request, callback);
+                        }, "name", { value: "ListTensorboardTimeSeries" });
+    
+                        /**
+                         * Calls ListTensorboardTimeSeries.
+                         * @function listTensorboardTimeSeries
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1.IListTensorboardTimeSeriesRequest} request ListTensorboardTimeSeriesRequest message or plain object
+                         * @returns {Promise<google.cloud.aiplatform.v1.ListTensorboardTimeSeriesResponse>} Promise
+                         * @variation 2
+                         */
+    
+                        /**
+                         * Callback as used by {@link google.cloud.aiplatform.v1.TensorboardService#deleteTensorboardTimeSeries}.
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @typedef DeleteTensorboardTimeSeriesCallback
+                         * @type {function}
+                         * @param {Error|null} error Error, if any
+                         * @param {google.longrunning.Operation} [response] Operation
+                         */
+    
+                        /**
+                         * Calls DeleteTensorboardTimeSeries.
+                         * @function deleteTensorboardTimeSeries
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1.IDeleteTensorboardTimeSeriesRequest} request DeleteTensorboardTimeSeriesRequest message or plain object
+                         * @param {google.cloud.aiplatform.v1.TensorboardService.DeleteTensorboardTimeSeriesCallback} callback Node-style callback called with the error, if any, and Operation
+                         * @returns {undefined}
+                         * @variation 1
+                         */
+                        Object.defineProperty(TensorboardService.prototype.deleteTensorboardTimeSeries = function deleteTensorboardTimeSeries(request, callback) {
+                            return this.rpcCall(deleteTensorboardTimeSeries, $root.google.cloud.aiplatform.v1.DeleteTensorboardTimeSeriesRequest, $root.google.longrunning.Operation, request, callback);
+                        }, "name", { value: "DeleteTensorboardTimeSeries" });
+    
+                        /**
+                         * Calls DeleteTensorboardTimeSeries.
+                         * @function deleteTensorboardTimeSeries
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1.IDeleteTensorboardTimeSeriesRequest} request DeleteTensorboardTimeSeriesRequest message or plain object
+                         * @returns {Promise<google.longrunning.Operation>} Promise
+                         * @variation 2
+                         */
+    
+                        /**
+                         * Callback as used by {@link google.cloud.aiplatform.v1.TensorboardService#batchReadTensorboardTimeSeriesData}.
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @typedef BatchReadTensorboardTimeSeriesDataCallback
+                         * @type {function}
+                         * @param {Error|null} error Error, if any
+                         * @param {google.cloud.aiplatform.v1.BatchReadTensorboardTimeSeriesDataResponse} [response] BatchReadTensorboardTimeSeriesDataResponse
+                         */
+    
+                        /**
+                         * Calls BatchReadTensorboardTimeSeriesData.
+                         * @function batchReadTensorboardTimeSeriesData
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1.IBatchReadTensorboardTimeSeriesDataRequest} request BatchReadTensorboardTimeSeriesDataRequest message or plain object
+                         * @param {google.cloud.aiplatform.v1.TensorboardService.BatchReadTensorboardTimeSeriesDataCallback} callback Node-style callback called with the error, if any, and BatchReadTensorboardTimeSeriesDataResponse
+                         * @returns {undefined}
+                         * @variation 1
+                         */
+                        Object.defineProperty(TensorboardService.prototype.batchReadTensorboardTimeSeriesData = function batchReadTensorboardTimeSeriesData(request, callback) {
+                            return this.rpcCall(batchReadTensorboardTimeSeriesData, $root.google.cloud.aiplatform.v1.BatchReadTensorboardTimeSeriesDataRequest, $root.google.cloud.aiplatform.v1.BatchReadTensorboardTimeSeriesDataResponse, request, callback);
+                        }, "name", { value: "BatchReadTensorboardTimeSeriesData" });
+    
+                        /**
+                         * Calls BatchReadTensorboardTimeSeriesData.
+                         * @function batchReadTensorboardTimeSeriesData
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1.IBatchReadTensorboardTimeSeriesDataRequest} request BatchReadTensorboardTimeSeriesDataRequest message or plain object
+                         * @returns {Promise<google.cloud.aiplatform.v1.BatchReadTensorboardTimeSeriesDataResponse>} Promise
+                         * @variation 2
+                         */
+    
+                        /**
+                         * Callback as used by {@link google.cloud.aiplatform.v1.TensorboardService#readTensorboardTimeSeriesData}.
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @typedef ReadTensorboardTimeSeriesDataCallback
+                         * @type {function}
+                         * @param {Error|null} error Error, if any
+                         * @param {google.cloud.aiplatform.v1.ReadTensorboardTimeSeriesDataResponse} [response] ReadTensorboardTimeSeriesDataResponse
+                         */
+    
+                        /**
+                         * Calls ReadTensorboardTimeSeriesData.
+                         * @function readTensorboardTimeSeriesData
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1.IReadTensorboardTimeSeriesDataRequest} request ReadTensorboardTimeSeriesDataRequest message or plain object
+                         * @param {google.cloud.aiplatform.v1.TensorboardService.ReadTensorboardTimeSeriesDataCallback} callback Node-style callback called with the error, if any, and ReadTensorboardTimeSeriesDataResponse
+                         * @returns {undefined}
+                         * @variation 1
+                         */
+                        Object.defineProperty(TensorboardService.prototype.readTensorboardTimeSeriesData = function readTensorboardTimeSeriesData(request, callback) {
+                            return this.rpcCall(readTensorboardTimeSeriesData, $root.google.cloud.aiplatform.v1.ReadTensorboardTimeSeriesDataRequest, $root.google.cloud.aiplatform.v1.ReadTensorboardTimeSeriesDataResponse, request, callback);
+                        }, "name", { value: "ReadTensorboardTimeSeriesData" });
+    
+                        /**
+                         * Calls ReadTensorboardTimeSeriesData.
+                         * @function readTensorboardTimeSeriesData
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1.IReadTensorboardTimeSeriesDataRequest} request ReadTensorboardTimeSeriesDataRequest message or plain object
+                         * @returns {Promise<google.cloud.aiplatform.v1.ReadTensorboardTimeSeriesDataResponse>} Promise
+                         * @variation 2
+                         */
+    
+                        /**
+                         * Callback as used by {@link google.cloud.aiplatform.v1.TensorboardService#readTensorboardBlobData}.
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @typedef ReadTensorboardBlobDataCallback
+                         * @type {function}
+                         * @param {Error|null} error Error, if any
+                         * @param {google.cloud.aiplatform.v1.ReadTensorboardBlobDataResponse} [response] ReadTensorboardBlobDataResponse
+                         */
+    
+                        /**
+                         * Calls ReadTensorboardBlobData.
+                         * @function readTensorboardBlobData
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1.IReadTensorboardBlobDataRequest} request ReadTensorboardBlobDataRequest message or plain object
+                         * @param {google.cloud.aiplatform.v1.TensorboardService.ReadTensorboardBlobDataCallback} callback Node-style callback called with the error, if any, and ReadTensorboardBlobDataResponse
+                         * @returns {undefined}
+                         * @variation 1
+                         */
+                        Object.defineProperty(TensorboardService.prototype.readTensorboardBlobData = function readTensorboardBlobData(request, callback) {
+                            return this.rpcCall(readTensorboardBlobData, $root.google.cloud.aiplatform.v1.ReadTensorboardBlobDataRequest, $root.google.cloud.aiplatform.v1.ReadTensorboardBlobDataResponse, request, callback);
+                        }, "name", { value: "ReadTensorboardBlobData" });
+    
+                        /**
+                         * Calls ReadTensorboardBlobData.
+                         * @function readTensorboardBlobData
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1.IReadTensorboardBlobDataRequest} request ReadTensorboardBlobDataRequest message or plain object
+                         * @returns {Promise<google.cloud.aiplatform.v1.ReadTensorboardBlobDataResponse>} Promise
+                         * @variation 2
+                         */
+    
+                        /**
+                         * Callback as used by {@link google.cloud.aiplatform.v1.TensorboardService#writeTensorboardExperimentData}.
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @typedef WriteTensorboardExperimentDataCallback
+                         * @type {function}
+                         * @param {Error|null} error Error, if any
+                         * @param {google.cloud.aiplatform.v1.WriteTensorboardExperimentDataResponse} [response] WriteTensorboardExperimentDataResponse
+                         */
+    
+                        /**
+                         * Calls WriteTensorboardExperimentData.
+                         * @function writeTensorboardExperimentData
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1.IWriteTensorboardExperimentDataRequest} request WriteTensorboardExperimentDataRequest message or plain object
+                         * @param {google.cloud.aiplatform.v1.TensorboardService.WriteTensorboardExperimentDataCallback} callback Node-style callback called with the error, if any, and WriteTensorboardExperimentDataResponse
+                         * @returns {undefined}
+                         * @variation 1
+                         */
+                        Object.defineProperty(TensorboardService.prototype.writeTensorboardExperimentData = function writeTensorboardExperimentData(request, callback) {
+                            return this.rpcCall(writeTensorboardExperimentData, $root.google.cloud.aiplatform.v1.WriteTensorboardExperimentDataRequest, $root.google.cloud.aiplatform.v1.WriteTensorboardExperimentDataResponse, request, callback);
+                        }, "name", { value: "WriteTensorboardExperimentData" });
+    
+                        /**
+                         * Calls WriteTensorboardExperimentData.
+                         * @function writeTensorboardExperimentData
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1.IWriteTensorboardExperimentDataRequest} request WriteTensorboardExperimentDataRequest message or plain object
+                         * @returns {Promise<google.cloud.aiplatform.v1.WriteTensorboardExperimentDataResponse>} Promise
+                         * @variation 2
+                         */
+    
+                        /**
+                         * Callback as used by {@link google.cloud.aiplatform.v1.TensorboardService#writeTensorboardRunData}.
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @typedef WriteTensorboardRunDataCallback
+                         * @type {function}
+                         * @param {Error|null} error Error, if any
+                         * @param {google.cloud.aiplatform.v1.WriteTensorboardRunDataResponse} [response] WriteTensorboardRunDataResponse
+                         */
+    
+                        /**
+                         * Calls WriteTensorboardRunData.
+                         * @function writeTensorboardRunData
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1.IWriteTensorboardRunDataRequest} request WriteTensorboardRunDataRequest message or plain object
+                         * @param {google.cloud.aiplatform.v1.TensorboardService.WriteTensorboardRunDataCallback} callback Node-style callback called with the error, if any, and WriteTensorboardRunDataResponse
+                         * @returns {undefined}
+                         * @variation 1
+                         */
+                        Object.defineProperty(TensorboardService.prototype.writeTensorboardRunData = function writeTensorboardRunData(request, callback) {
+                            return this.rpcCall(writeTensorboardRunData, $root.google.cloud.aiplatform.v1.WriteTensorboardRunDataRequest, $root.google.cloud.aiplatform.v1.WriteTensorboardRunDataResponse, request, callback);
+                        }, "name", { value: "WriteTensorboardRunData" });
+    
+                        /**
+                         * Calls WriteTensorboardRunData.
+                         * @function writeTensorboardRunData
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1.IWriteTensorboardRunDataRequest} request WriteTensorboardRunDataRequest message or plain object
+                         * @returns {Promise<google.cloud.aiplatform.v1.WriteTensorboardRunDataResponse>} Promise
+                         * @variation 2
+                         */
+    
+                        /**
+                         * Callback as used by {@link google.cloud.aiplatform.v1.TensorboardService#exportTensorboardTimeSeriesData}.
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @typedef ExportTensorboardTimeSeriesDataCallback
+                         * @type {function}
+                         * @param {Error|null} error Error, if any
+                         * @param {google.cloud.aiplatform.v1.ExportTensorboardTimeSeriesDataResponse} [response] ExportTensorboardTimeSeriesDataResponse
+                         */
+    
+                        /**
+                         * Calls ExportTensorboardTimeSeriesData.
+                         * @function exportTensorboardTimeSeriesData
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1.IExportTensorboardTimeSeriesDataRequest} request ExportTensorboardTimeSeriesDataRequest message or plain object
+                         * @param {google.cloud.aiplatform.v1.TensorboardService.ExportTensorboardTimeSeriesDataCallback} callback Node-style callback called with the error, if any, and ExportTensorboardTimeSeriesDataResponse
+                         * @returns {undefined}
+                         * @variation 1
+                         */
+                        Object.defineProperty(TensorboardService.prototype.exportTensorboardTimeSeriesData = function exportTensorboardTimeSeriesData(request, callback) {
+                            return this.rpcCall(exportTensorboardTimeSeriesData, $root.google.cloud.aiplatform.v1.ExportTensorboardTimeSeriesDataRequest, $root.google.cloud.aiplatform.v1.ExportTensorboardTimeSeriesDataResponse, request, callback);
+                        }, "name", { value: "ExportTensorboardTimeSeriesData" });
+    
+                        /**
+                         * Calls ExportTensorboardTimeSeriesData.
+                         * @function exportTensorboardTimeSeriesData
+                         * @memberof google.cloud.aiplatform.v1.TensorboardService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1.IExportTensorboardTimeSeriesDataRequest} request ExportTensorboardTimeSeriesDataRequest message or plain object
+                         * @returns {Promise<google.cloud.aiplatform.v1.ExportTensorboardTimeSeriesDataResponse>} Promise
+                         * @variation 2
+                         */
+    
+                        return TensorboardService;
+                    })();
+    
+                    v1.CreateTensorboardRequest = (function() {
+    
+                        /**
+                         * Properties of a CreateTensorboardRequest.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface ICreateTensorboardRequest
+                         * @property {string|null} [parent] CreateTensorboardRequest parent
+                         * @property {google.cloud.aiplatform.v1.ITensorboard|null} [tensorboard] CreateTensorboardRequest tensorboard
+                         */
+    
+                        /**
+                         * Constructs a new CreateTensorboardRequest.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents a CreateTensorboardRequest.
+                         * @implements ICreateTensorboardRequest
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.ICreateTensorboardRequest=} [properties] Properties to set
+                         */
+                        function CreateTensorboardRequest(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * CreateTensorboardRequest parent.
+                         * @member {string} parent
+                         * @memberof google.cloud.aiplatform.v1.CreateTensorboardRequest
+                         * @instance
+                         */
+                        CreateTensorboardRequest.prototype.parent = "";
+    
+                        /**
+                         * CreateTensorboardRequest tensorboard.
+                         * @member {google.cloud.aiplatform.v1.ITensorboard|null|undefined} tensorboard
+                         * @memberof google.cloud.aiplatform.v1.CreateTensorboardRequest
+                         * @instance
+                         */
+                        CreateTensorboardRequest.prototype.tensorboard = null;
+    
+                        /**
+                         * Creates a new CreateTensorboardRequest instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.CreateTensorboardRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.ICreateTensorboardRequest=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.CreateTensorboardRequest} CreateTensorboardRequest instance
+                         */
+                        CreateTensorboardRequest.create = function create(properties) {
+                            return new CreateTensorboardRequest(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified CreateTensorboardRequest message. Does not implicitly {@link google.cloud.aiplatform.v1.CreateTensorboardRequest.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.CreateTensorboardRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.ICreateTensorboardRequest} message CreateTensorboardRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        CreateTensorboardRequest.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.parent != null && Object.hasOwnProperty.call(message, "parent"))
+                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.parent);
+                            if (message.tensorboard != null && Object.hasOwnProperty.call(message, "tensorboard"))
+                                $root.google.cloud.aiplatform.v1.Tensorboard.encode(message.tensorboard, writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim();
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified CreateTensorboardRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.CreateTensorboardRequest.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.CreateTensorboardRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.ICreateTensorboardRequest} message CreateTensorboardRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        CreateTensorboardRequest.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a CreateTensorboardRequest message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.CreateTensorboardRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.CreateTensorboardRequest} CreateTensorboardRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        CreateTensorboardRequest.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.CreateTensorboardRequest();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.parent = reader.string();
+                                    break;
+                                case 2:
+                                    message.tensorboard = $root.google.cloud.aiplatform.v1.Tensorboard.decode(reader, reader.uint32());
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a CreateTensorboardRequest message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.CreateTensorboardRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.CreateTensorboardRequest} CreateTensorboardRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        CreateTensorboardRequest.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a CreateTensorboardRequest message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.CreateTensorboardRequest
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        CreateTensorboardRequest.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.parent != null && message.hasOwnProperty("parent"))
+                                if (!$util.isString(message.parent))
+                                    return "parent: string expected";
+                            if (message.tensorboard != null && message.hasOwnProperty("tensorboard")) {
+                                var error = $root.google.cloud.aiplatform.v1.Tensorboard.verify(message.tensorboard);
+                                if (error)
+                                    return "tensorboard." + error;
+                            }
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a CreateTensorboardRequest message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.CreateTensorboardRequest
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.CreateTensorboardRequest} CreateTensorboardRequest
+                         */
+                        CreateTensorboardRequest.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.CreateTensorboardRequest)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.CreateTensorboardRequest();
+                            if (object.parent != null)
+                                message.parent = String(object.parent);
+                            if (object.tensorboard != null) {
+                                if (typeof object.tensorboard !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.CreateTensorboardRequest.tensorboard: object expected");
+                                message.tensorboard = $root.google.cloud.aiplatform.v1.Tensorboard.fromObject(object.tensorboard);
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a CreateTensorboardRequest message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.CreateTensorboardRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.CreateTensorboardRequest} message CreateTensorboardRequest
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        CreateTensorboardRequest.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults) {
+                                object.parent = "";
+                                object.tensorboard = null;
+                            }
+                            if (message.parent != null && message.hasOwnProperty("parent"))
+                                object.parent = message.parent;
+                            if (message.tensorboard != null && message.hasOwnProperty("tensorboard"))
+                                object.tensorboard = $root.google.cloud.aiplatform.v1.Tensorboard.toObject(message.tensorboard, options);
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this CreateTensorboardRequest to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.CreateTensorboardRequest
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        CreateTensorboardRequest.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return CreateTensorboardRequest;
+                    })();
+    
+                    v1.GetTensorboardRequest = (function() {
+    
+                        /**
+                         * Properties of a GetTensorboardRequest.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface IGetTensorboardRequest
+                         * @property {string|null} [name] GetTensorboardRequest name
+                         */
+    
+                        /**
+                         * Constructs a new GetTensorboardRequest.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents a GetTensorboardRequest.
+                         * @implements IGetTensorboardRequest
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.IGetTensorboardRequest=} [properties] Properties to set
+                         */
+                        function GetTensorboardRequest(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * GetTensorboardRequest name.
+                         * @member {string} name
+                         * @memberof google.cloud.aiplatform.v1.GetTensorboardRequest
+                         * @instance
+                         */
+                        GetTensorboardRequest.prototype.name = "";
+    
+                        /**
+                         * Creates a new GetTensorboardRequest instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.GetTensorboardRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IGetTensorboardRequest=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.GetTensorboardRequest} GetTensorboardRequest instance
+                         */
+                        GetTensorboardRequest.create = function create(properties) {
+                            return new GetTensorboardRequest(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified GetTensorboardRequest message. Does not implicitly {@link google.cloud.aiplatform.v1.GetTensorboardRequest.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.GetTensorboardRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IGetTensorboardRequest} message GetTensorboardRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        GetTensorboardRequest.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.name != null && Object.hasOwnProperty.call(message, "name"))
+                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.name);
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified GetTensorboardRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.GetTensorboardRequest.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.GetTensorboardRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IGetTensorboardRequest} message GetTensorboardRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        GetTensorboardRequest.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a GetTensorboardRequest message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.GetTensorboardRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.GetTensorboardRequest} GetTensorboardRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        GetTensorboardRequest.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.GetTensorboardRequest();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.name = reader.string();
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a GetTensorboardRequest message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.GetTensorboardRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.GetTensorboardRequest} GetTensorboardRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        GetTensorboardRequest.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a GetTensorboardRequest message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.GetTensorboardRequest
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        GetTensorboardRequest.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.name != null && message.hasOwnProperty("name"))
+                                if (!$util.isString(message.name))
+                                    return "name: string expected";
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a GetTensorboardRequest message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.GetTensorboardRequest
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.GetTensorboardRequest} GetTensorboardRequest
+                         */
+                        GetTensorboardRequest.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.GetTensorboardRequest)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.GetTensorboardRequest();
+                            if (object.name != null)
+                                message.name = String(object.name);
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a GetTensorboardRequest message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.GetTensorboardRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.GetTensorboardRequest} message GetTensorboardRequest
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        GetTensorboardRequest.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults)
+                                object.name = "";
+                            if (message.name != null && message.hasOwnProperty("name"))
+                                object.name = message.name;
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this GetTensorboardRequest to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.GetTensorboardRequest
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        GetTensorboardRequest.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return GetTensorboardRequest;
+                    })();
+    
+                    v1.ListTensorboardsRequest = (function() {
+    
+                        /**
+                         * Properties of a ListTensorboardsRequest.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface IListTensorboardsRequest
+                         * @property {string|null} [parent] ListTensorboardsRequest parent
+                         * @property {string|null} [filter] ListTensorboardsRequest filter
+                         * @property {number|null} [pageSize] ListTensorboardsRequest pageSize
+                         * @property {string|null} [pageToken] ListTensorboardsRequest pageToken
+                         * @property {string|null} [orderBy] ListTensorboardsRequest orderBy
+                         * @property {google.protobuf.IFieldMask|null} [readMask] ListTensorboardsRequest readMask
+                         */
+    
+                        /**
+                         * Constructs a new ListTensorboardsRequest.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents a ListTensorboardsRequest.
+                         * @implements IListTensorboardsRequest
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.IListTensorboardsRequest=} [properties] Properties to set
+                         */
+                        function ListTensorboardsRequest(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * ListTensorboardsRequest parent.
+                         * @member {string} parent
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardsRequest
+                         * @instance
+                         */
+                        ListTensorboardsRequest.prototype.parent = "";
+    
+                        /**
+                         * ListTensorboardsRequest filter.
+                         * @member {string} filter
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardsRequest
+                         * @instance
+                         */
+                        ListTensorboardsRequest.prototype.filter = "";
+    
+                        /**
+                         * ListTensorboardsRequest pageSize.
+                         * @member {number} pageSize
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardsRequest
+                         * @instance
+                         */
+                        ListTensorboardsRequest.prototype.pageSize = 0;
+    
+                        /**
+                         * ListTensorboardsRequest pageToken.
+                         * @member {string} pageToken
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardsRequest
+                         * @instance
+                         */
+                        ListTensorboardsRequest.prototype.pageToken = "";
+    
+                        /**
+                         * ListTensorboardsRequest orderBy.
+                         * @member {string} orderBy
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardsRequest
+                         * @instance
+                         */
+                        ListTensorboardsRequest.prototype.orderBy = "";
+    
+                        /**
+                         * ListTensorboardsRequest readMask.
+                         * @member {google.protobuf.IFieldMask|null|undefined} readMask
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardsRequest
+                         * @instance
+                         */
+                        ListTensorboardsRequest.prototype.readMask = null;
+    
+                        /**
+                         * Creates a new ListTensorboardsRequest instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardsRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IListTensorboardsRequest=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.ListTensorboardsRequest} ListTensorboardsRequest instance
+                         */
+                        ListTensorboardsRequest.create = function create(properties) {
+                            return new ListTensorboardsRequest(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified ListTensorboardsRequest message. Does not implicitly {@link google.cloud.aiplatform.v1.ListTensorboardsRequest.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardsRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IListTensorboardsRequest} message ListTensorboardsRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        ListTensorboardsRequest.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.parent != null && Object.hasOwnProperty.call(message, "parent"))
+                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.parent);
+                            if (message.filter != null && Object.hasOwnProperty.call(message, "filter"))
+                                writer.uint32(/* id 2, wireType 2 =*/18).string(message.filter);
+                            if (message.pageSize != null && Object.hasOwnProperty.call(message, "pageSize"))
+                                writer.uint32(/* id 3, wireType 0 =*/24).int32(message.pageSize);
+                            if (message.pageToken != null && Object.hasOwnProperty.call(message, "pageToken"))
+                                writer.uint32(/* id 4, wireType 2 =*/34).string(message.pageToken);
+                            if (message.orderBy != null && Object.hasOwnProperty.call(message, "orderBy"))
+                                writer.uint32(/* id 5, wireType 2 =*/42).string(message.orderBy);
+                            if (message.readMask != null && Object.hasOwnProperty.call(message, "readMask"))
+                                $root.google.protobuf.FieldMask.encode(message.readMask, writer.uint32(/* id 6, wireType 2 =*/50).fork()).ldelim();
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified ListTensorboardsRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.ListTensorboardsRequest.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardsRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IListTensorboardsRequest} message ListTensorboardsRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        ListTensorboardsRequest.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a ListTensorboardsRequest message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardsRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.ListTensorboardsRequest} ListTensorboardsRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        ListTensorboardsRequest.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.ListTensorboardsRequest();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.parent = reader.string();
+                                    break;
+                                case 2:
+                                    message.filter = reader.string();
+                                    break;
+                                case 3:
+                                    message.pageSize = reader.int32();
+                                    break;
+                                case 4:
+                                    message.pageToken = reader.string();
+                                    break;
+                                case 5:
+                                    message.orderBy = reader.string();
+                                    break;
+                                case 6:
+                                    message.readMask = $root.google.protobuf.FieldMask.decode(reader, reader.uint32());
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a ListTensorboardsRequest message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardsRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.ListTensorboardsRequest} ListTensorboardsRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        ListTensorboardsRequest.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a ListTensorboardsRequest message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardsRequest
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        ListTensorboardsRequest.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.parent != null && message.hasOwnProperty("parent"))
+                                if (!$util.isString(message.parent))
+                                    return "parent: string expected";
+                            if (message.filter != null && message.hasOwnProperty("filter"))
+                                if (!$util.isString(message.filter))
+                                    return "filter: string expected";
+                            if (message.pageSize != null && message.hasOwnProperty("pageSize"))
+                                if (!$util.isInteger(message.pageSize))
+                                    return "pageSize: integer expected";
+                            if (message.pageToken != null && message.hasOwnProperty("pageToken"))
+                                if (!$util.isString(message.pageToken))
+                                    return "pageToken: string expected";
+                            if (message.orderBy != null && message.hasOwnProperty("orderBy"))
+                                if (!$util.isString(message.orderBy))
+                                    return "orderBy: string expected";
+                            if (message.readMask != null && message.hasOwnProperty("readMask")) {
+                                var error = $root.google.protobuf.FieldMask.verify(message.readMask);
+                                if (error)
+                                    return "readMask." + error;
+                            }
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a ListTensorboardsRequest message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardsRequest
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.ListTensorboardsRequest} ListTensorboardsRequest
+                         */
+                        ListTensorboardsRequest.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.ListTensorboardsRequest)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.ListTensorboardsRequest();
+                            if (object.parent != null)
+                                message.parent = String(object.parent);
+                            if (object.filter != null)
+                                message.filter = String(object.filter);
+                            if (object.pageSize != null)
+                                message.pageSize = object.pageSize | 0;
+                            if (object.pageToken != null)
+                                message.pageToken = String(object.pageToken);
+                            if (object.orderBy != null)
+                                message.orderBy = String(object.orderBy);
+                            if (object.readMask != null) {
+                                if (typeof object.readMask !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.ListTensorboardsRequest.readMask: object expected");
+                                message.readMask = $root.google.protobuf.FieldMask.fromObject(object.readMask);
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a ListTensorboardsRequest message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardsRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.ListTensorboardsRequest} message ListTensorboardsRequest
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        ListTensorboardsRequest.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults) {
+                                object.parent = "";
+                                object.filter = "";
+                                object.pageSize = 0;
+                                object.pageToken = "";
+                                object.orderBy = "";
+                                object.readMask = null;
+                            }
+                            if (message.parent != null && message.hasOwnProperty("parent"))
+                                object.parent = message.parent;
+                            if (message.filter != null && message.hasOwnProperty("filter"))
+                                object.filter = message.filter;
+                            if (message.pageSize != null && message.hasOwnProperty("pageSize"))
+                                object.pageSize = message.pageSize;
+                            if (message.pageToken != null && message.hasOwnProperty("pageToken"))
+                                object.pageToken = message.pageToken;
+                            if (message.orderBy != null && message.hasOwnProperty("orderBy"))
+                                object.orderBy = message.orderBy;
+                            if (message.readMask != null && message.hasOwnProperty("readMask"))
+                                object.readMask = $root.google.protobuf.FieldMask.toObject(message.readMask, options);
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this ListTensorboardsRequest to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardsRequest
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        ListTensorboardsRequest.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return ListTensorboardsRequest;
+                    })();
+    
+                    v1.ListTensorboardsResponse = (function() {
+    
+                        /**
+                         * Properties of a ListTensorboardsResponse.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface IListTensorboardsResponse
+                         * @property {Array.<google.cloud.aiplatform.v1.ITensorboard>|null} [tensorboards] ListTensorboardsResponse tensorboards
+                         * @property {string|null} [nextPageToken] ListTensorboardsResponse nextPageToken
+                         */
+    
+                        /**
+                         * Constructs a new ListTensorboardsResponse.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents a ListTensorboardsResponse.
+                         * @implements IListTensorboardsResponse
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.IListTensorboardsResponse=} [properties] Properties to set
+                         */
+                        function ListTensorboardsResponse(properties) {
+                            this.tensorboards = [];
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * ListTensorboardsResponse tensorboards.
+                         * @member {Array.<google.cloud.aiplatform.v1.ITensorboard>} tensorboards
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardsResponse
+                         * @instance
+                         */
+                        ListTensorboardsResponse.prototype.tensorboards = $util.emptyArray;
+    
+                        /**
+                         * ListTensorboardsResponse nextPageToken.
+                         * @member {string} nextPageToken
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardsResponse
+                         * @instance
+                         */
+                        ListTensorboardsResponse.prototype.nextPageToken = "";
+    
+                        /**
+                         * Creates a new ListTensorboardsResponse instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardsResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IListTensorboardsResponse=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.ListTensorboardsResponse} ListTensorboardsResponse instance
+                         */
+                        ListTensorboardsResponse.create = function create(properties) {
+                            return new ListTensorboardsResponse(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified ListTensorboardsResponse message. Does not implicitly {@link google.cloud.aiplatform.v1.ListTensorboardsResponse.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardsResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IListTensorboardsResponse} message ListTensorboardsResponse message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        ListTensorboardsResponse.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.tensorboards != null && message.tensorboards.length)
+                                for (var i = 0; i < message.tensorboards.length; ++i)
+                                    $root.google.cloud.aiplatform.v1.Tensorboard.encode(message.tensorboards[i], writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+                            if (message.nextPageToken != null && Object.hasOwnProperty.call(message, "nextPageToken"))
+                                writer.uint32(/* id 2, wireType 2 =*/18).string(message.nextPageToken);
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified ListTensorboardsResponse message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.ListTensorboardsResponse.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardsResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IListTensorboardsResponse} message ListTensorboardsResponse message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        ListTensorboardsResponse.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a ListTensorboardsResponse message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardsResponse
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.ListTensorboardsResponse} ListTensorboardsResponse
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        ListTensorboardsResponse.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.ListTensorboardsResponse();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    if (!(message.tensorboards && message.tensorboards.length))
+                                        message.tensorboards = [];
+                                    message.tensorboards.push($root.google.cloud.aiplatform.v1.Tensorboard.decode(reader, reader.uint32()));
+                                    break;
+                                case 2:
+                                    message.nextPageToken = reader.string();
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a ListTensorboardsResponse message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardsResponse
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.ListTensorboardsResponse} ListTensorboardsResponse
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        ListTensorboardsResponse.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a ListTensorboardsResponse message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardsResponse
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        ListTensorboardsResponse.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.tensorboards != null && message.hasOwnProperty("tensorboards")) {
+                                if (!Array.isArray(message.tensorboards))
+                                    return "tensorboards: array expected";
+                                for (var i = 0; i < message.tensorboards.length; ++i) {
+                                    var error = $root.google.cloud.aiplatform.v1.Tensorboard.verify(message.tensorboards[i]);
+                                    if (error)
+                                        return "tensorboards." + error;
+                                }
+                            }
+                            if (message.nextPageToken != null && message.hasOwnProperty("nextPageToken"))
+                                if (!$util.isString(message.nextPageToken))
+                                    return "nextPageToken: string expected";
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a ListTensorboardsResponse message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardsResponse
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.ListTensorboardsResponse} ListTensorboardsResponse
+                         */
+                        ListTensorboardsResponse.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.ListTensorboardsResponse)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.ListTensorboardsResponse();
+                            if (object.tensorboards) {
+                                if (!Array.isArray(object.tensorboards))
+                                    throw TypeError(".google.cloud.aiplatform.v1.ListTensorboardsResponse.tensorboards: array expected");
+                                message.tensorboards = [];
+                                for (var i = 0; i < object.tensorboards.length; ++i) {
+                                    if (typeof object.tensorboards[i] !== "object")
+                                        throw TypeError(".google.cloud.aiplatform.v1.ListTensorboardsResponse.tensorboards: object expected");
+                                    message.tensorboards[i] = $root.google.cloud.aiplatform.v1.Tensorboard.fromObject(object.tensorboards[i]);
+                                }
+                            }
+                            if (object.nextPageToken != null)
+                                message.nextPageToken = String(object.nextPageToken);
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a ListTensorboardsResponse message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardsResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.ListTensorboardsResponse} message ListTensorboardsResponse
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        ListTensorboardsResponse.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.arrays || options.defaults)
+                                object.tensorboards = [];
+                            if (options.defaults)
+                                object.nextPageToken = "";
+                            if (message.tensorboards && message.tensorboards.length) {
+                                object.tensorboards = [];
+                                for (var j = 0; j < message.tensorboards.length; ++j)
+                                    object.tensorboards[j] = $root.google.cloud.aiplatform.v1.Tensorboard.toObject(message.tensorboards[j], options);
+                            }
+                            if (message.nextPageToken != null && message.hasOwnProperty("nextPageToken"))
+                                object.nextPageToken = message.nextPageToken;
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this ListTensorboardsResponse to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardsResponse
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        ListTensorboardsResponse.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return ListTensorboardsResponse;
+                    })();
+    
+                    v1.UpdateTensorboardRequest = (function() {
+    
+                        /**
+                         * Properties of an UpdateTensorboardRequest.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface IUpdateTensorboardRequest
+                         * @property {google.protobuf.IFieldMask|null} [updateMask] UpdateTensorboardRequest updateMask
+                         * @property {google.cloud.aiplatform.v1.ITensorboard|null} [tensorboard] UpdateTensorboardRequest tensorboard
+                         */
+    
+                        /**
+                         * Constructs a new UpdateTensorboardRequest.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents an UpdateTensorboardRequest.
+                         * @implements IUpdateTensorboardRequest
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.IUpdateTensorboardRequest=} [properties] Properties to set
+                         */
+                        function UpdateTensorboardRequest(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * UpdateTensorboardRequest updateMask.
+                         * @member {google.protobuf.IFieldMask|null|undefined} updateMask
+                         * @memberof google.cloud.aiplatform.v1.UpdateTensorboardRequest
+                         * @instance
+                         */
+                        UpdateTensorboardRequest.prototype.updateMask = null;
+    
+                        /**
+                         * UpdateTensorboardRequest tensorboard.
+                         * @member {google.cloud.aiplatform.v1.ITensorboard|null|undefined} tensorboard
+                         * @memberof google.cloud.aiplatform.v1.UpdateTensorboardRequest
+                         * @instance
+                         */
+                        UpdateTensorboardRequest.prototype.tensorboard = null;
+    
+                        /**
+                         * Creates a new UpdateTensorboardRequest instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.UpdateTensorboardRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IUpdateTensorboardRequest=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.UpdateTensorboardRequest} UpdateTensorboardRequest instance
+                         */
+                        UpdateTensorboardRequest.create = function create(properties) {
+                            return new UpdateTensorboardRequest(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified UpdateTensorboardRequest message. Does not implicitly {@link google.cloud.aiplatform.v1.UpdateTensorboardRequest.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.UpdateTensorboardRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IUpdateTensorboardRequest} message UpdateTensorboardRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        UpdateTensorboardRequest.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.updateMask != null && Object.hasOwnProperty.call(message, "updateMask"))
+                                $root.google.protobuf.FieldMask.encode(message.updateMask, writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+                            if (message.tensorboard != null && Object.hasOwnProperty.call(message, "tensorboard"))
+                                $root.google.cloud.aiplatform.v1.Tensorboard.encode(message.tensorboard, writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim();
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified UpdateTensorboardRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.UpdateTensorboardRequest.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.UpdateTensorboardRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IUpdateTensorboardRequest} message UpdateTensorboardRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        UpdateTensorboardRequest.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes an UpdateTensorboardRequest message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.UpdateTensorboardRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.UpdateTensorboardRequest} UpdateTensorboardRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        UpdateTensorboardRequest.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.UpdateTensorboardRequest();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.updateMask = $root.google.protobuf.FieldMask.decode(reader, reader.uint32());
+                                    break;
+                                case 2:
+                                    message.tensorboard = $root.google.cloud.aiplatform.v1.Tensorboard.decode(reader, reader.uint32());
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes an UpdateTensorboardRequest message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.UpdateTensorboardRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.UpdateTensorboardRequest} UpdateTensorboardRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        UpdateTensorboardRequest.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies an UpdateTensorboardRequest message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.UpdateTensorboardRequest
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        UpdateTensorboardRequest.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.updateMask != null && message.hasOwnProperty("updateMask")) {
+                                var error = $root.google.protobuf.FieldMask.verify(message.updateMask);
+                                if (error)
+                                    return "updateMask." + error;
+                            }
+                            if (message.tensorboard != null && message.hasOwnProperty("tensorboard")) {
+                                var error = $root.google.cloud.aiplatform.v1.Tensorboard.verify(message.tensorboard);
+                                if (error)
+                                    return "tensorboard." + error;
+                            }
+                            return null;
+                        };
+    
+                        /**
+                         * Creates an UpdateTensorboardRequest message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.UpdateTensorboardRequest
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.UpdateTensorboardRequest} UpdateTensorboardRequest
+                         */
+                        UpdateTensorboardRequest.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.UpdateTensorboardRequest)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.UpdateTensorboardRequest();
+                            if (object.updateMask != null) {
+                                if (typeof object.updateMask !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.UpdateTensorboardRequest.updateMask: object expected");
+                                message.updateMask = $root.google.protobuf.FieldMask.fromObject(object.updateMask);
+                            }
+                            if (object.tensorboard != null) {
+                                if (typeof object.tensorboard !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.UpdateTensorboardRequest.tensorboard: object expected");
+                                message.tensorboard = $root.google.cloud.aiplatform.v1.Tensorboard.fromObject(object.tensorboard);
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from an UpdateTensorboardRequest message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.UpdateTensorboardRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.UpdateTensorboardRequest} message UpdateTensorboardRequest
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        UpdateTensorboardRequest.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults) {
+                                object.updateMask = null;
+                                object.tensorboard = null;
+                            }
+                            if (message.updateMask != null && message.hasOwnProperty("updateMask"))
+                                object.updateMask = $root.google.protobuf.FieldMask.toObject(message.updateMask, options);
+                            if (message.tensorboard != null && message.hasOwnProperty("tensorboard"))
+                                object.tensorboard = $root.google.cloud.aiplatform.v1.Tensorboard.toObject(message.tensorboard, options);
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this UpdateTensorboardRequest to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.UpdateTensorboardRequest
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        UpdateTensorboardRequest.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return UpdateTensorboardRequest;
+                    })();
+    
+                    v1.DeleteTensorboardRequest = (function() {
+    
+                        /**
+                         * Properties of a DeleteTensorboardRequest.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface IDeleteTensorboardRequest
+                         * @property {string|null} [name] DeleteTensorboardRequest name
+                         */
+    
+                        /**
+                         * Constructs a new DeleteTensorboardRequest.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents a DeleteTensorboardRequest.
+                         * @implements IDeleteTensorboardRequest
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.IDeleteTensorboardRequest=} [properties] Properties to set
+                         */
+                        function DeleteTensorboardRequest(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * DeleteTensorboardRequest name.
+                         * @member {string} name
+                         * @memberof google.cloud.aiplatform.v1.DeleteTensorboardRequest
+                         * @instance
+                         */
+                        DeleteTensorboardRequest.prototype.name = "";
+    
+                        /**
+                         * Creates a new DeleteTensorboardRequest instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.DeleteTensorboardRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IDeleteTensorboardRequest=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.DeleteTensorboardRequest} DeleteTensorboardRequest instance
+                         */
+                        DeleteTensorboardRequest.create = function create(properties) {
+                            return new DeleteTensorboardRequest(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified DeleteTensorboardRequest message. Does not implicitly {@link google.cloud.aiplatform.v1.DeleteTensorboardRequest.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.DeleteTensorboardRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IDeleteTensorboardRequest} message DeleteTensorboardRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        DeleteTensorboardRequest.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.name != null && Object.hasOwnProperty.call(message, "name"))
+                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.name);
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified DeleteTensorboardRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.DeleteTensorboardRequest.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.DeleteTensorboardRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IDeleteTensorboardRequest} message DeleteTensorboardRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        DeleteTensorboardRequest.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a DeleteTensorboardRequest message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.DeleteTensorboardRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.DeleteTensorboardRequest} DeleteTensorboardRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        DeleteTensorboardRequest.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.DeleteTensorboardRequest();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.name = reader.string();
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a DeleteTensorboardRequest message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.DeleteTensorboardRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.DeleteTensorboardRequest} DeleteTensorboardRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        DeleteTensorboardRequest.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a DeleteTensorboardRequest message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.DeleteTensorboardRequest
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        DeleteTensorboardRequest.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.name != null && message.hasOwnProperty("name"))
+                                if (!$util.isString(message.name))
+                                    return "name: string expected";
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a DeleteTensorboardRequest message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.DeleteTensorboardRequest
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.DeleteTensorboardRequest} DeleteTensorboardRequest
+                         */
+                        DeleteTensorboardRequest.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.DeleteTensorboardRequest)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.DeleteTensorboardRequest();
+                            if (object.name != null)
+                                message.name = String(object.name);
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a DeleteTensorboardRequest message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.DeleteTensorboardRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.DeleteTensorboardRequest} message DeleteTensorboardRequest
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        DeleteTensorboardRequest.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults)
+                                object.name = "";
+                            if (message.name != null && message.hasOwnProperty("name"))
+                                object.name = message.name;
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this DeleteTensorboardRequest to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.DeleteTensorboardRequest
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        DeleteTensorboardRequest.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return DeleteTensorboardRequest;
+                    })();
+    
+                    v1.CreateTensorboardExperimentRequest = (function() {
+    
+                        /**
+                         * Properties of a CreateTensorboardExperimentRequest.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface ICreateTensorboardExperimentRequest
+                         * @property {string|null} [parent] CreateTensorboardExperimentRequest parent
+                         * @property {google.cloud.aiplatform.v1.ITensorboardExperiment|null} [tensorboardExperiment] CreateTensorboardExperimentRequest tensorboardExperiment
+                         * @property {string|null} [tensorboardExperimentId] CreateTensorboardExperimentRequest tensorboardExperimentId
+                         */
+    
+                        /**
+                         * Constructs a new CreateTensorboardExperimentRequest.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents a CreateTensorboardExperimentRequest.
+                         * @implements ICreateTensorboardExperimentRequest
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.ICreateTensorboardExperimentRequest=} [properties] Properties to set
+                         */
+                        function CreateTensorboardExperimentRequest(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * CreateTensorboardExperimentRequest parent.
+                         * @member {string} parent
+                         * @memberof google.cloud.aiplatform.v1.CreateTensorboardExperimentRequest
+                         * @instance
+                         */
+                        CreateTensorboardExperimentRequest.prototype.parent = "";
+    
+                        /**
+                         * CreateTensorboardExperimentRequest tensorboardExperiment.
+                         * @member {google.cloud.aiplatform.v1.ITensorboardExperiment|null|undefined} tensorboardExperiment
+                         * @memberof google.cloud.aiplatform.v1.CreateTensorboardExperimentRequest
+                         * @instance
+                         */
+                        CreateTensorboardExperimentRequest.prototype.tensorboardExperiment = null;
+    
+                        /**
+                         * CreateTensorboardExperimentRequest tensorboardExperimentId.
+                         * @member {string} tensorboardExperimentId
+                         * @memberof google.cloud.aiplatform.v1.CreateTensorboardExperimentRequest
+                         * @instance
+                         */
+                        CreateTensorboardExperimentRequest.prototype.tensorboardExperimentId = "";
+    
+                        /**
+                         * Creates a new CreateTensorboardExperimentRequest instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.CreateTensorboardExperimentRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.ICreateTensorboardExperimentRequest=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.CreateTensorboardExperimentRequest} CreateTensorboardExperimentRequest instance
+                         */
+                        CreateTensorboardExperimentRequest.create = function create(properties) {
+                            return new CreateTensorboardExperimentRequest(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified CreateTensorboardExperimentRequest message. Does not implicitly {@link google.cloud.aiplatform.v1.CreateTensorboardExperimentRequest.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.CreateTensorboardExperimentRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.ICreateTensorboardExperimentRequest} message CreateTensorboardExperimentRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        CreateTensorboardExperimentRequest.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.parent != null && Object.hasOwnProperty.call(message, "parent"))
+                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.parent);
+                            if (message.tensorboardExperiment != null && Object.hasOwnProperty.call(message, "tensorboardExperiment"))
+                                $root.google.cloud.aiplatform.v1.TensorboardExperiment.encode(message.tensorboardExperiment, writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim();
+                            if (message.tensorboardExperimentId != null && Object.hasOwnProperty.call(message, "tensorboardExperimentId"))
+                                writer.uint32(/* id 3, wireType 2 =*/26).string(message.tensorboardExperimentId);
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified CreateTensorboardExperimentRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.CreateTensorboardExperimentRequest.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.CreateTensorboardExperimentRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.ICreateTensorboardExperimentRequest} message CreateTensorboardExperimentRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        CreateTensorboardExperimentRequest.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a CreateTensorboardExperimentRequest message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.CreateTensorboardExperimentRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.CreateTensorboardExperimentRequest} CreateTensorboardExperimentRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        CreateTensorboardExperimentRequest.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.CreateTensorboardExperimentRequest();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.parent = reader.string();
+                                    break;
+                                case 2:
+                                    message.tensorboardExperiment = $root.google.cloud.aiplatform.v1.TensorboardExperiment.decode(reader, reader.uint32());
+                                    break;
+                                case 3:
+                                    message.tensorboardExperimentId = reader.string();
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a CreateTensorboardExperimentRequest message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.CreateTensorboardExperimentRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.CreateTensorboardExperimentRequest} CreateTensorboardExperimentRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        CreateTensorboardExperimentRequest.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a CreateTensorboardExperimentRequest message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.CreateTensorboardExperimentRequest
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        CreateTensorboardExperimentRequest.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.parent != null && message.hasOwnProperty("parent"))
+                                if (!$util.isString(message.parent))
+                                    return "parent: string expected";
+                            if (message.tensorboardExperiment != null && message.hasOwnProperty("tensorboardExperiment")) {
+                                var error = $root.google.cloud.aiplatform.v1.TensorboardExperiment.verify(message.tensorboardExperiment);
+                                if (error)
+                                    return "tensorboardExperiment." + error;
+                            }
+                            if (message.tensorboardExperimentId != null && message.hasOwnProperty("tensorboardExperimentId"))
+                                if (!$util.isString(message.tensorboardExperimentId))
+                                    return "tensorboardExperimentId: string expected";
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a CreateTensorboardExperimentRequest message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.CreateTensorboardExperimentRequest
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.CreateTensorboardExperimentRequest} CreateTensorboardExperimentRequest
+                         */
+                        CreateTensorboardExperimentRequest.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.CreateTensorboardExperimentRequest)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.CreateTensorboardExperimentRequest();
+                            if (object.parent != null)
+                                message.parent = String(object.parent);
+                            if (object.tensorboardExperiment != null) {
+                                if (typeof object.tensorboardExperiment !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.CreateTensorboardExperimentRequest.tensorboardExperiment: object expected");
+                                message.tensorboardExperiment = $root.google.cloud.aiplatform.v1.TensorboardExperiment.fromObject(object.tensorboardExperiment);
+                            }
+                            if (object.tensorboardExperimentId != null)
+                                message.tensorboardExperimentId = String(object.tensorboardExperimentId);
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a CreateTensorboardExperimentRequest message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.CreateTensorboardExperimentRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.CreateTensorboardExperimentRequest} message CreateTensorboardExperimentRequest
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        CreateTensorboardExperimentRequest.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults) {
+                                object.parent = "";
+                                object.tensorboardExperiment = null;
+                                object.tensorboardExperimentId = "";
+                            }
+                            if (message.parent != null && message.hasOwnProperty("parent"))
+                                object.parent = message.parent;
+                            if (message.tensorboardExperiment != null && message.hasOwnProperty("tensorboardExperiment"))
+                                object.tensorboardExperiment = $root.google.cloud.aiplatform.v1.TensorboardExperiment.toObject(message.tensorboardExperiment, options);
+                            if (message.tensorboardExperimentId != null && message.hasOwnProperty("tensorboardExperimentId"))
+                                object.tensorboardExperimentId = message.tensorboardExperimentId;
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this CreateTensorboardExperimentRequest to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.CreateTensorboardExperimentRequest
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        CreateTensorboardExperimentRequest.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return CreateTensorboardExperimentRequest;
+                    })();
+    
+                    v1.GetTensorboardExperimentRequest = (function() {
+    
+                        /**
+                         * Properties of a GetTensorboardExperimentRequest.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface IGetTensorboardExperimentRequest
+                         * @property {string|null} [name] GetTensorboardExperimentRequest name
+                         */
+    
+                        /**
+                         * Constructs a new GetTensorboardExperimentRequest.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents a GetTensorboardExperimentRequest.
+                         * @implements IGetTensorboardExperimentRequest
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.IGetTensorboardExperimentRequest=} [properties] Properties to set
+                         */
+                        function GetTensorboardExperimentRequest(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * GetTensorboardExperimentRequest name.
+                         * @member {string} name
+                         * @memberof google.cloud.aiplatform.v1.GetTensorboardExperimentRequest
+                         * @instance
+                         */
+                        GetTensorboardExperimentRequest.prototype.name = "";
+    
+                        /**
+                         * Creates a new GetTensorboardExperimentRequest instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.GetTensorboardExperimentRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IGetTensorboardExperimentRequest=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.GetTensorboardExperimentRequest} GetTensorboardExperimentRequest instance
+                         */
+                        GetTensorboardExperimentRequest.create = function create(properties) {
+                            return new GetTensorboardExperimentRequest(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified GetTensorboardExperimentRequest message. Does not implicitly {@link google.cloud.aiplatform.v1.GetTensorboardExperimentRequest.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.GetTensorboardExperimentRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IGetTensorboardExperimentRequest} message GetTensorboardExperimentRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        GetTensorboardExperimentRequest.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.name != null && Object.hasOwnProperty.call(message, "name"))
+                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.name);
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified GetTensorboardExperimentRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.GetTensorboardExperimentRequest.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.GetTensorboardExperimentRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IGetTensorboardExperimentRequest} message GetTensorboardExperimentRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        GetTensorboardExperimentRequest.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a GetTensorboardExperimentRequest message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.GetTensorboardExperimentRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.GetTensorboardExperimentRequest} GetTensorboardExperimentRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        GetTensorboardExperimentRequest.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.GetTensorboardExperimentRequest();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.name = reader.string();
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a GetTensorboardExperimentRequest message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.GetTensorboardExperimentRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.GetTensorboardExperimentRequest} GetTensorboardExperimentRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        GetTensorboardExperimentRequest.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a GetTensorboardExperimentRequest message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.GetTensorboardExperimentRequest
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        GetTensorboardExperimentRequest.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.name != null && message.hasOwnProperty("name"))
+                                if (!$util.isString(message.name))
+                                    return "name: string expected";
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a GetTensorboardExperimentRequest message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.GetTensorboardExperimentRequest
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.GetTensorboardExperimentRequest} GetTensorboardExperimentRequest
+                         */
+                        GetTensorboardExperimentRequest.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.GetTensorboardExperimentRequest)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.GetTensorboardExperimentRequest();
+                            if (object.name != null)
+                                message.name = String(object.name);
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a GetTensorboardExperimentRequest message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.GetTensorboardExperimentRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.GetTensorboardExperimentRequest} message GetTensorboardExperimentRequest
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        GetTensorboardExperimentRequest.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults)
+                                object.name = "";
+                            if (message.name != null && message.hasOwnProperty("name"))
+                                object.name = message.name;
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this GetTensorboardExperimentRequest to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.GetTensorboardExperimentRequest
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        GetTensorboardExperimentRequest.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return GetTensorboardExperimentRequest;
+                    })();
+    
+                    v1.ListTensorboardExperimentsRequest = (function() {
+    
+                        /**
+                         * Properties of a ListTensorboardExperimentsRequest.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface IListTensorboardExperimentsRequest
+                         * @property {string|null} [parent] ListTensorboardExperimentsRequest parent
+                         * @property {string|null} [filter] ListTensorboardExperimentsRequest filter
+                         * @property {number|null} [pageSize] ListTensorboardExperimentsRequest pageSize
+                         * @property {string|null} [pageToken] ListTensorboardExperimentsRequest pageToken
+                         * @property {string|null} [orderBy] ListTensorboardExperimentsRequest orderBy
+                         * @property {google.protobuf.IFieldMask|null} [readMask] ListTensorboardExperimentsRequest readMask
+                         */
+    
+                        /**
+                         * Constructs a new ListTensorboardExperimentsRequest.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents a ListTensorboardExperimentsRequest.
+                         * @implements IListTensorboardExperimentsRequest
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.IListTensorboardExperimentsRequest=} [properties] Properties to set
+                         */
+                        function ListTensorboardExperimentsRequest(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * ListTensorboardExperimentsRequest parent.
+                         * @member {string} parent
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardExperimentsRequest
+                         * @instance
+                         */
+                        ListTensorboardExperimentsRequest.prototype.parent = "";
+    
+                        /**
+                         * ListTensorboardExperimentsRequest filter.
+                         * @member {string} filter
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardExperimentsRequest
+                         * @instance
+                         */
+                        ListTensorboardExperimentsRequest.prototype.filter = "";
+    
+                        /**
+                         * ListTensorboardExperimentsRequest pageSize.
+                         * @member {number} pageSize
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardExperimentsRequest
+                         * @instance
+                         */
+                        ListTensorboardExperimentsRequest.prototype.pageSize = 0;
+    
+                        /**
+                         * ListTensorboardExperimentsRequest pageToken.
+                         * @member {string} pageToken
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardExperimentsRequest
+                         * @instance
+                         */
+                        ListTensorboardExperimentsRequest.prototype.pageToken = "";
+    
+                        /**
+                         * ListTensorboardExperimentsRequest orderBy.
+                         * @member {string} orderBy
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardExperimentsRequest
+                         * @instance
+                         */
+                        ListTensorboardExperimentsRequest.prototype.orderBy = "";
+    
+                        /**
+                         * ListTensorboardExperimentsRequest readMask.
+                         * @member {google.protobuf.IFieldMask|null|undefined} readMask
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardExperimentsRequest
+                         * @instance
+                         */
+                        ListTensorboardExperimentsRequest.prototype.readMask = null;
+    
+                        /**
+                         * Creates a new ListTensorboardExperimentsRequest instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardExperimentsRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IListTensorboardExperimentsRequest=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.ListTensorboardExperimentsRequest} ListTensorboardExperimentsRequest instance
+                         */
+                        ListTensorboardExperimentsRequest.create = function create(properties) {
+                            return new ListTensorboardExperimentsRequest(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified ListTensorboardExperimentsRequest message. Does not implicitly {@link google.cloud.aiplatform.v1.ListTensorboardExperimentsRequest.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardExperimentsRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IListTensorboardExperimentsRequest} message ListTensorboardExperimentsRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        ListTensorboardExperimentsRequest.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.parent != null && Object.hasOwnProperty.call(message, "parent"))
+                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.parent);
+                            if (message.filter != null && Object.hasOwnProperty.call(message, "filter"))
+                                writer.uint32(/* id 2, wireType 2 =*/18).string(message.filter);
+                            if (message.pageSize != null && Object.hasOwnProperty.call(message, "pageSize"))
+                                writer.uint32(/* id 3, wireType 0 =*/24).int32(message.pageSize);
+                            if (message.pageToken != null && Object.hasOwnProperty.call(message, "pageToken"))
+                                writer.uint32(/* id 4, wireType 2 =*/34).string(message.pageToken);
+                            if (message.orderBy != null && Object.hasOwnProperty.call(message, "orderBy"))
+                                writer.uint32(/* id 5, wireType 2 =*/42).string(message.orderBy);
+                            if (message.readMask != null && Object.hasOwnProperty.call(message, "readMask"))
+                                $root.google.protobuf.FieldMask.encode(message.readMask, writer.uint32(/* id 6, wireType 2 =*/50).fork()).ldelim();
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified ListTensorboardExperimentsRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.ListTensorboardExperimentsRequest.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardExperimentsRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IListTensorboardExperimentsRequest} message ListTensorboardExperimentsRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        ListTensorboardExperimentsRequest.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a ListTensorboardExperimentsRequest message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardExperimentsRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.ListTensorboardExperimentsRequest} ListTensorboardExperimentsRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        ListTensorboardExperimentsRequest.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.ListTensorboardExperimentsRequest();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.parent = reader.string();
+                                    break;
+                                case 2:
+                                    message.filter = reader.string();
+                                    break;
+                                case 3:
+                                    message.pageSize = reader.int32();
+                                    break;
+                                case 4:
+                                    message.pageToken = reader.string();
+                                    break;
+                                case 5:
+                                    message.orderBy = reader.string();
+                                    break;
+                                case 6:
+                                    message.readMask = $root.google.protobuf.FieldMask.decode(reader, reader.uint32());
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a ListTensorboardExperimentsRequest message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardExperimentsRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.ListTensorboardExperimentsRequest} ListTensorboardExperimentsRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        ListTensorboardExperimentsRequest.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a ListTensorboardExperimentsRequest message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardExperimentsRequest
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        ListTensorboardExperimentsRequest.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.parent != null && message.hasOwnProperty("parent"))
+                                if (!$util.isString(message.parent))
+                                    return "parent: string expected";
+                            if (message.filter != null && message.hasOwnProperty("filter"))
+                                if (!$util.isString(message.filter))
+                                    return "filter: string expected";
+                            if (message.pageSize != null && message.hasOwnProperty("pageSize"))
+                                if (!$util.isInteger(message.pageSize))
+                                    return "pageSize: integer expected";
+                            if (message.pageToken != null && message.hasOwnProperty("pageToken"))
+                                if (!$util.isString(message.pageToken))
+                                    return "pageToken: string expected";
+                            if (message.orderBy != null && message.hasOwnProperty("orderBy"))
+                                if (!$util.isString(message.orderBy))
+                                    return "orderBy: string expected";
+                            if (message.readMask != null && message.hasOwnProperty("readMask")) {
+                                var error = $root.google.protobuf.FieldMask.verify(message.readMask);
+                                if (error)
+                                    return "readMask." + error;
+                            }
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a ListTensorboardExperimentsRequest message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardExperimentsRequest
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.ListTensorboardExperimentsRequest} ListTensorboardExperimentsRequest
+                         */
+                        ListTensorboardExperimentsRequest.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.ListTensorboardExperimentsRequest)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.ListTensorboardExperimentsRequest();
+                            if (object.parent != null)
+                                message.parent = String(object.parent);
+                            if (object.filter != null)
+                                message.filter = String(object.filter);
+                            if (object.pageSize != null)
+                                message.pageSize = object.pageSize | 0;
+                            if (object.pageToken != null)
+                                message.pageToken = String(object.pageToken);
+                            if (object.orderBy != null)
+                                message.orderBy = String(object.orderBy);
+                            if (object.readMask != null) {
+                                if (typeof object.readMask !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.ListTensorboardExperimentsRequest.readMask: object expected");
+                                message.readMask = $root.google.protobuf.FieldMask.fromObject(object.readMask);
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a ListTensorboardExperimentsRequest message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardExperimentsRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.ListTensorboardExperimentsRequest} message ListTensorboardExperimentsRequest
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        ListTensorboardExperimentsRequest.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults) {
+                                object.parent = "";
+                                object.filter = "";
+                                object.pageSize = 0;
+                                object.pageToken = "";
+                                object.orderBy = "";
+                                object.readMask = null;
+                            }
+                            if (message.parent != null && message.hasOwnProperty("parent"))
+                                object.parent = message.parent;
+                            if (message.filter != null && message.hasOwnProperty("filter"))
+                                object.filter = message.filter;
+                            if (message.pageSize != null && message.hasOwnProperty("pageSize"))
+                                object.pageSize = message.pageSize;
+                            if (message.pageToken != null && message.hasOwnProperty("pageToken"))
+                                object.pageToken = message.pageToken;
+                            if (message.orderBy != null && message.hasOwnProperty("orderBy"))
+                                object.orderBy = message.orderBy;
+                            if (message.readMask != null && message.hasOwnProperty("readMask"))
+                                object.readMask = $root.google.protobuf.FieldMask.toObject(message.readMask, options);
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this ListTensorboardExperimentsRequest to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardExperimentsRequest
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        ListTensorboardExperimentsRequest.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return ListTensorboardExperimentsRequest;
+                    })();
+    
+                    v1.ListTensorboardExperimentsResponse = (function() {
+    
+                        /**
+                         * Properties of a ListTensorboardExperimentsResponse.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface IListTensorboardExperimentsResponse
+                         * @property {Array.<google.cloud.aiplatform.v1.ITensorboardExperiment>|null} [tensorboardExperiments] ListTensorboardExperimentsResponse tensorboardExperiments
+                         * @property {string|null} [nextPageToken] ListTensorboardExperimentsResponse nextPageToken
+                         */
+    
+                        /**
+                         * Constructs a new ListTensorboardExperimentsResponse.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents a ListTensorboardExperimentsResponse.
+                         * @implements IListTensorboardExperimentsResponse
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.IListTensorboardExperimentsResponse=} [properties] Properties to set
+                         */
+                        function ListTensorboardExperimentsResponse(properties) {
+                            this.tensorboardExperiments = [];
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * ListTensorboardExperimentsResponse tensorboardExperiments.
+                         * @member {Array.<google.cloud.aiplatform.v1.ITensorboardExperiment>} tensorboardExperiments
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardExperimentsResponse
+                         * @instance
+                         */
+                        ListTensorboardExperimentsResponse.prototype.tensorboardExperiments = $util.emptyArray;
+    
+                        /**
+                         * ListTensorboardExperimentsResponse nextPageToken.
+                         * @member {string} nextPageToken
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardExperimentsResponse
+                         * @instance
+                         */
+                        ListTensorboardExperimentsResponse.prototype.nextPageToken = "";
+    
+                        /**
+                         * Creates a new ListTensorboardExperimentsResponse instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardExperimentsResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IListTensorboardExperimentsResponse=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.ListTensorboardExperimentsResponse} ListTensorboardExperimentsResponse instance
+                         */
+                        ListTensorboardExperimentsResponse.create = function create(properties) {
+                            return new ListTensorboardExperimentsResponse(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified ListTensorboardExperimentsResponse message. Does not implicitly {@link google.cloud.aiplatform.v1.ListTensorboardExperimentsResponse.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardExperimentsResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IListTensorboardExperimentsResponse} message ListTensorboardExperimentsResponse message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        ListTensorboardExperimentsResponse.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.tensorboardExperiments != null && message.tensorboardExperiments.length)
+                                for (var i = 0; i < message.tensorboardExperiments.length; ++i)
+                                    $root.google.cloud.aiplatform.v1.TensorboardExperiment.encode(message.tensorboardExperiments[i], writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+                            if (message.nextPageToken != null && Object.hasOwnProperty.call(message, "nextPageToken"))
+                                writer.uint32(/* id 2, wireType 2 =*/18).string(message.nextPageToken);
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified ListTensorboardExperimentsResponse message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.ListTensorboardExperimentsResponse.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardExperimentsResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IListTensorboardExperimentsResponse} message ListTensorboardExperimentsResponse message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        ListTensorboardExperimentsResponse.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a ListTensorboardExperimentsResponse message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardExperimentsResponse
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.ListTensorboardExperimentsResponse} ListTensorboardExperimentsResponse
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        ListTensorboardExperimentsResponse.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.ListTensorboardExperimentsResponse();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    if (!(message.tensorboardExperiments && message.tensorboardExperiments.length))
+                                        message.tensorboardExperiments = [];
+                                    message.tensorboardExperiments.push($root.google.cloud.aiplatform.v1.TensorboardExperiment.decode(reader, reader.uint32()));
+                                    break;
+                                case 2:
+                                    message.nextPageToken = reader.string();
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a ListTensorboardExperimentsResponse message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardExperimentsResponse
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.ListTensorboardExperimentsResponse} ListTensorboardExperimentsResponse
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        ListTensorboardExperimentsResponse.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a ListTensorboardExperimentsResponse message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardExperimentsResponse
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        ListTensorboardExperimentsResponse.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.tensorboardExperiments != null && message.hasOwnProperty("tensorboardExperiments")) {
+                                if (!Array.isArray(message.tensorboardExperiments))
+                                    return "tensorboardExperiments: array expected";
+                                for (var i = 0; i < message.tensorboardExperiments.length; ++i) {
+                                    var error = $root.google.cloud.aiplatform.v1.TensorboardExperiment.verify(message.tensorboardExperiments[i]);
+                                    if (error)
+                                        return "tensorboardExperiments." + error;
+                                }
+                            }
+                            if (message.nextPageToken != null && message.hasOwnProperty("nextPageToken"))
+                                if (!$util.isString(message.nextPageToken))
+                                    return "nextPageToken: string expected";
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a ListTensorboardExperimentsResponse message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardExperimentsResponse
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.ListTensorboardExperimentsResponse} ListTensorboardExperimentsResponse
+                         */
+                        ListTensorboardExperimentsResponse.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.ListTensorboardExperimentsResponse)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.ListTensorboardExperimentsResponse();
+                            if (object.tensorboardExperiments) {
+                                if (!Array.isArray(object.tensorboardExperiments))
+                                    throw TypeError(".google.cloud.aiplatform.v1.ListTensorboardExperimentsResponse.tensorboardExperiments: array expected");
+                                message.tensorboardExperiments = [];
+                                for (var i = 0; i < object.tensorboardExperiments.length; ++i) {
+                                    if (typeof object.tensorboardExperiments[i] !== "object")
+                                        throw TypeError(".google.cloud.aiplatform.v1.ListTensorboardExperimentsResponse.tensorboardExperiments: object expected");
+                                    message.tensorboardExperiments[i] = $root.google.cloud.aiplatform.v1.TensorboardExperiment.fromObject(object.tensorboardExperiments[i]);
+                                }
+                            }
+                            if (object.nextPageToken != null)
+                                message.nextPageToken = String(object.nextPageToken);
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a ListTensorboardExperimentsResponse message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardExperimentsResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.ListTensorboardExperimentsResponse} message ListTensorboardExperimentsResponse
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        ListTensorboardExperimentsResponse.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.arrays || options.defaults)
+                                object.tensorboardExperiments = [];
+                            if (options.defaults)
+                                object.nextPageToken = "";
+                            if (message.tensorboardExperiments && message.tensorboardExperiments.length) {
+                                object.tensorboardExperiments = [];
+                                for (var j = 0; j < message.tensorboardExperiments.length; ++j)
+                                    object.tensorboardExperiments[j] = $root.google.cloud.aiplatform.v1.TensorboardExperiment.toObject(message.tensorboardExperiments[j], options);
+                            }
+                            if (message.nextPageToken != null && message.hasOwnProperty("nextPageToken"))
+                                object.nextPageToken = message.nextPageToken;
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this ListTensorboardExperimentsResponse to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardExperimentsResponse
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        ListTensorboardExperimentsResponse.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return ListTensorboardExperimentsResponse;
+                    })();
+    
+                    v1.UpdateTensorboardExperimentRequest = (function() {
+    
+                        /**
+                         * Properties of an UpdateTensorboardExperimentRequest.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface IUpdateTensorboardExperimentRequest
+                         * @property {google.protobuf.IFieldMask|null} [updateMask] UpdateTensorboardExperimentRequest updateMask
+                         * @property {google.cloud.aiplatform.v1.ITensorboardExperiment|null} [tensorboardExperiment] UpdateTensorboardExperimentRequest tensorboardExperiment
+                         */
+    
+                        /**
+                         * Constructs a new UpdateTensorboardExperimentRequest.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents an UpdateTensorboardExperimentRequest.
+                         * @implements IUpdateTensorboardExperimentRequest
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.IUpdateTensorboardExperimentRequest=} [properties] Properties to set
+                         */
+                        function UpdateTensorboardExperimentRequest(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * UpdateTensorboardExperimentRequest updateMask.
+                         * @member {google.protobuf.IFieldMask|null|undefined} updateMask
+                         * @memberof google.cloud.aiplatform.v1.UpdateTensorboardExperimentRequest
+                         * @instance
+                         */
+                        UpdateTensorboardExperimentRequest.prototype.updateMask = null;
+    
+                        /**
+                         * UpdateTensorboardExperimentRequest tensorboardExperiment.
+                         * @member {google.cloud.aiplatform.v1.ITensorboardExperiment|null|undefined} tensorboardExperiment
+                         * @memberof google.cloud.aiplatform.v1.UpdateTensorboardExperimentRequest
+                         * @instance
+                         */
+                        UpdateTensorboardExperimentRequest.prototype.tensorboardExperiment = null;
+    
+                        /**
+                         * Creates a new UpdateTensorboardExperimentRequest instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.UpdateTensorboardExperimentRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IUpdateTensorboardExperimentRequest=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.UpdateTensorboardExperimentRequest} UpdateTensorboardExperimentRequest instance
+                         */
+                        UpdateTensorboardExperimentRequest.create = function create(properties) {
+                            return new UpdateTensorboardExperimentRequest(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified UpdateTensorboardExperimentRequest message. Does not implicitly {@link google.cloud.aiplatform.v1.UpdateTensorboardExperimentRequest.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.UpdateTensorboardExperimentRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IUpdateTensorboardExperimentRequest} message UpdateTensorboardExperimentRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        UpdateTensorboardExperimentRequest.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.updateMask != null && Object.hasOwnProperty.call(message, "updateMask"))
+                                $root.google.protobuf.FieldMask.encode(message.updateMask, writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+                            if (message.tensorboardExperiment != null && Object.hasOwnProperty.call(message, "tensorboardExperiment"))
+                                $root.google.cloud.aiplatform.v1.TensorboardExperiment.encode(message.tensorboardExperiment, writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim();
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified UpdateTensorboardExperimentRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.UpdateTensorboardExperimentRequest.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.UpdateTensorboardExperimentRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IUpdateTensorboardExperimentRequest} message UpdateTensorboardExperimentRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        UpdateTensorboardExperimentRequest.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes an UpdateTensorboardExperimentRequest message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.UpdateTensorboardExperimentRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.UpdateTensorboardExperimentRequest} UpdateTensorboardExperimentRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        UpdateTensorboardExperimentRequest.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.UpdateTensorboardExperimentRequest();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.updateMask = $root.google.protobuf.FieldMask.decode(reader, reader.uint32());
+                                    break;
+                                case 2:
+                                    message.tensorboardExperiment = $root.google.cloud.aiplatform.v1.TensorboardExperiment.decode(reader, reader.uint32());
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes an UpdateTensorboardExperimentRequest message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.UpdateTensorboardExperimentRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.UpdateTensorboardExperimentRequest} UpdateTensorboardExperimentRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        UpdateTensorboardExperimentRequest.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies an UpdateTensorboardExperimentRequest message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.UpdateTensorboardExperimentRequest
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        UpdateTensorboardExperimentRequest.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.updateMask != null && message.hasOwnProperty("updateMask")) {
+                                var error = $root.google.protobuf.FieldMask.verify(message.updateMask);
+                                if (error)
+                                    return "updateMask." + error;
+                            }
+                            if (message.tensorboardExperiment != null && message.hasOwnProperty("tensorboardExperiment")) {
+                                var error = $root.google.cloud.aiplatform.v1.TensorboardExperiment.verify(message.tensorboardExperiment);
+                                if (error)
+                                    return "tensorboardExperiment." + error;
+                            }
+                            return null;
+                        };
+    
+                        /**
+                         * Creates an UpdateTensorboardExperimentRequest message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.UpdateTensorboardExperimentRequest
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.UpdateTensorboardExperimentRequest} UpdateTensorboardExperimentRequest
+                         */
+                        UpdateTensorboardExperimentRequest.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.UpdateTensorboardExperimentRequest)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.UpdateTensorboardExperimentRequest();
+                            if (object.updateMask != null) {
+                                if (typeof object.updateMask !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.UpdateTensorboardExperimentRequest.updateMask: object expected");
+                                message.updateMask = $root.google.protobuf.FieldMask.fromObject(object.updateMask);
+                            }
+                            if (object.tensorboardExperiment != null) {
+                                if (typeof object.tensorboardExperiment !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.UpdateTensorboardExperimentRequest.tensorboardExperiment: object expected");
+                                message.tensorboardExperiment = $root.google.cloud.aiplatform.v1.TensorboardExperiment.fromObject(object.tensorboardExperiment);
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from an UpdateTensorboardExperimentRequest message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.UpdateTensorboardExperimentRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.UpdateTensorboardExperimentRequest} message UpdateTensorboardExperimentRequest
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        UpdateTensorboardExperimentRequest.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults) {
+                                object.updateMask = null;
+                                object.tensorboardExperiment = null;
+                            }
+                            if (message.updateMask != null && message.hasOwnProperty("updateMask"))
+                                object.updateMask = $root.google.protobuf.FieldMask.toObject(message.updateMask, options);
+                            if (message.tensorboardExperiment != null && message.hasOwnProperty("tensorboardExperiment"))
+                                object.tensorboardExperiment = $root.google.cloud.aiplatform.v1.TensorboardExperiment.toObject(message.tensorboardExperiment, options);
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this UpdateTensorboardExperimentRequest to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.UpdateTensorboardExperimentRequest
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        UpdateTensorboardExperimentRequest.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return UpdateTensorboardExperimentRequest;
+                    })();
+    
+                    v1.DeleteTensorboardExperimentRequest = (function() {
+    
+                        /**
+                         * Properties of a DeleteTensorboardExperimentRequest.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface IDeleteTensorboardExperimentRequest
+                         * @property {string|null} [name] DeleteTensorboardExperimentRequest name
+                         */
+    
+                        /**
+                         * Constructs a new DeleteTensorboardExperimentRequest.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents a DeleteTensorboardExperimentRequest.
+                         * @implements IDeleteTensorboardExperimentRequest
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.IDeleteTensorboardExperimentRequest=} [properties] Properties to set
+                         */
+                        function DeleteTensorboardExperimentRequest(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * DeleteTensorboardExperimentRequest name.
+                         * @member {string} name
+                         * @memberof google.cloud.aiplatform.v1.DeleteTensorboardExperimentRequest
+                         * @instance
+                         */
+                        DeleteTensorboardExperimentRequest.prototype.name = "";
+    
+                        /**
+                         * Creates a new DeleteTensorboardExperimentRequest instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.DeleteTensorboardExperimentRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IDeleteTensorboardExperimentRequest=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.DeleteTensorboardExperimentRequest} DeleteTensorboardExperimentRequest instance
+                         */
+                        DeleteTensorboardExperimentRequest.create = function create(properties) {
+                            return new DeleteTensorboardExperimentRequest(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified DeleteTensorboardExperimentRequest message. Does not implicitly {@link google.cloud.aiplatform.v1.DeleteTensorboardExperimentRequest.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.DeleteTensorboardExperimentRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IDeleteTensorboardExperimentRequest} message DeleteTensorboardExperimentRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        DeleteTensorboardExperimentRequest.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.name != null && Object.hasOwnProperty.call(message, "name"))
+                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.name);
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified DeleteTensorboardExperimentRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.DeleteTensorboardExperimentRequest.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.DeleteTensorboardExperimentRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IDeleteTensorboardExperimentRequest} message DeleteTensorboardExperimentRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        DeleteTensorboardExperimentRequest.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a DeleteTensorboardExperimentRequest message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.DeleteTensorboardExperimentRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.DeleteTensorboardExperimentRequest} DeleteTensorboardExperimentRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        DeleteTensorboardExperimentRequest.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.DeleteTensorboardExperimentRequest();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.name = reader.string();
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a DeleteTensorboardExperimentRequest message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.DeleteTensorboardExperimentRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.DeleteTensorboardExperimentRequest} DeleteTensorboardExperimentRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        DeleteTensorboardExperimentRequest.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a DeleteTensorboardExperimentRequest message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.DeleteTensorboardExperimentRequest
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        DeleteTensorboardExperimentRequest.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.name != null && message.hasOwnProperty("name"))
+                                if (!$util.isString(message.name))
+                                    return "name: string expected";
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a DeleteTensorboardExperimentRequest message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.DeleteTensorboardExperimentRequest
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.DeleteTensorboardExperimentRequest} DeleteTensorboardExperimentRequest
+                         */
+                        DeleteTensorboardExperimentRequest.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.DeleteTensorboardExperimentRequest)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.DeleteTensorboardExperimentRequest();
+                            if (object.name != null)
+                                message.name = String(object.name);
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a DeleteTensorboardExperimentRequest message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.DeleteTensorboardExperimentRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.DeleteTensorboardExperimentRequest} message DeleteTensorboardExperimentRequest
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        DeleteTensorboardExperimentRequest.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults)
+                                object.name = "";
+                            if (message.name != null && message.hasOwnProperty("name"))
+                                object.name = message.name;
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this DeleteTensorboardExperimentRequest to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.DeleteTensorboardExperimentRequest
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        DeleteTensorboardExperimentRequest.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return DeleteTensorboardExperimentRequest;
+                    })();
+    
+                    v1.BatchCreateTensorboardRunsRequest = (function() {
+    
+                        /**
+                         * Properties of a BatchCreateTensorboardRunsRequest.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface IBatchCreateTensorboardRunsRequest
+                         * @property {string|null} [parent] BatchCreateTensorboardRunsRequest parent
+                         * @property {Array.<google.cloud.aiplatform.v1.ICreateTensorboardRunRequest>|null} [requests] BatchCreateTensorboardRunsRequest requests
+                         */
+    
+                        /**
+                         * Constructs a new BatchCreateTensorboardRunsRequest.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents a BatchCreateTensorboardRunsRequest.
+                         * @implements IBatchCreateTensorboardRunsRequest
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.IBatchCreateTensorboardRunsRequest=} [properties] Properties to set
+                         */
+                        function BatchCreateTensorboardRunsRequest(properties) {
+                            this.requests = [];
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * BatchCreateTensorboardRunsRequest parent.
+                         * @member {string} parent
+                         * @memberof google.cloud.aiplatform.v1.BatchCreateTensorboardRunsRequest
+                         * @instance
+                         */
+                        BatchCreateTensorboardRunsRequest.prototype.parent = "";
+    
+                        /**
+                         * BatchCreateTensorboardRunsRequest requests.
+                         * @member {Array.<google.cloud.aiplatform.v1.ICreateTensorboardRunRequest>} requests
+                         * @memberof google.cloud.aiplatform.v1.BatchCreateTensorboardRunsRequest
+                         * @instance
+                         */
+                        BatchCreateTensorboardRunsRequest.prototype.requests = $util.emptyArray;
+    
+                        /**
+                         * Creates a new BatchCreateTensorboardRunsRequest instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.BatchCreateTensorboardRunsRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IBatchCreateTensorboardRunsRequest=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.BatchCreateTensorboardRunsRequest} BatchCreateTensorboardRunsRequest instance
+                         */
+                        BatchCreateTensorboardRunsRequest.create = function create(properties) {
+                            return new BatchCreateTensorboardRunsRequest(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified BatchCreateTensorboardRunsRequest message. Does not implicitly {@link google.cloud.aiplatform.v1.BatchCreateTensorboardRunsRequest.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.BatchCreateTensorboardRunsRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IBatchCreateTensorboardRunsRequest} message BatchCreateTensorboardRunsRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        BatchCreateTensorboardRunsRequest.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.parent != null && Object.hasOwnProperty.call(message, "parent"))
+                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.parent);
+                            if (message.requests != null && message.requests.length)
+                                for (var i = 0; i < message.requests.length; ++i)
+                                    $root.google.cloud.aiplatform.v1.CreateTensorboardRunRequest.encode(message.requests[i], writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim();
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified BatchCreateTensorboardRunsRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.BatchCreateTensorboardRunsRequest.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.BatchCreateTensorboardRunsRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IBatchCreateTensorboardRunsRequest} message BatchCreateTensorboardRunsRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        BatchCreateTensorboardRunsRequest.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a BatchCreateTensorboardRunsRequest message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.BatchCreateTensorboardRunsRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.BatchCreateTensorboardRunsRequest} BatchCreateTensorboardRunsRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        BatchCreateTensorboardRunsRequest.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.BatchCreateTensorboardRunsRequest();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.parent = reader.string();
+                                    break;
+                                case 2:
+                                    if (!(message.requests && message.requests.length))
+                                        message.requests = [];
+                                    message.requests.push($root.google.cloud.aiplatform.v1.CreateTensorboardRunRequest.decode(reader, reader.uint32()));
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a BatchCreateTensorboardRunsRequest message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.BatchCreateTensorboardRunsRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.BatchCreateTensorboardRunsRequest} BatchCreateTensorboardRunsRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        BatchCreateTensorboardRunsRequest.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a BatchCreateTensorboardRunsRequest message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.BatchCreateTensorboardRunsRequest
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        BatchCreateTensorboardRunsRequest.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.parent != null && message.hasOwnProperty("parent"))
+                                if (!$util.isString(message.parent))
+                                    return "parent: string expected";
+                            if (message.requests != null && message.hasOwnProperty("requests")) {
+                                if (!Array.isArray(message.requests))
+                                    return "requests: array expected";
+                                for (var i = 0; i < message.requests.length; ++i) {
+                                    var error = $root.google.cloud.aiplatform.v1.CreateTensorboardRunRequest.verify(message.requests[i]);
+                                    if (error)
+                                        return "requests." + error;
+                                }
+                            }
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a BatchCreateTensorboardRunsRequest message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.BatchCreateTensorboardRunsRequest
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.BatchCreateTensorboardRunsRequest} BatchCreateTensorboardRunsRequest
+                         */
+                        BatchCreateTensorboardRunsRequest.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.BatchCreateTensorboardRunsRequest)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.BatchCreateTensorboardRunsRequest();
+                            if (object.parent != null)
+                                message.parent = String(object.parent);
+                            if (object.requests) {
+                                if (!Array.isArray(object.requests))
+                                    throw TypeError(".google.cloud.aiplatform.v1.BatchCreateTensorboardRunsRequest.requests: array expected");
+                                message.requests = [];
+                                for (var i = 0; i < object.requests.length; ++i) {
+                                    if (typeof object.requests[i] !== "object")
+                                        throw TypeError(".google.cloud.aiplatform.v1.BatchCreateTensorboardRunsRequest.requests: object expected");
+                                    message.requests[i] = $root.google.cloud.aiplatform.v1.CreateTensorboardRunRequest.fromObject(object.requests[i]);
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a BatchCreateTensorboardRunsRequest message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.BatchCreateTensorboardRunsRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.BatchCreateTensorboardRunsRequest} message BatchCreateTensorboardRunsRequest
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        BatchCreateTensorboardRunsRequest.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.arrays || options.defaults)
+                                object.requests = [];
+                            if (options.defaults)
+                                object.parent = "";
+                            if (message.parent != null && message.hasOwnProperty("parent"))
+                                object.parent = message.parent;
+                            if (message.requests && message.requests.length) {
+                                object.requests = [];
+                                for (var j = 0; j < message.requests.length; ++j)
+                                    object.requests[j] = $root.google.cloud.aiplatform.v1.CreateTensorboardRunRequest.toObject(message.requests[j], options);
+                            }
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this BatchCreateTensorboardRunsRequest to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.BatchCreateTensorboardRunsRequest
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        BatchCreateTensorboardRunsRequest.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return BatchCreateTensorboardRunsRequest;
+                    })();
+    
+                    v1.BatchCreateTensorboardRunsResponse = (function() {
+    
+                        /**
+                         * Properties of a BatchCreateTensorboardRunsResponse.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface IBatchCreateTensorboardRunsResponse
+                         * @property {Array.<google.cloud.aiplatform.v1.ITensorboardRun>|null} [tensorboardRuns] BatchCreateTensorboardRunsResponse tensorboardRuns
+                         */
+    
+                        /**
+                         * Constructs a new BatchCreateTensorboardRunsResponse.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents a BatchCreateTensorboardRunsResponse.
+                         * @implements IBatchCreateTensorboardRunsResponse
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.IBatchCreateTensorboardRunsResponse=} [properties] Properties to set
+                         */
+                        function BatchCreateTensorboardRunsResponse(properties) {
+                            this.tensorboardRuns = [];
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * BatchCreateTensorboardRunsResponse tensorboardRuns.
+                         * @member {Array.<google.cloud.aiplatform.v1.ITensorboardRun>} tensorboardRuns
+                         * @memberof google.cloud.aiplatform.v1.BatchCreateTensorboardRunsResponse
+                         * @instance
+                         */
+                        BatchCreateTensorboardRunsResponse.prototype.tensorboardRuns = $util.emptyArray;
+    
+                        /**
+                         * Creates a new BatchCreateTensorboardRunsResponse instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.BatchCreateTensorboardRunsResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IBatchCreateTensorboardRunsResponse=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.BatchCreateTensorboardRunsResponse} BatchCreateTensorboardRunsResponse instance
+                         */
+                        BatchCreateTensorboardRunsResponse.create = function create(properties) {
+                            return new BatchCreateTensorboardRunsResponse(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified BatchCreateTensorboardRunsResponse message. Does not implicitly {@link google.cloud.aiplatform.v1.BatchCreateTensorboardRunsResponse.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.BatchCreateTensorboardRunsResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IBatchCreateTensorboardRunsResponse} message BatchCreateTensorboardRunsResponse message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        BatchCreateTensorboardRunsResponse.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.tensorboardRuns != null && message.tensorboardRuns.length)
+                                for (var i = 0; i < message.tensorboardRuns.length; ++i)
+                                    $root.google.cloud.aiplatform.v1.TensorboardRun.encode(message.tensorboardRuns[i], writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified BatchCreateTensorboardRunsResponse message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.BatchCreateTensorboardRunsResponse.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.BatchCreateTensorboardRunsResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IBatchCreateTensorboardRunsResponse} message BatchCreateTensorboardRunsResponse message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        BatchCreateTensorboardRunsResponse.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a BatchCreateTensorboardRunsResponse message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.BatchCreateTensorboardRunsResponse
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.BatchCreateTensorboardRunsResponse} BatchCreateTensorboardRunsResponse
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        BatchCreateTensorboardRunsResponse.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.BatchCreateTensorboardRunsResponse();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    if (!(message.tensorboardRuns && message.tensorboardRuns.length))
+                                        message.tensorboardRuns = [];
+                                    message.tensorboardRuns.push($root.google.cloud.aiplatform.v1.TensorboardRun.decode(reader, reader.uint32()));
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a BatchCreateTensorboardRunsResponse message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.BatchCreateTensorboardRunsResponse
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.BatchCreateTensorboardRunsResponse} BatchCreateTensorboardRunsResponse
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        BatchCreateTensorboardRunsResponse.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a BatchCreateTensorboardRunsResponse message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.BatchCreateTensorboardRunsResponse
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        BatchCreateTensorboardRunsResponse.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.tensorboardRuns != null && message.hasOwnProperty("tensorboardRuns")) {
+                                if (!Array.isArray(message.tensorboardRuns))
+                                    return "tensorboardRuns: array expected";
+                                for (var i = 0; i < message.tensorboardRuns.length; ++i) {
+                                    var error = $root.google.cloud.aiplatform.v1.TensorboardRun.verify(message.tensorboardRuns[i]);
+                                    if (error)
+                                        return "tensorboardRuns." + error;
+                                }
+                            }
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a BatchCreateTensorboardRunsResponse message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.BatchCreateTensorboardRunsResponse
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.BatchCreateTensorboardRunsResponse} BatchCreateTensorboardRunsResponse
+                         */
+                        BatchCreateTensorboardRunsResponse.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.BatchCreateTensorboardRunsResponse)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.BatchCreateTensorboardRunsResponse();
+                            if (object.tensorboardRuns) {
+                                if (!Array.isArray(object.tensorboardRuns))
+                                    throw TypeError(".google.cloud.aiplatform.v1.BatchCreateTensorboardRunsResponse.tensorboardRuns: array expected");
+                                message.tensorboardRuns = [];
+                                for (var i = 0; i < object.tensorboardRuns.length; ++i) {
+                                    if (typeof object.tensorboardRuns[i] !== "object")
+                                        throw TypeError(".google.cloud.aiplatform.v1.BatchCreateTensorboardRunsResponse.tensorboardRuns: object expected");
+                                    message.tensorboardRuns[i] = $root.google.cloud.aiplatform.v1.TensorboardRun.fromObject(object.tensorboardRuns[i]);
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a BatchCreateTensorboardRunsResponse message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.BatchCreateTensorboardRunsResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.BatchCreateTensorboardRunsResponse} message BatchCreateTensorboardRunsResponse
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        BatchCreateTensorboardRunsResponse.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.arrays || options.defaults)
+                                object.tensorboardRuns = [];
+                            if (message.tensorboardRuns && message.tensorboardRuns.length) {
+                                object.tensorboardRuns = [];
+                                for (var j = 0; j < message.tensorboardRuns.length; ++j)
+                                    object.tensorboardRuns[j] = $root.google.cloud.aiplatform.v1.TensorboardRun.toObject(message.tensorboardRuns[j], options);
+                            }
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this BatchCreateTensorboardRunsResponse to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.BatchCreateTensorboardRunsResponse
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        BatchCreateTensorboardRunsResponse.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return BatchCreateTensorboardRunsResponse;
+                    })();
+    
+                    v1.CreateTensorboardRunRequest = (function() {
+    
+                        /**
+                         * Properties of a CreateTensorboardRunRequest.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface ICreateTensorboardRunRequest
+                         * @property {string|null} [parent] CreateTensorboardRunRequest parent
+                         * @property {google.cloud.aiplatform.v1.ITensorboardRun|null} [tensorboardRun] CreateTensorboardRunRequest tensorboardRun
+                         * @property {string|null} [tensorboardRunId] CreateTensorboardRunRequest tensorboardRunId
+                         */
+    
+                        /**
+                         * Constructs a new CreateTensorboardRunRequest.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents a CreateTensorboardRunRequest.
+                         * @implements ICreateTensorboardRunRequest
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.ICreateTensorboardRunRequest=} [properties] Properties to set
+                         */
+                        function CreateTensorboardRunRequest(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * CreateTensorboardRunRequest parent.
+                         * @member {string} parent
+                         * @memberof google.cloud.aiplatform.v1.CreateTensorboardRunRequest
+                         * @instance
+                         */
+                        CreateTensorboardRunRequest.prototype.parent = "";
+    
+                        /**
+                         * CreateTensorboardRunRequest tensorboardRun.
+                         * @member {google.cloud.aiplatform.v1.ITensorboardRun|null|undefined} tensorboardRun
+                         * @memberof google.cloud.aiplatform.v1.CreateTensorboardRunRequest
+                         * @instance
+                         */
+                        CreateTensorboardRunRequest.prototype.tensorboardRun = null;
+    
+                        /**
+                         * CreateTensorboardRunRequest tensorboardRunId.
+                         * @member {string} tensorboardRunId
+                         * @memberof google.cloud.aiplatform.v1.CreateTensorboardRunRequest
+                         * @instance
+                         */
+                        CreateTensorboardRunRequest.prototype.tensorboardRunId = "";
+    
+                        /**
+                         * Creates a new CreateTensorboardRunRequest instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.CreateTensorboardRunRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.ICreateTensorboardRunRequest=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.CreateTensorboardRunRequest} CreateTensorboardRunRequest instance
+                         */
+                        CreateTensorboardRunRequest.create = function create(properties) {
+                            return new CreateTensorboardRunRequest(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified CreateTensorboardRunRequest message. Does not implicitly {@link google.cloud.aiplatform.v1.CreateTensorboardRunRequest.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.CreateTensorboardRunRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.ICreateTensorboardRunRequest} message CreateTensorboardRunRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        CreateTensorboardRunRequest.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.parent != null && Object.hasOwnProperty.call(message, "parent"))
+                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.parent);
+                            if (message.tensorboardRun != null && Object.hasOwnProperty.call(message, "tensorboardRun"))
+                                $root.google.cloud.aiplatform.v1.TensorboardRun.encode(message.tensorboardRun, writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim();
+                            if (message.tensorboardRunId != null && Object.hasOwnProperty.call(message, "tensorboardRunId"))
+                                writer.uint32(/* id 3, wireType 2 =*/26).string(message.tensorboardRunId);
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified CreateTensorboardRunRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.CreateTensorboardRunRequest.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.CreateTensorboardRunRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.ICreateTensorboardRunRequest} message CreateTensorboardRunRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        CreateTensorboardRunRequest.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a CreateTensorboardRunRequest message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.CreateTensorboardRunRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.CreateTensorboardRunRequest} CreateTensorboardRunRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        CreateTensorboardRunRequest.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.CreateTensorboardRunRequest();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.parent = reader.string();
+                                    break;
+                                case 2:
+                                    message.tensorboardRun = $root.google.cloud.aiplatform.v1.TensorboardRun.decode(reader, reader.uint32());
+                                    break;
+                                case 3:
+                                    message.tensorboardRunId = reader.string();
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a CreateTensorboardRunRequest message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.CreateTensorboardRunRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.CreateTensorboardRunRequest} CreateTensorboardRunRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        CreateTensorboardRunRequest.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a CreateTensorboardRunRequest message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.CreateTensorboardRunRequest
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        CreateTensorboardRunRequest.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.parent != null && message.hasOwnProperty("parent"))
+                                if (!$util.isString(message.parent))
+                                    return "parent: string expected";
+                            if (message.tensorboardRun != null && message.hasOwnProperty("tensorboardRun")) {
+                                var error = $root.google.cloud.aiplatform.v1.TensorboardRun.verify(message.tensorboardRun);
+                                if (error)
+                                    return "tensorboardRun." + error;
+                            }
+                            if (message.tensorboardRunId != null && message.hasOwnProperty("tensorboardRunId"))
+                                if (!$util.isString(message.tensorboardRunId))
+                                    return "tensorboardRunId: string expected";
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a CreateTensorboardRunRequest message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.CreateTensorboardRunRequest
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.CreateTensorboardRunRequest} CreateTensorboardRunRequest
+                         */
+                        CreateTensorboardRunRequest.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.CreateTensorboardRunRequest)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.CreateTensorboardRunRequest();
+                            if (object.parent != null)
+                                message.parent = String(object.parent);
+                            if (object.tensorboardRun != null) {
+                                if (typeof object.tensorboardRun !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.CreateTensorboardRunRequest.tensorboardRun: object expected");
+                                message.tensorboardRun = $root.google.cloud.aiplatform.v1.TensorboardRun.fromObject(object.tensorboardRun);
+                            }
+                            if (object.tensorboardRunId != null)
+                                message.tensorboardRunId = String(object.tensorboardRunId);
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a CreateTensorboardRunRequest message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.CreateTensorboardRunRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.CreateTensorboardRunRequest} message CreateTensorboardRunRequest
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        CreateTensorboardRunRequest.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults) {
+                                object.parent = "";
+                                object.tensorboardRun = null;
+                                object.tensorboardRunId = "";
+                            }
+                            if (message.parent != null && message.hasOwnProperty("parent"))
+                                object.parent = message.parent;
+                            if (message.tensorboardRun != null && message.hasOwnProperty("tensorboardRun"))
+                                object.tensorboardRun = $root.google.cloud.aiplatform.v1.TensorboardRun.toObject(message.tensorboardRun, options);
+                            if (message.tensorboardRunId != null && message.hasOwnProperty("tensorboardRunId"))
+                                object.tensorboardRunId = message.tensorboardRunId;
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this CreateTensorboardRunRequest to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.CreateTensorboardRunRequest
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        CreateTensorboardRunRequest.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return CreateTensorboardRunRequest;
+                    })();
+    
+                    v1.GetTensorboardRunRequest = (function() {
+    
+                        /**
+                         * Properties of a GetTensorboardRunRequest.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface IGetTensorboardRunRequest
+                         * @property {string|null} [name] GetTensorboardRunRequest name
+                         */
+    
+                        /**
+                         * Constructs a new GetTensorboardRunRequest.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents a GetTensorboardRunRequest.
+                         * @implements IGetTensorboardRunRequest
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.IGetTensorboardRunRequest=} [properties] Properties to set
+                         */
+                        function GetTensorboardRunRequest(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * GetTensorboardRunRequest name.
+                         * @member {string} name
+                         * @memberof google.cloud.aiplatform.v1.GetTensorboardRunRequest
+                         * @instance
+                         */
+                        GetTensorboardRunRequest.prototype.name = "";
+    
+                        /**
+                         * Creates a new GetTensorboardRunRequest instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.GetTensorboardRunRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IGetTensorboardRunRequest=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.GetTensorboardRunRequest} GetTensorboardRunRequest instance
+                         */
+                        GetTensorboardRunRequest.create = function create(properties) {
+                            return new GetTensorboardRunRequest(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified GetTensorboardRunRequest message. Does not implicitly {@link google.cloud.aiplatform.v1.GetTensorboardRunRequest.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.GetTensorboardRunRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IGetTensorboardRunRequest} message GetTensorboardRunRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        GetTensorboardRunRequest.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.name != null && Object.hasOwnProperty.call(message, "name"))
+                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.name);
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified GetTensorboardRunRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.GetTensorboardRunRequest.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.GetTensorboardRunRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IGetTensorboardRunRequest} message GetTensorboardRunRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        GetTensorboardRunRequest.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a GetTensorboardRunRequest message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.GetTensorboardRunRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.GetTensorboardRunRequest} GetTensorboardRunRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        GetTensorboardRunRequest.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.GetTensorboardRunRequest();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.name = reader.string();
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a GetTensorboardRunRequest message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.GetTensorboardRunRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.GetTensorboardRunRequest} GetTensorboardRunRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        GetTensorboardRunRequest.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a GetTensorboardRunRequest message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.GetTensorboardRunRequest
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        GetTensorboardRunRequest.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.name != null && message.hasOwnProperty("name"))
+                                if (!$util.isString(message.name))
+                                    return "name: string expected";
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a GetTensorboardRunRequest message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.GetTensorboardRunRequest
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.GetTensorboardRunRequest} GetTensorboardRunRequest
+                         */
+                        GetTensorboardRunRequest.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.GetTensorboardRunRequest)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.GetTensorboardRunRequest();
+                            if (object.name != null)
+                                message.name = String(object.name);
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a GetTensorboardRunRequest message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.GetTensorboardRunRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.GetTensorboardRunRequest} message GetTensorboardRunRequest
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        GetTensorboardRunRequest.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults)
+                                object.name = "";
+                            if (message.name != null && message.hasOwnProperty("name"))
+                                object.name = message.name;
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this GetTensorboardRunRequest to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.GetTensorboardRunRequest
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        GetTensorboardRunRequest.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return GetTensorboardRunRequest;
+                    })();
+    
+                    v1.ReadTensorboardBlobDataRequest = (function() {
+    
+                        /**
+                         * Properties of a ReadTensorboardBlobDataRequest.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface IReadTensorboardBlobDataRequest
+                         * @property {string|null} [timeSeries] ReadTensorboardBlobDataRequest timeSeries
+                         * @property {Array.<string>|null} [blobIds] ReadTensorboardBlobDataRequest blobIds
+                         */
+    
+                        /**
+                         * Constructs a new ReadTensorboardBlobDataRequest.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents a ReadTensorboardBlobDataRequest.
+                         * @implements IReadTensorboardBlobDataRequest
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.IReadTensorboardBlobDataRequest=} [properties] Properties to set
+                         */
+                        function ReadTensorboardBlobDataRequest(properties) {
+                            this.blobIds = [];
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * ReadTensorboardBlobDataRequest timeSeries.
+                         * @member {string} timeSeries
+                         * @memberof google.cloud.aiplatform.v1.ReadTensorboardBlobDataRequest
+                         * @instance
+                         */
+                        ReadTensorboardBlobDataRequest.prototype.timeSeries = "";
+    
+                        /**
+                         * ReadTensorboardBlobDataRequest blobIds.
+                         * @member {Array.<string>} blobIds
+                         * @memberof google.cloud.aiplatform.v1.ReadTensorboardBlobDataRequest
+                         * @instance
+                         */
+                        ReadTensorboardBlobDataRequest.prototype.blobIds = $util.emptyArray;
+    
+                        /**
+                         * Creates a new ReadTensorboardBlobDataRequest instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.ReadTensorboardBlobDataRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IReadTensorboardBlobDataRequest=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.ReadTensorboardBlobDataRequest} ReadTensorboardBlobDataRequest instance
+                         */
+                        ReadTensorboardBlobDataRequest.create = function create(properties) {
+                            return new ReadTensorboardBlobDataRequest(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified ReadTensorboardBlobDataRequest message. Does not implicitly {@link google.cloud.aiplatform.v1.ReadTensorboardBlobDataRequest.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.ReadTensorboardBlobDataRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IReadTensorboardBlobDataRequest} message ReadTensorboardBlobDataRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        ReadTensorboardBlobDataRequest.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.timeSeries != null && Object.hasOwnProperty.call(message, "timeSeries"))
+                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.timeSeries);
+                            if (message.blobIds != null && message.blobIds.length)
+                                for (var i = 0; i < message.blobIds.length; ++i)
+                                    writer.uint32(/* id 2, wireType 2 =*/18).string(message.blobIds[i]);
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified ReadTensorboardBlobDataRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.ReadTensorboardBlobDataRequest.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.ReadTensorboardBlobDataRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IReadTensorboardBlobDataRequest} message ReadTensorboardBlobDataRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        ReadTensorboardBlobDataRequest.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a ReadTensorboardBlobDataRequest message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.ReadTensorboardBlobDataRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.ReadTensorboardBlobDataRequest} ReadTensorboardBlobDataRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        ReadTensorboardBlobDataRequest.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.ReadTensorboardBlobDataRequest();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.timeSeries = reader.string();
+                                    break;
+                                case 2:
+                                    if (!(message.blobIds && message.blobIds.length))
+                                        message.blobIds = [];
+                                    message.blobIds.push(reader.string());
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a ReadTensorboardBlobDataRequest message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.ReadTensorboardBlobDataRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.ReadTensorboardBlobDataRequest} ReadTensorboardBlobDataRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        ReadTensorboardBlobDataRequest.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a ReadTensorboardBlobDataRequest message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.ReadTensorboardBlobDataRequest
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        ReadTensorboardBlobDataRequest.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.timeSeries != null && message.hasOwnProperty("timeSeries"))
+                                if (!$util.isString(message.timeSeries))
+                                    return "timeSeries: string expected";
+                            if (message.blobIds != null && message.hasOwnProperty("blobIds")) {
+                                if (!Array.isArray(message.blobIds))
+                                    return "blobIds: array expected";
+                                for (var i = 0; i < message.blobIds.length; ++i)
+                                    if (!$util.isString(message.blobIds[i]))
+                                        return "blobIds: string[] expected";
+                            }
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a ReadTensorboardBlobDataRequest message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.ReadTensorboardBlobDataRequest
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.ReadTensorboardBlobDataRequest} ReadTensorboardBlobDataRequest
+                         */
+                        ReadTensorboardBlobDataRequest.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.ReadTensorboardBlobDataRequest)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.ReadTensorboardBlobDataRequest();
+                            if (object.timeSeries != null)
+                                message.timeSeries = String(object.timeSeries);
+                            if (object.blobIds) {
+                                if (!Array.isArray(object.blobIds))
+                                    throw TypeError(".google.cloud.aiplatform.v1.ReadTensorboardBlobDataRequest.blobIds: array expected");
+                                message.blobIds = [];
+                                for (var i = 0; i < object.blobIds.length; ++i)
+                                    message.blobIds[i] = String(object.blobIds[i]);
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a ReadTensorboardBlobDataRequest message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.ReadTensorboardBlobDataRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.ReadTensorboardBlobDataRequest} message ReadTensorboardBlobDataRequest
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        ReadTensorboardBlobDataRequest.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.arrays || options.defaults)
+                                object.blobIds = [];
+                            if (options.defaults)
+                                object.timeSeries = "";
+                            if (message.timeSeries != null && message.hasOwnProperty("timeSeries"))
+                                object.timeSeries = message.timeSeries;
+                            if (message.blobIds && message.blobIds.length) {
+                                object.blobIds = [];
+                                for (var j = 0; j < message.blobIds.length; ++j)
+                                    object.blobIds[j] = message.blobIds[j];
+                            }
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this ReadTensorboardBlobDataRequest to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.ReadTensorboardBlobDataRequest
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        ReadTensorboardBlobDataRequest.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return ReadTensorboardBlobDataRequest;
+                    })();
+    
+                    v1.ReadTensorboardBlobDataResponse = (function() {
+    
+                        /**
+                         * Properties of a ReadTensorboardBlobDataResponse.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface IReadTensorboardBlobDataResponse
+                         * @property {Array.<google.cloud.aiplatform.v1.ITensorboardBlob>|null} [blobs] ReadTensorboardBlobDataResponse blobs
+                         */
+    
+                        /**
+                         * Constructs a new ReadTensorboardBlobDataResponse.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents a ReadTensorboardBlobDataResponse.
+                         * @implements IReadTensorboardBlobDataResponse
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.IReadTensorboardBlobDataResponse=} [properties] Properties to set
+                         */
+                        function ReadTensorboardBlobDataResponse(properties) {
+                            this.blobs = [];
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * ReadTensorboardBlobDataResponse blobs.
+                         * @member {Array.<google.cloud.aiplatform.v1.ITensorboardBlob>} blobs
+                         * @memberof google.cloud.aiplatform.v1.ReadTensorboardBlobDataResponse
+                         * @instance
+                         */
+                        ReadTensorboardBlobDataResponse.prototype.blobs = $util.emptyArray;
+    
+                        /**
+                         * Creates a new ReadTensorboardBlobDataResponse instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.ReadTensorboardBlobDataResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IReadTensorboardBlobDataResponse=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.ReadTensorboardBlobDataResponse} ReadTensorboardBlobDataResponse instance
+                         */
+                        ReadTensorboardBlobDataResponse.create = function create(properties) {
+                            return new ReadTensorboardBlobDataResponse(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified ReadTensorboardBlobDataResponse message. Does not implicitly {@link google.cloud.aiplatform.v1.ReadTensorboardBlobDataResponse.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.ReadTensorboardBlobDataResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IReadTensorboardBlobDataResponse} message ReadTensorboardBlobDataResponse message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        ReadTensorboardBlobDataResponse.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.blobs != null && message.blobs.length)
+                                for (var i = 0; i < message.blobs.length; ++i)
+                                    $root.google.cloud.aiplatform.v1.TensorboardBlob.encode(message.blobs[i], writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified ReadTensorboardBlobDataResponse message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.ReadTensorboardBlobDataResponse.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.ReadTensorboardBlobDataResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IReadTensorboardBlobDataResponse} message ReadTensorboardBlobDataResponse message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        ReadTensorboardBlobDataResponse.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a ReadTensorboardBlobDataResponse message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.ReadTensorboardBlobDataResponse
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.ReadTensorboardBlobDataResponse} ReadTensorboardBlobDataResponse
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        ReadTensorboardBlobDataResponse.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.ReadTensorboardBlobDataResponse();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    if (!(message.blobs && message.blobs.length))
+                                        message.blobs = [];
+                                    message.blobs.push($root.google.cloud.aiplatform.v1.TensorboardBlob.decode(reader, reader.uint32()));
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a ReadTensorboardBlobDataResponse message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.ReadTensorboardBlobDataResponse
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.ReadTensorboardBlobDataResponse} ReadTensorboardBlobDataResponse
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        ReadTensorboardBlobDataResponse.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a ReadTensorboardBlobDataResponse message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.ReadTensorboardBlobDataResponse
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        ReadTensorboardBlobDataResponse.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.blobs != null && message.hasOwnProperty("blobs")) {
+                                if (!Array.isArray(message.blobs))
+                                    return "blobs: array expected";
+                                for (var i = 0; i < message.blobs.length; ++i) {
+                                    var error = $root.google.cloud.aiplatform.v1.TensorboardBlob.verify(message.blobs[i]);
+                                    if (error)
+                                        return "blobs." + error;
+                                }
+                            }
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a ReadTensorboardBlobDataResponse message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.ReadTensorboardBlobDataResponse
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.ReadTensorboardBlobDataResponse} ReadTensorboardBlobDataResponse
+                         */
+                        ReadTensorboardBlobDataResponse.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.ReadTensorboardBlobDataResponse)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.ReadTensorboardBlobDataResponse();
+                            if (object.blobs) {
+                                if (!Array.isArray(object.blobs))
+                                    throw TypeError(".google.cloud.aiplatform.v1.ReadTensorboardBlobDataResponse.blobs: array expected");
+                                message.blobs = [];
+                                for (var i = 0; i < object.blobs.length; ++i) {
+                                    if (typeof object.blobs[i] !== "object")
+                                        throw TypeError(".google.cloud.aiplatform.v1.ReadTensorboardBlobDataResponse.blobs: object expected");
+                                    message.blobs[i] = $root.google.cloud.aiplatform.v1.TensorboardBlob.fromObject(object.blobs[i]);
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a ReadTensorboardBlobDataResponse message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.ReadTensorboardBlobDataResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.ReadTensorboardBlobDataResponse} message ReadTensorboardBlobDataResponse
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        ReadTensorboardBlobDataResponse.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.arrays || options.defaults)
+                                object.blobs = [];
+                            if (message.blobs && message.blobs.length) {
+                                object.blobs = [];
+                                for (var j = 0; j < message.blobs.length; ++j)
+                                    object.blobs[j] = $root.google.cloud.aiplatform.v1.TensorboardBlob.toObject(message.blobs[j], options);
+                            }
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this ReadTensorboardBlobDataResponse to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.ReadTensorboardBlobDataResponse
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        ReadTensorboardBlobDataResponse.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return ReadTensorboardBlobDataResponse;
+                    })();
+    
+                    v1.ListTensorboardRunsRequest = (function() {
+    
+                        /**
+                         * Properties of a ListTensorboardRunsRequest.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface IListTensorboardRunsRequest
+                         * @property {string|null} [parent] ListTensorboardRunsRequest parent
+                         * @property {string|null} [filter] ListTensorboardRunsRequest filter
+                         * @property {number|null} [pageSize] ListTensorboardRunsRequest pageSize
+                         * @property {string|null} [pageToken] ListTensorboardRunsRequest pageToken
+                         * @property {string|null} [orderBy] ListTensorboardRunsRequest orderBy
+                         * @property {google.protobuf.IFieldMask|null} [readMask] ListTensorboardRunsRequest readMask
+                         */
+    
+                        /**
+                         * Constructs a new ListTensorboardRunsRequest.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents a ListTensorboardRunsRequest.
+                         * @implements IListTensorboardRunsRequest
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.IListTensorboardRunsRequest=} [properties] Properties to set
+                         */
+                        function ListTensorboardRunsRequest(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * ListTensorboardRunsRequest parent.
+                         * @member {string} parent
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardRunsRequest
+                         * @instance
+                         */
+                        ListTensorboardRunsRequest.prototype.parent = "";
+    
+                        /**
+                         * ListTensorboardRunsRequest filter.
+                         * @member {string} filter
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardRunsRequest
+                         * @instance
+                         */
+                        ListTensorboardRunsRequest.prototype.filter = "";
+    
+                        /**
+                         * ListTensorboardRunsRequest pageSize.
+                         * @member {number} pageSize
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardRunsRequest
+                         * @instance
+                         */
+                        ListTensorboardRunsRequest.prototype.pageSize = 0;
+    
+                        /**
+                         * ListTensorboardRunsRequest pageToken.
+                         * @member {string} pageToken
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardRunsRequest
+                         * @instance
+                         */
+                        ListTensorboardRunsRequest.prototype.pageToken = "";
+    
+                        /**
+                         * ListTensorboardRunsRequest orderBy.
+                         * @member {string} orderBy
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardRunsRequest
+                         * @instance
+                         */
+                        ListTensorboardRunsRequest.prototype.orderBy = "";
+    
+                        /**
+                         * ListTensorboardRunsRequest readMask.
+                         * @member {google.protobuf.IFieldMask|null|undefined} readMask
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardRunsRequest
+                         * @instance
+                         */
+                        ListTensorboardRunsRequest.prototype.readMask = null;
+    
+                        /**
+                         * Creates a new ListTensorboardRunsRequest instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardRunsRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IListTensorboardRunsRequest=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.ListTensorboardRunsRequest} ListTensorboardRunsRequest instance
+                         */
+                        ListTensorboardRunsRequest.create = function create(properties) {
+                            return new ListTensorboardRunsRequest(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified ListTensorboardRunsRequest message. Does not implicitly {@link google.cloud.aiplatform.v1.ListTensorboardRunsRequest.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardRunsRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IListTensorboardRunsRequest} message ListTensorboardRunsRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        ListTensorboardRunsRequest.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.parent != null && Object.hasOwnProperty.call(message, "parent"))
+                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.parent);
+                            if (message.filter != null && Object.hasOwnProperty.call(message, "filter"))
+                                writer.uint32(/* id 2, wireType 2 =*/18).string(message.filter);
+                            if (message.pageSize != null && Object.hasOwnProperty.call(message, "pageSize"))
+                                writer.uint32(/* id 3, wireType 0 =*/24).int32(message.pageSize);
+                            if (message.pageToken != null && Object.hasOwnProperty.call(message, "pageToken"))
+                                writer.uint32(/* id 4, wireType 2 =*/34).string(message.pageToken);
+                            if (message.orderBy != null && Object.hasOwnProperty.call(message, "orderBy"))
+                                writer.uint32(/* id 5, wireType 2 =*/42).string(message.orderBy);
+                            if (message.readMask != null && Object.hasOwnProperty.call(message, "readMask"))
+                                $root.google.protobuf.FieldMask.encode(message.readMask, writer.uint32(/* id 6, wireType 2 =*/50).fork()).ldelim();
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified ListTensorboardRunsRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.ListTensorboardRunsRequest.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardRunsRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IListTensorboardRunsRequest} message ListTensorboardRunsRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        ListTensorboardRunsRequest.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a ListTensorboardRunsRequest message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardRunsRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.ListTensorboardRunsRequest} ListTensorboardRunsRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        ListTensorboardRunsRequest.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.ListTensorboardRunsRequest();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.parent = reader.string();
+                                    break;
+                                case 2:
+                                    message.filter = reader.string();
+                                    break;
+                                case 3:
+                                    message.pageSize = reader.int32();
+                                    break;
+                                case 4:
+                                    message.pageToken = reader.string();
+                                    break;
+                                case 5:
+                                    message.orderBy = reader.string();
+                                    break;
+                                case 6:
+                                    message.readMask = $root.google.protobuf.FieldMask.decode(reader, reader.uint32());
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a ListTensorboardRunsRequest message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardRunsRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.ListTensorboardRunsRequest} ListTensorboardRunsRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        ListTensorboardRunsRequest.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a ListTensorboardRunsRequest message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardRunsRequest
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        ListTensorboardRunsRequest.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.parent != null && message.hasOwnProperty("parent"))
+                                if (!$util.isString(message.parent))
+                                    return "parent: string expected";
+                            if (message.filter != null && message.hasOwnProperty("filter"))
+                                if (!$util.isString(message.filter))
+                                    return "filter: string expected";
+                            if (message.pageSize != null && message.hasOwnProperty("pageSize"))
+                                if (!$util.isInteger(message.pageSize))
+                                    return "pageSize: integer expected";
+                            if (message.pageToken != null && message.hasOwnProperty("pageToken"))
+                                if (!$util.isString(message.pageToken))
+                                    return "pageToken: string expected";
+                            if (message.orderBy != null && message.hasOwnProperty("orderBy"))
+                                if (!$util.isString(message.orderBy))
+                                    return "orderBy: string expected";
+                            if (message.readMask != null && message.hasOwnProperty("readMask")) {
+                                var error = $root.google.protobuf.FieldMask.verify(message.readMask);
+                                if (error)
+                                    return "readMask." + error;
+                            }
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a ListTensorboardRunsRequest message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardRunsRequest
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.ListTensorboardRunsRequest} ListTensorboardRunsRequest
+                         */
+                        ListTensorboardRunsRequest.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.ListTensorboardRunsRequest)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.ListTensorboardRunsRequest();
+                            if (object.parent != null)
+                                message.parent = String(object.parent);
+                            if (object.filter != null)
+                                message.filter = String(object.filter);
+                            if (object.pageSize != null)
+                                message.pageSize = object.pageSize | 0;
+                            if (object.pageToken != null)
+                                message.pageToken = String(object.pageToken);
+                            if (object.orderBy != null)
+                                message.orderBy = String(object.orderBy);
+                            if (object.readMask != null) {
+                                if (typeof object.readMask !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.ListTensorboardRunsRequest.readMask: object expected");
+                                message.readMask = $root.google.protobuf.FieldMask.fromObject(object.readMask);
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a ListTensorboardRunsRequest message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardRunsRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.ListTensorboardRunsRequest} message ListTensorboardRunsRequest
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        ListTensorboardRunsRequest.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults) {
+                                object.parent = "";
+                                object.filter = "";
+                                object.pageSize = 0;
+                                object.pageToken = "";
+                                object.orderBy = "";
+                                object.readMask = null;
+                            }
+                            if (message.parent != null && message.hasOwnProperty("parent"))
+                                object.parent = message.parent;
+                            if (message.filter != null && message.hasOwnProperty("filter"))
+                                object.filter = message.filter;
+                            if (message.pageSize != null && message.hasOwnProperty("pageSize"))
+                                object.pageSize = message.pageSize;
+                            if (message.pageToken != null && message.hasOwnProperty("pageToken"))
+                                object.pageToken = message.pageToken;
+                            if (message.orderBy != null && message.hasOwnProperty("orderBy"))
+                                object.orderBy = message.orderBy;
+                            if (message.readMask != null && message.hasOwnProperty("readMask"))
+                                object.readMask = $root.google.protobuf.FieldMask.toObject(message.readMask, options);
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this ListTensorboardRunsRequest to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardRunsRequest
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        ListTensorboardRunsRequest.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return ListTensorboardRunsRequest;
+                    })();
+    
+                    v1.ListTensorboardRunsResponse = (function() {
+    
+                        /**
+                         * Properties of a ListTensorboardRunsResponse.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface IListTensorboardRunsResponse
+                         * @property {Array.<google.cloud.aiplatform.v1.ITensorboardRun>|null} [tensorboardRuns] ListTensorboardRunsResponse tensorboardRuns
+                         * @property {string|null} [nextPageToken] ListTensorboardRunsResponse nextPageToken
+                         */
+    
+                        /**
+                         * Constructs a new ListTensorboardRunsResponse.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents a ListTensorboardRunsResponse.
+                         * @implements IListTensorboardRunsResponse
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.IListTensorboardRunsResponse=} [properties] Properties to set
+                         */
+                        function ListTensorboardRunsResponse(properties) {
+                            this.tensorboardRuns = [];
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * ListTensorboardRunsResponse tensorboardRuns.
+                         * @member {Array.<google.cloud.aiplatform.v1.ITensorboardRun>} tensorboardRuns
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardRunsResponse
+                         * @instance
+                         */
+                        ListTensorboardRunsResponse.prototype.tensorboardRuns = $util.emptyArray;
+    
+                        /**
+                         * ListTensorboardRunsResponse nextPageToken.
+                         * @member {string} nextPageToken
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardRunsResponse
+                         * @instance
+                         */
+                        ListTensorboardRunsResponse.prototype.nextPageToken = "";
+    
+                        /**
+                         * Creates a new ListTensorboardRunsResponse instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardRunsResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IListTensorboardRunsResponse=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.ListTensorboardRunsResponse} ListTensorboardRunsResponse instance
+                         */
+                        ListTensorboardRunsResponse.create = function create(properties) {
+                            return new ListTensorboardRunsResponse(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified ListTensorboardRunsResponse message. Does not implicitly {@link google.cloud.aiplatform.v1.ListTensorboardRunsResponse.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardRunsResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IListTensorboardRunsResponse} message ListTensorboardRunsResponse message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        ListTensorboardRunsResponse.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.tensorboardRuns != null && message.tensorboardRuns.length)
+                                for (var i = 0; i < message.tensorboardRuns.length; ++i)
+                                    $root.google.cloud.aiplatform.v1.TensorboardRun.encode(message.tensorboardRuns[i], writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+                            if (message.nextPageToken != null && Object.hasOwnProperty.call(message, "nextPageToken"))
+                                writer.uint32(/* id 2, wireType 2 =*/18).string(message.nextPageToken);
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified ListTensorboardRunsResponse message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.ListTensorboardRunsResponse.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardRunsResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IListTensorboardRunsResponse} message ListTensorboardRunsResponse message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        ListTensorboardRunsResponse.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a ListTensorboardRunsResponse message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardRunsResponse
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.ListTensorboardRunsResponse} ListTensorboardRunsResponse
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        ListTensorboardRunsResponse.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.ListTensorboardRunsResponse();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    if (!(message.tensorboardRuns && message.tensorboardRuns.length))
+                                        message.tensorboardRuns = [];
+                                    message.tensorboardRuns.push($root.google.cloud.aiplatform.v1.TensorboardRun.decode(reader, reader.uint32()));
+                                    break;
+                                case 2:
+                                    message.nextPageToken = reader.string();
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a ListTensorboardRunsResponse message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardRunsResponse
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.ListTensorboardRunsResponse} ListTensorboardRunsResponse
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        ListTensorboardRunsResponse.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a ListTensorboardRunsResponse message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardRunsResponse
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        ListTensorboardRunsResponse.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.tensorboardRuns != null && message.hasOwnProperty("tensorboardRuns")) {
+                                if (!Array.isArray(message.tensorboardRuns))
+                                    return "tensorboardRuns: array expected";
+                                for (var i = 0; i < message.tensorboardRuns.length; ++i) {
+                                    var error = $root.google.cloud.aiplatform.v1.TensorboardRun.verify(message.tensorboardRuns[i]);
+                                    if (error)
+                                        return "tensorboardRuns." + error;
+                                }
+                            }
+                            if (message.nextPageToken != null && message.hasOwnProperty("nextPageToken"))
+                                if (!$util.isString(message.nextPageToken))
+                                    return "nextPageToken: string expected";
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a ListTensorboardRunsResponse message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardRunsResponse
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.ListTensorboardRunsResponse} ListTensorboardRunsResponse
+                         */
+                        ListTensorboardRunsResponse.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.ListTensorboardRunsResponse)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.ListTensorboardRunsResponse();
+                            if (object.tensorboardRuns) {
+                                if (!Array.isArray(object.tensorboardRuns))
+                                    throw TypeError(".google.cloud.aiplatform.v1.ListTensorboardRunsResponse.tensorboardRuns: array expected");
+                                message.tensorboardRuns = [];
+                                for (var i = 0; i < object.tensorboardRuns.length; ++i) {
+                                    if (typeof object.tensorboardRuns[i] !== "object")
+                                        throw TypeError(".google.cloud.aiplatform.v1.ListTensorboardRunsResponse.tensorboardRuns: object expected");
+                                    message.tensorboardRuns[i] = $root.google.cloud.aiplatform.v1.TensorboardRun.fromObject(object.tensorboardRuns[i]);
+                                }
+                            }
+                            if (object.nextPageToken != null)
+                                message.nextPageToken = String(object.nextPageToken);
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a ListTensorboardRunsResponse message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardRunsResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.ListTensorboardRunsResponse} message ListTensorboardRunsResponse
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        ListTensorboardRunsResponse.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.arrays || options.defaults)
+                                object.tensorboardRuns = [];
+                            if (options.defaults)
+                                object.nextPageToken = "";
+                            if (message.tensorboardRuns && message.tensorboardRuns.length) {
+                                object.tensorboardRuns = [];
+                                for (var j = 0; j < message.tensorboardRuns.length; ++j)
+                                    object.tensorboardRuns[j] = $root.google.cloud.aiplatform.v1.TensorboardRun.toObject(message.tensorboardRuns[j], options);
+                            }
+                            if (message.nextPageToken != null && message.hasOwnProperty("nextPageToken"))
+                                object.nextPageToken = message.nextPageToken;
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this ListTensorboardRunsResponse to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardRunsResponse
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        ListTensorboardRunsResponse.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return ListTensorboardRunsResponse;
+                    })();
+    
+                    v1.UpdateTensorboardRunRequest = (function() {
+    
+                        /**
+                         * Properties of an UpdateTensorboardRunRequest.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface IUpdateTensorboardRunRequest
+                         * @property {google.protobuf.IFieldMask|null} [updateMask] UpdateTensorboardRunRequest updateMask
+                         * @property {google.cloud.aiplatform.v1.ITensorboardRun|null} [tensorboardRun] UpdateTensorboardRunRequest tensorboardRun
+                         */
+    
+                        /**
+                         * Constructs a new UpdateTensorboardRunRequest.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents an UpdateTensorboardRunRequest.
+                         * @implements IUpdateTensorboardRunRequest
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.IUpdateTensorboardRunRequest=} [properties] Properties to set
+                         */
+                        function UpdateTensorboardRunRequest(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * UpdateTensorboardRunRequest updateMask.
+                         * @member {google.protobuf.IFieldMask|null|undefined} updateMask
+                         * @memberof google.cloud.aiplatform.v1.UpdateTensorboardRunRequest
+                         * @instance
+                         */
+                        UpdateTensorboardRunRequest.prototype.updateMask = null;
+    
+                        /**
+                         * UpdateTensorboardRunRequest tensorboardRun.
+                         * @member {google.cloud.aiplatform.v1.ITensorboardRun|null|undefined} tensorboardRun
+                         * @memberof google.cloud.aiplatform.v1.UpdateTensorboardRunRequest
+                         * @instance
+                         */
+                        UpdateTensorboardRunRequest.prototype.tensorboardRun = null;
+    
+                        /**
+                         * Creates a new UpdateTensorboardRunRequest instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.UpdateTensorboardRunRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IUpdateTensorboardRunRequest=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.UpdateTensorboardRunRequest} UpdateTensorboardRunRequest instance
+                         */
+                        UpdateTensorboardRunRequest.create = function create(properties) {
+                            return new UpdateTensorboardRunRequest(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified UpdateTensorboardRunRequest message. Does not implicitly {@link google.cloud.aiplatform.v1.UpdateTensorboardRunRequest.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.UpdateTensorboardRunRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IUpdateTensorboardRunRequest} message UpdateTensorboardRunRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        UpdateTensorboardRunRequest.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.updateMask != null && Object.hasOwnProperty.call(message, "updateMask"))
+                                $root.google.protobuf.FieldMask.encode(message.updateMask, writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+                            if (message.tensorboardRun != null && Object.hasOwnProperty.call(message, "tensorboardRun"))
+                                $root.google.cloud.aiplatform.v1.TensorboardRun.encode(message.tensorboardRun, writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim();
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified UpdateTensorboardRunRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.UpdateTensorboardRunRequest.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.UpdateTensorboardRunRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IUpdateTensorboardRunRequest} message UpdateTensorboardRunRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        UpdateTensorboardRunRequest.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes an UpdateTensorboardRunRequest message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.UpdateTensorboardRunRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.UpdateTensorboardRunRequest} UpdateTensorboardRunRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        UpdateTensorboardRunRequest.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.UpdateTensorboardRunRequest();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.updateMask = $root.google.protobuf.FieldMask.decode(reader, reader.uint32());
+                                    break;
+                                case 2:
+                                    message.tensorboardRun = $root.google.cloud.aiplatform.v1.TensorboardRun.decode(reader, reader.uint32());
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes an UpdateTensorboardRunRequest message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.UpdateTensorboardRunRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.UpdateTensorboardRunRequest} UpdateTensorboardRunRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        UpdateTensorboardRunRequest.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies an UpdateTensorboardRunRequest message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.UpdateTensorboardRunRequest
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        UpdateTensorboardRunRequest.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.updateMask != null && message.hasOwnProperty("updateMask")) {
+                                var error = $root.google.protobuf.FieldMask.verify(message.updateMask);
+                                if (error)
+                                    return "updateMask." + error;
+                            }
+                            if (message.tensorboardRun != null && message.hasOwnProperty("tensorboardRun")) {
+                                var error = $root.google.cloud.aiplatform.v1.TensorboardRun.verify(message.tensorboardRun);
+                                if (error)
+                                    return "tensorboardRun." + error;
+                            }
+                            return null;
+                        };
+    
+                        /**
+                         * Creates an UpdateTensorboardRunRequest message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.UpdateTensorboardRunRequest
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.UpdateTensorboardRunRequest} UpdateTensorboardRunRequest
+                         */
+                        UpdateTensorboardRunRequest.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.UpdateTensorboardRunRequest)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.UpdateTensorboardRunRequest();
+                            if (object.updateMask != null) {
+                                if (typeof object.updateMask !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.UpdateTensorboardRunRequest.updateMask: object expected");
+                                message.updateMask = $root.google.protobuf.FieldMask.fromObject(object.updateMask);
+                            }
+                            if (object.tensorboardRun != null) {
+                                if (typeof object.tensorboardRun !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.UpdateTensorboardRunRequest.tensorboardRun: object expected");
+                                message.tensorboardRun = $root.google.cloud.aiplatform.v1.TensorboardRun.fromObject(object.tensorboardRun);
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from an UpdateTensorboardRunRequest message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.UpdateTensorboardRunRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.UpdateTensorboardRunRequest} message UpdateTensorboardRunRequest
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        UpdateTensorboardRunRequest.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults) {
+                                object.updateMask = null;
+                                object.tensorboardRun = null;
+                            }
+                            if (message.updateMask != null && message.hasOwnProperty("updateMask"))
+                                object.updateMask = $root.google.protobuf.FieldMask.toObject(message.updateMask, options);
+                            if (message.tensorboardRun != null && message.hasOwnProperty("tensorboardRun"))
+                                object.tensorboardRun = $root.google.cloud.aiplatform.v1.TensorboardRun.toObject(message.tensorboardRun, options);
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this UpdateTensorboardRunRequest to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.UpdateTensorboardRunRequest
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        UpdateTensorboardRunRequest.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return UpdateTensorboardRunRequest;
+                    })();
+    
+                    v1.DeleteTensorboardRunRequest = (function() {
+    
+                        /**
+                         * Properties of a DeleteTensorboardRunRequest.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface IDeleteTensorboardRunRequest
+                         * @property {string|null} [name] DeleteTensorboardRunRequest name
+                         */
+    
+                        /**
+                         * Constructs a new DeleteTensorboardRunRequest.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents a DeleteTensorboardRunRequest.
+                         * @implements IDeleteTensorboardRunRequest
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.IDeleteTensorboardRunRequest=} [properties] Properties to set
+                         */
+                        function DeleteTensorboardRunRequest(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * DeleteTensorboardRunRequest name.
+                         * @member {string} name
+                         * @memberof google.cloud.aiplatform.v1.DeleteTensorboardRunRequest
+                         * @instance
+                         */
+                        DeleteTensorboardRunRequest.prototype.name = "";
+    
+                        /**
+                         * Creates a new DeleteTensorboardRunRequest instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.DeleteTensorboardRunRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IDeleteTensorboardRunRequest=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.DeleteTensorboardRunRequest} DeleteTensorboardRunRequest instance
+                         */
+                        DeleteTensorboardRunRequest.create = function create(properties) {
+                            return new DeleteTensorboardRunRequest(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified DeleteTensorboardRunRequest message. Does not implicitly {@link google.cloud.aiplatform.v1.DeleteTensorboardRunRequest.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.DeleteTensorboardRunRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IDeleteTensorboardRunRequest} message DeleteTensorboardRunRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        DeleteTensorboardRunRequest.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.name != null && Object.hasOwnProperty.call(message, "name"))
+                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.name);
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified DeleteTensorboardRunRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.DeleteTensorboardRunRequest.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.DeleteTensorboardRunRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IDeleteTensorboardRunRequest} message DeleteTensorboardRunRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        DeleteTensorboardRunRequest.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a DeleteTensorboardRunRequest message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.DeleteTensorboardRunRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.DeleteTensorboardRunRequest} DeleteTensorboardRunRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        DeleteTensorboardRunRequest.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.DeleteTensorboardRunRequest();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.name = reader.string();
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a DeleteTensorboardRunRequest message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.DeleteTensorboardRunRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.DeleteTensorboardRunRequest} DeleteTensorboardRunRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        DeleteTensorboardRunRequest.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a DeleteTensorboardRunRequest message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.DeleteTensorboardRunRequest
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        DeleteTensorboardRunRequest.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.name != null && message.hasOwnProperty("name"))
+                                if (!$util.isString(message.name))
+                                    return "name: string expected";
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a DeleteTensorboardRunRequest message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.DeleteTensorboardRunRequest
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.DeleteTensorboardRunRequest} DeleteTensorboardRunRequest
+                         */
+                        DeleteTensorboardRunRequest.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.DeleteTensorboardRunRequest)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.DeleteTensorboardRunRequest();
+                            if (object.name != null)
+                                message.name = String(object.name);
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a DeleteTensorboardRunRequest message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.DeleteTensorboardRunRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.DeleteTensorboardRunRequest} message DeleteTensorboardRunRequest
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        DeleteTensorboardRunRequest.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults)
+                                object.name = "";
+                            if (message.name != null && message.hasOwnProperty("name"))
+                                object.name = message.name;
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this DeleteTensorboardRunRequest to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.DeleteTensorboardRunRequest
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        DeleteTensorboardRunRequest.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return DeleteTensorboardRunRequest;
+                    })();
+    
+                    v1.BatchCreateTensorboardTimeSeriesRequest = (function() {
+    
+                        /**
+                         * Properties of a BatchCreateTensorboardTimeSeriesRequest.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface IBatchCreateTensorboardTimeSeriesRequest
+                         * @property {string|null} [parent] BatchCreateTensorboardTimeSeriesRequest parent
+                         * @property {Array.<google.cloud.aiplatform.v1.ICreateTensorboardTimeSeriesRequest>|null} [requests] BatchCreateTensorboardTimeSeriesRequest requests
+                         */
+    
+                        /**
+                         * Constructs a new BatchCreateTensorboardTimeSeriesRequest.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents a BatchCreateTensorboardTimeSeriesRequest.
+                         * @implements IBatchCreateTensorboardTimeSeriesRequest
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.IBatchCreateTensorboardTimeSeriesRequest=} [properties] Properties to set
+                         */
+                        function BatchCreateTensorboardTimeSeriesRequest(properties) {
+                            this.requests = [];
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * BatchCreateTensorboardTimeSeriesRequest parent.
+                         * @member {string} parent
+                         * @memberof google.cloud.aiplatform.v1.BatchCreateTensorboardTimeSeriesRequest
+                         * @instance
+                         */
+                        BatchCreateTensorboardTimeSeriesRequest.prototype.parent = "";
+    
+                        /**
+                         * BatchCreateTensorboardTimeSeriesRequest requests.
+                         * @member {Array.<google.cloud.aiplatform.v1.ICreateTensorboardTimeSeriesRequest>} requests
+                         * @memberof google.cloud.aiplatform.v1.BatchCreateTensorboardTimeSeriesRequest
+                         * @instance
+                         */
+                        BatchCreateTensorboardTimeSeriesRequest.prototype.requests = $util.emptyArray;
+    
+                        /**
+                         * Creates a new BatchCreateTensorboardTimeSeriesRequest instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.BatchCreateTensorboardTimeSeriesRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IBatchCreateTensorboardTimeSeriesRequest=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.BatchCreateTensorboardTimeSeriesRequest} BatchCreateTensorboardTimeSeriesRequest instance
+                         */
+                        BatchCreateTensorboardTimeSeriesRequest.create = function create(properties) {
+                            return new BatchCreateTensorboardTimeSeriesRequest(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified BatchCreateTensorboardTimeSeriesRequest message. Does not implicitly {@link google.cloud.aiplatform.v1.BatchCreateTensorboardTimeSeriesRequest.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.BatchCreateTensorboardTimeSeriesRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IBatchCreateTensorboardTimeSeriesRequest} message BatchCreateTensorboardTimeSeriesRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        BatchCreateTensorboardTimeSeriesRequest.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.parent != null && Object.hasOwnProperty.call(message, "parent"))
+                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.parent);
+                            if (message.requests != null && message.requests.length)
+                                for (var i = 0; i < message.requests.length; ++i)
+                                    $root.google.cloud.aiplatform.v1.CreateTensorboardTimeSeriesRequest.encode(message.requests[i], writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim();
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified BatchCreateTensorboardTimeSeriesRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.BatchCreateTensorboardTimeSeriesRequest.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.BatchCreateTensorboardTimeSeriesRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IBatchCreateTensorboardTimeSeriesRequest} message BatchCreateTensorboardTimeSeriesRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        BatchCreateTensorboardTimeSeriesRequest.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a BatchCreateTensorboardTimeSeriesRequest message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.BatchCreateTensorboardTimeSeriesRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.BatchCreateTensorboardTimeSeriesRequest} BatchCreateTensorboardTimeSeriesRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        BatchCreateTensorboardTimeSeriesRequest.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.BatchCreateTensorboardTimeSeriesRequest();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.parent = reader.string();
+                                    break;
+                                case 2:
+                                    if (!(message.requests && message.requests.length))
+                                        message.requests = [];
+                                    message.requests.push($root.google.cloud.aiplatform.v1.CreateTensorboardTimeSeriesRequest.decode(reader, reader.uint32()));
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a BatchCreateTensorboardTimeSeriesRequest message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.BatchCreateTensorboardTimeSeriesRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.BatchCreateTensorboardTimeSeriesRequest} BatchCreateTensorboardTimeSeriesRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        BatchCreateTensorboardTimeSeriesRequest.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a BatchCreateTensorboardTimeSeriesRequest message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.BatchCreateTensorboardTimeSeriesRequest
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        BatchCreateTensorboardTimeSeriesRequest.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.parent != null && message.hasOwnProperty("parent"))
+                                if (!$util.isString(message.parent))
+                                    return "parent: string expected";
+                            if (message.requests != null && message.hasOwnProperty("requests")) {
+                                if (!Array.isArray(message.requests))
+                                    return "requests: array expected";
+                                for (var i = 0; i < message.requests.length; ++i) {
+                                    var error = $root.google.cloud.aiplatform.v1.CreateTensorboardTimeSeriesRequest.verify(message.requests[i]);
+                                    if (error)
+                                        return "requests." + error;
+                                }
+                            }
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a BatchCreateTensorboardTimeSeriesRequest message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.BatchCreateTensorboardTimeSeriesRequest
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.BatchCreateTensorboardTimeSeriesRequest} BatchCreateTensorboardTimeSeriesRequest
+                         */
+                        BatchCreateTensorboardTimeSeriesRequest.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.BatchCreateTensorboardTimeSeriesRequest)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.BatchCreateTensorboardTimeSeriesRequest();
+                            if (object.parent != null)
+                                message.parent = String(object.parent);
+                            if (object.requests) {
+                                if (!Array.isArray(object.requests))
+                                    throw TypeError(".google.cloud.aiplatform.v1.BatchCreateTensorboardTimeSeriesRequest.requests: array expected");
+                                message.requests = [];
+                                for (var i = 0; i < object.requests.length; ++i) {
+                                    if (typeof object.requests[i] !== "object")
+                                        throw TypeError(".google.cloud.aiplatform.v1.BatchCreateTensorboardTimeSeriesRequest.requests: object expected");
+                                    message.requests[i] = $root.google.cloud.aiplatform.v1.CreateTensorboardTimeSeriesRequest.fromObject(object.requests[i]);
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a BatchCreateTensorboardTimeSeriesRequest message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.BatchCreateTensorboardTimeSeriesRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.BatchCreateTensorboardTimeSeriesRequest} message BatchCreateTensorboardTimeSeriesRequest
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        BatchCreateTensorboardTimeSeriesRequest.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.arrays || options.defaults)
+                                object.requests = [];
+                            if (options.defaults)
+                                object.parent = "";
+                            if (message.parent != null && message.hasOwnProperty("parent"))
+                                object.parent = message.parent;
+                            if (message.requests && message.requests.length) {
+                                object.requests = [];
+                                for (var j = 0; j < message.requests.length; ++j)
+                                    object.requests[j] = $root.google.cloud.aiplatform.v1.CreateTensorboardTimeSeriesRequest.toObject(message.requests[j], options);
+                            }
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this BatchCreateTensorboardTimeSeriesRequest to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.BatchCreateTensorboardTimeSeriesRequest
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        BatchCreateTensorboardTimeSeriesRequest.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return BatchCreateTensorboardTimeSeriesRequest;
+                    })();
+    
+                    v1.BatchCreateTensorboardTimeSeriesResponse = (function() {
+    
+                        /**
+                         * Properties of a BatchCreateTensorboardTimeSeriesResponse.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface IBatchCreateTensorboardTimeSeriesResponse
+                         * @property {Array.<google.cloud.aiplatform.v1.ITensorboardTimeSeries>|null} [tensorboardTimeSeries] BatchCreateTensorboardTimeSeriesResponse tensorboardTimeSeries
+                         */
+    
+                        /**
+                         * Constructs a new BatchCreateTensorboardTimeSeriesResponse.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents a BatchCreateTensorboardTimeSeriesResponse.
+                         * @implements IBatchCreateTensorboardTimeSeriesResponse
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.IBatchCreateTensorboardTimeSeriesResponse=} [properties] Properties to set
+                         */
+                        function BatchCreateTensorboardTimeSeriesResponse(properties) {
+                            this.tensorboardTimeSeries = [];
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * BatchCreateTensorboardTimeSeriesResponse tensorboardTimeSeries.
+                         * @member {Array.<google.cloud.aiplatform.v1.ITensorboardTimeSeries>} tensorboardTimeSeries
+                         * @memberof google.cloud.aiplatform.v1.BatchCreateTensorboardTimeSeriesResponse
+                         * @instance
+                         */
+                        BatchCreateTensorboardTimeSeriesResponse.prototype.tensorboardTimeSeries = $util.emptyArray;
+    
+                        /**
+                         * Creates a new BatchCreateTensorboardTimeSeriesResponse instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.BatchCreateTensorboardTimeSeriesResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IBatchCreateTensorboardTimeSeriesResponse=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.BatchCreateTensorboardTimeSeriesResponse} BatchCreateTensorboardTimeSeriesResponse instance
+                         */
+                        BatchCreateTensorboardTimeSeriesResponse.create = function create(properties) {
+                            return new BatchCreateTensorboardTimeSeriesResponse(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified BatchCreateTensorboardTimeSeriesResponse message. Does not implicitly {@link google.cloud.aiplatform.v1.BatchCreateTensorboardTimeSeriesResponse.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.BatchCreateTensorboardTimeSeriesResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IBatchCreateTensorboardTimeSeriesResponse} message BatchCreateTensorboardTimeSeriesResponse message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        BatchCreateTensorboardTimeSeriesResponse.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.tensorboardTimeSeries != null && message.tensorboardTimeSeries.length)
+                                for (var i = 0; i < message.tensorboardTimeSeries.length; ++i)
+                                    $root.google.cloud.aiplatform.v1.TensorboardTimeSeries.encode(message.tensorboardTimeSeries[i], writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified BatchCreateTensorboardTimeSeriesResponse message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.BatchCreateTensorboardTimeSeriesResponse.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.BatchCreateTensorboardTimeSeriesResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IBatchCreateTensorboardTimeSeriesResponse} message BatchCreateTensorboardTimeSeriesResponse message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        BatchCreateTensorboardTimeSeriesResponse.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a BatchCreateTensorboardTimeSeriesResponse message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.BatchCreateTensorboardTimeSeriesResponse
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.BatchCreateTensorboardTimeSeriesResponse} BatchCreateTensorboardTimeSeriesResponse
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        BatchCreateTensorboardTimeSeriesResponse.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.BatchCreateTensorboardTimeSeriesResponse();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    if (!(message.tensorboardTimeSeries && message.tensorboardTimeSeries.length))
+                                        message.tensorboardTimeSeries = [];
+                                    message.tensorboardTimeSeries.push($root.google.cloud.aiplatform.v1.TensorboardTimeSeries.decode(reader, reader.uint32()));
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a BatchCreateTensorboardTimeSeriesResponse message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.BatchCreateTensorboardTimeSeriesResponse
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.BatchCreateTensorboardTimeSeriesResponse} BatchCreateTensorboardTimeSeriesResponse
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        BatchCreateTensorboardTimeSeriesResponse.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a BatchCreateTensorboardTimeSeriesResponse message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.BatchCreateTensorboardTimeSeriesResponse
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        BatchCreateTensorboardTimeSeriesResponse.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.tensorboardTimeSeries != null && message.hasOwnProperty("tensorboardTimeSeries")) {
+                                if (!Array.isArray(message.tensorboardTimeSeries))
+                                    return "tensorboardTimeSeries: array expected";
+                                for (var i = 0; i < message.tensorboardTimeSeries.length; ++i) {
+                                    var error = $root.google.cloud.aiplatform.v1.TensorboardTimeSeries.verify(message.tensorboardTimeSeries[i]);
+                                    if (error)
+                                        return "tensorboardTimeSeries." + error;
+                                }
+                            }
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a BatchCreateTensorboardTimeSeriesResponse message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.BatchCreateTensorboardTimeSeriesResponse
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.BatchCreateTensorboardTimeSeriesResponse} BatchCreateTensorboardTimeSeriesResponse
+                         */
+                        BatchCreateTensorboardTimeSeriesResponse.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.BatchCreateTensorboardTimeSeriesResponse)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.BatchCreateTensorboardTimeSeriesResponse();
+                            if (object.tensorboardTimeSeries) {
+                                if (!Array.isArray(object.tensorboardTimeSeries))
+                                    throw TypeError(".google.cloud.aiplatform.v1.BatchCreateTensorboardTimeSeriesResponse.tensorboardTimeSeries: array expected");
+                                message.tensorboardTimeSeries = [];
+                                for (var i = 0; i < object.tensorboardTimeSeries.length; ++i) {
+                                    if (typeof object.tensorboardTimeSeries[i] !== "object")
+                                        throw TypeError(".google.cloud.aiplatform.v1.BatchCreateTensorboardTimeSeriesResponse.tensorboardTimeSeries: object expected");
+                                    message.tensorboardTimeSeries[i] = $root.google.cloud.aiplatform.v1.TensorboardTimeSeries.fromObject(object.tensorboardTimeSeries[i]);
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a BatchCreateTensorboardTimeSeriesResponse message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.BatchCreateTensorboardTimeSeriesResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.BatchCreateTensorboardTimeSeriesResponse} message BatchCreateTensorboardTimeSeriesResponse
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        BatchCreateTensorboardTimeSeriesResponse.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.arrays || options.defaults)
+                                object.tensorboardTimeSeries = [];
+                            if (message.tensorboardTimeSeries && message.tensorboardTimeSeries.length) {
+                                object.tensorboardTimeSeries = [];
+                                for (var j = 0; j < message.tensorboardTimeSeries.length; ++j)
+                                    object.tensorboardTimeSeries[j] = $root.google.cloud.aiplatform.v1.TensorboardTimeSeries.toObject(message.tensorboardTimeSeries[j], options);
+                            }
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this BatchCreateTensorboardTimeSeriesResponse to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.BatchCreateTensorboardTimeSeriesResponse
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        BatchCreateTensorboardTimeSeriesResponse.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return BatchCreateTensorboardTimeSeriesResponse;
+                    })();
+    
+                    v1.CreateTensorboardTimeSeriesRequest = (function() {
+    
+                        /**
+                         * Properties of a CreateTensorboardTimeSeriesRequest.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface ICreateTensorboardTimeSeriesRequest
+                         * @property {string|null} [parent] CreateTensorboardTimeSeriesRequest parent
+                         * @property {string|null} [tensorboardTimeSeriesId] CreateTensorboardTimeSeriesRequest tensorboardTimeSeriesId
+                         * @property {google.cloud.aiplatform.v1.ITensorboardTimeSeries|null} [tensorboardTimeSeries] CreateTensorboardTimeSeriesRequest tensorboardTimeSeries
+                         */
+    
+                        /**
+                         * Constructs a new CreateTensorboardTimeSeriesRequest.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents a CreateTensorboardTimeSeriesRequest.
+                         * @implements ICreateTensorboardTimeSeriesRequest
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.ICreateTensorboardTimeSeriesRequest=} [properties] Properties to set
+                         */
+                        function CreateTensorboardTimeSeriesRequest(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * CreateTensorboardTimeSeriesRequest parent.
+                         * @member {string} parent
+                         * @memberof google.cloud.aiplatform.v1.CreateTensorboardTimeSeriesRequest
+                         * @instance
+                         */
+                        CreateTensorboardTimeSeriesRequest.prototype.parent = "";
+    
+                        /**
+                         * CreateTensorboardTimeSeriesRequest tensorboardTimeSeriesId.
+                         * @member {string} tensorboardTimeSeriesId
+                         * @memberof google.cloud.aiplatform.v1.CreateTensorboardTimeSeriesRequest
+                         * @instance
+                         */
+                        CreateTensorboardTimeSeriesRequest.prototype.tensorboardTimeSeriesId = "";
+    
+                        /**
+                         * CreateTensorboardTimeSeriesRequest tensorboardTimeSeries.
+                         * @member {google.cloud.aiplatform.v1.ITensorboardTimeSeries|null|undefined} tensorboardTimeSeries
+                         * @memberof google.cloud.aiplatform.v1.CreateTensorboardTimeSeriesRequest
+                         * @instance
+                         */
+                        CreateTensorboardTimeSeriesRequest.prototype.tensorboardTimeSeries = null;
+    
+                        /**
+                         * Creates a new CreateTensorboardTimeSeriesRequest instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.CreateTensorboardTimeSeriesRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.ICreateTensorboardTimeSeriesRequest=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.CreateTensorboardTimeSeriesRequest} CreateTensorboardTimeSeriesRequest instance
+                         */
+                        CreateTensorboardTimeSeriesRequest.create = function create(properties) {
+                            return new CreateTensorboardTimeSeriesRequest(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified CreateTensorboardTimeSeriesRequest message. Does not implicitly {@link google.cloud.aiplatform.v1.CreateTensorboardTimeSeriesRequest.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.CreateTensorboardTimeSeriesRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.ICreateTensorboardTimeSeriesRequest} message CreateTensorboardTimeSeriesRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        CreateTensorboardTimeSeriesRequest.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.parent != null && Object.hasOwnProperty.call(message, "parent"))
+                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.parent);
+                            if (message.tensorboardTimeSeries != null && Object.hasOwnProperty.call(message, "tensorboardTimeSeries"))
+                                $root.google.cloud.aiplatform.v1.TensorboardTimeSeries.encode(message.tensorboardTimeSeries, writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim();
+                            if (message.tensorboardTimeSeriesId != null && Object.hasOwnProperty.call(message, "tensorboardTimeSeriesId"))
+                                writer.uint32(/* id 3, wireType 2 =*/26).string(message.tensorboardTimeSeriesId);
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified CreateTensorboardTimeSeriesRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.CreateTensorboardTimeSeriesRequest.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.CreateTensorboardTimeSeriesRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.ICreateTensorboardTimeSeriesRequest} message CreateTensorboardTimeSeriesRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        CreateTensorboardTimeSeriesRequest.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a CreateTensorboardTimeSeriesRequest message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.CreateTensorboardTimeSeriesRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.CreateTensorboardTimeSeriesRequest} CreateTensorboardTimeSeriesRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        CreateTensorboardTimeSeriesRequest.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.CreateTensorboardTimeSeriesRequest();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.parent = reader.string();
+                                    break;
+                                case 3:
+                                    message.tensorboardTimeSeriesId = reader.string();
+                                    break;
+                                case 2:
+                                    message.tensorboardTimeSeries = $root.google.cloud.aiplatform.v1.TensorboardTimeSeries.decode(reader, reader.uint32());
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a CreateTensorboardTimeSeriesRequest message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.CreateTensorboardTimeSeriesRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.CreateTensorboardTimeSeriesRequest} CreateTensorboardTimeSeriesRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        CreateTensorboardTimeSeriesRequest.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a CreateTensorboardTimeSeriesRequest message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.CreateTensorboardTimeSeriesRequest
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        CreateTensorboardTimeSeriesRequest.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.parent != null && message.hasOwnProperty("parent"))
+                                if (!$util.isString(message.parent))
+                                    return "parent: string expected";
+                            if (message.tensorboardTimeSeriesId != null && message.hasOwnProperty("tensorboardTimeSeriesId"))
+                                if (!$util.isString(message.tensorboardTimeSeriesId))
+                                    return "tensorboardTimeSeriesId: string expected";
+                            if (message.tensorboardTimeSeries != null && message.hasOwnProperty("tensorboardTimeSeries")) {
+                                var error = $root.google.cloud.aiplatform.v1.TensorboardTimeSeries.verify(message.tensorboardTimeSeries);
+                                if (error)
+                                    return "tensorboardTimeSeries." + error;
+                            }
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a CreateTensorboardTimeSeriesRequest message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.CreateTensorboardTimeSeriesRequest
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.CreateTensorboardTimeSeriesRequest} CreateTensorboardTimeSeriesRequest
+                         */
+                        CreateTensorboardTimeSeriesRequest.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.CreateTensorboardTimeSeriesRequest)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.CreateTensorboardTimeSeriesRequest();
+                            if (object.parent != null)
+                                message.parent = String(object.parent);
+                            if (object.tensorboardTimeSeriesId != null)
+                                message.tensorboardTimeSeriesId = String(object.tensorboardTimeSeriesId);
+                            if (object.tensorboardTimeSeries != null) {
+                                if (typeof object.tensorboardTimeSeries !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.CreateTensorboardTimeSeriesRequest.tensorboardTimeSeries: object expected");
+                                message.tensorboardTimeSeries = $root.google.cloud.aiplatform.v1.TensorboardTimeSeries.fromObject(object.tensorboardTimeSeries);
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a CreateTensorboardTimeSeriesRequest message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.CreateTensorboardTimeSeriesRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.CreateTensorboardTimeSeriesRequest} message CreateTensorboardTimeSeriesRequest
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        CreateTensorboardTimeSeriesRequest.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults) {
+                                object.parent = "";
+                                object.tensorboardTimeSeries = null;
+                                object.tensorboardTimeSeriesId = "";
+                            }
+                            if (message.parent != null && message.hasOwnProperty("parent"))
+                                object.parent = message.parent;
+                            if (message.tensorboardTimeSeries != null && message.hasOwnProperty("tensorboardTimeSeries"))
+                                object.tensorboardTimeSeries = $root.google.cloud.aiplatform.v1.TensorboardTimeSeries.toObject(message.tensorboardTimeSeries, options);
+                            if (message.tensorboardTimeSeriesId != null && message.hasOwnProperty("tensorboardTimeSeriesId"))
+                                object.tensorboardTimeSeriesId = message.tensorboardTimeSeriesId;
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this CreateTensorboardTimeSeriesRequest to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.CreateTensorboardTimeSeriesRequest
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        CreateTensorboardTimeSeriesRequest.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return CreateTensorboardTimeSeriesRequest;
+                    })();
+    
+                    v1.GetTensorboardTimeSeriesRequest = (function() {
+    
+                        /**
+                         * Properties of a GetTensorboardTimeSeriesRequest.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface IGetTensorboardTimeSeriesRequest
+                         * @property {string|null} [name] GetTensorboardTimeSeriesRequest name
+                         */
+    
+                        /**
+                         * Constructs a new GetTensorboardTimeSeriesRequest.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents a GetTensorboardTimeSeriesRequest.
+                         * @implements IGetTensorboardTimeSeriesRequest
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.IGetTensorboardTimeSeriesRequest=} [properties] Properties to set
+                         */
+                        function GetTensorboardTimeSeriesRequest(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * GetTensorboardTimeSeriesRequest name.
+                         * @member {string} name
+                         * @memberof google.cloud.aiplatform.v1.GetTensorboardTimeSeriesRequest
+                         * @instance
+                         */
+                        GetTensorboardTimeSeriesRequest.prototype.name = "";
+    
+                        /**
+                         * Creates a new GetTensorboardTimeSeriesRequest instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.GetTensorboardTimeSeriesRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IGetTensorboardTimeSeriesRequest=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.GetTensorboardTimeSeriesRequest} GetTensorboardTimeSeriesRequest instance
+                         */
+                        GetTensorboardTimeSeriesRequest.create = function create(properties) {
+                            return new GetTensorboardTimeSeriesRequest(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified GetTensorboardTimeSeriesRequest message. Does not implicitly {@link google.cloud.aiplatform.v1.GetTensorboardTimeSeriesRequest.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.GetTensorboardTimeSeriesRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IGetTensorboardTimeSeriesRequest} message GetTensorboardTimeSeriesRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        GetTensorboardTimeSeriesRequest.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.name != null && Object.hasOwnProperty.call(message, "name"))
+                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.name);
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified GetTensorboardTimeSeriesRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.GetTensorboardTimeSeriesRequest.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.GetTensorboardTimeSeriesRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IGetTensorboardTimeSeriesRequest} message GetTensorboardTimeSeriesRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        GetTensorboardTimeSeriesRequest.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a GetTensorboardTimeSeriesRequest message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.GetTensorboardTimeSeriesRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.GetTensorboardTimeSeriesRequest} GetTensorboardTimeSeriesRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        GetTensorboardTimeSeriesRequest.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.GetTensorboardTimeSeriesRequest();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.name = reader.string();
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a GetTensorboardTimeSeriesRequest message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.GetTensorboardTimeSeriesRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.GetTensorboardTimeSeriesRequest} GetTensorboardTimeSeriesRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        GetTensorboardTimeSeriesRequest.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a GetTensorboardTimeSeriesRequest message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.GetTensorboardTimeSeriesRequest
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        GetTensorboardTimeSeriesRequest.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.name != null && message.hasOwnProperty("name"))
+                                if (!$util.isString(message.name))
+                                    return "name: string expected";
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a GetTensorboardTimeSeriesRequest message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.GetTensorboardTimeSeriesRequest
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.GetTensorboardTimeSeriesRequest} GetTensorboardTimeSeriesRequest
+                         */
+                        GetTensorboardTimeSeriesRequest.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.GetTensorboardTimeSeriesRequest)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.GetTensorboardTimeSeriesRequest();
+                            if (object.name != null)
+                                message.name = String(object.name);
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a GetTensorboardTimeSeriesRequest message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.GetTensorboardTimeSeriesRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.GetTensorboardTimeSeriesRequest} message GetTensorboardTimeSeriesRequest
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        GetTensorboardTimeSeriesRequest.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults)
+                                object.name = "";
+                            if (message.name != null && message.hasOwnProperty("name"))
+                                object.name = message.name;
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this GetTensorboardTimeSeriesRequest to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.GetTensorboardTimeSeriesRequest
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        GetTensorboardTimeSeriesRequest.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return GetTensorboardTimeSeriesRequest;
+                    })();
+    
+                    v1.ListTensorboardTimeSeriesRequest = (function() {
+    
+                        /**
+                         * Properties of a ListTensorboardTimeSeriesRequest.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface IListTensorboardTimeSeriesRequest
+                         * @property {string|null} [parent] ListTensorboardTimeSeriesRequest parent
+                         * @property {string|null} [filter] ListTensorboardTimeSeriesRequest filter
+                         * @property {number|null} [pageSize] ListTensorboardTimeSeriesRequest pageSize
+                         * @property {string|null} [pageToken] ListTensorboardTimeSeriesRequest pageToken
+                         * @property {string|null} [orderBy] ListTensorboardTimeSeriesRequest orderBy
+                         * @property {google.protobuf.IFieldMask|null} [readMask] ListTensorboardTimeSeriesRequest readMask
+                         */
+    
+                        /**
+                         * Constructs a new ListTensorboardTimeSeriesRequest.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents a ListTensorboardTimeSeriesRequest.
+                         * @implements IListTensorboardTimeSeriesRequest
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.IListTensorboardTimeSeriesRequest=} [properties] Properties to set
+                         */
+                        function ListTensorboardTimeSeriesRequest(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * ListTensorboardTimeSeriesRequest parent.
+                         * @member {string} parent
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardTimeSeriesRequest
+                         * @instance
+                         */
+                        ListTensorboardTimeSeriesRequest.prototype.parent = "";
+    
+                        /**
+                         * ListTensorboardTimeSeriesRequest filter.
+                         * @member {string} filter
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardTimeSeriesRequest
+                         * @instance
+                         */
+                        ListTensorboardTimeSeriesRequest.prototype.filter = "";
+    
+                        /**
+                         * ListTensorboardTimeSeriesRequest pageSize.
+                         * @member {number} pageSize
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardTimeSeriesRequest
+                         * @instance
+                         */
+                        ListTensorboardTimeSeriesRequest.prototype.pageSize = 0;
+    
+                        /**
+                         * ListTensorboardTimeSeriesRequest pageToken.
+                         * @member {string} pageToken
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardTimeSeriesRequest
+                         * @instance
+                         */
+                        ListTensorboardTimeSeriesRequest.prototype.pageToken = "";
+    
+                        /**
+                         * ListTensorboardTimeSeriesRequest orderBy.
+                         * @member {string} orderBy
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardTimeSeriesRequest
+                         * @instance
+                         */
+                        ListTensorboardTimeSeriesRequest.prototype.orderBy = "";
+    
+                        /**
+                         * ListTensorboardTimeSeriesRequest readMask.
+                         * @member {google.protobuf.IFieldMask|null|undefined} readMask
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardTimeSeriesRequest
+                         * @instance
+                         */
+                        ListTensorboardTimeSeriesRequest.prototype.readMask = null;
+    
+                        /**
+                         * Creates a new ListTensorboardTimeSeriesRequest instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardTimeSeriesRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IListTensorboardTimeSeriesRequest=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.ListTensorboardTimeSeriesRequest} ListTensorboardTimeSeriesRequest instance
+                         */
+                        ListTensorboardTimeSeriesRequest.create = function create(properties) {
+                            return new ListTensorboardTimeSeriesRequest(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified ListTensorboardTimeSeriesRequest message. Does not implicitly {@link google.cloud.aiplatform.v1.ListTensorboardTimeSeriesRequest.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardTimeSeriesRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IListTensorboardTimeSeriesRequest} message ListTensorboardTimeSeriesRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        ListTensorboardTimeSeriesRequest.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.parent != null && Object.hasOwnProperty.call(message, "parent"))
+                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.parent);
+                            if (message.filter != null && Object.hasOwnProperty.call(message, "filter"))
+                                writer.uint32(/* id 2, wireType 2 =*/18).string(message.filter);
+                            if (message.pageSize != null && Object.hasOwnProperty.call(message, "pageSize"))
+                                writer.uint32(/* id 3, wireType 0 =*/24).int32(message.pageSize);
+                            if (message.pageToken != null && Object.hasOwnProperty.call(message, "pageToken"))
+                                writer.uint32(/* id 4, wireType 2 =*/34).string(message.pageToken);
+                            if (message.orderBy != null && Object.hasOwnProperty.call(message, "orderBy"))
+                                writer.uint32(/* id 5, wireType 2 =*/42).string(message.orderBy);
+                            if (message.readMask != null && Object.hasOwnProperty.call(message, "readMask"))
+                                $root.google.protobuf.FieldMask.encode(message.readMask, writer.uint32(/* id 6, wireType 2 =*/50).fork()).ldelim();
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified ListTensorboardTimeSeriesRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.ListTensorboardTimeSeriesRequest.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardTimeSeriesRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IListTensorboardTimeSeriesRequest} message ListTensorboardTimeSeriesRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        ListTensorboardTimeSeriesRequest.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a ListTensorboardTimeSeriesRequest message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardTimeSeriesRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.ListTensorboardTimeSeriesRequest} ListTensorboardTimeSeriesRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        ListTensorboardTimeSeriesRequest.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.ListTensorboardTimeSeriesRequest();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.parent = reader.string();
+                                    break;
+                                case 2:
+                                    message.filter = reader.string();
+                                    break;
+                                case 3:
+                                    message.pageSize = reader.int32();
+                                    break;
+                                case 4:
+                                    message.pageToken = reader.string();
+                                    break;
+                                case 5:
+                                    message.orderBy = reader.string();
+                                    break;
+                                case 6:
+                                    message.readMask = $root.google.protobuf.FieldMask.decode(reader, reader.uint32());
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a ListTensorboardTimeSeriesRequest message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardTimeSeriesRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.ListTensorboardTimeSeriesRequest} ListTensorboardTimeSeriesRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        ListTensorboardTimeSeriesRequest.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a ListTensorboardTimeSeriesRequest message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardTimeSeriesRequest
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        ListTensorboardTimeSeriesRequest.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.parent != null && message.hasOwnProperty("parent"))
+                                if (!$util.isString(message.parent))
+                                    return "parent: string expected";
+                            if (message.filter != null && message.hasOwnProperty("filter"))
+                                if (!$util.isString(message.filter))
+                                    return "filter: string expected";
+                            if (message.pageSize != null && message.hasOwnProperty("pageSize"))
+                                if (!$util.isInteger(message.pageSize))
+                                    return "pageSize: integer expected";
+                            if (message.pageToken != null && message.hasOwnProperty("pageToken"))
+                                if (!$util.isString(message.pageToken))
+                                    return "pageToken: string expected";
+                            if (message.orderBy != null && message.hasOwnProperty("orderBy"))
+                                if (!$util.isString(message.orderBy))
+                                    return "orderBy: string expected";
+                            if (message.readMask != null && message.hasOwnProperty("readMask")) {
+                                var error = $root.google.protobuf.FieldMask.verify(message.readMask);
+                                if (error)
+                                    return "readMask." + error;
+                            }
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a ListTensorboardTimeSeriesRequest message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardTimeSeriesRequest
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.ListTensorboardTimeSeriesRequest} ListTensorboardTimeSeriesRequest
+                         */
+                        ListTensorboardTimeSeriesRequest.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.ListTensorboardTimeSeriesRequest)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.ListTensorboardTimeSeriesRequest();
+                            if (object.parent != null)
+                                message.parent = String(object.parent);
+                            if (object.filter != null)
+                                message.filter = String(object.filter);
+                            if (object.pageSize != null)
+                                message.pageSize = object.pageSize | 0;
+                            if (object.pageToken != null)
+                                message.pageToken = String(object.pageToken);
+                            if (object.orderBy != null)
+                                message.orderBy = String(object.orderBy);
+                            if (object.readMask != null) {
+                                if (typeof object.readMask !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.ListTensorboardTimeSeriesRequest.readMask: object expected");
+                                message.readMask = $root.google.protobuf.FieldMask.fromObject(object.readMask);
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a ListTensorboardTimeSeriesRequest message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardTimeSeriesRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.ListTensorboardTimeSeriesRequest} message ListTensorboardTimeSeriesRequest
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        ListTensorboardTimeSeriesRequest.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults) {
+                                object.parent = "";
+                                object.filter = "";
+                                object.pageSize = 0;
+                                object.pageToken = "";
+                                object.orderBy = "";
+                                object.readMask = null;
+                            }
+                            if (message.parent != null && message.hasOwnProperty("parent"))
+                                object.parent = message.parent;
+                            if (message.filter != null && message.hasOwnProperty("filter"))
+                                object.filter = message.filter;
+                            if (message.pageSize != null && message.hasOwnProperty("pageSize"))
+                                object.pageSize = message.pageSize;
+                            if (message.pageToken != null && message.hasOwnProperty("pageToken"))
+                                object.pageToken = message.pageToken;
+                            if (message.orderBy != null && message.hasOwnProperty("orderBy"))
+                                object.orderBy = message.orderBy;
+                            if (message.readMask != null && message.hasOwnProperty("readMask"))
+                                object.readMask = $root.google.protobuf.FieldMask.toObject(message.readMask, options);
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this ListTensorboardTimeSeriesRequest to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardTimeSeriesRequest
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        ListTensorboardTimeSeriesRequest.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return ListTensorboardTimeSeriesRequest;
+                    })();
+    
+                    v1.ListTensorboardTimeSeriesResponse = (function() {
+    
+                        /**
+                         * Properties of a ListTensorboardTimeSeriesResponse.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface IListTensorboardTimeSeriesResponse
+                         * @property {Array.<google.cloud.aiplatform.v1.ITensorboardTimeSeries>|null} [tensorboardTimeSeries] ListTensorboardTimeSeriesResponse tensorboardTimeSeries
+                         * @property {string|null} [nextPageToken] ListTensorboardTimeSeriesResponse nextPageToken
+                         */
+    
+                        /**
+                         * Constructs a new ListTensorboardTimeSeriesResponse.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents a ListTensorboardTimeSeriesResponse.
+                         * @implements IListTensorboardTimeSeriesResponse
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.IListTensorboardTimeSeriesResponse=} [properties] Properties to set
+                         */
+                        function ListTensorboardTimeSeriesResponse(properties) {
+                            this.tensorboardTimeSeries = [];
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * ListTensorboardTimeSeriesResponse tensorboardTimeSeries.
+                         * @member {Array.<google.cloud.aiplatform.v1.ITensorboardTimeSeries>} tensorboardTimeSeries
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardTimeSeriesResponse
+                         * @instance
+                         */
+                        ListTensorboardTimeSeriesResponse.prototype.tensorboardTimeSeries = $util.emptyArray;
+    
+                        /**
+                         * ListTensorboardTimeSeriesResponse nextPageToken.
+                         * @member {string} nextPageToken
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardTimeSeriesResponse
+                         * @instance
+                         */
+                        ListTensorboardTimeSeriesResponse.prototype.nextPageToken = "";
+    
+                        /**
+                         * Creates a new ListTensorboardTimeSeriesResponse instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardTimeSeriesResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IListTensorboardTimeSeriesResponse=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.ListTensorboardTimeSeriesResponse} ListTensorboardTimeSeriesResponse instance
+                         */
+                        ListTensorboardTimeSeriesResponse.create = function create(properties) {
+                            return new ListTensorboardTimeSeriesResponse(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified ListTensorboardTimeSeriesResponse message. Does not implicitly {@link google.cloud.aiplatform.v1.ListTensorboardTimeSeriesResponse.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardTimeSeriesResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IListTensorboardTimeSeriesResponse} message ListTensorboardTimeSeriesResponse message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        ListTensorboardTimeSeriesResponse.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.tensorboardTimeSeries != null && message.tensorboardTimeSeries.length)
+                                for (var i = 0; i < message.tensorboardTimeSeries.length; ++i)
+                                    $root.google.cloud.aiplatform.v1.TensorboardTimeSeries.encode(message.tensorboardTimeSeries[i], writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+                            if (message.nextPageToken != null && Object.hasOwnProperty.call(message, "nextPageToken"))
+                                writer.uint32(/* id 2, wireType 2 =*/18).string(message.nextPageToken);
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified ListTensorboardTimeSeriesResponse message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.ListTensorboardTimeSeriesResponse.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardTimeSeriesResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IListTensorboardTimeSeriesResponse} message ListTensorboardTimeSeriesResponse message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        ListTensorboardTimeSeriesResponse.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a ListTensorboardTimeSeriesResponse message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardTimeSeriesResponse
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.ListTensorboardTimeSeriesResponse} ListTensorboardTimeSeriesResponse
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        ListTensorboardTimeSeriesResponse.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.ListTensorboardTimeSeriesResponse();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    if (!(message.tensorboardTimeSeries && message.tensorboardTimeSeries.length))
+                                        message.tensorboardTimeSeries = [];
+                                    message.tensorboardTimeSeries.push($root.google.cloud.aiplatform.v1.TensorboardTimeSeries.decode(reader, reader.uint32()));
+                                    break;
+                                case 2:
+                                    message.nextPageToken = reader.string();
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a ListTensorboardTimeSeriesResponse message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardTimeSeriesResponse
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.ListTensorboardTimeSeriesResponse} ListTensorboardTimeSeriesResponse
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        ListTensorboardTimeSeriesResponse.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a ListTensorboardTimeSeriesResponse message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardTimeSeriesResponse
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        ListTensorboardTimeSeriesResponse.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.tensorboardTimeSeries != null && message.hasOwnProperty("tensorboardTimeSeries")) {
+                                if (!Array.isArray(message.tensorboardTimeSeries))
+                                    return "tensorboardTimeSeries: array expected";
+                                for (var i = 0; i < message.tensorboardTimeSeries.length; ++i) {
+                                    var error = $root.google.cloud.aiplatform.v1.TensorboardTimeSeries.verify(message.tensorboardTimeSeries[i]);
+                                    if (error)
+                                        return "tensorboardTimeSeries." + error;
+                                }
+                            }
+                            if (message.nextPageToken != null && message.hasOwnProperty("nextPageToken"))
+                                if (!$util.isString(message.nextPageToken))
+                                    return "nextPageToken: string expected";
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a ListTensorboardTimeSeriesResponse message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardTimeSeriesResponse
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.ListTensorboardTimeSeriesResponse} ListTensorboardTimeSeriesResponse
+                         */
+                        ListTensorboardTimeSeriesResponse.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.ListTensorboardTimeSeriesResponse)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.ListTensorboardTimeSeriesResponse();
+                            if (object.tensorboardTimeSeries) {
+                                if (!Array.isArray(object.tensorboardTimeSeries))
+                                    throw TypeError(".google.cloud.aiplatform.v1.ListTensorboardTimeSeriesResponse.tensorboardTimeSeries: array expected");
+                                message.tensorboardTimeSeries = [];
+                                for (var i = 0; i < object.tensorboardTimeSeries.length; ++i) {
+                                    if (typeof object.tensorboardTimeSeries[i] !== "object")
+                                        throw TypeError(".google.cloud.aiplatform.v1.ListTensorboardTimeSeriesResponse.tensorboardTimeSeries: object expected");
+                                    message.tensorboardTimeSeries[i] = $root.google.cloud.aiplatform.v1.TensorboardTimeSeries.fromObject(object.tensorboardTimeSeries[i]);
+                                }
+                            }
+                            if (object.nextPageToken != null)
+                                message.nextPageToken = String(object.nextPageToken);
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a ListTensorboardTimeSeriesResponse message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardTimeSeriesResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.ListTensorboardTimeSeriesResponse} message ListTensorboardTimeSeriesResponse
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        ListTensorboardTimeSeriesResponse.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.arrays || options.defaults)
+                                object.tensorboardTimeSeries = [];
+                            if (options.defaults)
+                                object.nextPageToken = "";
+                            if (message.tensorboardTimeSeries && message.tensorboardTimeSeries.length) {
+                                object.tensorboardTimeSeries = [];
+                                for (var j = 0; j < message.tensorboardTimeSeries.length; ++j)
+                                    object.tensorboardTimeSeries[j] = $root.google.cloud.aiplatform.v1.TensorboardTimeSeries.toObject(message.tensorboardTimeSeries[j], options);
+                            }
+                            if (message.nextPageToken != null && message.hasOwnProperty("nextPageToken"))
+                                object.nextPageToken = message.nextPageToken;
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this ListTensorboardTimeSeriesResponse to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.ListTensorboardTimeSeriesResponse
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        ListTensorboardTimeSeriesResponse.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return ListTensorboardTimeSeriesResponse;
+                    })();
+    
+                    v1.UpdateTensorboardTimeSeriesRequest = (function() {
+    
+                        /**
+                         * Properties of an UpdateTensorboardTimeSeriesRequest.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface IUpdateTensorboardTimeSeriesRequest
+                         * @property {google.protobuf.IFieldMask|null} [updateMask] UpdateTensorboardTimeSeriesRequest updateMask
+                         * @property {google.cloud.aiplatform.v1.ITensorboardTimeSeries|null} [tensorboardTimeSeries] UpdateTensorboardTimeSeriesRequest tensorboardTimeSeries
+                         */
+    
+                        /**
+                         * Constructs a new UpdateTensorboardTimeSeriesRequest.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents an UpdateTensorboardTimeSeriesRequest.
+                         * @implements IUpdateTensorboardTimeSeriesRequest
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.IUpdateTensorboardTimeSeriesRequest=} [properties] Properties to set
+                         */
+                        function UpdateTensorboardTimeSeriesRequest(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * UpdateTensorboardTimeSeriesRequest updateMask.
+                         * @member {google.protobuf.IFieldMask|null|undefined} updateMask
+                         * @memberof google.cloud.aiplatform.v1.UpdateTensorboardTimeSeriesRequest
+                         * @instance
+                         */
+                        UpdateTensorboardTimeSeriesRequest.prototype.updateMask = null;
+    
+                        /**
+                         * UpdateTensorboardTimeSeriesRequest tensorboardTimeSeries.
+                         * @member {google.cloud.aiplatform.v1.ITensorboardTimeSeries|null|undefined} tensorboardTimeSeries
+                         * @memberof google.cloud.aiplatform.v1.UpdateTensorboardTimeSeriesRequest
+                         * @instance
+                         */
+                        UpdateTensorboardTimeSeriesRequest.prototype.tensorboardTimeSeries = null;
+    
+                        /**
+                         * Creates a new UpdateTensorboardTimeSeriesRequest instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.UpdateTensorboardTimeSeriesRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IUpdateTensorboardTimeSeriesRequest=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.UpdateTensorboardTimeSeriesRequest} UpdateTensorboardTimeSeriesRequest instance
+                         */
+                        UpdateTensorboardTimeSeriesRequest.create = function create(properties) {
+                            return new UpdateTensorboardTimeSeriesRequest(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified UpdateTensorboardTimeSeriesRequest message. Does not implicitly {@link google.cloud.aiplatform.v1.UpdateTensorboardTimeSeriesRequest.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.UpdateTensorboardTimeSeriesRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IUpdateTensorboardTimeSeriesRequest} message UpdateTensorboardTimeSeriesRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        UpdateTensorboardTimeSeriesRequest.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.updateMask != null && Object.hasOwnProperty.call(message, "updateMask"))
+                                $root.google.protobuf.FieldMask.encode(message.updateMask, writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+                            if (message.tensorboardTimeSeries != null && Object.hasOwnProperty.call(message, "tensorboardTimeSeries"))
+                                $root.google.cloud.aiplatform.v1.TensorboardTimeSeries.encode(message.tensorboardTimeSeries, writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim();
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified UpdateTensorboardTimeSeriesRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.UpdateTensorboardTimeSeriesRequest.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.UpdateTensorboardTimeSeriesRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IUpdateTensorboardTimeSeriesRequest} message UpdateTensorboardTimeSeriesRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        UpdateTensorboardTimeSeriesRequest.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes an UpdateTensorboardTimeSeriesRequest message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.UpdateTensorboardTimeSeriesRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.UpdateTensorboardTimeSeriesRequest} UpdateTensorboardTimeSeriesRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        UpdateTensorboardTimeSeriesRequest.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.UpdateTensorboardTimeSeriesRequest();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.updateMask = $root.google.protobuf.FieldMask.decode(reader, reader.uint32());
+                                    break;
+                                case 2:
+                                    message.tensorboardTimeSeries = $root.google.cloud.aiplatform.v1.TensorboardTimeSeries.decode(reader, reader.uint32());
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes an UpdateTensorboardTimeSeriesRequest message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.UpdateTensorboardTimeSeriesRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.UpdateTensorboardTimeSeriesRequest} UpdateTensorboardTimeSeriesRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        UpdateTensorboardTimeSeriesRequest.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies an UpdateTensorboardTimeSeriesRequest message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.UpdateTensorboardTimeSeriesRequest
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        UpdateTensorboardTimeSeriesRequest.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.updateMask != null && message.hasOwnProperty("updateMask")) {
+                                var error = $root.google.protobuf.FieldMask.verify(message.updateMask);
+                                if (error)
+                                    return "updateMask." + error;
+                            }
+                            if (message.tensorboardTimeSeries != null && message.hasOwnProperty("tensorboardTimeSeries")) {
+                                var error = $root.google.cloud.aiplatform.v1.TensorboardTimeSeries.verify(message.tensorboardTimeSeries);
+                                if (error)
+                                    return "tensorboardTimeSeries." + error;
+                            }
+                            return null;
+                        };
+    
+                        /**
+                         * Creates an UpdateTensorboardTimeSeriesRequest message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.UpdateTensorboardTimeSeriesRequest
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.UpdateTensorboardTimeSeriesRequest} UpdateTensorboardTimeSeriesRequest
+                         */
+                        UpdateTensorboardTimeSeriesRequest.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.UpdateTensorboardTimeSeriesRequest)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.UpdateTensorboardTimeSeriesRequest();
+                            if (object.updateMask != null) {
+                                if (typeof object.updateMask !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.UpdateTensorboardTimeSeriesRequest.updateMask: object expected");
+                                message.updateMask = $root.google.protobuf.FieldMask.fromObject(object.updateMask);
+                            }
+                            if (object.tensorboardTimeSeries != null) {
+                                if (typeof object.tensorboardTimeSeries !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.UpdateTensorboardTimeSeriesRequest.tensorboardTimeSeries: object expected");
+                                message.tensorboardTimeSeries = $root.google.cloud.aiplatform.v1.TensorboardTimeSeries.fromObject(object.tensorboardTimeSeries);
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from an UpdateTensorboardTimeSeriesRequest message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.UpdateTensorboardTimeSeriesRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.UpdateTensorboardTimeSeriesRequest} message UpdateTensorboardTimeSeriesRequest
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        UpdateTensorboardTimeSeriesRequest.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults) {
+                                object.updateMask = null;
+                                object.tensorboardTimeSeries = null;
+                            }
+                            if (message.updateMask != null && message.hasOwnProperty("updateMask"))
+                                object.updateMask = $root.google.protobuf.FieldMask.toObject(message.updateMask, options);
+                            if (message.tensorboardTimeSeries != null && message.hasOwnProperty("tensorboardTimeSeries"))
+                                object.tensorboardTimeSeries = $root.google.cloud.aiplatform.v1.TensorboardTimeSeries.toObject(message.tensorboardTimeSeries, options);
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this UpdateTensorboardTimeSeriesRequest to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.UpdateTensorboardTimeSeriesRequest
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        UpdateTensorboardTimeSeriesRequest.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return UpdateTensorboardTimeSeriesRequest;
+                    })();
+    
+                    v1.DeleteTensorboardTimeSeriesRequest = (function() {
+    
+                        /**
+                         * Properties of a DeleteTensorboardTimeSeriesRequest.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface IDeleteTensorboardTimeSeriesRequest
+                         * @property {string|null} [name] DeleteTensorboardTimeSeriesRequest name
+                         */
+    
+                        /**
+                         * Constructs a new DeleteTensorboardTimeSeriesRequest.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents a DeleteTensorboardTimeSeriesRequest.
+                         * @implements IDeleteTensorboardTimeSeriesRequest
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.IDeleteTensorboardTimeSeriesRequest=} [properties] Properties to set
+                         */
+                        function DeleteTensorboardTimeSeriesRequest(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * DeleteTensorboardTimeSeriesRequest name.
+                         * @member {string} name
+                         * @memberof google.cloud.aiplatform.v1.DeleteTensorboardTimeSeriesRequest
+                         * @instance
+                         */
+                        DeleteTensorboardTimeSeriesRequest.prototype.name = "";
+    
+                        /**
+                         * Creates a new DeleteTensorboardTimeSeriesRequest instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.DeleteTensorboardTimeSeriesRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IDeleteTensorboardTimeSeriesRequest=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.DeleteTensorboardTimeSeriesRequest} DeleteTensorboardTimeSeriesRequest instance
+                         */
+                        DeleteTensorboardTimeSeriesRequest.create = function create(properties) {
+                            return new DeleteTensorboardTimeSeriesRequest(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified DeleteTensorboardTimeSeriesRequest message. Does not implicitly {@link google.cloud.aiplatform.v1.DeleteTensorboardTimeSeriesRequest.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.DeleteTensorboardTimeSeriesRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IDeleteTensorboardTimeSeriesRequest} message DeleteTensorboardTimeSeriesRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        DeleteTensorboardTimeSeriesRequest.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.name != null && Object.hasOwnProperty.call(message, "name"))
+                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.name);
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified DeleteTensorboardTimeSeriesRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.DeleteTensorboardTimeSeriesRequest.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.DeleteTensorboardTimeSeriesRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IDeleteTensorboardTimeSeriesRequest} message DeleteTensorboardTimeSeriesRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        DeleteTensorboardTimeSeriesRequest.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a DeleteTensorboardTimeSeriesRequest message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.DeleteTensorboardTimeSeriesRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.DeleteTensorboardTimeSeriesRequest} DeleteTensorboardTimeSeriesRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        DeleteTensorboardTimeSeriesRequest.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.DeleteTensorboardTimeSeriesRequest();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.name = reader.string();
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a DeleteTensorboardTimeSeriesRequest message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.DeleteTensorboardTimeSeriesRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.DeleteTensorboardTimeSeriesRequest} DeleteTensorboardTimeSeriesRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        DeleteTensorboardTimeSeriesRequest.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a DeleteTensorboardTimeSeriesRequest message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.DeleteTensorboardTimeSeriesRequest
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        DeleteTensorboardTimeSeriesRequest.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.name != null && message.hasOwnProperty("name"))
+                                if (!$util.isString(message.name))
+                                    return "name: string expected";
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a DeleteTensorboardTimeSeriesRequest message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.DeleteTensorboardTimeSeriesRequest
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.DeleteTensorboardTimeSeriesRequest} DeleteTensorboardTimeSeriesRequest
+                         */
+                        DeleteTensorboardTimeSeriesRequest.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.DeleteTensorboardTimeSeriesRequest)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.DeleteTensorboardTimeSeriesRequest();
+                            if (object.name != null)
+                                message.name = String(object.name);
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a DeleteTensorboardTimeSeriesRequest message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.DeleteTensorboardTimeSeriesRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.DeleteTensorboardTimeSeriesRequest} message DeleteTensorboardTimeSeriesRequest
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        DeleteTensorboardTimeSeriesRequest.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults)
+                                object.name = "";
+                            if (message.name != null && message.hasOwnProperty("name"))
+                                object.name = message.name;
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this DeleteTensorboardTimeSeriesRequest to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.DeleteTensorboardTimeSeriesRequest
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        DeleteTensorboardTimeSeriesRequest.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return DeleteTensorboardTimeSeriesRequest;
+                    })();
+    
+                    v1.BatchReadTensorboardTimeSeriesDataRequest = (function() {
+    
+                        /**
+                         * Properties of a BatchReadTensorboardTimeSeriesDataRequest.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface IBatchReadTensorboardTimeSeriesDataRequest
+                         * @property {string|null} [tensorboard] BatchReadTensorboardTimeSeriesDataRequest tensorboard
+                         * @property {Array.<string>|null} [timeSeries] BatchReadTensorboardTimeSeriesDataRequest timeSeries
+                         */
+    
+                        /**
+                         * Constructs a new BatchReadTensorboardTimeSeriesDataRequest.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents a BatchReadTensorboardTimeSeriesDataRequest.
+                         * @implements IBatchReadTensorboardTimeSeriesDataRequest
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.IBatchReadTensorboardTimeSeriesDataRequest=} [properties] Properties to set
+                         */
+                        function BatchReadTensorboardTimeSeriesDataRequest(properties) {
+                            this.timeSeries = [];
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * BatchReadTensorboardTimeSeriesDataRequest tensorboard.
+                         * @member {string} tensorboard
+                         * @memberof google.cloud.aiplatform.v1.BatchReadTensorboardTimeSeriesDataRequest
+                         * @instance
+                         */
+                        BatchReadTensorboardTimeSeriesDataRequest.prototype.tensorboard = "";
+    
+                        /**
+                         * BatchReadTensorboardTimeSeriesDataRequest timeSeries.
+                         * @member {Array.<string>} timeSeries
+                         * @memberof google.cloud.aiplatform.v1.BatchReadTensorboardTimeSeriesDataRequest
+                         * @instance
+                         */
+                        BatchReadTensorboardTimeSeriesDataRequest.prototype.timeSeries = $util.emptyArray;
+    
+                        /**
+                         * Creates a new BatchReadTensorboardTimeSeriesDataRequest instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.BatchReadTensorboardTimeSeriesDataRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IBatchReadTensorboardTimeSeriesDataRequest=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.BatchReadTensorboardTimeSeriesDataRequest} BatchReadTensorboardTimeSeriesDataRequest instance
+                         */
+                        BatchReadTensorboardTimeSeriesDataRequest.create = function create(properties) {
+                            return new BatchReadTensorboardTimeSeriesDataRequest(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified BatchReadTensorboardTimeSeriesDataRequest message. Does not implicitly {@link google.cloud.aiplatform.v1.BatchReadTensorboardTimeSeriesDataRequest.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.BatchReadTensorboardTimeSeriesDataRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IBatchReadTensorboardTimeSeriesDataRequest} message BatchReadTensorboardTimeSeriesDataRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        BatchReadTensorboardTimeSeriesDataRequest.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.tensorboard != null && Object.hasOwnProperty.call(message, "tensorboard"))
+                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.tensorboard);
+                            if (message.timeSeries != null && message.timeSeries.length)
+                                for (var i = 0; i < message.timeSeries.length; ++i)
+                                    writer.uint32(/* id 2, wireType 2 =*/18).string(message.timeSeries[i]);
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified BatchReadTensorboardTimeSeriesDataRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.BatchReadTensorboardTimeSeriesDataRequest.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.BatchReadTensorboardTimeSeriesDataRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IBatchReadTensorboardTimeSeriesDataRequest} message BatchReadTensorboardTimeSeriesDataRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        BatchReadTensorboardTimeSeriesDataRequest.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a BatchReadTensorboardTimeSeriesDataRequest message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.BatchReadTensorboardTimeSeriesDataRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.BatchReadTensorboardTimeSeriesDataRequest} BatchReadTensorboardTimeSeriesDataRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        BatchReadTensorboardTimeSeriesDataRequest.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.BatchReadTensorboardTimeSeriesDataRequest();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.tensorboard = reader.string();
+                                    break;
+                                case 2:
+                                    if (!(message.timeSeries && message.timeSeries.length))
+                                        message.timeSeries = [];
+                                    message.timeSeries.push(reader.string());
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a BatchReadTensorboardTimeSeriesDataRequest message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.BatchReadTensorboardTimeSeriesDataRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.BatchReadTensorboardTimeSeriesDataRequest} BatchReadTensorboardTimeSeriesDataRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        BatchReadTensorboardTimeSeriesDataRequest.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a BatchReadTensorboardTimeSeriesDataRequest message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.BatchReadTensorboardTimeSeriesDataRequest
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        BatchReadTensorboardTimeSeriesDataRequest.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.tensorboard != null && message.hasOwnProperty("tensorboard"))
+                                if (!$util.isString(message.tensorboard))
+                                    return "tensorboard: string expected";
+                            if (message.timeSeries != null && message.hasOwnProperty("timeSeries")) {
+                                if (!Array.isArray(message.timeSeries))
+                                    return "timeSeries: array expected";
+                                for (var i = 0; i < message.timeSeries.length; ++i)
+                                    if (!$util.isString(message.timeSeries[i]))
+                                        return "timeSeries: string[] expected";
+                            }
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a BatchReadTensorboardTimeSeriesDataRequest message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.BatchReadTensorboardTimeSeriesDataRequest
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.BatchReadTensorboardTimeSeriesDataRequest} BatchReadTensorboardTimeSeriesDataRequest
+                         */
+                        BatchReadTensorboardTimeSeriesDataRequest.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.BatchReadTensorboardTimeSeriesDataRequest)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.BatchReadTensorboardTimeSeriesDataRequest();
+                            if (object.tensorboard != null)
+                                message.tensorboard = String(object.tensorboard);
+                            if (object.timeSeries) {
+                                if (!Array.isArray(object.timeSeries))
+                                    throw TypeError(".google.cloud.aiplatform.v1.BatchReadTensorboardTimeSeriesDataRequest.timeSeries: array expected");
+                                message.timeSeries = [];
+                                for (var i = 0; i < object.timeSeries.length; ++i)
+                                    message.timeSeries[i] = String(object.timeSeries[i]);
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a BatchReadTensorboardTimeSeriesDataRequest message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.BatchReadTensorboardTimeSeriesDataRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.BatchReadTensorboardTimeSeriesDataRequest} message BatchReadTensorboardTimeSeriesDataRequest
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        BatchReadTensorboardTimeSeriesDataRequest.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.arrays || options.defaults)
+                                object.timeSeries = [];
+                            if (options.defaults)
+                                object.tensorboard = "";
+                            if (message.tensorboard != null && message.hasOwnProperty("tensorboard"))
+                                object.tensorboard = message.tensorboard;
+                            if (message.timeSeries && message.timeSeries.length) {
+                                object.timeSeries = [];
+                                for (var j = 0; j < message.timeSeries.length; ++j)
+                                    object.timeSeries[j] = message.timeSeries[j];
+                            }
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this BatchReadTensorboardTimeSeriesDataRequest to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.BatchReadTensorboardTimeSeriesDataRequest
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        BatchReadTensorboardTimeSeriesDataRequest.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return BatchReadTensorboardTimeSeriesDataRequest;
+                    })();
+    
+                    v1.BatchReadTensorboardTimeSeriesDataResponse = (function() {
+    
+                        /**
+                         * Properties of a BatchReadTensorboardTimeSeriesDataResponse.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface IBatchReadTensorboardTimeSeriesDataResponse
+                         * @property {Array.<google.cloud.aiplatform.v1.ITimeSeriesData>|null} [timeSeriesData] BatchReadTensorboardTimeSeriesDataResponse timeSeriesData
+                         */
+    
+                        /**
+                         * Constructs a new BatchReadTensorboardTimeSeriesDataResponse.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents a BatchReadTensorboardTimeSeriesDataResponse.
+                         * @implements IBatchReadTensorboardTimeSeriesDataResponse
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.IBatchReadTensorboardTimeSeriesDataResponse=} [properties] Properties to set
+                         */
+                        function BatchReadTensorboardTimeSeriesDataResponse(properties) {
+                            this.timeSeriesData = [];
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * BatchReadTensorboardTimeSeriesDataResponse timeSeriesData.
+                         * @member {Array.<google.cloud.aiplatform.v1.ITimeSeriesData>} timeSeriesData
+                         * @memberof google.cloud.aiplatform.v1.BatchReadTensorboardTimeSeriesDataResponse
+                         * @instance
+                         */
+                        BatchReadTensorboardTimeSeriesDataResponse.prototype.timeSeriesData = $util.emptyArray;
+    
+                        /**
+                         * Creates a new BatchReadTensorboardTimeSeriesDataResponse instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.BatchReadTensorboardTimeSeriesDataResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IBatchReadTensorboardTimeSeriesDataResponse=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.BatchReadTensorboardTimeSeriesDataResponse} BatchReadTensorboardTimeSeriesDataResponse instance
+                         */
+                        BatchReadTensorboardTimeSeriesDataResponse.create = function create(properties) {
+                            return new BatchReadTensorboardTimeSeriesDataResponse(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified BatchReadTensorboardTimeSeriesDataResponse message. Does not implicitly {@link google.cloud.aiplatform.v1.BatchReadTensorboardTimeSeriesDataResponse.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.BatchReadTensorboardTimeSeriesDataResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IBatchReadTensorboardTimeSeriesDataResponse} message BatchReadTensorboardTimeSeriesDataResponse message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        BatchReadTensorboardTimeSeriesDataResponse.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.timeSeriesData != null && message.timeSeriesData.length)
+                                for (var i = 0; i < message.timeSeriesData.length; ++i)
+                                    $root.google.cloud.aiplatform.v1.TimeSeriesData.encode(message.timeSeriesData[i], writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified BatchReadTensorboardTimeSeriesDataResponse message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.BatchReadTensorboardTimeSeriesDataResponse.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.BatchReadTensorboardTimeSeriesDataResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IBatchReadTensorboardTimeSeriesDataResponse} message BatchReadTensorboardTimeSeriesDataResponse message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        BatchReadTensorboardTimeSeriesDataResponse.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a BatchReadTensorboardTimeSeriesDataResponse message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.BatchReadTensorboardTimeSeriesDataResponse
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.BatchReadTensorboardTimeSeriesDataResponse} BatchReadTensorboardTimeSeriesDataResponse
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        BatchReadTensorboardTimeSeriesDataResponse.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.BatchReadTensorboardTimeSeriesDataResponse();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    if (!(message.timeSeriesData && message.timeSeriesData.length))
+                                        message.timeSeriesData = [];
+                                    message.timeSeriesData.push($root.google.cloud.aiplatform.v1.TimeSeriesData.decode(reader, reader.uint32()));
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a BatchReadTensorboardTimeSeriesDataResponse message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.BatchReadTensorboardTimeSeriesDataResponse
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.BatchReadTensorboardTimeSeriesDataResponse} BatchReadTensorboardTimeSeriesDataResponse
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        BatchReadTensorboardTimeSeriesDataResponse.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a BatchReadTensorboardTimeSeriesDataResponse message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.BatchReadTensorboardTimeSeriesDataResponse
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        BatchReadTensorboardTimeSeriesDataResponse.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.timeSeriesData != null && message.hasOwnProperty("timeSeriesData")) {
+                                if (!Array.isArray(message.timeSeriesData))
+                                    return "timeSeriesData: array expected";
+                                for (var i = 0; i < message.timeSeriesData.length; ++i) {
+                                    var error = $root.google.cloud.aiplatform.v1.TimeSeriesData.verify(message.timeSeriesData[i]);
+                                    if (error)
+                                        return "timeSeriesData." + error;
+                                }
+                            }
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a BatchReadTensorboardTimeSeriesDataResponse message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.BatchReadTensorboardTimeSeriesDataResponse
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.BatchReadTensorboardTimeSeriesDataResponse} BatchReadTensorboardTimeSeriesDataResponse
+                         */
+                        BatchReadTensorboardTimeSeriesDataResponse.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.BatchReadTensorboardTimeSeriesDataResponse)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.BatchReadTensorboardTimeSeriesDataResponse();
+                            if (object.timeSeriesData) {
+                                if (!Array.isArray(object.timeSeriesData))
+                                    throw TypeError(".google.cloud.aiplatform.v1.BatchReadTensorboardTimeSeriesDataResponse.timeSeriesData: array expected");
+                                message.timeSeriesData = [];
+                                for (var i = 0; i < object.timeSeriesData.length; ++i) {
+                                    if (typeof object.timeSeriesData[i] !== "object")
+                                        throw TypeError(".google.cloud.aiplatform.v1.BatchReadTensorboardTimeSeriesDataResponse.timeSeriesData: object expected");
+                                    message.timeSeriesData[i] = $root.google.cloud.aiplatform.v1.TimeSeriesData.fromObject(object.timeSeriesData[i]);
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a BatchReadTensorboardTimeSeriesDataResponse message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.BatchReadTensorboardTimeSeriesDataResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.BatchReadTensorboardTimeSeriesDataResponse} message BatchReadTensorboardTimeSeriesDataResponse
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        BatchReadTensorboardTimeSeriesDataResponse.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.arrays || options.defaults)
+                                object.timeSeriesData = [];
+                            if (message.timeSeriesData && message.timeSeriesData.length) {
+                                object.timeSeriesData = [];
+                                for (var j = 0; j < message.timeSeriesData.length; ++j)
+                                    object.timeSeriesData[j] = $root.google.cloud.aiplatform.v1.TimeSeriesData.toObject(message.timeSeriesData[j], options);
+                            }
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this BatchReadTensorboardTimeSeriesDataResponse to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.BatchReadTensorboardTimeSeriesDataResponse
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        BatchReadTensorboardTimeSeriesDataResponse.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return BatchReadTensorboardTimeSeriesDataResponse;
+                    })();
+    
+                    v1.ReadTensorboardTimeSeriesDataRequest = (function() {
+    
+                        /**
+                         * Properties of a ReadTensorboardTimeSeriesDataRequest.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface IReadTensorboardTimeSeriesDataRequest
+                         * @property {string|null} [tensorboardTimeSeries] ReadTensorboardTimeSeriesDataRequest tensorboardTimeSeries
+                         * @property {number|null} [maxDataPoints] ReadTensorboardTimeSeriesDataRequest maxDataPoints
+                         * @property {string|null} [filter] ReadTensorboardTimeSeriesDataRequest filter
+                         */
+    
+                        /**
+                         * Constructs a new ReadTensorboardTimeSeriesDataRequest.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents a ReadTensorboardTimeSeriesDataRequest.
+                         * @implements IReadTensorboardTimeSeriesDataRequest
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.IReadTensorboardTimeSeriesDataRequest=} [properties] Properties to set
+                         */
+                        function ReadTensorboardTimeSeriesDataRequest(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * ReadTensorboardTimeSeriesDataRequest tensorboardTimeSeries.
+                         * @member {string} tensorboardTimeSeries
+                         * @memberof google.cloud.aiplatform.v1.ReadTensorboardTimeSeriesDataRequest
+                         * @instance
+                         */
+                        ReadTensorboardTimeSeriesDataRequest.prototype.tensorboardTimeSeries = "";
+    
+                        /**
+                         * ReadTensorboardTimeSeriesDataRequest maxDataPoints.
+                         * @member {number} maxDataPoints
+                         * @memberof google.cloud.aiplatform.v1.ReadTensorboardTimeSeriesDataRequest
+                         * @instance
+                         */
+                        ReadTensorboardTimeSeriesDataRequest.prototype.maxDataPoints = 0;
+    
+                        /**
+                         * ReadTensorboardTimeSeriesDataRequest filter.
+                         * @member {string} filter
+                         * @memberof google.cloud.aiplatform.v1.ReadTensorboardTimeSeriesDataRequest
+                         * @instance
+                         */
+                        ReadTensorboardTimeSeriesDataRequest.prototype.filter = "";
+    
+                        /**
+                         * Creates a new ReadTensorboardTimeSeriesDataRequest instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.ReadTensorboardTimeSeriesDataRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IReadTensorboardTimeSeriesDataRequest=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.ReadTensorboardTimeSeriesDataRequest} ReadTensorboardTimeSeriesDataRequest instance
+                         */
+                        ReadTensorboardTimeSeriesDataRequest.create = function create(properties) {
+                            return new ReadTensorboardTimeSeriesDataRequest(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified ReadTensorboardTimeSeriesDataRequest message. Does not implicitly {@link google.cloud.aiplatform.v1.ReadTensorboardTimeSeriesDataRequest.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.ReadTensorboardTimeSeriesDataRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IReadTensorboardTimeSeriesDataRequest} message ReadTensorboardTimeSeriesDataRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        ReadTensorboardTimeSeriesDataRequest.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.tensorboardTimeSeries != null && Object.hasOwnProperty.call(message, "tensorboardTimeSeries"))
+                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.tensorboardTimeSeries);
+                            if (message.maxDataPoints != null && Object.hasOwnProperty.call(message, "maxDataPoints"))
+                                writer.uint32(/* id 2, wireType 0 =*/16).int32(message.maxDataPoints);
+                            if (message.filter != null && Object.hasOwnProperty.call(message, "filter"))
+                                writer.uint32(/* id 3, wireType 2 =*/26).string(message.filter);
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified ReadTensorboardTimeSeriesDataRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.ReadTensorboardTimeSeriesDataRequest.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.ReadTensorboardTimeSeriesDataRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IReadTensorboardTimeSeriesDataRequest} message ReadTensorboardTimeSeriesDataRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        ReadTensorboardTimeSeriesDataRequest.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a ReadTensorboardTimeSeriesDataRequest message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.ReadTensorboardTimeSeriesDataRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.ReadTensorboardTimeSeriesDataRequest} ReadTensorboardTimeSeriesDataRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        ReadTensorboardTimeSeriesDataRequest.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.ReadTensorboardTimeSeriesDataRequest();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.tensorboardTimeSeries = reader.string();
+                                    break;
+                                case 2:
+                                    message.maxDataPoints = reader.int32();
+                                    break;
+                                case 3:
+                                    message.filter = reader.string();
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a ReadTensorboardTimeSeriesDataRequest message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.ReadTensorboardTimeSeriesDataRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.ReadTensorboardTimeSeriesDataRequest} ReadTensorboardTimeSeriesDataRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        ReadTensorboardTimeSeriesDataRequest.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a ReadTensorboardTimeSeriesDataRequest message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.ReadTensorboardTimeSeriesDataRequest
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        ReadTensorboardTimeSeriesDataRequest.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.tensorboardTimeSeries != null && message.hasOwnProperty("tensorboardTimeSeries"))
+                                if (!$util.isString(message.tensorboardTimeSeries))
+                                    return "tensorboardTimeSeries: string expected";
+                            if (message.maxDataPoints != null && message.hasOwnProperty("maxDataPoints"))
+                                if (!$util.isInteger(message.maxDataPoints))
+                                    return "maxDataPoints: integer expected";
+                            if (message.filter != null && message.hasOwnProperty("filter"))
+                                if (!$util.isString(message.filter))
+                                    return "filter: string expected";
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a ReadTensorboardTimeSeriesDataRequest message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.ReadTensorboardTimeSeriesDataRequest
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.ReadTensorboardTimeSeriesDataRequest} ReadTensorboardTimeSeriesDataRequest
+                         */
+                        ReadTensorboardTimeSeriesDataRequest.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.ReadTensorboardTimeSeriesDataRequest)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.ReadTensorboardTimeSeriesDataRequest();
+                            if (object.tensorboardTimeSeries != null)
+                                message.tensorboardTimeSeries = String(object.tensorboardTimeSeries);
+                            if (object.maxDataPoints != null)
+                                message.maxDataPoints = object.maxDataPoints | 0;
+                            if (object.filter != null)
+                                message.filter = String(object.filter);
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a ReadTensorboardTimeSeriesDataRequest message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.ReadTensorboardTimeSeriesDataRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.ReadTensorboardTimeSeriesDataRequest} message ReadTensorboardTimeSeriesDataRequest
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        ReadTensorboardTimeSeriesDataRequest.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults) {
+                                object.tensorboardTimeSeries = "";
+                                object.maxDataPoints = 0;
+                                object.filter = "";
+                            }
+                            if (message.tensorboardTimeSeries != null && message.hasOwnProperty("tensorboardTimeSeries"))
+                                object.tensorboardTimeSeries = message.tensorboardTimeSeries;
+                            if (message.maxDataPoints != null && message.hasOwnProperty("maxDataPoints"))
+                                object.maxDataPoints = message.maxDataPoints;
+                            if (message.filter != null && message.hasOwnProperty("filter"))
+                                object.filter = message.filter;
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this ReadTensorboardTimeSeriesDataRequest to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.ReadTensorboardTimeSeriesDataRequest
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        ReadTensorboardTimeSeriesDataRequest.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return ReadTensorboardTimeSeriesDataRequest;
+                    })();
+    
+                    v1.ReadTensorboardTimeSeriesDataResponse = (function() {
+    
+                        /**
+                         * Properties of a ReadTensorboardTimeSeriesDataResponse.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface IReadTensorboardTimeSeriesDataResponse
+                         * @property {google.cloud.aiplatform.v1.ITimeSeriesData|null} [timeSeriesData] ReadTensorboardTimeSeriesDataResponse timeSeriesData
+                         */
+    
+                        /**
+                         * Constructs a new ReadTensorboardTimeSeriesDataResponse.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents a ReadTensorboardTimeSeriesDataResponse.
+                         * @implements IReadTensorboardTimeSeriesDataResponse
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.IReadTensorboardTimeSeriesDataResponse=} [properties] Properties to set
+                         */
+                        function ReadTensorboardTimeSeriesDataResponse(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * ReadTensorboardTimeSeriesDataResponse timeSeriesData.
+                         * @member {google.cloud.aiplatform.v1.ITimeSeriesData|null|undefined} timeSeriesData
+                         * @memberof google.cloud.aiplatform.v1.ReadTensorboardTimeSeriesDataResponse
+                         * @instance
+                         */
+                        ReadTensorboardTimeSeriesDataResponse.prototype.timeSeriesData = null;
+    
+                        /**
+                         * Creates a new ReadTensorboardTimeSeriesDataResponse instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.ReadTensorboardTimeSeriesDataResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IReadTensorboardTimeSeriesDataResponse=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.ReadTensorboardTimeSeriesDataResponse} ReadTensorboardTimeSeriesDataResponse instance
+                         */
+                        ReadTensorboardTimeSeriesDataResponse.create = function create(properties) {
+                            return new ReadTensorboardTimeSeriesDataResponse(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified ReadTensorboardTimeSeriesDataResponse message. Does not implicitly {@link google.cloud.aiplatform.v1.ReadTensorboardTimeSeriesDataResponse.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.ReadTensorboardTimeSeriesDataResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IReadTensorboardTimeSeriesDataResponse} message ReadTensorboardTimeSeriesDataResponse message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        ReadTensorboardTimeSeriesDataResponse.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.timeSeriesData != null && Object.hasOwnProperty.call(message, "timeSeriesData"))
+                                $root.google.cloud.aiplatform.v1.TimeSeriesData.encode(message.timeSeriesData, writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified ReadTensorboardTimeSeriesDataResponse message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.ReadTensorboardTimeSeriesDataResponse.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.ReadTensorboardTimeSeriesDataResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IReadTensorboardTimeSeriesDataResponse} message ReadTensorboardTimeSeriesDataResponse message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        ReadTensorboardTimeSeriesDataResponse.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a ReadTensorboardTimeSeriesDataResponse message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.ReadTensorboardTimeSeriesDataResponse
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.ReadTensorboardTimeSeriesDataResponse} ReadTensorboardTimeSeriesDataResponse
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        ReadTensorboardTimeSeriesDataResponse.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.ReadTensorboardTimeSeriesDataResponse();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.timeSeriesData = $root.google.cloud.aiplatform.v1.TimeSeriesData.decode(reader, reader.uint32());
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a ReadTensorboardTimeSeriesDataResponse message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.ReadTensorboardTimeSeriesDataResponse
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.ReadTensorboardTimeSeriesDataResponse} ReadTensorboardTimeSeriesDataResponse
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        ReadTensorboardTimeSeriesDataResponse.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a ReadTensorboardTimeSeriesDataResponse message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.ReadTensorboardTimeSeriesDataResponse
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        ReadTensorboardTimeSeriesDataResponse.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.timeSeriesData != null && message.hasOwnProperty("timeSeriesData")) {
+                                var error = $root.google.cloud.aiplatform.v1.TimeSeriesData.verify(message.timeSeriesData);
+                                if (error)
+                                    return "timeSeriesData." + error;
+                            }
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a ReadTensorboardTimeSeriesDataResponse message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.ReadTensorboardTimeSeriesDataResponse
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.ReadTensorboardTimeSeriesDataResponse} ReadTensorboardTimeSeriesDataResponse
+                         */
+                        ReadTensorboardTimeSeriesDataResponse.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.ReadTensorboardTimeSeriesDataResponse)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.ReadTensorboardTimeSeriesDataResponse();
+                            if (object.timeSeriesData != null) {
+                                if (typeof object.timeSeriesData !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.ReadTensorboardTimeSeriesDataResponse.timeSeriesData: object expected");
+                                message.timeSeriesData = $root.google.cloud.aiplatform.v1.TimeSeriesData.fromObject(object.timeSeriesData);
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a ReadTensorboardTimeSeriesDataResponse message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.ReadTensorboardTimeSeriesDataResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.ReadTensorboardTimeSeriesDataResponse} message ReadTensorboardTimeSeriesDataResponse
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        ReadTensorboardTimeSeriesDataResponse.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults)
+                                object.timeSeriesData = null;
+                            if (message.timeSeriesData != null && message.hasOwnProperty("timeSeriesData"))
+                                object.timeSeriesData = $root.google.cloud.aiplatform.v1.TimeSeriesData.toObject(message.timeSeriesData, options);
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this ReadTensorboardTimeSeriesDataResponse to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.ReadTensorboardTimeSeriesDataResponse
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        ReadTensorboardTimeSeriesDataResponse.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return ReadTensorboardTimeSeriesDataResponse;
+                    })();
+    
+                    v1.WriteTensorboardExperimentDataRequest = (function() {
+    
+                        /**
+                         * Properties of a WriteTensorboardExperimentDataRequest.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface IWriteTensorboardExperimentDataRequest
+                         * @property {string|null} [tensorboardExperiment] WriteTensorboardExperimentDataRequest tensorboardExperiment
+                         * @property {Array.<google.cloud.aiplatform.v1.IWriteTensorboardRunDataRequest>|null} [writeRunDataRequests] WriteTensorboardExperimentDataRequest writeRunDataRequests
+                         */
+    
+                        /**
+                         * Constructs a new WriteTensorboardExperimentDataRequest.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents a WriteTensorboardExperimentDataRequest.
+                         * @implements IWriteTensorboardExperimentDataRequest
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.IWriteTensorboardExperimentDataRequest=} [properties] Properties to set
+                         */
+                        function WriteTensorboardExperimentDataRequest(properties) {
+                            this.writeRunDataRequests = [];
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * WriteTensorboardExperimentDataRequest tensorboardExperiment.
+                         * @member {string} tensorboardExperiment
+                         * @memberof google.cloud.aiplatform.v1.WriteTensorboardExperimentDataRequest
+                         * @instance
+                         */
+                        WriteTensorboardExperimentDataRequest.prototype.tensorboardExperiment = "";
+    
+                        /**
+                         * WriteTensorboardExperimentDataRequest writeRunDataRequests.
+                         * @member {Array.<google.cloud.aiplatform.v1.IWriteTensorboardRunDataRequest>} writeRunDataRequests
+                         * @memberof google.cloud.aiplatform.v1.WriteTensorboardExperimentDataRequest
+                         * @instance
+                         */
+                        WriteTensorboardExperimentDataRequest.prototype.writeRunDataRequests = $util.emptyArray;
+    
+                        /**
+                         * Creates a new WriteTensorboardExperimentDataRequest instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.WriteTensorboardExperimentDataRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IWriteTensorboardExperimentDataRequest=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.WriteTensorboardExperimentDataRequest} WriteTensorboardExperimentDataRequest instance
+                         */
+                        WriteTensorboardExperimentDataRequest.create = function create(properties) {
+                            return new WriteTensorboardExperimentDataRequest(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified WriteTensorboardExperimentDataRequest message. Does not implicitly {@link google.cloud.aiplatform.v1.WriteTensorboardExperimentDataRequest.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.WriteTensorboardExperimentDataRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IWriteTensorboardExperimentDataRequest} message WriteTensorboardExperimentDataRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        WriteTensorboardExperimentDataRequest.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.tensorboardExperiment != null && Object.hasOwnProperty.call(message, "tensorboardExperiment"))
+                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.tensorboardExperiment);
+                            if (message.writeRunDataRequests != null && message.writeRunDataRequests.length)
+                                for (var i = 0; i < message.writeRunDataRequests.length; ++i)
+                                    $root.google.cloud.aiplatform.v1.WriteTensorboardRunDataRequest.encode(message.writeRunDataRequests[i], writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim();
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified WriteTensorboardExperimentDataRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.WriteTensorboardExperimentDataRequest.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.WriteTensorboardExperimentDataRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IWriteTensorboardExperimentDataRequest} message WriteTensorboardExperimentDataRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        WriteTensorboardExperimentDataRequest.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a WriteTensorboardExperimentDataRequest message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.WriteTensorboardExperimentDataRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.WriteTensorboardExperimentDataRequest} WriteTensorboardExperimentDataRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        WriteTensorboardExperimentDataRequest.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.WriteTensorboardExperimentDataRequest();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.tensorboardExperiment = reader.string();
+                                    break;
+                                case 2:
+                                    if (!(message.writeRunDataRequests && message.writeRunDataRequests.length))
+                                        message.writeRunDataRequests = [];
+                                    message.writeRunDataRequests.push($root.google.cloud.aiplatform.v1.WriteTensorboardRunDataRequest.decode(reader, reader.uint32()));
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a WriteTensorboardExperimentDataRequest message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.WriteTensorboardExperimentDataRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.WriteTensorboardExperimentDataRequest} WriteTensorboardExperimentDataRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        WriteTensorboardExperimentDataRequest.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a WriteTensorboardExperimentDataRequest message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.WriteTensorboardExperimentDataRequest
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        WriteTensorboardExperimentDataRequest.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.tensorboardExperiment != null && message.hasOwnProperty("tensorboardExperiment"))
+                                if (!$util.isString(message.tensorboardExperiment))
+                                    return "tensorboardExperiment: string expected";
+                            if (message.writeRunDataRequests != null && message.hasOwnProperty("writeRunDataRequests")) {
+                                if (!Array.isArray(message.writeRunDataRequests))
+                                    return "writeRunDataRequests: array expected";
+                                for (var i = 0; i < message.writeRunDataRequests.length; ++i) {
+                                    var error = $root.google.cloud.aiplatform.v1.WriteTensorboardRunDataRequest.verify(message.writeRunDataRequests[i]);
+                                    if (error)
+                                        return "writeRunDataRequests." + error;
+                                }
+                            }
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a WriteTensorboardExperimentDataRequest message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.WriteTensorboardExperimentDataRequest
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.WriteTensorboardExperimentDataRequest} WriteTensorboardExperimentDataRequest
+                         */
+                        WriteTensorboardExperimentDataRequest.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.WriteTensorboardExperimentDataRequest)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.WriteTensorboardExperimentDataRequest();
+                            if (object.tensorboardExperiment != null)
+                                message.tensorboardExperiment = String(object.tensorboardExperiment);
+                            if (object.writeRunDataRequests) {
+                                if (!Array.isArray(object.writeRunDataRequests))
+                                    throw TypeError(".google.cloud.aiplatform.v1.WriteTensorboardExperimentDataRequest.writeRunDataRequests: array expected");
+                                message.writeRunDataRequests = [];
+                                for (var i = 0; i < object.writeRunDataRequests.length; ++i) {
+                                    if (typeof object.writeRunDataRequests[i] !== "object")
+                                        throw TypeError(".google.cloud.aiplatform.v1.WriteTensorboardExperimentDataRequest.writeRunDataRequests: object expected");
+                                    message.writeRunDataRequests[i] = $root.google.cloud.aiplatform.v1.WriteTensorboardRunDataRequest.fromObject(object.writeRunDataRequests[i]);
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a WriteTensorboardExperimentDataRequest message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.WriteTensorboardExperimentDataRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.WriteTensorboardExperimentDataRequest} message WriteTensorboardExperimentDataRequest
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        WriteTensorboardExperimentDataRequest.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.arrays || options.defaults)
+                                object.writeRunDataRequests = [];
+                            if (options.defaults)
+                                object.tensorboardExperiment = "";
+                            if (message.tensorboardExperiment != null && message.hasOwnProperty("tensorboardExperiment"))
+                                object.tensorboardExperiment = message.tensorboardExperiment;
+                            if (message.writeRunDataRequests && message.writeRunDataRequests.length) {
+                                object.writeRunDataRequests = [];
+                                for (var j = 0; j < message.writeRunDataRequests.length; ++j)
+                                    object.writeRunDataRequests[j] = $root.google.cloud.aiplatform.v1.WriteTensorboardRunDataRequest.toObject(message.writeRunDataRequests[j], options);
+                            }
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this WriteTensorboardExperimentDataRequest to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.WriteTensorboardExperimentDataRequest
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        WriteTensorboardExperimentDataRequest.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return WriteTensorboardExperimentDataRequest;
+                    })();
+    
+                    v1.WriteTensorboardExperimentDataResponse = (function() {
+    
+                        /**
+                         * Properties of a WriteTensorboardExperimentDataResponse.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface IWriteTensorboardExperimentDataResponse
+                         */
+    
+                        /**
+                         * Constructs a new WriteTensorboardExperimentDataResponse.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents a WriteTensorboardExperimentDataResponse.
+                         * @implements IWriteTensorboardExperimentDataResponse
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.IWriteTensorboardExperimentDataResponse=} [properties] Properties to set
+                         */
+                        function WriteTensorboardExperimentDataResponse(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * Creates a new WriteTensorboardExperimentDataResponse instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.WriteTensorboardExperimentDataResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IWriteTensorboardExperimentDataResponse=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.WriteTensorboardExperimentDataResponse} WriteTensorboardExperimentDataResponse instance
+                         */
+                        WriteTensorboardExperimentDataResponse.create = function create(properties) {
+                            return new WriteTensorboardExperimentDataResponse(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified WriteTensorboardExperimentDataResponse message. Does not implicitly {@link google.cloud.aiplatform.v1.WriteTensorboardExperimentDataResponse.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.WriteTensorboardExperimentDataResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IWriteTensorboardExperimentDataResponse} message WriteTensorboardExperimentDataResponse message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        WriteTensorboardExperimentDataResponse.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified WriteTensorboardExperimentDataResponse message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.WriteTensorboardExperimentDataResponse.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.WriteTensorboardExperimentDataResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IWriteTensorboardExperimentDataResponse} message WriteTensorboardExperimentDataResponse message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        WriteTensorboardExperimentDataResponse.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a WriteTensorboardExperimentDataResponse message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.WriteTensorboardExperimentDataResponse
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.WriteTensorboardExperimentDataResponse} WriteTensorboardExperimentDataResponse
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        WriteTensorboardExperimentDataResponse.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.WriteTensorboardExperimentDataResponse();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a WriteTensorboardExperimentDataResponse message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.WriteTensorboardExperimentDataResponse
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.WriteTensorboardExperimentDataResponse} WriteTensorboardExperimentDataResponse
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        WriteTensorboardExperimentDataResponse.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a WriteTensorboardExperimentDataResponse message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.WriteTensorboardExperimentDataResponse
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        WriteTensorboardExperimentDataResponse.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a WriteTensorboardExperimentDataResponse message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.WriteTensorboardExperimentDataResponse
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.WriteTensorboardExperimentDataResponse} WriteTensorboardExperimentDataResponse
+                         */
+                        WriteTensorboardExperimentDataResponse.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.WriteTensorboardExperimentDataResponse)
+                                return object;
+                            return new $root.google.cloud.aiplatform.v1.WriteTensorboardExperimentDataResponse();
+                        };
+    
+                        /**
+                         * Creates a plain object from a WriteTensorboardExperimentDataResponse message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.WriteTensorboardExperimentDataResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.WriteTensorboardExperimentDataResponse} message WriteTensorboardExperimentDataResponse
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        WriteTensorboardExperimentDataResponse.toObject = function toObject() {
+                            return {};
+                        };
+    
+                        /**
+                         * Converts this WriteTensorboardExperimentDataResponse to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.WriteTensorboardExperimentDataResponse
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        WriteTensorboardExperimentDataResponse.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return WriteTensorboardExperimentDataResponse;
+                    })();
+    
+                    v1.WriteTensorboardRunDataRequest = (function() {
+    
+                        /**
+                         * Properties of a WriteTensorboardRunDataRequest.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface IWriteTensorboardRunDataRequest
+                         * @property {string|null} [tensorboardRun] WriteTensorboardRunDataRequest tensorboardRun
+                         * @property {Array.<google.cloud.aiplatform.v1.ITimeSeriesData>|null} [timeSeriesData] WriteTensorboardRunDataRequest timeSeriesData
+                         */
+    
+                        /**
+                         * Constructs a new WriteTensorboardRunDataRequest.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents a WriteTensorboardRunDataRequest.
+                         * @implements IWriteTensorboardRunDataRequest
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.IWriteTensorboardRunDataRequest=} [properties] Properties to set
+                         */
+                        function WriteTensorboardRunDataRequest(properties) {
+                            this.timeSeriesData = [];
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * WriteTensorboardRunDataRequest tensorboardRun.
+                         * @member {string} tensorboardRun
+                         * @memberof google.cloud.aiplatform.v1.WriteTensorboardRunDataRequest
+                         * @instance
+                         */
+                        WriteTensorboardRunDataRequest.prototype.tensorboardRun = "";
+    
+                        /**
+                         * WriteTensorboardRunDataRequest timeSeriesData.
+                         * @member {Array.<google.cloud.aiplatform.v1.ITimeSeriesData>} timeSeriesData
+                         * @memberof google.cloud.aiplatform.v1.WriteTensorboardRunDataRequest
+                         * @instance
+                         */
+                        WriteTensorboardRunDataRequest.prototype.timeSeriesData = $util.emptyArray;
+    
+                        /**
+                         * Creates a new WriteTensorboardRunDataRequest instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.WriteTensorboardRunDataRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IWriteTensorboardRunDataRequest=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.WriteTensorboardRunDataRequest} WriteTensorboardRunDataRequest instance
+                         */
+                        WriteTensorboardRunDataRequest.create = function create(properties) {
+                            return new WriteTensorboardRunDataRequest(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified WriteTensorboardRunDataRequest message. Does not implicitly {@link google.cloud.aiplatform.v1.WriteTensorboardRunDataRequest.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.WriteTensorboardRunDataRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IWriteTensorboardRunDataRequest} message WriteTensorboardRunDataRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        WriteTensorboardRunDataRequest.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.tensorboardRun != null && Object.hasOwnProperty.call(message, "tensorboardRun"))
+                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.tensorboardRun);
+                            if (message.timeSeriesData != null && message.timeSeriesData.length)
+                                for (var i = 0; i < message.timeSeriesData.length; ++i)
+                                    $root.google.cloud.aiplatform.v1.TimeSeriesData.encode(message.timeSeriesData[i], writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim();
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified WriteTensorboardRunDataRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.WriteTensorboardRunDataRequest.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.WriteTensorboardRunDataRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IWriteTensorboardRunDataRequest} message WriteTensorboardRunDataRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        WriteTensorboardRunDataRequest.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a WriteTensorboardRunDataRequest message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.WriteTensorboardRunDataRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.WriteTensorboardRunDataRequest} WriteTensorboardRunDataRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        WriteTensorboardRunDataRequest.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.WriteTensorboardRunDataRequest();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.tensorboardRun = reader.string();
+                                    break;
+                                case 2:
+                                    if (!(message.timeSeriesData && message.timeSeriesData.length))
+                                        message.timeSeriesData = [];
+                                    message.timeSeriesData.push($root.google.cloud.aiplatform.v1.TimeSeriesData.decode(reader, reader.uint32()));
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a WriteTensorboardRunDataRequest message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.WriteTensorboardRunDataRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.WriteTensorboardRunDataRequest} WriteTensorboardRunDataRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        WriteTensorboardRunDataRequest.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a WriteTensorboardRunDataRequest message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.WriteTensorboardRunDataRequest
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        WriteTensorboardRunDataRequest.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.tensorboardRun != null && message.hasOwnProperty("tensorboardRun"))
+                                if (!$util.isString(message.tensorboardRun))
+                                    return "tensorboardRun: string expected";
+                            if (message.timeSeriesData != null && message.hasOwnProperty("timeSeriesData")) {
+                                if (!Array.isArray(message.timeSeriesData))
+                                    return "timeSeriesData: array expected";
+                                for (var i = 0; i < message.timeSeriesData.length; ++i) {
+                                    var error = $root.google.cloud.aiplatform.v1.TimeSeriesData.verify(message.timeSeriesData[i]);
+                                    if (error)
+                                        return "timeSeriesData." + error;
+                                }
+                            }
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a WriteTensorboardRunDataRequest message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.WriteTensorboardRunDataRequest
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.WriteTensorboardRunDataRequest} WriteTensorboardRunDataRequest
+                         */
+                        WriteTensorboardRunDataRequest.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.WriteTensorboardRunDataRequest)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.WriteTensorboardRunDataRequest();
+                            if (object.tensorboardRun != null)
+                                message.tensorboardRun = String(object.tensorboardRun);
+                            if (object.timeSeriesData) {
+                                if (!Array.isArray(object.timeSeriesData))
+                                    throw TypeError(".google.cloud.aiplatform.v1.WriteTensorboardRunDataRequest.timeSeriesData: array expected");
+                                message.timeSeriesData = [];
+                                for (var i = 0; i < object.timeSeriesData.length; ++i) {
+                                    if (typeof object.timeSeriesData[i] !== "object")
+                                        throw TypeError(".google.cloud.aiplatform.v1.WriteTensorboardRunDataRequest.timeSeriesData: object expected");
+                                    message.timeSeriesData[i] = $root.google.cloud.aiplatform.v1.TimeSeriesData.fromObject(object.timeSeriesData[i]);
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a WriteTensorboardRunDataRequest message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.WriteTensorboardRunDataRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.WriteTensorboardRunDataRequest} message WriteTensorboardRunDataRequest
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        WriteTensorboardRunDataRequest.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.arrays || options.defaults)
+                                object.timeSeriesData = [];
+                            if (options.defaults)
+                                object.tensorboardRun = "";
+                            if (message.tensorboardRun != null && message.hasOwnProperty("tensorboardRun"))
+                                object.tensorboardRun = message.tensorboardRun;
+                            if (message.timeSeriesData && message.timeSeriesData.length) {
+                                object.timeSeriesData = [];
+                                for (var j = 0; j < message.timeSeriesData.length; ++j)
+                                    object.timeSeriesData[j] = $root.google.cloud.aiplatform.v1.TimeSeriesData.toObject(message.timeSeriesData[j], options);
+                            }
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this WriteTensorboardRunDataRequest to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.WriteTensorboardRunDataRequest
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        WriteTensorboardRunDataRequest.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return WriteTensorboardRunDataRequest;
+                    })();
+    
+                    v1.WriteTensorboardRunDataResponse = (function() {
+    
+                        /**
+                         * Properties of a WriteTensorboardRunDataResponse.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface IWriteTensorboardRunDataResponse
+                         */
+    
+                        /**
+                         * Constructs a new WriteTensorboardRunDataResponse.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents a WriteTensorboardRunDataResponse.
+                         * @implements IWriteTensorboardRunDataResponse
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.IWriteTensorboardRunDataResponse=} [properties] Properties to set
+                         */
+                        function WriteTensorboardRunDataResponse(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * Creates a new WriteTensorboardRunDataResponse instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.WriteTensorboardRunDataResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IWriteTensorboardRunDataResponse=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.WriteTensorboardRunDataResponse} WriteTensorboardRunDataResponse instance
+                         */
+                        WriteTensorboardRunDataResponse.create = function create(properties) {
+                            return new WriteTensorboardRunDataResponse(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified WriteTensorboardRunDataResponse message. Does not implicitly {@link google.cloud.aiplatform.v1.WriteTensorboardRunDataResponse.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.WriteTensorboardRunDataResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IWriteTensorboardRunDataResponse} message WriteTensorboardRunDataResponse message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        WriteTensorboardRunDataResponse.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified WriteTensorboardRunDataResponse message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.WriteTensorboardRunDataResponse.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.WriteTensorboardRunDataResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IWriteTensorboardRunDataResponse} message WriteTensorboardRunDataResponse message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        WriteTensorboardRunDataResponse.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a WriteTensorboardRunDataResponse message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.WriteTensorboardRunDataResponse
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.WriteTensorboardRunDataResponse} WriteTensorboardRunDataResponse
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        WriteTensorboardRunDataResponse.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.WriteTensorboardRunDataResponse();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a WriteTensorboardRunDataResponse message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.WriteTensorboardRunDataResponse
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.WriteTensorboardRunDataResponse} WriteTensorboardRunDataResponse
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        WriteTensorboardRunDataResponse.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a WriteTensorboardRunDataResponse message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.WriteTensorboardRunDataResponse
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        WriteTensorboardRunDataResponse.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a WriteTensorboardRunDataResponse message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.WriteTensorboardRunDataResponse
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.WriteTensorboardRunDataResponse} WriteTensorboardRunDataResponse
+                         */
+                        WriteTensorboardRunDataResponse.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.WriteTensorboardRunDataResponse)
+                                return object;
+                            return new $root.google.cloud.aiplatform.v1.WriteTensorboardRunDataResponse();
+                        };
+    
+                        /**
+                         * Creates a plain object from a WriteTensorboardRunDataResponse message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.WriteTensorboardRunDataResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.WriteTensorboardRunDataResponse} message WriteTensorboardRunDataResponse
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        WriteTensorboardRunDataResponse.toObject = function toObject() {
+                            return {};
+                        };
+    
+                        /**
+                         * Converts this WriteTensorboardRunDataResponse to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.WriteTensorboardRunDataResponse
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        WriteTensorboardRunDataResponse.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return WriteTensorboardRunDataResponse;
+                    })();
+    
+                    v1.ExportTensorboardTimeSeriesDataRequest = (function() {
+    
+                        /**
+                         * Properties of an ExportTensorboardTimeSeriesDataRequest.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface IExportTensorboardTimeSeriesDataRequest
+                         * @property {string|null} [tensorboardTimeSeries] ExportTensorboardTimeSeriesDataRequest tensorboardTimeSeries
+                         * @property {string|null} [filter] ExportTensorboardTimeSeriesDataRequest filter
+                         * @property {number|null} [pageSize] ExportTensorboardTimeSeriesDataRequest pageSize
+                         * @property {string|null} [pageToken] ExportTensorboardTimeSeriesDataRequest pageToken
+                         * @property {string|null} [orderBy] ExportTensorboardTimeSeriesDataRequest orderBy
+                         */
+    
+                        /**
+                         * Constructs a new ExportTensorboardTimeSeriesDataRequest.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents an ExportTensorboardTimeSeriesDataRequest.
+                         * @implements IExportTensorboardTimeSeriesDataRequest
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.IExportTensorboardTimeSeriesDataRequest=} [properties] Properties to set
+                         */
+                        function ExportTensorboardTimeSeriesDataRequest(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * ExportTensorboardTimeSeriesDataRequest tensorboardTimeSeries.
+                         * @member {string} tensorboardTimeSeries
+                         * @memberof google.cloud.aiplatform.v1.ExportTensorboardTimeSeriesDataRequest
+                         * @instance
+                         */
+                        ExportTensorboardTimeSeriesDataRequest.prototype.tensorboardTimeSeries = "";
+    
+                        /**
+                         * ExportTensorboardTimeSeriesDataRequest filter.
+                         * @member {string} filter
+                         * @memberof google.cloud.aiplatform.v1.ExportTensorboardTimeSeriesDataRequest
+                         * @instance
+                         */
+                        ExportTensorboardTimeSeriesDataRequest.prototype.filter = "";
+    
+                        /**
+                         * ExportTensorboardTimeSeriesDataRequest pageSize.
+                         * @member {number} pageSize
+                         * @memberof google.cloud.aiplatform.v1.ExportTensorboardTimeSeriesDataRequest
+                         * @instance
+                         */
+                        ExportTensorboardTimeSeriesDataRequest.prototype.pageSize = 0;
+    
+                        /**
+                         * ExportTensorboardTimeSeriesDataRequest pageToken.
+                         * @member {string} pageToken
+                         * @memberof google.cloud.aiplatform.v1.ExportTensorboardTimeSeriesDataRequest
+                         * @instance
+                         */
+                        ExportTensorboardTimeSeriesDataRequest.prototype.pageToken = "";
+    
+                        /**
+                         * ExportTensorboardTimeSeriesDataRequest orderBy.
+                         * @member {string} orderBy
+                         * @memberof google.cloud.aiplatform.v1.ExportTensorboardTimeSeriesDataRequest
+                         * @instance
+                         */
+                        ExportTensorboardTimeSeriesDataRequest.prototype.orderBy = "";
+    
+                        /**
+                         * Creates a new ExportTensorboardTimeSeriesDataRequest instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.ExportTensorboardTimeSeriesDataRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IExportTensorboardTimeSeriesDataRequest=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.ExportTensorboardTimeSeriesDataRequest} ExportTensorboardTimeSeriesDataRequest instance
+                         */
+                        ExportTensorboardTimeSeriesDataRequest.create = function create(properties) {
+                            return new ExportTensorboardTimeSeriesDataRequest(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified ExportTensorboardTimeSeriesDataRequest message. Does not implicitly {@link google.cloud.aiplatform.v1.ExportTensorboardTimeSeriesDataRequest.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.ExportTensorboardTimeSeriesDataRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IExportTensorboardTimeSeriesDataRequest} message ExportTensorboardTimeSeriesDataRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        ExportTensorboardTimeSeriesDataRequest.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.tensorboardTimeSeries != null && Object.hasOwnProperty.call(message, "tensorboardTimeSeries"))
+                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.tensorboardTimeSeries);
+                            if (message.filter != null && Object.hasOwnProperty.call(message, "filter"))
+                                writer.uint32(/* id 2, wireType 2 =*/18).string(message.filter);
+                            if (message.pageSize != null && Object.hasOwnProperty.call(message, "pageSize"))
+                                writer.uint32(/* id 3, wireType 0 =*/24).int32(message.pageSize);
+                            if (message.pageToken != null && Object.hasOwnProperty.call(message, "pageToken"))
+                                writer.uint32(/* id 4, wireType 2 =*/34).string(message.pageToken);
+                            if (message.orderBy != null && Object.hasOwnProperty.call(message, "orderBy"))
+                                writer.uint32(/* id 5, wireType 2 =*/42).string(message.orderBy);
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified ExportTensorboardTimeSeriesDataRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.ExportTensorboardTimeSeriesDataRequest.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.ExportTensorboardTimeSeriesDataRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IExportTensorboardTimeSeriesDataRequest} message ExportTensorboardTimeSeriesDataRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        ExportTensorboardTimeSeriesDataRequest.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes an ExportTensorboardTimeSeriesDataRequest message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.ExportTensorboardTimeSeriesDataRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.ExportTensorboardTimeSeriesDataRequest} ExportTensorboardTimeSeriesDataRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        ExportTensorboardTimeSeriesDataRequest.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.ExportTensorboardTimeSeriesDataRequest();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.tensorboardTimeSeries = reader.string();
+                                    break;
+                                case 2:
+                                    message.filter = reader.string();
+                                    break;
+                                case 3:
+                                    message.pageSize = reader.int32();
+                                    break;
+                                case 4:
+                                    message.pageToken = reader.string();
+                                    break;
+                                case 5:
+                                    message.orderBy = reader.string();
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes an ExportTensorboardTimeSeriesDataRequest message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.ExportTensorboardTimeSeriesDataRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.ExportTensorboardTimeSeriesDataRequest} ExportTensorboardTimeSeriesDataRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        ExportTensorboardTimeSeriesDataRequest.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies an ExportTensorboardTimeSeriesDataRequest message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.ExportTensorboardTimeSeriesDataRequest
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        ExportTensorboardTimeSeriesDataRequest.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.tensorboardTimeSeries != null && message.hasOwnProperty("tensorboardTimeSeries"))
+                                if (!$util.isString(message.tensorboardTimeSeries))
+                                    return "tensorboardTimeSeries: string expected";
+                            if (message.filter != null && message.hasOwnProperty("filter"))
+                                if (!$util.isString(message.filter))
+                                    return "filter: string expected";
+                            if (message.pageSize != null && message.hasOwnProperty("pageSize"))
+                                if (!$util.isInteger(message.pageSize))
+                                    return "pageSize: integer expected";
+                            if (message.pageToken != null && message.hasOwnProperty("pageToken"))
+                                if (!$util.isString(message.pageToken))
+                                    return "pageToken: string expected";
+                            if (message.orderBy != null && message.hasOwnProperty("orderBy"))
+                                if (!$util.isString(message.orderBy))
+                                    return "orderBy: string expected";
+                            return null;
+                        };
+    
+                        /**
+                         * Creates an ExportTensorboardTimeSeriesDataRequest message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.ExportTensorboardTimeSeriesDataRequest
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.ExportTensorboardTimeSeriesDataRequest} ExportTensorboardTimeSeriesDataRequest
+                         */
+                        ExportTensorboardTimeSeriesDataRequest.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.ExportTensorboardTimeSeriesDataRequest)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.ExportTensorboardTimeSeriesDataRequest();
+                            if (object.tensorboardTimeSeries != null)
+                                message.tensorboardTimeSeries = String(object.tensorboardTimeSeries);
+                            if (object.filter != null)
+                                message.filter = String(object.filter);
+                            if (object.pageSize != null)
+                                message.pageSize = object.pageSize | 0;
+                            if (object.pageToken != null)
+                                message.pageToken = String(object.pageToken);
+                            if (object.orderBy != null)
+                                message.orderBy = String(object.orderBy);
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from an ExportTensorboardTimeSeriesDataRequest message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.ExportTensorboardTimeSeriesDataRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.ExportTensorboardTimeSeriesDataRequest} message ExportTensorboardTimeSeriesDataRequest
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        ExportTensorboardTimeSeriesDataRequest.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults) {
+                                object.tensorboardTimeSeries = "";
+                                object.filter = "";
+                                object.pageSize = 0;
+                                object.pageToken = "";
+                                object.orderBy = "";
+                            }
+                            if (message.tensorboardTimeSeries != null && message.hasOwnProperty("tensorboardTimeSeries"))
+                                object.tensorboardTimeSeries = message.tensorboardTimeSeries;
+                            if (message.filter != null && message.hasOwnProperty("filter"))
+                                object.filter = message.filter;
+                            if (message.pageSize != null && message.hasOwnProperty("pageSize"))
+                                object.pageSize = message.pageSize;
+                            if (message.pageToken != null && message.hasOwnProperty("pageToken"))
+                                object.pageToken = message.pageToken;
+                            if (message.orderBy != null && message.hasOwnProperty("orderBy"))
+                                object.orderBy = message.orderBy;
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this ExportTensorboardTimeSeriesDataRequest to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.ExportTensorboardTimeSeriesDataRequest
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        ExportTensorboardTimeSeriesDataRequest.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return ExportTensorboardTimeSeriesDataRequest;
+                    })();
+    
+                    v1.ExportTensorboardTimeSeriesDataResponse = (function() {
+    
+                        /**
+                         * Properties of an ExportTensorboardTimeSeriesDataResponse.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface IExportTensorboardTimeSeriesDataResponse
+                         * @property {Array.<google.cloud.aiplatform.v1.ITimeSeriesDataPoint>|null} [timeSeriesDataPoints] ExportTensorboardTimeSeriesDataResponse timeSeriesDataPoints
+                         * @property {string|null} [nextPageToken] ExportTensorboardTimeSeriesDataResponse nextPageToken
+                         */
+    
+                        /**
+                         * Constructs a new ExportTensorboardTimeSeriesDataResponse.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents an ExportTensorboardTimeSeriesDataResponse.
+                         * @implements IExportTensorboardTimeSeriesDataResponse
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.IExportTensorboardTimeSeriesDataResponse=} [properties] Properties to set
+                         */
+                        function ExportTensorboardTimeSeriesDataResponse(properties) {
+                            this.timeSeriesDataPoints = [];
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * ExportTensorboardTimeSeriesDataResponse timeSeriesDataPoints.
+                         * @member {Array.<google.cloud.aiplatform.v1.ITimeSeriesDataPoint>} timeSeriesDataPoints
+                         * @memberof google.cloud.aiplatform.v1.ExportTensorboardTimeSeriesDataResponse
+                         * @instance
+                         */
+                        ExportTensorboardTimeSeriesDataResponse.prototype.timeSeriesDataPoints = $util.emptyArray;
+    
+                        /**
+                         * ExportTensorboardTimeSeriesDataResponse nextPageToken.
+                         * @member {string} nextPageToken
+                         * @memberof google.cloud.aiplatform.v1.ExportTensorboardTimeSeriesDataResponse
+                         * @instance
+                         */
+                        ExportTensorboardTimeSeriesDataResponse.prototype.nextPageToken = "";
+    
+                        /**
+                         * Creates a new ExportTensorboardTimeSeriesDataResponse instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.ExportTensorboardTimeSeriesDataResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IExportTensorboardTimeSeriesDataResponse=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.ExportTensorboardTimeSeriesDataResponse} ExportTensorboardTimeSeriesDataResponse instance
+                         */
+                        ExportTensorboardTimeSeriesDataResponse.create = function create(properties) {
+                            return new ExportTensorboardTimeSeriesDataResponse(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified ExportTensorboardTimeSeriesDataResponse message. Does not implicitly {@link google.cloud.aiplatform.v1.ExportTensorboardTimeSeriesDataResponse.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.ExportTensorboardTimeSeriesDataResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IExportTensorboardTimeSeriesDataResponse} message ExportTensorboardTimeSeriesDataResponse message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        ExportTensorboardTimeSeriesDataResponse.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.timeSeriesDataPoints != null && message.timeSeriesDataPoints.length)
+                                for (var i = 0; i < message.timeSeriesDataPoints.length; ++i)
+                                    $root.google.cloud.aiplatform.v1.TimeSeriesDataPoint.encode(message.timeSeriesDataPoints[i], writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+                            if (message.nextPageToken != null && Object.hasOwnProperty.call(message, "nextPageToken"))
+                                writer.uint32(/* id 2, wireType 2 =*/18).string(message.nextPageToken);
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified ExportTensorboardTimeSeriesDataResponse message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.ExportTensorboardTimeSeriesDataResponse.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.ExportTensorboardTimeSeriesDataResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IExportTensorboardTimeSeriesDataResponse} message ExportTensorboardTimeSeriesDataResponse message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        ExportTensorboardTimeSeriesDataResponse.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes an ExportTensorboardTimeSeriesDataResponse message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.ExportTensorboardTimeSeriesDataResponse
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.ExportTensorboardTimeSeriesDataResponse} ExportTensorboardTimeSeriesDataResponse
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        ExportTensorboardTimeSeriesDataResponse.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.ExportTensorboardTimeSeriesDataResponse();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    if (!(message.timeSeriesDataPoints && message.timeSeriesDataPoints.length))
+                                        message.timeSeriesDataPoints = [];
+                                    message.timeSeriesDataPoints.push($root.google.cloud.aiplatform.v1.TimeSeriesDataPoint.decode(reader, reader.uint32()));
+                                    break;
+                                case 2:
+                                    message.nextPageToken = reader.string();
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes an ExportTensorboardTimeSeriesDataResponse message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.ExportTensorboardTimeSeriesDataResponse
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.ExportTensorboardTimeSeriesDataResponse} ExportTensorboardTimeSeriesDataResponse
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        ExportTensorboardTimeSeriesDataResponse.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies an ExportTensorboardTimeSeriesDataResponse message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.ExportTensorboardTimeSeriesDataResponse
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        ExportTensorboardTimeSeriesDataResponse.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.timeSeriesDataPoints != null && message.hasOwnProperty("timeSeriesDataPoints")) {
+                                if (!Array.isArray(message.timeSeriesDataPoints))
+                                    return "timeSeriesDataPoints: array expected";
+                                for (var i = 0; i < message.timeSeriesDataPoints.length; ++i) {
+                                    var error = $root.google.cloud.aiplatform.v1.TimeSeriesDataPoint.verify(message.timeSeriesDataPoints[i]);
+                                    if (error)
+                                        return "timeSeriesDataPoints." + error;
+                                }
+                            }
+                            if (message.nextPageToken != null && message.hasOwnProperty("nextPageToken"))
+                                if (!$util.isString(message.nextPageToken))
+                                    return "nextPageToken: string expected";
+                            return null;
+                        };
+    
+                        /**
+                         * Creates an ExportTensorboardTimeSeriesDataResponse message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.ExportTensorboardTimeSeriesDataResponse
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.ExportTensorboardTimeSeriesDataResponse} ExportTensorboardTimeSeriesDataResponse
+                         */
+                        ExportTensorboardTimeSeriesDataResponse.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.ExportTensorboardTimeSeriesDataResponse)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.ExportTensorboardTimeSeriesDataResponse();
+                            if (object.timeSeriesDataPoints) {
+                                if (!Array.isArray(object.timeSeriesDataPoints))
+                                    throw TypeError(".google.cloud.aiplatform.v1.ExportTensorboardTimeSeriesDataResponse.timeSeriesDataPoints: array expected");
+                                message.timeSeriesDataPoints = [];
+                                for (var i = 0; i < object.timeSeriesDataPoints.length; ++i) {
+                                    if (typeof object.timeSeriesDataPoints[i] !== "object")
+                                        throw TypeError(".google.cloud.aiplatform.v1.ExportTensorboardTimeSeriesDataResponse.timeSeriesDataPoints: object expected");
+                                    message.timeSeriesDataPoints[i] = $root.google.cloud.aiplatform.v1.TimeSeriesDataPoint.fromObject(object.timeSeriesDataPoints[i]);
+                                }
+                            }
+                            if (object.nextPageToken != null)
+                                message.nextPageToken = String(object.nextPageToken);
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from an ExportTensorboardTimeSeriesDataResponse message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.ExportTensorboardTimeSeriesDataResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.ExportTensorboardTimeSeriesDataResponse} message ExportTensorboardTimeSeriesDataResponse
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        ExportTensorboardTimeSeriesDataResponse.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.arrays || options.defaults)
+                                object.timeSeriesDataPoints = [];
+                            if (options.defaults)
+                                object.nextPageToken = "";
+                            if (message.timeSeriesDataPoints && message.timeSeriesDataPoints.length) {
+                                object.timeSeriesDataPoints = [];
+                                for (var j = 0; j < message.timeSeriesDataPoints.length; ++j)
+                                    object.timeSeriesDataPoints[j] = $root.google.cloud.aiplatform.v1.TimeSeriesDataPoint.toObject(message.timeSeriesDataPoints[j], options);
+                            }
+                            if (message.nextPageToken != null && message.hasOwnProperty("nextPageToken"))
+                                object.nextPageToken = message.nextPageToken;
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this ExportTensorboardTimeSeriesDataResponse to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.ExportTensorboardTimeSeriesDataResponse
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        ExportTensorboardTimeSeriesDataResponse.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return ExportTensorboardTimeSeriesDataResponse;
+                    })();
+    
+                    v1.CreateTensorboardOperationMetadata = (function() {
+    
+                        /**
+                         * Properties of a CreateTensorboardOperationMetadata.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface ICreateTensorboardOperationMetadata
+                         * @property {google.cloud.aiplatform.v1.IGenericOperationMetadata|null} [genericMetadata] CreateTensorboardOperationMetadata genericMetadata
+                         */
+    
+                        /**
+                         * Constructs a new CreateTensorboardOperationMetadata.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents a CreateTensorboardOperationMetadata.
+                         * @implements ICreateTensorboardOperationMetadata
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.ICreateTensorboardOperationMetadata=} [properties] Properties to set
+                         */
+                        function CreateTensorboardOperationMetadata(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * CreateTensorboardOperationMetadata genericMetadata.
+                         * @member {google.cloud.aiplatform.v1.IGenericOperationMetadata|null|undefined} genericMetadata
+                         * @memberof google.cloud.aiplatform.v1.CreateTensorboardOperationMetadata
+                         * @instance
+                         */
+                        CreateTensorboardOperationMetadata.prototype.genericMetadata = null;
+    
+                        /**
+                         * Creates a new CreateTensorboardOperationMetadata instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.CreateTensorboardOperationMetadata
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.ICreateTensorboardOperationMetadata=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.CreateTensorboardOperationMetadata} CreateTensorboardOperationMetadata instance
+                         */
+                        CreateTensorboardOperationMetadata.create = function create(properties) {
+                            return new CreateTensorboardOperationMetadata(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified CreateTensorboardOperationMetadata message. Does not implicitly {@link google.cloud.aiplatform.v1.CreateTensorboardOperationMetadata.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.CreateTensorboardOperationMetadata
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.ICreateTensorboardOperationMetadata} message CreateTensorboardOperationMetadata message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        CreateTensorboardOperationMetadata.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.genericMetadata != null && Object.hasOwnProperty.call(message, "genericMetadata"))
+                                $root.google.cloud.aiplatform.v1.GenericOperationMetadata.encode(message.genericMetadata, writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified CreateTensorboardOperationMetadata message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.CreateTensorboardOperationMetadata.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.CreateTensorboardOperationMetadata
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.ICreateTensorboardOperationMetadata} message CreateTensorboardOperationMetadata message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        CreateTensorboardOperationMetadata.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a CreateTensorboardOperationMetadata message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.CreateTensorboardOperationMetadata
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.CreateTensorboardOperationMetadata} CreateTensorboardOperationMetadata
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        CreateTensorboardOperationMetadata.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.CreateTensorboardOperationMetadata();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.genericMetadata = $root.google.cloud.aiplatform.v1.GenericOperationMetadata.decode(reader, reader.uint32());
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a CreateTensorboardOperationMetadata message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.CreateTensorboardOperationMetadata
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.CreateTensorboardOperationMetadata} CreateTensorboardOperationMetadata
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        CreateTensorboardOperationMetadata.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a CreateTensorboardOperationMetadata message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.CreateTensorboardOperationMetadata
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        CreateTensorboardOperationMetadata.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.genericMetadata != null && message.hasOwnProperty("genericMetadata")) {
+                                var error = $root.google.cloud.aiplatform.v1.GenericOperationMetadata.verify(message.genericMetadata);
+                                if (error)
+                                    return "genericMetadata." + error;
+                            }
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a CreateTensorboardOperationMetadata message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.CreateTensorboardOperationMetadata
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.CreateTensorboardOperationMetadata} CreateTensorboardOperationMetadata
+                         */
+                        CreateTensorboardOperationMetadata.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.CreateTensorboardOperationMetadata)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.CreateTensorboardOperationMetadata();
+                            if (object.genericMetadata != null) {
+                                if (typeof object.genericMetadata !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.CreateTensorboardOperationMetadata.genericMetadata: object expected");
+                                message.genericMetadata = $root.google.cloud.aiplatform.v1.GenericOperationMetadata.fromObject(object.genericMetadata);
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a CreateTensorboardOperationMetadata message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.CreateTensorboardOperationMetadata
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.CreateTensorboardOperationMetadata} message CreateTensorboardOperationMetadata
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        CreateTensorboardOperationMetadata.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults)
+                                object.genericMetadata = null;
+                            if (message.genericMetadata != null && message.hasOwnProperty("genericMetadata"))
+                                object.genericMetadata = $root.google.cloud.aiplatform.v1.GenericOperationMetadata.toObject(message.genericMetadata, options);
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this CreateTensorboardOperationMetadata to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.CreateTensorboardOperationMetadata
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        CreateTensorboardOperationMetadata.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return CreateTensorboardOperationMetadata;
+                    })();
+    
+                    v1.UpdateTensorboardOperationMetadata = (function() {
+    
+                        /**
+                         * Properties of an UpdateTensorboardOperationMetadata.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface IUpdateTensorboardOperationMetadata
+                         * @property {google.cloud.aiplatform.v1.IGenericOperationMetadata|null} [genericMetadata] UpdateTensorboardOperationMetadata genericMetadata
+                         */
+    
+                        /**
+                         * Constructs a new UpdateTensorboardOperationMetadata.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents an UpdateTensorboardOperationMetadata.
+                         * @implements IUpdateTensorboardOperationMetadata
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.IUpdateTensorboardOperationMetadata=} [properties] Properties to set
+                         */
+                        function UpdateTensorboardOperationMetadata(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * UpdateTensorboardOperationMetadata genericMetadata.
+                         * @member {google.cloud.aiplatform.v1.IGenericOperationMetadata|null|undefined} genericMetadata
+                         * @memberof google.cloud.aiplatform.v1.UpdateTensorboardOperationMetadata
+                         * @instance
+                         */
+                        UpdateTensorboardOperationMetadata.prototype.genericMetadata = null;
+    
+                        /**
+                         * Creates a new UpdateTensorboardOperationMetadata instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.UpdateTensorboardOperationMetadata
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IUpdateTensorboardOperationMetadata=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.UpdateTensorboardOperationMetadata} UpdateTensorboardOperationMetadata instance
+                         */
+                        UpdateTensorboardOperationMetadata.create = function create(properties) {
+                            return new UpdateTensorboardOperationMetadata(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified UpdateTensorboardOperationMetadata message. Does not implicitly {@link google.cloud.aiplatform.v1.UpdateTensorboardOperationMetadata.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.UpdateTensorboardOperationMetadata
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IUpdateTensorboardOperationMetadata} message UpdateTensorboardOperationMetadata message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        UpdateTensorboardOperationMetadata.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.genericMetadata != null && Object.hasOwnProperty.call(message, "genericMetadata"))
+                                $root.google.cloud.aiplatform.v1.GenericOperationMetadata.encode(message.genericMetadata, writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified UpdateTensorboardOperationMetadata message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.UpdateTensorboardOperationMetadata.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.UpdateTensorboardOperationMetadata
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IUpdateTensorboardOperationMetadata} message UpdateTensorboardOperationMetadata message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        UpdateTensorboardOperationMetadata.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes an UpdateTensorboardOperationMetadata message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.UpdateTensorboardOperationMetadata
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.UpdateTensorboardOperationMetadata} UpdateTensorboardOperationMetadata
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        UpdateTensorboardOperationMetadata.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.UpdateTensorboardOperationMetadata();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.genericMetadata = $root.google.cloud.aiplatform.v1.GenericOperationMetadata.decode(reader, reader.uint32());
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes an UpdateTensorboardOperationMetadata message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.UpdateTensorboardOperationMetadata
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.UpdateTensorboardOperationMetadata} UpdateTensorboardOperationMetadata
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        UpdateTensorboardOperationMetadata.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies an UpdateTensorboardOperationMetadata message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.UpdateTensorboardOperationMetadata
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        UpdateTensorboardOperationMetadata.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.genericMetadata != null && message.hasOwnProperty("genericMetadata")) {
+                                var error = $root.google.cloud.aiplatform.v1.GenericOperationMetadata.verify(message.genericMetadata);
+                                if (error)
+                                    return "genericMetadata." + error;
+                            }
+                            return null;
+                        };
+    
+                        /**
+                         * Creates an UpdateTensorboardOperationMetadata message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.UpdateTensorboardOperationMetadata
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.UpdateTensorboardOperationMetadata} UpdateTensorboardOperationMetadata
+                         */
+                        UpdateTensorboardOperationMetadata.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.UpdateTensorboardOperationMetadata)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.UpdateTensorboardOperationMetadata();
+                            if (object.genericMetadata != null) {
+                                if (typeof object.genericMetadata !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.UpdateTensorboardOperationMetadata.genericMetadata: object expected");
+                                message.genericMetadata = $root.google.cloud.aiplatform.v1.GenericOperationMetadata.fromObject(object.genericMetadata);
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from an UpdateTensorboardOperationMetadata message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.UpdateTensorboardOperationMetadata
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.UpdateTensorboardOperationMetadata} message UpdateTensorboardOperationMetadata
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        UpdateTensorboardOperationMetadata.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults)
+                                object.genericMetadata = null;
+                            if (message.genericMetadata != null && message.hasOwnProperty("genericMetadata"))
+                                object.genericMetadata = $root.google.cloud.aiplatform.v1.GenericOperationMetadata.toObject(message.genericMetadata, options);
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this UpdateTensorboardOperationMetadata to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.UpdateTensorboardOperationMetadata
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        UpdateTensorboardOperationMetadata.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return UpdateTensorboardOperationMetadata;
                     })();
     
                     v1.VizierService = (function() {
