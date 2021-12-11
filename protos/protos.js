@@ -1825,6 +1825,7 @@
                          * @property {string|null} [name] BatchPredictionJob name
                          * @property {string|null} [displayName] BatchPredictionJob displayName
                          * @property {string|null} [model] BatchPredictionJob model
+                         * @property {google.cloud.aiplatform.v1.IUnmanagedContainerModel|null} [unmanagedContainerModel] BatchPredictionJob unmanagedContainerModel
                          * @property {google.cloud.aiplatform.v1.BatchPredictionJob.IInputConfig|null} [inputConfig] BatchPredictionJob inputConfig
                          * @property {google.protobuf.IValue|null} [modelParameters] BatchPredictionJob modelParameters
                          * @property {google.cloud.aiplatform.v1.BatchPredictionJob.IOutputConfig|null} [outputConfig] BatchPredictionJob outputConfig
@@ -1886,6 +1887,14 @@
                          * @instance
                          */
                         BatchPredictionJob.prototype.model = "";
+    
+                        /**
+                         * BatchPredictionJob unmanagedContainerModel.
+                         * @member {google.cloud.aiplatform.v1.IUnmanagedContainerModel|null|undefined} unmanagedContainerModel
+                         * @memberof google.cloud.aiplatform.v1.BatchPredictionJob
+                         * @instance
+                         */
+                        BatchPredictionJob.prototype.unmanagedContainerModel = null;
     
                         /**
                          * BatchPredictionJob inputConfig.
@@ -2109,6 +2118,8 @@
                                 $root.google.cloud.aiplatform.v1.EncryptionSpec.encode(message.encryptionSpec, writer.uint32(/* id 24, wireType 2 =*/194).fork()).ldelim();
                             if (message.explanationSpec != null && Object.hasOwnProperty.call(message, "explanationSpec"))
                                 $root.google.cloud.aiplatform.v1.ExplanationSpec.encode(message.explanationSpec, writer.uint32(/* id 25, wireType 2 =*/202).fork()).ldelim();
+                            if (message.unmanagedContainerModel != null && Object.hasOwnProperty.call(message, "unmanagedContainerModel"))
+                                $root.google.cloud.aiplatform.v1.UnmanagedContainerModel.encode(message.unmanagedContainerModel, writer.uint32(/* id 28, wireType 2 =*/226).fork()).ldelim();
                             return writer;
                         };
     
@@ -2151,6 +2162,9 @@
                                     break;
                                 case 3:
                                     message.model = reader.string();
+                                    break;
+                                case 28:
+                                    message.unmanagedContainerModel = $root.google.cloud.aiplatform.v1.UnmanagedContainerModel.decode(reader, reader.uint32());
                                     break;
                                 case 4:
                                     message.inputConfig = $root.google.cloud.aiplatform.v1.BatchPredictionJob.InputConfig.decode(reader, reader.uint32());
@@ -2274,6 +2288,11 @@
                             if (message.model != null && message.hasOwnProperty("model"))
                                 if (!$util.isString(message.model))
                                     return "model: string expected";
+                            if (message.unmanagedContainerModel != null && message.hasOwnProperty("unmanagedContainerModel")) {
+                                var error = $root.google.cloud.aiplatform.v1.UnmanagedContainerModel.verify(message.unmanagedContainerModel);
+                                if (error)
+                                    return "unmanagedContainerModel." + error;
+                            }
                             if (message.inputConfig != null && message.hasOwnProperty("inputConfig")) {
                                 var error = $root.google.cloud.aiplatform.v1.BatchPredictionJob.InputConfig.verify(message.inputConfig);
                                 if (error)
@@ -2406,6 +2425,11 @@
                                 message.displayName = String(object.displayName);
                             if (object.model != null)
                                 message.model = String(object.model);
+                            if (object.unmanagedContainerModel != null) {
+                                if (typeof object.unmanagedContainerModel !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.BatchPredictionJob.unmanagedContainerModel: object expected");
+                                message.unmanagedContainerModel = $root.google.cloud.aiplatform.v1.UnmanagedContainerModel.fromObject(object.unmanagedContainerModel);
+                            }
                             if (object.inputConfig != null) {
                                 if (typeof object.inputConfig !== "object")
                                     throw TypeError(".google.cloud.aiplatform.v1.BatchPredictionJob.inputConfig: object expected");
@@ -2583,6 +2607,7 @@
                                 object.generateExplanation = false;
                                 object.encryptionSpec = null;
                                 object.explanationSpec = null;
+                                object.unmanagedContainerModel = null;
                             }
                             if (message.name != null && message.hasOwnProperty("name"))
                                 object.name = message.name;
@@ -2635,6 +2660,8 @@
                                 object.encryptionSpec = $root.google.cloud.aiplatform.v1.EncryptionSpec.toObject(message.encryptionSpec, options);
                             if (message.explanationSpec != null && message.hasOwnProperty("explanationSpec"))
                                 object.explanationSpec = $root.google.cloud.aiplatform.v1.ExplanationSpec.toObject(message.explanationSpec, options);
+                            if (message.unmanagedContainerModel != null && message.hasOwnProperty("unmanagedContainerModel"))
+                                object.unmanagedContainerModel = $root.google.cloud.aiplatform.v1.UnmanagedContainerModel.toObject(message.unmanagedContainerModel, options);
                             return object;
                         };
     
@@ -5416,6 +5443,7 @@
                          * @interface IIntegratedGradientsAttribution
                          * @property {number|null} [stepCount] IntegratedGradientsAttribution stepCount
                          * @property {google.cloud.aiplatform.v1.ISmoothGradConfig|null} [smoothGradConfig] IntegratedGradientsAttribution smoothGradConfig
+                         * @property {google.cloud.aiplatform.v1.IBlurBaselineConfig|null} [blurBaselineConfig] IntegratedGradientsAttribution blurBaselineConfig
                          */
     
                         /**
@@ -5450,6 +5478,14 @@
                         IntegratedGradientsAttribution.prototype.smoothGradConfig = null;
     
                         /**
+                         * IntegratedGradientsAttribution blurBaselineConfig.
+                         * @member {google.cloud.aiplatform.v1.IBlurBaselineConfig|null|undefined} blurBaselineConfig
+                         * @memberof google.cloud.aiplatform.v1.IntegratedGradientsAttribution
+                         * @instance
+                         */
+                        IntegratedGradientsAttribution.prototype.blurBaselineConfig = null;
+    
+                        /**
                          * Creates a new IntegratedGradientsAttribution instance using the specified properties.
                          * @function create
                          * @memberof google.cloud.aiplatform.v1.IntegratedGradientsAttribution
@@ -5477,6 +5513,8 @@
                                 writer.uint32(/* id 1, wireType 0 =*/8).int32(message.stepCount);
                             if (message.smoothGradConfig != null && Object.hasOwnProperty.call(message, "smoothGradConfig"))
                                 $root.google.cloud.aiplatform.v1.SmoothGradConfig.encode(message.smoothGradConfig, writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim();
+                            if (message.blurBaselineConfig != null && Object.hasOwnProperty.call(message, "blurBaselineConfig"))
+                                $root.google.cloud.aiplatform.v1.BlurBaselineConfig.encode(message.blurBaselineConfig, writer.uint32(/* id 3, wireType 2 =*/26).fork()).ldelim();
                             return writer;
                         };
     
@@ -5516,6 +5554,9 @@
                                     break;
                                 case 2:
                                     message.smoothGradConfig = $root.google.cloud.aiplatform.v1.SmoothGradConfig.decode(reader, reader.uint32());
+                                    break;
+                                case 3:
+                                    message.blurBaselineConfig = $root.google.cloud.aiplatform.v1.BlurBaselineConfig.decode(reader, reader.uint32());
                                     break;
                                 default:
                                     reader.skipType(tag & 7);
@@ -5560,6 +5601,11 @@
                                 if (error)
                                     return "smoothGradConfig." + error;
                             }
+                            if (message.blurBaselineConfig != null && message.hasOwnProperty("blurBaselineConfig")) {
+                                var error = $root.google.cloud.aiplatform.v1.BlurBaselineConfig.verify(message.blurBaselineConfig);
+                                if (error)
+                                    return "blurBaselineConfig." + error;
+                            }
                             return null;
                         };
     
@@ -5582,6 +5628,11 @@
                                     throw TypeError(".google.cloud.aiplatform.v1.IntegratedGradientsAttribution.smoothGradConfig: object expected");
                                 message.smoothGradConfig = $root.google.cloud.aiplatform.v1.SmoothGradConfig.fromObject(object.smoothGradConfig);
                             }
+                            if (object.blurBaselineConfig != null) {
+                                if (typeof object.blurBaselineConfig !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.IntegratedGradientsAttribution.blurBaselineConfig: object expected");
+                                message.blurBaselineConfig = $root.google.cloud.aiplatform.v1.BlurBaselineConfig.fromObject(object.blurBaselineConfig);
+                            }
                             return message;
                         };
     
@@ -5601,11 +5652,14 @@
                             if (options.defaults) {
                                 object.stepCount = 0;
                                 object.smoothGradConfig = null;
+                                object.blurBaselineConfig = null;
                             }
                             if (message.stepCount != null && message.hasOwnProperty("stepCount"))
                                 object.stepCount = message.stepCount;
                             if (message.smoothGradConfig != null && message.hasOwnProperty("smoothGradConfig"))
                                 object.smoothGradConfig = $root.google.cloud.aiplatform.v1.SmoothGradConfig.toObject(message.smoothGradConfig, options);
+                            if (message.blurBaselineConfig != null && message.hasOwnProperty("blurBaselineConfig"))
+                                object.blurBaselineConfig = $root.google.cloud.aiplatform.v1.BlurBaselineConfig.toObject(message.blurBaselineConfig, options);
                             return object;
                         };
     
@@ -5631,6 +5685,7 @@
                          * @interface IXraiAttribution
                          * @property {number|null} [stepCount] XraiAttribution stepCount
                          * @property {google.cloud.aiplatform.v1.ISmoothGradConfig|null} [smoothGradConfig] XraiAttribution smoothGradConfig
+                         * @property {google.cloud.aiplatform.v1.IBlurBaselineConfig|null} [blurBaselineConfig] XraiAttribution blurBaselineConfig
                          */
     
                         /**
@@ -5665,6 +5720,14 @@
                         XraiAttribution.prototype.smoothGradConfig = null;
     
                         /**
+                         * XraiAttribution blurBaselineConfig.
+                         * @member {google.cloud.aiplatform.v1.IBlurBaselineConfig|null|undefined} blurBaselineConfig
+                         * @memberof google.cloud.aiplatform.v1.XraiAttribution
+                         * @instance
+                         */
+                        XraiAttribution.prototype.blurBaselineConfig = null;
+    
+                        /**
                          * Creates a new XraiAttribution instance using the specified properties.
                          * @function create
                          * @memberof google.cloud.aiplatform.v1.XraiAttribution
@@ -5692,6 +5755,8 @@
                                 writer.uint32(/* id 1, wireType 0 =*/8).int32(message.stepCount);
                             if (message.smoothGradConfig != null && Object.hasOwnProperty.call(message, "smoothGradConfig"))
                                 $root.google.cloud.aiplatform.v1.SmoothGradConfig.encode(message.smoothGradConfig, writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim();
+                            if (message.blurBaselineConfig != null && Object.hasOwnProperty.call(message, "blurBaselineConfig"))
+                                $root.google.cloud.aiplatform.v1.BlurBaselineConfig.encode(message.blurBaselineConfig, writer.uint32(/* id 3, wireType 2 =*/26).fork()).ldelim();
                             return writer;
                         };
     
@@ -5731,6 +5796,9 @@
                                     break;
                                 case 2:
                                     message.smoothGradConfig = $root.google.cloud.aiplatform.v1.SmoothGradConfig.decode(reader, reader.uint32());
+                                    break;
+                                case 3:
+                                    message.blurBaselineConfig = $root.google.cloud.aiplatform.v1.BlurBaselineConfig.decode(reader, reader.uint32());
                                     break;
                                 default:
                                     reader.skipType(tag & 7);
@@ -5775,6 +5843,11 @@
                                 if (error)
                                     return "smoothGradConfig." + error;
                             }
+                            if (message.blurBaselineConfig != null && message.hasOwnProperty("blurBaselineConfig")) {
+                                var error = $root.google.cloud.aiplatform.v1.BlurBaselineConfig.verify(message.blurBaselineConfig);
+                                if (error)
+                                    return "blurBaselineConfig." + error;
+                            }
                             return null;
                         };
     
@@ -5797,6 +5870,11 @@
                                     throw TypeError(".google.cloud.aiplatform.v1.XraiAttribution.smoothGradConfig: object expected");
                                 message.smoothGradConfig = $root.google.cloud.aiplatform.v1.SmoothGradConfig.fromObject(object.smoothGradConfig);
                             }
+                            if (object.blurBaselineConfig != null) {
+                                if (typeof object.blurBaselineConfig !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.XraiAttribution.blurBaselineConfig: object expected");
+                                message.blurBaselineConfig = $root.google.cloud.aiplatform.v1.BlurBaselineConfig.fromObject(object.blurBaselineConfig);
+                            }
                             return message;
                         };
     
@@ -5816,11 +5894,14 @@
                             if (options.defaults) {
                                 object.stepCount = 0;
                                 object.smoothGradConfig = null;
+                                object.blurBaselineConfig = null;
                             }
                             if (message.stepCount != null && message.hasOwnProperty("stepCount"))
                                 object.stepCount = message.stepCount;
                             if (message.smoothGradConfig != null && message.hasOwnProperty("smoothGradConfig"))
                                 object.smoothGradConfig = $root.google.cloud.aiplatform.v1.SmoothGradConfig.toObject(message.smoothGradConfig, options);
+                            if (message.blurBaselineConfig != null && message.hasOwnProperty("blurBaselineConfig"))
+                                object.blurBaselineConfig = $root.google.cloud.aiplatform.v1.BlurBaselineConfig.toObject(message.blurBaselineConfig, options);
                             return object;
                         };
     
@@ -6516,6 +6597,193 @@
                         })();
     
                         return FeatureNoiseSigma;
+                    })();
+    
+                    v1.BlurBaselineConfig = (function() {
+    
+                        /**
+                         * Properties of a BlurBaselineConfig.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface IBlurBaselineConfig
+                         * @property {number|null} [maxBlurSigma] BlurBaselineConfig maxBlurSigma
+                         */
+    
+                        /**
+                         * Constructs a new BlurBaselineConfig.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents a BlurBaselineConfig.
+                         * @implements IBlurBaselineConfig
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.IBlurBaselineConfig=} [properties] Properties to set
+                         */
+                        function BlurBaselineConfig(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * BlurBaselineConfig maxBlurSigma.
+                         * @member {number} maxBlurSigma
+                         * @memberof google.cloud.aiplatform.v1.BlurBaselineConfig
+                         * @instance
+                         */
+                        BlurBaselineConfig.prototype.maxBlurSigma = 0;
+    
+                        /**
+                         * Creates a new BlurBaselineConfig instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.BlurBaselineConfig
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IBlurBaselineConfig=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.BlurBaselineConfig} BlurBaselineConfig instance
+                         */
+                        BlurBaselineConfig.create = function create(properties) {
+                            return new BlurBaselineConfig(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified BlurBaselineConfig message. Does not implicitly {@link google.cloud.aiplatform.v1.BlurBaselineConfig.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.BlurBaselineConfig
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IBlurBaselineConfig} message BlurBaselineConfig message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        BlurBaselineConfig.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.maxBlurSigma != null && Object.hasOwnProperty.call(message, "maxBlurSigma"))
+                                writer.uint32(/* id 1, wireType 5 =*/13).float(message.maxBlurSigma);
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified BlurBaselineConfig message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.BlurBaselineConfig.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.BlurBaselineConfig
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IBlurBaselineConfig} message BlurBaselineConfig message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        BlurBaselineConfig.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a BlurBaselineConfig message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.BlurBaselineConfig
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.BlurBaselineConfig} BlurBaselineConfig
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        BlurBaselineConfig.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.BlurBaselineConfig();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.maxBlurSigma = reader.float();
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a BlurBaselineConfig message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.BlurBaselineConfig
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.BlurBaselineConfig} BlurBaselineConfig
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        BlurBaselineConfig.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a BlurBaselineConfig message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.BlurBaselineConfig
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        BlurBaselineConfig.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.maxBlurSigma != null && message.hasOwnProperty("maxBlurSigma"))
+                                if (typeof message.maxBlurSigma !== "number")
+                                    return "maxBlurSigma: number expected";
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a BlurBaselineConfig message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.BlurBaselineConfig
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.BlurBaselineConfig} BlurBaselineConfig
+                         */
+                        BlurBaselineConfig.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.BlurBaselineConfig)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.BlurBaselineConfig();
+                            if (object.maxBlurSigma != null)
+                                message.maxBlurSigma = Number(object.maxBlurSigma);
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a BlurBaselineConfig message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.BlurBaselineConfig
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.BlurBaselineConfig} message BlurBaselineConfig
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        BlurBaselineConfig.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults)
+                                object.maxBlurSigma = 0;
+                            if (message.maxBlurSigma != null && message.hasOwnProperty("maxBlurSigma"))
+                                object.maxBlurSigma = options.json && !isFinite(message.maxBlurSigma) ? String(message.maxBlurSigma) : message.maxBlurSigma;
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this BlurBaselineConfig to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.BlurBaselineConfig
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        BlurBaselineConfig.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return BlurBaselineConfig;
                     })();
     
                     v1.ExplanationSpecOverride = (function() {
@@ -14323,6 +14591,7 @@
                          * @memberof google.cloud.aiplatform.v1
                          * @interface IModelMonitoringAlertConfig
                          * @property {google.cloud.aiplatform.v1.ModelMonitoringAlertConfig.IEmailAlertConfig|null} [emailAlertConfig] ModelMonitoringAlertConfig emailAlertConfig
+                         * @property {boolean|null} [enableLogging] ModelMonitoringAlertConfig enableLogging
                          */
     
                         /**
@@ -14347,6 +14616,14 @@
                          * @instance
                          */
                         ModelMonitoringAlertConfig.prototype.emailAlertConfig = null;
+    
+                        /**
+                         * ModelMonitoringAlertConfig enableLogging.
+                         * @member {boolean} enableLogging
+                         * @memberof google.cloud.aiplatform.v1.ModelMonitoringAlertConfig
+                         * @instance
+                         */
+                        ModelMonitoringAlertConfig.prototype.enableLogging = false;
     
                         // OneOf field names bound to virtual getters and setters
                         var $oneOfFields;
@@ -14388,6 +14665,8 @@
                                 writer = $Writer.create();
                             if (message.emailAlertConfig != null && Object.hasOwnProperty.call(message, "emailAlertConfig"))
                                 $root.google.cloud.aiplatform.v1.ModelMonitoringAlertConfig.EmailAlertConfig.encode(message.emailAlertConfig, writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+                            if (message.enableLogging != null && Object.hasOwnProperty.call(message, "enableLogging"))
+                                writer.uint32(/* id 2, wireType 0 =*/16).bool(message.enableLogging);
                             return writer;
                         };
     
@@ -14424,6 +14703,9 @@
                                 switch (tag >>> 3) {
                                 case 1:
                                     message.emailAlertConfig = $root.google.cloud.aiplatform.v1.ModelMonitoringAlertConfig.EmailAlertConfig.decode(reader, reader.uint32());
+                                    break;
+                                case 2:
+                                    message.enableLogging = reader.bool();
                                     break;
                                 default:
                                     reader.skipType(tag & 7);
@@ -14469,6 +14751,9 @@
                                         return "emailAlertConfig." + error;
                                 }
                             }
+                            if (message.enableLogging != null && message.hasOwnProperty("enableLogging"))
+                                if (typeof message.enableLogging !== "boolean")
+                                    return "enableLogging: boolean expected";
                             return null;
                         };
     
@@ -14489,6 +14774,8 @@
                                     throw TypeError(".google.cloud.aiplatform.v1.ModelMonitoringAlertConfig.emailAlertConfig: object expected");
                                 message.emailAlertConfig = $root.google.cloud.aiplatform.v1.ModelMonitoringAlertConfig.EmailAlertConfig.fromObject(object.emailAlertConfig);
                             }
+                            if (object.enableLogging != null)
+                                message.enableLogging = Boolean(object.enableLogging);
                             return message;
                         };
     
@@ -14505,11 +14792,15 @@
                             if (!options)
                                 options = {};
                             var object = {};
+                            if (options.defaults)
+                                object.enableLogging = false;
                             if (message.emailAlertConfig != null && message.hasOwnProperty("emailAlertConfig")) {
                                 object.emailAlertConfig = $root.google.cloud.aiplatform.v1.ModelMonitoringAlertConfig.EmailAlertConfig.toObject(message.emailAlertConfig, options);
                                 if (options.oneofs)
                                     object.alert = "emailAlertConfig";
                             }
+                            if (message.enableLogging != null && message.hasOwnProperty("enableLogging"))
+                                object.enableLogging = message.enableLogging;
                             return object;
                         };
     
@@ -15312,6 +15603,3534 @@
                         })();
     
                         return SamplingStrategy;
+                    })();
+    
+                    v1.UnmanagedContainerModel = (function() {
+    
+                        /**
+                         * Properties of an UnmanagedContainerModel.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface IUnmanagedContainerModel
+                         * @property {string|null} [artifactUri] UnmanagedContainerModel artifactUri
+                         * @property {google.cloud.aiplatform.v1.IPredictSchemata|null} [predictSchemata] UnmanagedContainerModel predictSchemata
+                         * @property {google.cloud.aiplatform.v1.IModelContainerSpec|null} [containerSpec] UnmanagedContainerModel containerSpec
+                         */
+    
+                        /**
+                         * Constructs a new UnmanagedContainerModel.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents an UnmanagedContainerModel.
+                         * @implements IUnmanagedContainerModel
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.IUnmanagedContainerModel=} [properties] Properties to set
+                         */
+                        function UnmanagedContainerModel(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * UnmanagedContainerModel artifactUri.
+                         * @member {string} artifactUri
+                         * @memberof google.cloud.aiplatform.v1.UnmanagedContainerModel
+                         * @instance
+                         */
+                        UnmanagedContainerModel.prototype.artifactUri = "";
+    
+                        /**
+                         * UnmanagedContainerModel predictSchemata.
+                         * @member {google.cloud.aiplatform.v1.IPredictSchemata|null|undefined} predictSchemata
+                         * @memberof google.cloud.aiplatform.v1.UnmanagedContainerModel
+                         * @instance
+                         */
+                        UnmanagedContainerModel.prototype.predictSchemata = null;
+    
+                        /**
+                         * UnmanagedContainerModel containerSpec.
+                         * @member {google.cloud.aiplatform.v1.IModelContainerSpec|null|undefined} containerSpec
+                         * @memberof google.cloud.aiplatform.v1.UnmanagedContainerModel
+                         * @instance
+                         */
+                        UnmanagedContainerModel.prototype.containerSpec = null;
+    
+                        /**
+                         * Creates a new UnmanagedContainerModel instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.UnmanagedContainerModel
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IUnmanagedContainerModel=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.UnmanagedContainerModel} UnmanagedContainerModel instance
+                         */
+                        UnmanagedContainerModel.create = function create(properties) {
+                            return new UnmanagedContainerModel(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified UnmanagedContainerModel message. Does not implicitly {@link google.cloud.aiplatform.v1.UnmanagedContainerModel.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.UnmanagedContainerModel
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IUnmanagedContainerModel} message UnmanagedContainerModel message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        UnmanagedContainerModel.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.artifactUri != null && Object.hasOwnProperty.call(message, "artifactUri"))
+                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.artifactUri);
+                            if (message.predictSchemata != null && Object.hasOwnProperty.call(message, "predictSchemata"))
+                                $root.google.cloud.aiplatform.v1.PredictSchemata.encode(message.predictSchemata, writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim();
+                            if (message.containerSpec != null && Object.hasOwnProperty.call(message, "containerSpec"))
+                                $root.google.cloud.aiplatform.v1.ModelContainerSpec.encode(message.containerSpec, writer.uint32(/* id 3, wireType 2 =*/26).fork()).ldelim();
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified UnmanagedContainerModel message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.UnmanagedContainerModel.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.UnmanagedContainerModel
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IUnmanagedContainerModel} message UnmanagedContainerModel message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        UnmanagedContainerModel.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes an UnmanagedContainerModel message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.UnmanagedContainerModel
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.UnmanagedContainerModel} UnmanagedContainerModel
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        UnmanagedContainerModel.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.UnmanagedContainerModel();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.artifactUri = reader.string();
+                                    break;
+                                case 2:
+                                    message.predictSchemata = $root.google.cloud.aiplatform.v1.PredictSchemata.decode(reader, reader.uint32());
+                                    break;
+                                case 3:
+                                    message.containerSpec = $root.google.cloud.aiplatform.v1.ModelContainerSpec.decode(reader, reader.uint32());
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes an UnmanagedContainerModel message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.UnmanagedContainerModel
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.UnmanagedContainerModel} UnmanagedContainerModel
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        UnmanagedContainerModel.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies an UnmanagedContainerModel message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.UnmanagedContainerModel
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        UnmanagedContainerModel.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.artifactUri != null && message.hasOwnProperty("artifactUri"))
+                                if (!$util.isString(message.artifactUri))
+                                    return "artifactUri: string expected";
+                            if (message.predictSchemata != null && message.hasOwnProperty("predictSchemata")) {
+                                var error = $root.google.cloud.aiplatform.v1.PredictSchemata.verify(message.predictSchemata);
+                                if (error)
+                                    return "predictSchemata." + error;
+                            }
+                            if (message.containerSpec != null && message.hasOwnProperty("containerSpec")) {
+                                var error = $root.google.cloud.aiplatform.v1.ModelContainerSpec.verify(message.containerSpec);
+                                if (error)
+                                    return "containerSpec." + error;
+                            }
+                            return null;
+                        };
+    
+                        /**
+                         * Creates an UnmanagedContainerModel message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.UnmanagedContainerModel
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.UnmanagedContainerModel} UnmanagedContainerModel
+                         */
+                        UnmanagedContainerModel.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.UnmanagedContainerModel)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.UnmanagedContainerModel();
+                            if (object.artifactUri != null)
+                                message.artifactUri = String(object.artifactUri);
+                            if (object.predictSchemata != null) {
+                                if (typeof object.predictSchemata !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.UnmanagedContainerModel.predictSchemata: object expected");
+                                message.predictSchemata = $root.google.cloud.aiplatform.v1.PredictSchemata.fromObject(object.predictSchemata);
+                            }
+                            if (object.containerSpec != null) {
+                                if (typeof object.containerSpec !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.UnmanagedContainerModel.containerSpec: object expected");
+                                message.containerSpec = $root.google.cloud.aiplatform.v1.ModelContainerSpec.fromObject(object.containerSpec);
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from an UnmanagedContainerModel message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.UnmanagedContainerModel
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.UnmanagedContainerModel} message UnmanagedContainerModel
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        UnmanagedContainerModel.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults) {
+                                object.artifactUri = "";
+                                object.predictSchemata = null;
+                                object.containerSpec = null;
+                            }
+                            if (message.artifactUri != null && message.hasOwnProperty("artifactUri"))
+                                object.artifactUri = message.artifactUri;
+                            if (message.predictSchemata != null && message.hasOwnProperty("predictSchemata"))
+                                object.predictSchemata = $root.google.cloud.aiplatform.v1.PredictSchemata.toObject(message.predictSchemata, options);
+                            if (message.containerSpec != null && message.hasOwnProperty("containerSpec"))
+                                object.containerSpec = $root.google.cloud.aiplatform.v1.ModelContainerSpec.toObject(message.containerSpec, options);
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this UnmanagedContainerModel to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.UnmanagedContainerModel
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        UnmanagedContainerModel.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return UnmanagedContainerModel;
+                    })();
+    
+                    v1.Model = (function() {
+    
+                        /**
+                         * Properties of a Model.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface IModel
+                         * @property {string|null} [name] Model name
+                         * @property {string|null} [displayName] Model displayName
+                         * @property {string|null} [description] Model description
+                         * @property {google.cloud.aiplatform.v1.IPredictSchemata|null} [predictSchemata] Model predictSchemata
+                         * @property {string|null} [metadataSchemaUri] Model metadataSchemaUri
+                         * @property {google.protobuf.IValue|null} [metadata] Model metadata
+                         * @property {Array.<google.cloud.aiplatform.v1.Model.IExportFormat>|null} [supportedExportFormats] Model supportedExportFormats
+                         * @property {string|null} [trainingPipeline] Model trainingPipeline
+                         * @property {google.cloud.aiplatform.v1.IModelContainerSpec|null} [containerSpec] Model containerSpec
+                         * @property {string|null} [artifactUri] Model artifactUri
+                         * @property {Array.<google.cloud.aiplatform.v1.Model.DeploymentResourcesType>|null} [supportedDeploymentResourcesTypes] Model supportedDeploymentResourcesTypes
+                         * @property {Array.<string>|null} [supportedInputStorageFormats] Model supportedInputStorageFormats
+                         * @property {Array.<string>|null} [supportedOutputStorageFormats] Model supportedOutputStorageFormats
+                         * @property {google.protobuf.ITimestamp|null} [createTime] Model createTime
+                         * @property {google.protobuf.ITimestamp|null} [updateTime] Model updateTime
+                         * @property {Array.<google.cloud.aiplatform.v1.IDeployedModelRef>|null} [deployedModels] Model deployedModels
+                         * @property {google.cloud.aiplatform.v1.IExplanationSpec|null} [explanationSpec] Model explanationSpec
+                         * @property {string|null} [etag] Model etag
+                         * @property {Object.<string,string>|null} [labels] Model labels
+                         * @property {google.cloud.aiplatform.v1.IEncryptionSpec|null} [encryptionSpec] Model encryptionSpec
+                         */
+    
+                        /**
+                         * Constructs a new Model.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents a Model.
+                         * @implements IModel
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.IModel=} [properties] Properties to set
+                         */
+                        function Model(properties) {
+                            this.supportedExportFormats = [];
+                            this.supportedDeploymentResourcesTypes = [];
+                            this.supportedInputStorageFormats = [];
+                            this.supportedOutputStorageFormats = [];
+                            this.deployedModels = [];
+                            this.labels = {};
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * Model name.
+                         * @member {string} name
+                         * @memberof google.cloud.aiplatform.v1.Model
+                         * @instance
+                         */
+                        Model.prototype.name = "";
+    
+                        /**
+                         * Model displayName.
+                         * @member {string} displayName
+                         * @memberof google.cloud.aiplatform.v1.Model
+                         * @instance
+                         */
+                        Model.prototype.displayName = "";
+    
+                        /**
+                         * Model description.
+                         * @member {string} description
+                         * @memberof google.cloud.aiplatform.v1.Model
+                         * @instance
+                         */
+                        Model.prototype.description = "";
+    
+                        /**
+                         * Model predictSchemata.
+                         * @member {google.cloud.aiplatform.v1.IPredictSchemata|null|undefined} predictSchemata
+                         * @memberof google.cloud.aiplatform.v1.Model
+                         * @instance
+                         */
+                        Model.prototype.predictSchemata = null;
+    
+                        /**
+                         * Model metadataSchemaUri.
+                         * @member {string} metadataSchemaUri
+                         * @memberof google.cloud.aiplatform.v1.Model
+                         * @instance
+                         */
+                        Model.prototype.metadataSchemaUri = "";
+    
+                        /**
+                         * Model metadata.
+                         * @member {google.protobuf.IValue|null|undefined} metadata
+                         * @memberof google.cloud.aiplatform.v1.Model
+                         * @instance
+                         */
+                        Model.prototype.metadata = null;
+    
+                        /**
+                         * Model supportedExportFormats.
+                         * @member {Array.<google.cloud.aiplatform.v1.Model.IExportFormat>} supportedExportFormats
+                         * @memberof google.cloud.aiplatform.v1.Model
+                         * @instance
+                         */
+                        Model.prototype.supportedExportFormats = $util.emptyArray;
+    
+                        /**
+                         * Model trainingPipeline.
+                         * @member {string} trainingPipeline
+                         * @memberof google.cloud.aiplatform.v1.Model
+                         * @instance
+                         */
+                        Model.prototype.trainingPipeline = "";
+    
+                        /**
+                         * Model containerSpec.
+                         * @member {google.cloud.aiplatform.v1.IModelContainerSpec|null|undefined} containerSpec
+                         * @memberof google.cloud.aiplatform.v1.Model
+                         * @instance
+                         */
+                        Model.prototype.containerSpec = null;
+    
+                        /**
+                         * Model artifactUri.
+                         * @member {string} artifactUri
+                         * @memberof google.cloud.aiplatform.v1.Model
+                         * @instance
+                         */
+                        Model.prototype.artifactUri = "";
+    
+                        /**
+                         * Model supportedDeploymentResourcesTypes.
+                         * @member {Array.<google.cloud.aiplatform.v1.Model.DeploymentResourcesType>} supportedDeploymentResourcesTypes
+                         * @memberof google.cloud.aiplatform.v1.Model
+                         * @instance
+                         */
+                        Model.prototype.supportedDeploymentResourcesTypes = $util.emptyArray;
+    
+                        /**
+                         * Model supportedInputStorageFormats.
+                         * @member {Array.<string>} supportedInputStorageFormats
+                         * @memberof google.cloud.aiplatform.v1.Model
+                         * @instance
+                         */
+                        Model.prototype.supportedInputStorageFormats = $util.emptyArray;
+    
+                        /**
+                         * Model supportedOutputStorageFormats.
+                         * @member {Array.<string>} supportedOutputStorageFormats
+                         * @memberof google.cloud.aiplatform.v1.Model
+                         * @instance
+                         */
+                        Model.prototype.supportedOutputStorageFormats = $util.emptyArray;
+    
+                        /**
+                         * Model createTime.
+                         * @member {google.protobuf.ITimestamp|null|undefined} createTime
+                         * @memberof google.cloud.aiplatform.v1.Model
+                         * @instance
+                         */
+                        Model.prototype.createTime = null;
+    
+                        /**
+                         * Model updateTime.
+                         * @member {google.protobuf.ITimestamp|null|undefined} updateTime
+                         * @memberof google.cloud.aiplatform.v1.Model
+                         * @instance
+                         */
+                        Model.prototype.updateTime = null;
+    
+                        /**
+                         * Model deployedModels.
+                         * @member {Array.<google.cloud.aiplatform.v1.IDeployedModelRef>} deployedModels
+                         * @memberof google.cloud.aiplatform.v1.Model
+                         * @instance
+                         */
+                        Model.prototype.deployedModels = $util.emptyArray;
+    
+                        /**
+                         * Model explanationSpec.
+                         * @member {google.cloud.aiplatform.v1.IExplanationSpec|null|undefined} explanationSpec
+                         * @memberof google.cloud.aiplatform.v1.Model
+                         * @instance
+                         */
+                        Model.prototype.explanationSpec = null;
+    
+                        /**
+                         * Model etag.
+                         * @member {string} etag
+                         * @memberof google.cloud.aiplatform.v1.Model
+                         * @instance
+                         */
+                        Model.prototype.etag = "";
+    
+                        /**
+                         * Model labels.
+                         * @member {Object.<string,string>} labels
+                         * @memberof google.cloud.aiplatform.v1.Model
+                         * @instance
+                         */
+                        Model.prototype.labels = $util.emptyObject;
+    
+                        /**
+                         * Model encryptionSpec.
+                         * @member {google.cloud.aiplatform.v1.IEncryptionSpec|null|undefined} encryptionSpec
+                         * @memberof google.cloud.aiplatform.v1.Model
+                         * @instance
+                         */
+                        Model.prototype.encryptionSpec = null;
+    
+                        /**
+                         * Creates a new Model instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.Model
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IModel=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.Model} Model instance
+                         */
+                        Model.create = function create(properties) {
+                            return new Model(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified Model message. Does not implicitly {@link google.cloud.aiplatform.v1.Model.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.Model
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IModel} message Model message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        Model.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.name != null && Object.hasOwnProperty.call(message, "name"))
+                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.name);
+                            if (message.displayName != null && Object.hasOwnProperty.call(message, "displayName"))
+                                writer.uint32(/* id 2, wireType 2 =*/18).string(message.displayName);
+                            if (message.description != null && Object.hasOwnProperty.call(message, "description"))
+                                writer.uint32(/* id 3, wireType 2 =*/26).string(message.description);
+                            if (message.predictSchemata != null && Object.hasOwnProperty.call(message, "predictSchemata"))
+                                $root.google.cloud.aiplatform.v1.PredictSchemata.encode(message.predictSchemata, writer.uint32(/* id 4, wireType 2 =*/34).fork()).ldelim();
+                            if (message.metadataSchemaUri != null && Object.hasOwnProperty.call(message, "metadataSchemaUri"))
+                                writer.uint32(/* id 5, wireType 2 =*/42).string(message.metadataSchemaUri);
+                            if (message.metadata != null && Object.hasOwnProperty.call(message, "metadata"))
+                                $root.google.protobuf.Value.encode(message.metadata, writer.uint32(/* id 6, wireType 2 =*/50).fork()).ldelim();
+                            if (message.trainingPipeline != null && Object.hasOwnProperty.call(message, "trainingPipeline"))
+                                writer.uint32(/* id 7, wireType 2 =*/58).string(message.trainingPipeline);
+                            if (message.containerSpec != null && Object.hasOwnProperty.call(message, "containerSpec"))
+                                $root.google.cloud.aiplatform.v1.ModelContainerSpec.encode(message.containerSpec, writer.uint32(/* id 9, wireType 2 =*/74).fork()).ldelim();
+                            if (message.supportedDeploymentResourcesTypes != null && message.supportedDeploymentResourcesTypes.length) {
+                                writer.uint32(/* id 10, wireType 2 =*/82).fork();
+                                for (var i = 0; i < message.supportedDeploymentResourcesTypes.length; ++i)
+                                    writer.int32(message.supportedDeploymentResourcesTypes[i]);
+                                writer.ldelim();
+                            }
+                            if (message.supportedInputStorageFormats != null && message.supportedInputStorageFormats.length)
+                                for (var i = 0; i < message.supportedInputStorageFormats.length; ++i)
+                                    writer.uint32(/* id 11, wireType 2 =*/90).string(message.supportedInputStorageFormats[i]);
+                            if (message.supportedOutputStorageFormats != null && message.supportedOutputStorageFormats.length)
+                                for (var i = 0; i < message.supportedOutputStorageFormats.length; ++i)
+                                    writer.uint32(/* id 12, wireType 2 =*/98).string(message.supportedOutputStorageFormats[i]);
+                            if (message.createTime != null && Object.hasOwnProperty.call(message, "createTime"))
+                                $root.google.protobuf.Timestamp.encode(message.createTime, writer.uint32(/* id 13, wireType 2 =*/106).fork()).ldelim();
+                            if (message.updateTime != null && Object.hasOwnProperty.call(message, "updateTime"))
+                                $root.google.protobuf.Timestamp.encode(message.updateTime, writer.uint32(/* id 14, wireType 2 =*/114).fork()).ldelim();
+                            if (message.deployedModels != null && message.deployedModels.length)
+                                for (var i = 0; i < message.deployedModels.length; ++i)
+                                    $root.google.cloud.aiplatform.v1.DeployedModelRef.encode(message.deployedModels[i], writer.uint32(/* id 15, wireType 2 =*/122).fork()).ldelim();
+                            if (message.etag != null && Object.hasOwnProperty.call(message, "etag"))
+                                writer.uint32(/* id 16, wireType 2 =*/130).string(message.etag);
+                            if (message.labels != null && Object.hasOwnProperty.call(message, "labels"))
+                                for (var keys = Object.keys(message.labels), i = 0; i < keys.length; ++i)
+                                    writer.uint32(/* id 17, wireType 2 =*/138).fork().uint32(/* id 1, wireType 2 =*/10).string(keys[i]).uint32(/* id 2, wireType 2 =*/18).string(message.labels[keys[i]]).ldelim();
+                            if (message.supportedExportFormats != null && message.supportedExportFormats.length)
+                                for (var i = 0; i < message.supportedExportFormats.length; ++i)
+                                    $root.google.cloud.aiplatform.v1.Model.ExportFormat.encode(message.supportedExportFormats[i], writer.uint32(/* id 20, wireType 2 =*/162).fork()).ldelim();
+                            if (message.explanationSpec != null && Object.hasOwnProperty.call(message, "explanationSpec"))
+                                $root.google.cloud.aiplatform.v1.ExplanationSpec.encode(message.explanationSpec, writer.uint32(/* id 23, wireType 2 =*/186).fork()).ldelim();
+                            if (message.encryptionSpec != null && Object.hasOwnProperty.call(message, "encryptionSpec"))
+                                $root.google.cloud.aiplatform.v1.EncryptionSpec.encode(message.encryptionSpec, writer.uint32(/* id 24, wireType 2 =*/194).fork()).ldelim();
+                            if (message.artifactUri != null && Object.hasOwnProperty.call(message, "artifactUri"))
+                                writer.uint32(/* id 26, wireType 2 =*/210).string(message.artifactUri);
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified Model message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.Model.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.Model
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IModel} message Model message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        Model.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a Model message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.Model
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.Model} Model
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        Model.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.Model(), key, value;
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.name = reader.string();
+                                    break;
+                                case 2:
+                                    message.displayName = reader.string();
+                                    break;
+                                case 3:
+                                    message.description = reader.string();
+                                    break;
+                                case 4:
+                                    message.predictSchemata = $root.google.cloud.aiplatform.v1.PredictSchemata.decode(reader, reader.uint32());
+                                    break;
+                                case 5:
+                                    message.metadataSchemaUri = reader.string();
+                                    break;
+                                case 6:
+                                    message.metadata = $root.google.protobuf.Value.decode(reader, reader.uint32());
+                                    break;
+                                case 20:
+                                    if (!(message.supportedExportFormats && message.supportedExportFormats.length))
+                                        message.supportedExportFormats = [];
+                                    message.supportedExportFormats.push($root.google.cloud.aiplatform.v1.Model.ExportFormat.decode(reader, reader.uint32()));
+                                    break;
+                                case 7:
+                                    message.trainingPipeline = reader.string();
+                                    break;
+                                case 9:
+                                    message.containerSpec = $root.google.cloud.aiplatform.v1.ModelContainerSpec.decode(reader, reader.uint32());
+                                    break;
+                                case 26:
+                                    message.artifactUri = reader.string();
+                                    break;
+                                case 10:
+                                    if (!(message.supportedDeploymentResourcesTypes && message.supportedDeploymentResourcesTypes.length))
+                                        message.supportedDeploymentResourcesTypes = [];
+                                    if ((tag & 7) === 2) {
+                                        var end2 = reader.uint32() + reader.pos;
+                                        while (reader.pos < end2)
+                                            message.supportedDeploymentResourcesTypes.push(reader.int32());
+                                    } else
+                                        message.supportedDeploymentResourcesTypes.push(reader.int32());
+                                    break;
+                                case 11:
+                                    if (!(message.supportedInputStorageFormats && message.supportedInputStorageFormats.length))
+                                        message.supportedInputStorageFormats = [];
+                                    message.supportedInputStorageFormats.push(reader.string());
+                                    break;
+                                case 12:
+                                    if (!(message.supportedOutputStorageFormats && message.supportedOutputStorageFormats.length))
+                                        message.supportedOutputStorageFormats = [];
+                                    message.supportedOutputStorageFormats.push(reader.string());
+                                    break;
+                                case 13:
+                                    message.createTime = $root.google.protobuf.Timestamp.decode(reader, reader.uint32());
+                                    break;
+                                case 14:
+                                    message.updateTime = $root.google.protobuf.Timestamp.decode(reader, reader.uint32());
+                                    break;
+                                case 15:
+                                    if (!(message.deployedModels && message.deployedModels.length))
+                                        message.deployedModels = [];
+                                    message.deployedModels.push($root.google.cloud.aiplatform.v1.DeployedModelRef.decode(reader, reader.uint32()));
+                                    break;
+                                case 23:
+                                    message.explanationSpec = $root.google.cloud.aiplatform.v1.ExplanationSpec.decode(reader, reader.uint32());
+                                    break;
+                                case 16:
+                                    message.etag = reader.string();
+                                    break;
+                                case 17:
+                                    if (message.labels === $util.emptyObject)
+                                        message.labels = {};
+                                    var end2 = reader.uint32() + reader.pos;
+                                    key = "";
+                                    value = "";
+                                    while (reader.pos < end2) {
+                                        var tag2 = reader.uint32();
+                                        switch (tag2 >>> 3) {
+                                        case 1:
+                                            key = reader.string();
+                                            break;
+                                        case 2:
+                                            value = reader.string();
+                                            break;
+                                        default:
+                                            reader.skipType(tag2 & 7);
+                                            break;
+                                        }
+                                    }
+                                    message.labels[key] = value;
+                                    break;
+                                case 24:
+                                    message.encryptionSpec = $root.google.cloud.aiplatform.v1.EncryptionSpec.decode(reader, reader.uint32());
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a Model message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.Model
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.Model} Model
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        Model.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a Model message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.Model
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        Model.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.name != null && message.hasOwnProperty("name"))
+                                if (!$util.isString(message.name))
+                                    return "name: string expected";
+                            if (message.displayName != null && message.hasOwnProperty("displayName"))
+                                if (!$util.isString(message.displayName))
+                                    return "displayName: string expected";
+                            if (message.description != null && message.hasOwnProperty("description"))
+                                if (!$util.isString(message.description))
+                                    return "description: string expected";
+                            if (message.predictSchemata != null && message.hasOwnProperty("predictSchemata")) {
+                                var error = $root.google.cloud.aiplatform.v1.PredictSchemata.verify(message.predictSchemata);
+                                if (error)
+                                    return "predictSchemata." + error;
+                            }
+                            if (message.metadataSchemaUri != null && message.hasOwnProperty("metadataSchemaUri"))
+                                if (!$util.isString(message.metadataSchemaUri))
+                                    return "metadataSchemaUri: string expected";
+                            if (message.metadata != null && message.hasOwnProperty("metadata")) {
+                                var error = $root.google.protobuf.Value.verify(message.metadata);
+                                if (error)
+                                    return "metadata." + error;
+                            }
+                            if (message.supportedExportFormats != null && message.hasOwnProperty("supportedExportFormats")) {
+                                if (!Array.isArray(message.supportedExportFormats))
+                                    return "supportedExportFormats: array expected";
+                                for (var i = 0; i < message.supportedExportFormats.length; ++i) {
+                                    var error = $root.google.cloud.aiplatform.v1.Model.ExportFormat.verify(message.supportedExportFormats[i]);
+                                    if (error)
+                                        return "supportedExportFormats." + error;
+                                }
+                            }
+                            if (message.trainingPipeline != null && message.hasOwnProperty("trainingPipeline"))
+                                if (!$util.isString(message.trainingPipeline))
+                                    return "trainingPipeline: string expected";
+                            if (message.containerSpec != null && message.hasOwnProperty("containerSpec")) {
+                                var error = $root.google.cloud.aiplatform.v1.ModelContainerSpec.verify(message.containerSpec);
+                                if (error)
+                                    return "containerSpec." + error;
+                            }
+                            if (message.artifactUri != null && message.hasOwnProperty("artifactUri"))
+                                if (!$util.isString(message.artifactUri))
+                                    return "artifactUri: string expected";
+                            if (message.supportedDeploymentResourcesTypes != null && message.hasOwnProperty("supportedDeploymentResourcesTypes")) {
+                                if (!Array.isArray(message.supportedDeploymentResourcesTypes))
+                                    return "supportedDeploymentResourcesTypes: array expected";
+                                for (var i = 0; i < message.supportedDeploymentResourcesTypes.length; ++i)
+                                    switch (message.supportedDeploymentResourcesTypes[i]) {
+                                    default:
+                                        return "supportedDeploymentResourcesTypes: enum value[] expected";
+                                    case 0:
+                                    case 1:
+                                    case 2:
+                                        break;
+                                    }
+                            }
+                            if (message.supportedInputStorageFormats != null && message.hasOwnProperty("supportedInputStorageFormats")) {
+                                if (!Array.isArray(message.supportedInputStorageFormats))
+                                    return "supportedInputStorageFormats: array expected";
+                                for (var i = 0; i < message.supportedInputStorageFormats.length; ++i)
+                                    if (!$util.isString(message.supportedInputStorageFormats[i]))
+                                        return "supportedInputStorageFormats: string[] expected";
+                            }
+                            if (message.supportedOutputStorageFormats != null && message.hasOwnProperty("supportedOutputStorageFormats")) {
+                                if (!Array.isArray(message.supportedOutputStorageFormats))
+                                    return "supportedOutputStorageFormats: array expected";
+                                for (var i = 0; i < message.supportedOutputStorageFormats.length; ++i)
+                                    if (!$util.isString(message.supportedOutputStorageFormats[i]))
+                                        return "supportedOutputStorageFormats: string[] expected";
+                            }
+                            if (message.createTime != null && message.hasOwnProperty("createTime")) {
+                                var error = $root.google.protobuf.Timestamp.verify(message.createTime);
+                                if (error)
+                                    return "createTime." + error;
+                            }
+                            if (message.updateTime != null && message.hasOwnProperty("updateTime")) {
+                                var error = $root.google.protobuf.Timestamp.verify(message.updateTime);
+                                if (error)
+                                    return "updateTime." + error;
+                            }
+                            if (message.deployedModels != null && message.hasOwnProperty("deployedModels")) {
+                                if (!Array.isArray(message.deployedModels))
+                                    return "deployedModels: array expected";
+                                for (var i = 0; i < message.deployedModels.length; ++i) {
+                                    var error = $root.google.cloud.aiplatform.v1.DeployedModelRef.verify(message.deployedModels[i]);
+                                    if (error)
+                                        return "deployedModels." + error;
+                                }
+                            }
+                            if (message.explanationSpec != null && message.hasOwnProperty("explanationSpec")) {
+                                var error = $root.google.cloud.aiplatform.v1.ExplanationSpec.verify(message.explanationSpec);
+                                if (error)
+                                    return "explanationSpec." + error;
+                            }
+                            if (message.etag != null && message.hasOwnProperty("etag"))
+                                if (!$util.isString(message.etag))
+                                    return "etag: string expected";
+                            if (message.labels != null && message.hasOwnProperty("labels")) {
+                                if (!$util.isObject(message.labels))
+                                    return "labels: object expected";
+                                var key = Object.keys(message.labels);
+                                for (var i = 0; i < key.length; ++i)
+                                    if (!$util.isString(message.labels[key[i]]))
+                                        return "labels: string{k:string} expected";
+                            }
+                            if (message.encryptionSpec != null && message.hasOwnProperty("encryptionSpec")) {
+                                var error = $root.google.cloud.aiplatform.v1.EncryptionSpec.verify(message.encryptionSpec);
+                                if (error)
+                                    return "encryptionSpec." + error;
+                            }
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a Model message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.Model
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.Model} Model
+                         */
+                        Model.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.Model)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.Model();
+                            if (object.name != null)
+                                message.name = String(object.name);
+                            if (object.displayName != null)
+                                message.displayName = String(object.displayName);
+                            if (object.description != null)
+                                message.description = String(object.description);
+                            if (object.predictSchemata != null) {
+                                if (typeof object.predictSchemata !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.Model.predictSchemata: object expected");
+                                message.predictSchemata = $root.google.cloud.aiplatform.v1.PredictSchemata.fromObject(object.predictSchemata);
+                            }
+                            if (object.metadataSchemaUri != null)
+                                message.metadataSchemaUri = String(object.metadataSchemaUri);
+                            if (object.metadata != null) {
+                                if (typeof object.metadata !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.Model.metadata: object expected");
+                                message.metadata = $root.google.protobuf.Value.fromObject(object.metadata);
+                            }
+                            if (object.supportedExportFormats) {
+                                if (!Array.isArray(object.supportedExportFormats))
+                                    throw TypeError(".google.cloud.aiplatform.v1.Model.supportedExportFormats: array expected");
+                                message.supportedExportFormats = [];
+                                for (var i = 0; i < object.supportedExportFormats.length; ++i) {
+                                    if (typeof object.supportedExportFormats[i] !== "object")
+                                        throw TypeError(".google.cloud.aiplatform.v1.Model.supportedExportFormats: object expected");
+                                    message.supportedExportFormats[i] = $root.google.cloud.aiplatform.v1.Model.ExportFormat.fromObject(object.supportedExportFormats[i]);
+                                }
+                            }
+                            if (object.trainingPipeline != null)
+                                message.trainingPipeline = String(object.trainingPipeline);
+                            if (object.containerSpec != null) {
+                                if (typeof object.containerSpec !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.Model.containerSpec: object expected");
+                                message.containerSpec = $root.google.cloud.aiplatform.v1.ModelContainerSpec.fromObject(object.containerSpec);
+                            }
+                            if (object.artifactUri != null)
+                                message.artifactUri = String(object.artifactUri);
+                            if (object.supportedDeploymentResourcesTypes) {
+                                if (!Array.isArray(object.supportedDeploymentResourcesTypes))
+                                    throw TypeError(".google.cloud.aiplatform.v1.Model.supportedDeploymentResourcesTypes: array expected");
+                                message.supportedDeploymentResourcesTypes = [];
+                                for (var i = 0; i < object.supportedDeploymentResourcesTypes.length; ++i)
+                                    switch (object.supportedDeploymentResourcesTypes[i]) {
+                                    default:
+                                    case "DEPLOYMENT_RESOURCES_TYPE_UNSPECIFIED":
+                                    case 0:
+                                        message.supportedDeploymentResourcesTypes[i] = 0;
+                                        break;
+                                    case "DEDICATED_RESOURCES":
+                                    case 1:
+                                        message.supportedDeploymentResourcesTypes[i] = 1;
+                                        break;
+                                    case "AUTOMATIC_RESOURCES":
+                                    case 2:
+                                        message.supportedDeploymentResourcesTypes[i] = 2;
+                                        break;
+                                    }
+                            }
+                            if (object.supportedInputStorageFormats) {
+                                if (!Array.isArray(object.supportedInputStorageFormats))
+                                    throw TypeError(".google.cloud.aiplatform.v1.Model.supportedInputStorageFormats: array expected");
+                                message.supportedInputStorageFormats = [];
+                                for (var i = 0; i < object.supportedInputStorageFormats.length; ++i)
+                                    message.supportedInputStorageFormats[i] = String(object.supportedInputStorageFormats[i]);
+                            }
+                            if (object.supportedOutputStorageFormats) {
+                                if (!Array.isArray(object.supportedOutputStorageFormats))
+                                    throw TypeError(".google.cloud.aiplatform.v1.Model.supportedOutputStorageFormats: array expected");
+                                message.supportedOutputStorageFormats = [];
+                                for (var i = 0; i < object.supportedOutputStorageFormats.length; ++i)
+                                    message.supportedOutputStorageFormats[i] = String(object.supportedOutputStorageFormats[i]);
+                            }
+                            if (object.createTime != null) {
+                                if (typeof object.createTime !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.Model.createTime: object expected");
+                                message.createTime = $root.google.protobuf.Timestamp.fromObject(object.createTime);
+                            }
+                            if (object.updateTime != null) {
+                                if (typeof object.updateTime !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.Model.updateTime: object expected");
+                                message.updateTime = $root.google.protobuf.Timestamp.fromObject(object.updateTime);
+                            }
+                            if (object.deployedModels) {
+                                if (!Array.isArray(object.deployedModels))
+                                    throw TypeError(".google.cloud.aiplatform.v1.Model.deployedModels: array expected");
+                                message.deployedModels = [];
+                                for (var i = 0; i < object.deployedModels.length; ++i) {
+                                    if (typeof object.deployedModels[i] !== "object")
+                                        throw TypeError(".google.cloud.aiplatform.v1.Model.deployedModels: object expected");
+                                    message.deployedModels[i] = $root.google.cloud.aiplatform.v1.DeployedModelRef.fromObject(object.deployedModels[i]);
+                                }
+                            }
+                            if (object.explanationSpec != null) {
+                                if (typeof object.explanationSpec !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.Model.explanationSpec: object expected");
+                                message.explanationSpec = $root.google.cloud.aiplatform.v1.ExplanationSpec.fromObject(object.explanationSpec);
+                            }
+                            if (object.etag != null)
+                                message.etag = String(object.etag);
+                            if (object.labels) {
+                                if (typeof object.labels !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.Model.labels: object expected");
+                                message.labels = {};
+                                for (var keys = Object.keys(object.labels), i = 0; i < keys.length; ++i)
+                                    message.labels[keys[i]] = String(object.labels[keys[i]]);
+                            }
+                            if (object.encryptionSpec != null) {
+                                if (typeof object.encryptionSpec !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.Model.encryptionSpec: object expected");
+                                message.encryptionSpec = $root.google.cloud.aiplatform.v1.EncryptionSpec.fromObject(object.encryptionSpec);
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a Model message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.Model
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.Model} message Model
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        Model.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.arrays || options.defaults) {
+                                object.supportedDeploymentResourcesTypes = [];
+                                object.supportedInputStorageFormats = [];
+                                object.supportedOutputStorageFormats = [];
+                                object.deployedModels = [];
+                                object.supportedExportFormats = [];
+                            }
+                            if (options.objects || options.defaults)
+                                object.labels = {};
+                            if (options.defaults) {
+                                object.name = "";
+                                object.displayName = "";
+                                object.description = "";
+                                object.predictSchemata = null;
+                                object.metadataSchemaUri = "";
+                                object.metadata = null;
+                                object.trainingPipeline = "";
+                                object.containerSpec = null;
+                                object.createTime = null;
+                                object.updateTime = null;
+                                object.etag = "";
+                                object.explanationSpec = null;
+                                object.encryptionSpec = null;
+                                object.artifactUri = "";
+                            }
+                            if (message.name != null && message.hasOwnProperty("name"))
+                                object.name = message.name;
+                            if (message.displayName != null && message.hasOwnProperty("displayName"))
+                                object.displayName = message.displayName;
+                            if (message.description != null && message.hasOwnProperty("description"))
+                                object.description = message.description;
+                            if (message.predictSchemata != null && message.hasOwnProperty("predictSchemata"))
+                                object.predictSchemata = $root.google.cloud.aiplatform.v1.PredictSchemata.toObject(message.predictSchemata, options);
+                            if (message.metadataSchemaUri != null && message.hasOwnProperty("metadataSchemaUri"))
+                                object.metadataSchemaUri = message.metadataSchemaUri;
+                            if (message.metadata != null && message.hasOwnProperty("metadata"))
+                                object.metadata = $root.google.protobuf.Value.toObject(message.metadata, options);
+                            if (message.trainingPipeline != null && message.hasOwnProperty("trainingPipeline"))
+                                object.trainingPipeline = message.trainingPipeline;
+                            if (message.containerSpec != null && message.hasOwnProperty("containerSpec"))
+                                object.containerSpec = $root.google.cloud.aiplatform.v1.ModelContainerSpec.toObject(message.containerSpec, options);
+                            if (message.supportedDeploymentResourcesTypes && message.supportedDeploymentResourcesTypes.length) {
+                                object.supportedDeploymentResourcesTypes = [];
+                                for (var j = 0; j < message.supportedDeploymentResourcesTypes.length; ++j)
+                                    object.supportedDeploymentResourcesTypes[j] = options.enums === String ? $root.google.cloud.aiplatform.v1.Model.DeploymentResourcesType[message.supportedDeploymentResourcesTypes[j]] : message.supportedDeploymentResourcesTypes[j];
+                            }
+                            if (message.supportedInputStorageFormats && message.supportedInputStorageFormats.length) {
+                                object.supportedInputStorageFormats = [];
+                                for (var j = 0; j < message.supportedInputStorageFormats.length; ++j)
+                                    object.supportedInputStorageFormats[j] = message.supportedInputStorageFormats[j];
+                            }
+                            if (message.supportedOutputStorageFormats && message.supportedOutputStorageFormats.length) {
+                                object.supportedOutputStorageFormats = [];
+                                for (var j = 0; j < message.supportedOutputStorageFormats.length; ++j)
+                                    object.supportedOutputStorageFormats[j] = message.supportedOutputStorageFormats[j];
+                            }
+                            if (message.createTime != null && message.hasOwnProperty("createTime"))
+                                object.createTime = $root.google.protobuf.Timestamp.toObject(message.createTime, options);
+                            if (message.updateTime != null && message.hasOwnProperty("updateTime"))
+                                object.updateTime = $root.google.protobuf.Timestamp.toObject(message.updateTime, options);
+                            if (message.deployedModels && message.deployedModels.length) {
+                                object.deployedModels = [];
+                                for (var j = 0; j < message.deployedModels.length; ++j)
+                                    object.deployedModels[j] = $root.google.cloud.aiplatform.v1.DeployedModelRef.toObject(message.deployedModels[j], options);
+                            }
+                            if (message.etag != null && message.hasOwnProperty("etag"))
+                                object.etag = message.etag;
+                            var keys2;
+                            if (message.labels && (keys2 = Object.keys(message.labels)).length) {
+                                object.labels = {};
+                                for (var j = 0; j < keys2.length; ++j)
+                                    object.labels[keys2[j]] = message.labels[keys2[j]];
+                            }
+                            if (message.supportedExportFormats && message.supportedExportFormats.length) {
+                                object.supportedExportFormats = [];
+                                for (var j = 0; j < message.supportedExportFormats.length; ++j)
+                                    object.supportedExportFormats[j] = $root.google.cloud.aiplatform.v1.Model.ExportFormat.toObject(message.supportedExportFormats[j], options);
+                            }
+                            if (message.explanationSpec != null && message.hasOwnProperty("explanationSpec"))
+                                object.explanationSpec = $root.google.cloud.aiplatform.v1.ExplanationSpec.toObject(message.explanationSpec, options);
+                            if (message.encryptionSpec != null && message.hasOwnProperty("encryptionSpec"))
+                                object.encryptionSpec = $root.google.cloud.aiplatform.v1.EncryptionSpec.toObject(message.encryptionSpec, options);
+                            if (message.artifactUri != null && message.hasOwnProperty("artifactUri"))
+                                object.artifactUri = message.artifactUri;
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this Model to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.Model
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        Model.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        Model.ExportFormat = (function() {
+    
+                            /**
+                             * Properties of an ExportFormat.
+                             * @memberof google.cloud.aiplatform.v1.Model
+                             * @interface IExportFormat
+                             * @property {string|null} [id] ExportFormat id
+                             * @property {Array.<google.cloud.aiplatform.v1.Model.ExportFormat.ExportableContent>|null} [exportableContents] ExportFormat exportableContents
+                             */
+    
+                            /**
+                             * Constructs a new ExportFormat.
+                             * @memberof google.cloud.aiplatform.v1.Model
+                             * @classdesc Represents an ExportFormat.
+                             * @implements IExportFormat
+                             * @constructor
+                             * @param {google.cloud.aiplatform.v1.Model.IExportFormat=} [properties] Properties to set
+                             */
+                            function ExportFormat(properties) {
+                                this.exportableContents = [];
+                                if (properties)
+                                    for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                        if (properties[keys[i]] != null)
+                                            this[keys[i]] = properties[keys[i]];
+                            }
+    
+                            /**
+                             * ExportFormat id.
+                             * @member {string} id
+                             * @memberof google.cloud.aiplatform.v1.Model.ExportFormat
+                             * @instance
+                             */
+                            ExportFormat.prototype.id = "";
+    
+                            /**
+                             * ExportFormat exportableContents.
+                             * @member {Array.<google.cloud.aiplatform.v1.Model.ExportFormat.ExportableContent>} exportableContents
+                             * @memberof google.cloud.aiplatform.v1.Model.ExportFormat
+                             * @instance
+                             */
+                            ExportFormat.prototype.exportableContents = $util.emptyArray;
+    
+                            /**
+                             * Creates a new ExportFormat instance using the specified properties.
+                             * @function create
+                             * @memberof google.cloud.aiplatform.v1.Model.ExportFormat
+                             * @static
+                             * @param {google.cloud.aiplatform.v1.Model.IExportFormat=} [properties] Properties to set
+                             * @returns {google.cloud.aiplatform.v1.Model.ExportFormat} ExportFormat instance
+                             */
+                            ExportFormat.create = function create(properties) {
+                                return new ExportFormat(properties);
+                            };
+    
+                            /**
+                             * Encodes the specified ExportFormat message. Does not implicitly {@link google.cloud.aiplatform.v1.Model.ExportFormat.verify|verify} messages.
+                             * @function encode
+                             * @memberof google.cloud.aiplatform.v1.Model.ExportFormat
+                             * @static
+                             * @param {google.cloud.aiplatform.v1.Model.IExportFormat} message ExportFormat message or plain object to encode
+                             * @param {$protobuf.Writer} [writer] Writer to encode to
+                             * @returns {$protobuf.Writer} Writer
+                             */
+                            ExportFormat.encode = function encode(message, writer) {
+                                if (!writer)
+                                    writer = $Writer.create();
+                                if (message.id != null && Object.hasOwnProperty.call(message, "id"))
+                                    writer.uint32(/* id 1, wireType 2 =*/10).string(message.id);
+                                if (message.exportableContents != null && message.exportableContents.length) {
+                                    writer.uint32(/* id 2, wireType 2 =*/18).fork();
+                                    for (var i = 0; i < message.exportableContents.length; ++i)
+                                        writer.int32(message.exportableContents[i]);
+                                    writer.ldelim();
+                                }
+                                return writer;
+                            };
+    
+                            /**
+                             * Encodes the specified ExportFormat message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.Model.ExportFormat.verify|verify} messages.
+                             * @function encodeDelimited
+                             * @memberof google.cloud.aiplatform.v1.Model.ExportFormat
+                             * @static
+                             * @param {google.cloud.aiplatform.v1.Model.IExportFormat} message ExportFormat message or plain object to encode
+                             * @param {$protobuf.Writer} [writer] Writer to encode to
+                             * @returns {$protobuf.Writer} Writer
+                             */
+                            ExportFormat.encodeDelimited = function encodeDelimited(message, writer) {
+                                return this.encode(message, writer).ldelim();
+                            };
+    
+                            /**
+                             * Decodes an ExportFormat message from the specified reader or buffer.
+                             * @function decode
+                             * @memberof google.cloud.aiplatform.v1.Model.ExportFormat
+                             * @static
+                             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                             * @param {number} [length] Message length if known beforehand
+                             * @returns {google.cloud.aiplatform.v1.Model.ExportFormat} ExportFormat
+                             * @throws {Error} If the payload is not a reader or valid buffer
+                             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                             */
+                            ExportFormat.decode = function decode(reader, length) {
+                                if (!(reader instanceof $Reader))
+                                    reader = $Reader.create(reader);
+                                var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.Model.ExportFormat();
+                                while (reader.pos < end) {
+                                    var tag = reader.uint32();
+                                    switch (tag >>> 3) {
+                                    case 1:
+                                        message.id = reader.string();
+                                        break;
+                                    case 2:
+                                        if (!(message.exportableContents && message.exportableContents.length))
+                                            message.exportableContents = [];
+                                        if ((tag & 7) === 2) {
+                                            var end2 = reader.uint32() + reader.pos;
+                                            while (reader.pos < end2)
+                                                message.exportableContents.push(reader.int32());
+                                        } else
+                                            message.exportableContents.push(reader.int32());
+                                        break;
+                                    default:
+                                        reader.skipType(tag & 7);
+                                        break;
+                                    }
+                                }
+                                return message;
+                            };
+    
+                            /**
+                             * Decodes an ExportFormat message from the specified reader or buffer, length delimited.
+                             * @function decodeDelimited
+                             * @memberof google.cloud.aiplatform.v1.Model.ExportFormat
+                             * @static
+                             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                             * @returns {google.cloud.aiplatform.v1.Model.ExportFormat} ExportFormat
+                             * @throws {Error} If the payload is not a reader or valid buffer
+                             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                             */
+                            ExportFormat.decodeDelimited = function decodeDelimited(reader) {
+                                if (!(reader instanceof $Reader))
+                                    reader = new $Reader(reader);
+                                return this.decode(reader, reader.uint32());
+                            };
+    
+                            /**
+                             * Verifies an ExportFormat message.
+                             * @function verify
+                             * @memberof google.cloud.aiplatform.v1.Model.ExportFormat
+                             * @static
+                             * @param {Object.<string,*>} message Plain object to verify
+                             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                             */
+                            ExportFormat.verify = function verify(message) {
+                                if (typeof message !== "object" || message === null)
+                                    return "object expected";
+                                if (message.id != null && message.hasOwnProperty("id"))
+                                    if (!$util.isString(message.id))
+                                        return "id: string expected";
+                                if (message.exportableContents != null && message.hasOwnProperty("exportableContents")) {
+                                    if (!Array.isArray(message.exportableContents))
+                                        return "exportableContents: array expected";
+                                    for (var i = 0; i < message.exportableContents.length; ++i)
+                                        switch (message.exportableContents[i]) {
+                                        default:
+                                            return "exportableContents: enum value[] expected";
+                                        case 0:
+                                        case 1:
+                                        case 2:
+                                            break;
+                                        }
+                                }
+                                return null;
+                            };
+    
+                            /**
+                             * Creates an ExportFormat message from a plain object. Also converts values to their respective internal types.
+                             * @function fromObject
+                             * @memberof google.cloud.aiplatform.v1.Model.ExportFormat
+                             * @static
+                             * @param {Object.<string,*>} object Plain object
+                             * @returns {google.cloud.aiplatform.v1.Model.ExportFormat} ExportFormat
+                             */
+                            ExportFormat.fromObject = function fromObject(object) {
+                                if (object instanceof $root.google.cloud.aiplatform.v1.Model.ExportFormat)
+                                    return object;
+                                var message = new $root.google.cloud.aiplatform.v1.Model.ExportFormat();
+                                if (object.id != null)
+                                    message.id = String(object.id);
+                                if (object.exportableContents) {
+                                    if (!Array.isArray(object.exportableContents))
+                                        throw TypeError(".google.cloud.aiplatform.v1.Model.ExportFormat.exportableContents: array expected");
+                                    message.exportableContents = [];
+                                    for (var i = 0; i < object.exportableContents.length; ++i)
+                                        switch (object.exportableContents[i]) {
+                                        default:
+                                        case "EXPORTABLE_CONTENT_UNSPECIFIED":
+                                        case 0:
+                                            message.exportableContents[i] = 0;
+                                            break;
+                                        case "ARTIFACT":
+                                        case 1:
+                                            message.exportableContents[i] = 1;
+                                            break;
+                                        case "IMAGE":
+                                        case 2:
+                                            message.exportableContents[i] = 2;
+                                            break;
+                                        }
+                                }
+                                return message;
+                            };
+    
+                            /**
+                             * Creates a plain object from an ExportFormat message. Also converts values to other types if specified.
+                             * @function toObject
+                             * @memberof google.cloud.aiplatform.v1.Model.ExportFormat
+                             * @static
+                             * @param {google.cloud.aiplatform.v1.Model.ExportFormat} message ExportFormat
+                             * @param {$protobuf.IConversionOptions} [options] Conversion options
+                             * @returns {Object.<string,*>} Plain object
+                             */
+                            ExportFormat.toObject = function toObject(message, options) {
+                                if (!options)
+                                    options = {};
+                                var object = {};
+                                if (options.arrays || options.defaults)
+                                    object.exportableContents = [];
+                                if (options.defaults)
+                                    object.id = "";
+                                if (message.id != null && message.hasOwnProperty("id"))
+                                    object.id = message.id;
+                                if (message.exportableContents && message.exportableContents.length) {
+                                    object.exportableContents = [];
+                                    for (var j = 0; j < message.exportableContents.length; ++j)
+                                        object.exportableContents[j] = options.enums === String ? $root.google.cloud.aiplatform.v1.Model.ExportFormat.ExportableContent[message.exportableContents[j]] : message.exportableContents[j];
+                                }
+                                return object;
+                            };
+    
+                            /**
+                             * Converts this ExportFormat to JSON.
+                             * @function toJSON
+                             * @memberof google.cloud.aiplatform.v1.Model.ExportFormat
+                             * @instance
+                             * @returns {Object.<string,*>} JSON object
+                             */
+                            ExportFormat.prototype.toJSON = function toJSON() {
+                                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                            };
+    
+                            /**
+                             * ExportableContent enum.
+                             * @name google.cloud.aiplatform.v1.Model.ExportFormat.ExportableContent
+                             * @enum {number}
+                             * @property {number} EXPORTABLE_CONTENT_UNSPECIFIED=0 EXPORTABLE_CONTENT_UNSPECIFIED value
+                             * @property {number} ARTIFACT=1 ARTIFACT value
+                             * @property {number} IMAGE=2 IMAGE value
+                             */
+                            ExportFormat.ExportableContent = (function() {
+                                var valuesById = {}, values = Object.create(valuesById);
+                                values[valuesById[0] = "EXPORTABLE_CONTENT_UNSPECIFIED"] = 0;
+                                values[valuesById[1] = "ARTIFACT"] = 1;
+                                values[valuesById[2] = "IMAGE"] = 2;
+                                return values;
+                            })();
+    
+                            return ExportFormat;
+                        })();
+    
+                        /**
+                         * DeploymentResourcesType enum.
+                         * @name google.cloud.aiplatform.v1.Model.DeploymentResourcesType
+                         * @enum {number}
+                         * @property {number} DEPLOYMENT_RESOURCES_TYPE_UNSPECIFIED=0 DEPLOYMENT_RESOURCES_TYPE_UNSPECIFIED value
+                         * @property {number} DEDICATED_RESOURCES=1 DEDICATED_RESOURCES value
+                         * @property {number} AUTOMATIC_RESOURCES=2 AUTOMATIC_RESOURCES value
+                         */
+                        Model.DeploymentResourcesType = (function() {
+                            var valuesById = {}, values = Object.create(valuesById);
+                            values[valuesById[0] = "DEPLOYMENT_RESOURCES_TYPE_UNSPECIFIED"] = 0;
+                            values[valuesById[1] = "DEDICATED_RESOURCES"] = 1;
+                            values[valuesById[2] = "AUTOMATIC_RESOURCES"] = 2;
+                            return values;
+                        })();
+    
+                        return Model;
+                    })();
+    
+                    v1.PredictSchemata = (function() {
+    
+                        /**
+                         * Properties of a PredictSchemata.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface IPredictSchemata
+                         * @property {string|null} [instanceSchemaUri] PredictSchemata instanceSchemaUri
+                         * @property {string|null} [parametersSchemaUri] PredictSchemata parametersSchemaUri
+                         * @property {string|null} [predictionSchemaUri] PredictSchemata predictionSchemaUri
+                         */
+    
+                        /**
+                         * Constructs a new PredictSchemata.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents a PredictSchemata.
+                         * @implements IPredictSchemata
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.IPredictSchemata=} [properties] Properties to set
+                         */
+                        function PredictSchemata(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * PredictSchemata instanceSchemaUri.
+                         * @member {string} instanceSchemaUri
+                         * @memberof google.cloud.aiplatform.v1.PredictSchemata
+                         * @instance
+                         */
+                        PredictSchemata.prototype.instanceSchemaUri = "";
+    
+                        /**
+                         * PredictSchemata parametersSchemaUri.
+                         * @member {string} parametersSchemaUri
+                         * @memberof google.cloud.aiplatform.v1.PredictSchemata
+                         * @instance
+                         */
+                        PredictSchemata.prototype.parametersSchemaUri = "";
+    
+                        /**
+                         * PredictSchemata predictionSchemaUri.
+                         * @member {string} predictionSchemaUri
+                         * @memberof google.cloud.aiplatform.v1.PredictSchemata
+                         * @instance
+                         */
+                        PredictSchemata.prototype.predictionSchemaUri = "";
+    
+                        /**
+                         * Creates a new PredictSchemata instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.PredictSchemata
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IPredictSchemata=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.PredictSchemata} PredictSchemata instance
+                         */
+                        PredictSchemata.create = function create(properties) {
+                            return new PredictSchemata(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified PredictSchemata message. Does not implicitly {@link google.cloud.aiplatform.v1.PredictSchemata.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.PredictSchemata
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IPredictSchemata} message PredictSchemata message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        PredictSchemata.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.instanceSchemaUri != null && Object.hasOwnProperty.call(message, "instanceSchemaUri"))
+                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.instanceSchemaUri);
+                            if (message.parametersSchemaUri != null && Object.hasOwnProperty.call(message, "parametersSchemaUri"))
+                                writer.uint32(/* id 2, wireType 2 =*/18).string(message.parametersSchemaUri);
+                            if (message.predictionSchemaUri != null && Object.hasOwnProperty.call(message, "predictionSchemaUri"))
+                                writer.uint32(/* id 3, wireType 2 =*/26).string(message.predictionSchemaUri);
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified PredictSchemata message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.PredictSchemata.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.PredictSchemata
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IPredictSchemata} message PredictSchemata message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        PredictSchemata.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a PredictSchemata message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.PredictSchemata
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.PredictSchemata} PredictSchemata
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        PredictSchemata.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.PredictSchemata();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.instanceSchemaUri = reader.string();
+                                    break;
+                                case 2:
+                                    message.parametersSchemaUri = reader.string();
+                                    break;
+                                case 3:
+                                    message.predictionSchemaUri = reader.string();
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a PredictSchemata message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.PredictSchemata
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.PredictSchemata} PredictSchemata
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        PredictSchemata.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a PredictSchemata message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.PredictSchemata
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        PredictSchemata.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.instanceSchemaUri != null && message.hasOwnProperty("instanceSchemaUri"))
+                                if (!$util.isString(message.instanceSchemaUri))
+                                    return "instanceSchemaUri: string expected";
+                            if (message.parametersSchemaUri != null && message.hasOwnProperty("parametersSchemaUri"))
+                                if (!$util.isString(message.parametersSchemaUri))
+                                    return "parametersSchemaUri: string expected";
+                            if (message.predictionSchemaUri != null && message.hasOwnProperty("predictionSchemaUri"))
+                                if (!$util.isString(message.predictionSchemaUri))
+                                    return "predictionSchemaUri: string expected";
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a PredictSchemata message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.PredictSchemata
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.PredictSchemata} PredictSchemata
+                         */
+                        PredictSchemata.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.PredictSchemata)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.PredictSchemata();
+                            if (object.instanceSchemaUri != null)
+                                message.instanceSchemaUri = String(object.instanceSchemaUri);
+                            if (object.parametersSchemaUri != null)
+                                message.parametersSchemaUri = String(object.parametersSchemaUri);
+                            if (object.predictionSchemaUri != null)
+                                message.predictionSchemaUri = String(object.predictionSchemaUri);
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a PredictSchemata message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.PredictSchemata
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.PredictSchemata} message PredictSchemata
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        PredictSchemata.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults) {
+                                object.instanceSchemaUri = "";
+                                object.parametersSchemaUri = "";
+                                object.predictionSchemaUri = "";
+                            }
+                            if (message.instanceSchemaUri != null && message.hasOwnProperty("instanceSchemaUri"))
+                                object.instanceSchemaUri = message.instanceSchemaUri;
+                            if (message.parametersSchemaUri != null && message.hasOwnProperty("parametersSchemaUri"))
+                                object.parametersSchemaUri = message.parametersSchemaUri;
+                            if (message.predictionSchemaUri != null && message.hasOwnProperty("predictionSchemaUri"))
+                                object.predictionSchemaUri = message.predictionSchemaUri;
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this PredictSchemata to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.PredictSchemata
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        PredictSchemata.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return PredictSchemata;
+                    })();
+    
+                    v1.ModelContainerSpec = (function() {
+    
+                        /**
+                         * Properties of a ModelContainerSpec.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface IModelContainerSpec
+                         * @property {string|null} [imageUri] ModelContainerSpec imageUri
+                         * @property {Array.<string>|null} [command] ModelContainerSpec command
+                         * @property {Array.<string>|null} [args] ModelContainerSpec args
+                         * @property {Array.<google.cloud.aiplatform.v1.IEnvVar>|null} [env] ModelContainerSpec env
+                         * @property {Array.<google.cloud.aiplatform.v1.IPort>|null} [ports] ModelContainerSpec ports
+                         * @property {string|null} [predictRoute] ModelContainerSpec predictRoute
+                         * @property {string|null} [healthRoute] ModelContainerSpec healthRoute
+                         */
+    
+                        /**
+                         * Constructs a new ModelContainerSpec.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents a ModelContainerSpec.
+                         * @implements IModelContainerSpec
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.IModelContainerSpec=} [properties] Properties to set
+                         */
+                        function ModelContainerSpec(properties) {
+                            this.command = [];
+                            this.args = [];
+                            this.env = [];
+                            this.ports = [];
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * ModelContainerSpec imageUri.
+                         * @member {string} imageUri
+                         * @memberof google.cloud.aiplatform.v1.ModelContainerSpec
+                         * @instance
+                         */
+                        ModelContainerSpec.prototype.imageUri = "";
+    
+                        /**
+                         * ModelContainerSpec command.
+                         * @member {Array.<string>} command
+                         * @memberof google.cloud.aiplatform.v1.ModelContainerSpec
+                         * @instance
+                         */
+                        ModelContainerSpec.prototype.command = $util.emptyArray;
+    
+                        /**
+                         * ModelContainerSpec args.
+                         * @member {Array.<string>} args
+                         * @memberof google.cloud.aiplatform.v1.ModelContainerSpec
+                         * @instance
+                         */
+                        ModelContainerSpec.prototype.args = $util.emptyArray;
+    
+                        /**
+                         * ModelContainerSpec env.
+                         * @member {Array.<google.cloud.aiplatform.v1.IEnvVar>} env
+                         * @memberof google.cloud.aiplatform.v1.ModelContainerSpec
+                         * @instance
+                         */
+                        ModelContainerSpec.prototype.env = $util.emptyArray;
+    
+                        /**
+                         * ModelContainerSpec ports.
+                         * @member {Array.<google.cloud.aiplatform.v1.IPort>} ports
+                         * @memberof google.cloud.aiplatform.v1.ModelContainerSpec
+                         * @instance
+                         */
+                        ModelContainerSpec.prototype.ports = $util.emptyArray;
+    
+                        /**
+                         * ModelContainerSpec predictRoute.
+                         * @member {string} predictRoute
+                         * @memberof google.cloud.aiplatform.v1.ModelContainerSpec
+                         * @instance
+                         */
+                        ModelContainerSpec.prototype.predictRoute = "";
+    
+                        /**
+                         * ModelContainerSpec healthRoute.
+                         * @member {string} healthRoute
+                         * @memberof google.cloud.aiplatform.v1.ModelContainerSpec
+                         * @instance
+                         */
+                        ModelContainerSpec.prototype.healthRoute = "";
+    
+                        /**
+                         * Creates a new ModelContainerSpec instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.ModelContainerSpec
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IModelContainerSpec=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.ModelContainerSpec} ModelContainerSpec instance
+                         */
+                        ModelContainerSpec.create = function create(properties) {
+                            return new ModelContainerSpec(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified ModelContainerSpec message. Does not implicitly {@link google.cloud.aiplatform.v1.ModelContainerSpec.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.ModelContainerSpec
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IModelContainerSpec} message ModelContainerSpec message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        ModelContainerSpec.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.imageUri != null && Object.hasOwnProperty.call(message, "imageUri"))
+                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.imageUri);
+                            if (message.command != null && message.command.length)
+                                for (var i = 0; i < message.command.length; ++i)
+                                    writer.uint32(/* id 2, wireType 2 =*/18).string(message.command[i]);
+                            if (message.args != null && message.args.length)
+                                for (var i = 0; i < message.args.length; ++i)
+                                    writer.uint32(/* id 3, wireType 2 =*/26).string(message.args[i]);
+                            if (message.env != null && message.env.length)
+                                for (var i = 0; i < message.env.length; ++i)
+                                    $root.google.cloud.aiplatform.v1.EnvVar.encode(message.env[i], writer.uint32(/* id 4, wireType 2 =*/34).fork()).ldelim();
+                            if (message.ports != null && message.ports.length)
+                                for (var i = 0; i < message.ports.length; ++i)
+                                    $root.google.cloud.aiplatform.v1.Port.encode(message.ports[i], writer.uint32(/* id 5, wireType 2 =*/42).fork()).ldelim();
+                            if (message.predictRoute != null && Object.hasOwnProperty.call(message, "predictRoute"))
+                                writer.uint32(/* id 6, wireType 2 =*/50).string(message.predictRoute);
+                            if (message.healthRoute != null && Object.hasOwnProperty.call(message, "healthRoute"))
+                                writer.uint32(/* id 7, wireType 2 =*/58).string(message.healthRoute);
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified ModelContainerSpec message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.ModelContainerSpec.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.ModelContainerSpec
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IModelContainerSpec} message ModelContainerSpec message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        ModelContainerSpec.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a ModelContainerSpec message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.ModelContainerSpec
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.ModelContainerSpec} ModelContainerSpec
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        ModelContainerSpec.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.ModelContainerSpec();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.imageUri = reader.string();
+                                    break;
+                                case 2:
+                                    if (!(message.command && message.command.length))
+                                        message.command = [];
+                                    message.command.push(reader.string());
+                                    break;
+                                case 3:
+                                    if (!(message.args && message.args.length))
+                                        message.args = [];
+                                    message.args.push(reader.string());
+                                    break;
+                                case 4:
+                                    if (!(message.env && message.env.length))
+                                        message.env = [];
+                                    message.env.push($root.google.cloud.aiplatform.v1.EnvVar.decode(reader, reader.uint32()));
+                                    break;
+                                case 5:
+                                    if (!(message.ports && message.ports.length))
+                                        message.ports = [];
+                                    message.ports.push($root.google.cloud.aiplatform.v1.Port.decode(reader, reader.uint32()));
+                                    break;
+                                case 6:
+                                    message.predictRoute = reader.string();
+                                    break;
+                                case 7:
+                                    message.healthRoute = reader.string();
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a ModelContainerSpec message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.ModelContainerSpec
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.ModelContainerSpec} ModelContainerSpec
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        ModelContainerSpec.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a ModelContainerSpec message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.ModelContainerSpec
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        ModelContainerSpec.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.imageUri != null && message.hasOwnProperty("imageUri"))
+                                if (!$util.isString(message.imageUri))
+                                    return "imageUri: string expected";
+                            if (message.command != null && message.hasOwnProperty("command")) {
+                                if (!Array.isArray(message.command))
+                                    return "command: array expected";
+                                for (var i = 0; i < message.command.length; ++i)
+                                    if (!$util.isString(message.command[i]))
+                                        return "command: string[] expected";
+                            }
+                            if (message.args != null && message.hasOwnProperty("args")) {
+                                if (!Array.isArray(message.args))
+                                    return "args: array expected";
+                                for (var i = 0; i < message.args.length; ++i)
+                                    if (!$util.isString(message.args[i]))
+                                        return "args: string[] expected";
+                            }
+                            if (message.env != null && message.hasOwnProperty("env")) {
+                                if (!Array.isArray(message.env))
+                                    return "env: array expected";
+                                for (var i = 0; i < message.env.length; ++i) {
+                                    var error = $root.google.cloud.aiplatform.v1.EnvVar.verify(message.env[i]);
+                                    if (error)
+                                        return "env." + error;
+                                }
+                            }
+                            if (message.ports != null && message.hasOwnProperty("ports")) {
+                                if (!Array.isArray(message.ports))
+                                    return "ports: array expected";
+                                for (var i = 0; i < message.ports.length; ++i) {
+                                    var error = $root.google.cloud.aiplatform.v1.Port.verify(message.ports[i]);
+                                    if (error)
+                                        return "ports." + error;
+                                }
+                            }
+                            if (message.predictRoute != null && message.hasOwnProperty("predictRoute"))
+                                if (!$util.isString(message.predictRoute))
+                                    return "predictRoute: string expected";
+                            if (message.healthRoute != null && message.hasOwnProperty("healthRoute"))
+                                if (!$util.isString(message.healthRoute))
+                                    return "healthRoute: string expected";
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a ModelContainerSpec message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.ModelContainerSpec
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.ModelContainerSpec} ModelContainerSpec
+                         */
+                        ModelContainerSpec.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.ModelContainerSpec)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.ModelContainerSpec();
+                            if (object.imageUri != null)
+                                message.imageUri = String(object.imageUri);
+                            if (object.command) {
+                                if (!Array.isArray(object.command))
+                                    throw TypeError(".google.cloud.aiplatform.v1.ModelContainerSpec.command: array expected");
+                                message.command = [];
+                                for (var i = 0; i < object.command.length; ++i)
+                                    message.command[i] = String(object.command[i]);
+                            }
+                            if (object.args) {
+                                if (!Array.isArray(object.args))
+                                    throw TypeError(".google.cloud.aiplatform.v1.ModelContainerSpec.args: array expected");
+                                message.args = [];
+                                for (var i = 0; i < object.args.length; ++i)
+                                    message.args[i] = String(object.args[i]);
+                            }
+                            if (object.env) {
+                                if (!Array.isArray(object.env))
+                                    throw TypeError(".google.cloud.aiplatform.v1.ModelContainerSpec.env: array expected");
+                                message.env = [];
+                                for (var i = 0; i < object.env.length; ++i) {
+                                    if (typeof object.env[i] !== "object")
+                                        throw TypeError(".google.cloud.aiplatform.v1.ModelContainerSpec.env: object expected");
+                                    message.env[i] = $root.google.cloud.aiplatform.v1.EnvVar.fromObject(object.env[i]);
+                                }
+                            }
+                            if (object.ports) {
+                                if (!Array.isArray(object.ports))
+                                    throw TypeError(".google.cloud.aiplatform.v1.ModelContainerSpec.ports: array expected");
+                                message.ports = [];
+                                for (var i = 0; i < object.ports.length; ++i) {
+                                    if (typeof object.ports[i] !== "object")
+                                        throw TypeError(".google.cloud.aiplatform.v1.ModelContainerSpec.ports: object expected");
+                                    message.ports[i] = $root.google.cloud.aiplatform.v1.Port.fromObject(object.ports[i]);
+                                }
+                            }
+                            if (object.predictRoute != null)
+                                message.predictRoute = String(object.predictRoute);
+                            if (object.healthRoute != null)
+                                message.healthRoute = String(object.healthRoute);
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a ModelContainerSpec message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.ModelContainerSpec
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.ModelContainerSpec} message ModelContainerSpec
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        ModelContainerSpec.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.arrays || options.defaults) {
+                                object.command = [];
+                                object.args = [];
+                                object.env = [];
+                                object.ports = [];
+                            }
+                            if (options.defaults) {
+                                object.imageUri = "";
+                                object.predictRoute = "";
+                                object.healthRoute = "";
+                            }
+                            if (message.imageUri != null && message.hasOwnProperty("imageUri"))
+                                object.imageUri = message.imageUri;
+                            if (message.command && message.command.length) {
+                                object.command = [];
+                                for (var j = 0; j < message.command.length; ++j)
+                                    object.command[j] = message.command[j];
+                            }
+                            if (message.args && message.args.length) {
+                                object.args = [];
+                                for (var j = 0; j < message.args.length; ++j)
+                                    object.args[j] = message.args[j];
+                            }
+                            if (message.env && message.env.length) {
+                                object.env = [];
+                                for (var j = 0; j < message.env.length; ++j)
+                                    object.env[j] = $root.google.cloud.aiplatform.v1.EnvVar.toObject(message.env[j], options);
+                            }
+                            if (message.ports && message.ports.length) {
+                                object.ports = [];
+                                for (var j = 0; j < message.ports.length; ++j)
+                                    object.ports[j] = $root.google.cloud.aiplatform.v1.Port.toObject(message.ports[j], options);
+                            }
+                            if (message.predictRoute != null && message.hasOwnProperty("predictRoute"))
+                                object.predictRoute = message.predictRoute;
+                            if (message.healthRoute != null && message.hasOwnProperty("healthRoute"))
+                                object.healthRoute = message.healthRoute;
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this ModelContainerSpec to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.ModelContainerSpec
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        ModelContainerSpec.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return ModelContainerSpec;
+                    })();
+    
+                    v1.Port = (function() {
+    
+                        /**
+                         * Properties of a Port.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface IPort
+                         * @property {number|null} [containerPort] Port containerPort
+                         */
+    
+                        /**
+                         * Constructs a new Port.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents a Port.
+                         * @implements IPort
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.IPort=} [properties] Properties to set
+                         */
+                        function Port(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * Port containerPort.
+                         * @member {number} containerPort
+                         * @memberof google.cloud.aiplatform.v1.Port
+                         * @instance
+                         */
+                        Port.prototype.containerPort = 0;
+    
+                        /**
+                         * Creates a new Port instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.Port
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IPort=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.Port} Port instance
+                         */
+                        Port.create = function create(properties) {
+                            return new Port(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified Port message. Does not implicitly {@link google.cloud.aiplatform.v1.Port.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.Port
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IPort} message Port message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        Port.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.containerPort != null && Object.hasOwnProperty.call(message, "containerPort"))
+                                writer.uint32(/* id 3, wireType 0 =*/24).int32(message.containerPort);
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified Port message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.Port.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.Port
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IPort} message Port message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        Port.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a Port message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.Port
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.Port} Port
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        Port.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.Port();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 3:
+                                    message.containerPort = reader.int32();
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a Port message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.Port
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.Port} Port
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        Port.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a Port message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.Port
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        Port.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.containerPort != null && message.hasOwnProperty("containerPort"))
+                                if (!$util.isInteger(message.containerPort))
+                                    return "containerPort: integer expected";
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a Port message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.Port
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.Port} Port
+                         */
+                        Port.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.Port)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.Port();
+                            if (object.containerPort != null)
+                                message.containerPort = object.containerPort | 0;
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a Port message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.Port
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.Port} message Port
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        Port.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults)
+                                object.containerPort = 0;
+                            if (message.containerPort != null && message.hasOwnProperty("containerPort"))
+                                object.containerPort = message.containerPort;
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this Port to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.Port
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        Port.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return Port;
+                    })();
+    
+                    v1.Dataset = (function() {
+    
+                        /**
+                         * Properties of a Dataset.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface IDataset
+                         * @property {string|null} [name] Dataset name
+                         * @property {string|null} [displayName] Dataset displayName
+                         * @property {string|null} [description] Dataset description
+                         * @property {string|null} [metadataSchemaUri] Dataset metadataSchemaUri
+                         * @property {google.protobuf.IValue|null} [metadata] Dataset metadata
+                         * @property {google.protobuf.ITimestamp|null} [createTime] Dataset createTime
+                         * @property {google.protobuf.ITimestamp|null} [updateTime] Dataset updateTime
+                         * @property {string|null} [etag] Dataset etag
+                         * @property {Object.<string,string>|null} [labels] Dataset labels
+                         * @property {google.cloud.aiplatform.v1.IEncryptionSpec|null} [encryptionSpec] Dataset encryptionSpec
+                         */
+    
+                        /**
+                         * Constructs a new Dataset.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents a Dataset.
+                         * @implements IDataset
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.IDataset=} [properties] Properties to set
+                         */
+                        function Dataset(properties) {
+                            this.labels = {};
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * Dataset name.
+                         * @member {string} name
+                         * @memberof google.cloud.aiplatform.v1.Dataset
+                         * @instance
+                         */
+                        Dataset.prototype.name = "";
+    
+                        /**
+                         * Dataset displayName.
+                         * @member {string} displayName
+                         * @memberof google.cloud.aiplatform.v1.Dataset
+                         * @instance
+                         */
+                        Dataset.prototype.displayName = "";
+    
+                        /**
+                         * Dataset description.
+                         * @member {string} description
+                         * @memberof google.cloud.aiplatform.v1.Dataset
+                         * @instance
+                         */
+                        Dataset.prototype.description = "";
+    
+                        /**
+                         * Dataset metadataSchemaUri.
+                         * @member {string} metadataSchemaUri
+                         * @memberof google.cloud.aiplatform.v1.Dataset
+                         * @instance
+                         */
+                        Dataset.prototype.metadataSchemaUri = "";
+    
+                        /**
+                         * Dataset metadata.
+                         * @member {google.protobuf.IValue|null|undefined} metadata
+                         * @memberof google.cloud.aiplatform.v1.Dataset
+                         * @instance
+                         */
+                        Dataset.prototype.metadata = null;
+    
+                        /**
+                         * Dataset createTime.
+                         * @member {google.protobuf.ITimestamp|null|undefined} createTime
+                         * @memberof google.cloud.aiplatform.v1.Dataset
+                         * @instance
+                         */
+                        Dataset.prototype.createTime = null;
+    
+                        /**
+                         * Dataset updateTime.
+                         * @member {google.protobuf.ITimestamp|null|undefined} updateTime
+                         * @memberof google.cloud.aiplatform.v1.Dataset
+                         * @instance
+                         */
+                        Dataset.prototype.updateTime = null;
+    
+                        /**
+                         * Dataset etag.
+                         * @member {string} etag
+                         * @memberof google.cloud.aiplatform.v1.Dataset
+                         * @instance
+                         */
+                        Dataset.prototype.etag = "";
+    
+                        /**
+                         * Dataset labels.
+                         * @member {Object.<string,string>} labels
+                         * @memberof google.cloud.aiplatform.v1.Dataset
+                         * @instance
+                         */
+                        Dataset.prototype.labels = $util.emptyObject;
+    
+                        /**
+                         * Dataset encryptionSpec.
+                         * @member {google.cloud.aiplatform.v1.IEncryptionSpec|null|undefined} encryptionSpec
+                         * @memberof google.cloud.aiplatform.v1.Dataset
+                         * @instance
+                         */
+                        Dataset.prototype.encryptionSpec = null;
+    
+                        /**
+                         * Creates a new Dataset instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.Dataset
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IDataset=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.Dataset} Dataset instance
+                         */
+                        Dataset.create = function create(properties) {
+                            return new Dataset(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified Dataset message. Does not implicitly {@link google.cloud.aiplatform.v1.Dataset.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.Dataset
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IDataset} message Dataset message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        Dataset.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.name != null && Object.hasOwnProperty.call(message, "name"))
+                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.name);
+                            if (message.displayName != null && Object.hasOwnProperty.call(message, "displayName"))
+                                writer.uint32(/* id 2, wireType 2 =*/18).string(message.displayName);
+                            if (message.metadataSchemaUri != null && Object.hasOwnProperty.call(message, "metadataSchemaUri"))
+                                writer.uint32(/* id 3, wireType 2 =*/26).string(message.metadataSchemaUri);
+                            if (message.createTime != null && Object.hasOwnProperty.call(message, "createTime"))
+                                $root.google.protobuf.Timestamp.encode(message.createTime, writer.uint32(/* id 4, wireType 2 =*/34).fork()).ldelim();
+                            if (message.updateTime != null && Object.hasOwnProperty.call(message, "updateTime"))
+                                $root.google.protobuf.Timestamp.encode(message.updateTime, writer.uint32(/* id 5, wireType 2 =*/42).fork()).ldelim();
+                            if (message.etag != null && Object.hasOwnProperty.call(message, "etag"))
+                                writer.uint32(/* id 6, wireType 2 =*/50).string(message.etag);
+                            if (message.labels != null && Object.hasOwnProperty.call(message, "labels"))
+                                for (var keys = Object.keys(message.labels), i = 0; i < keys.length; ++i)
+                                    writer.uint32(/* id 7, wireType 2 =*/58).fork().uint32(/* id 1, wireType 2 =*/10).string(keys[i]).uint32(/* id 2, wireType 2 =*/18).string(message.labels[keys[i]]).ldelim();
+                            if (message.metadata != null && Object.hasOwnProperty.call(message, "metadata"))
+                                $root.google.protobuf.Value.encode(message.metadata, writer.uint32(/* id 8, wireType 2 =*/66).fork()).ldelim();
+                            if (message.encryptionSpec != null && Object.hasOwnProperty.call(message, "encryptionSpec"))
+                                $root.google.cloud.aiplatform.v1.EncryptionSpec.encode(message.encryptionSpec, writer.uint32(/* id 11, wireType 2 =*/90).fork()).ldelim();
+                            if (message.description != null && Object.hasOwnProperty.call(message, "description"))
+                                writer.uint32(/* id 16, wireType 2 =*/130).string(message.description);
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified Dataset message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.Dataset.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.Dataset
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IDataset} message Dataset message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        Dataset.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a Dataset message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.Dataset
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.Dataset} Dataset
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        Dataset.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.Dataset(), key, value;
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.name = reader.string();
+                                    break;
+                                case 2:
+                                    message.displayName = reader.string();
+                                    break;
+                                case 16:
+                                    message.description = reader.string();
+                                    break;
+                                case 3:
+                                    message.metadataSchemaUri = reader.string();
+                                    break;
+                                case 8:
+                                    message.metadata = $root.google.protobuf.Value.decode(reader, reader.uint32());
+                                    break;
+                                case 4:
+                                    message.createTime = $root.google.protobuf.Timestamp.decode(reader, reader.uint32());
+                                    break;
+                                case 5:
+                                    message.updateTime = $root.google.protobuf.Timestamp.decode(reader, reader.uint32());
+                                    break;
+                                case 6:
+                                    message.etag = reader.string();
+                                    break;
+                                case 7:
+                                    if (message.labels === $util.emptyObject)
+                                        message.labels = {};
+                                    var end2 = reader.uint32() + reader.pos;
+                                    key = "";
+                                    value = "";
+                                    while (reader.pos < end2) {
+                                        var tag2 = reader.uint32();
+                                        switch (tag2 >>> 3) {
+                                        case 1:
+                                            key = reader.string();
+                                            break;
+                                        case 2:
+                                            value = reader.string();
+                                            break;
+                                        default:
+                                            reader.skipType(tag2 & 7);
+                                            break;
+                                        }
+                                    }
+                                    message.labels[key] = value;
+                                    break;
+                                case 11:
+                                    message.encryptionSpec = $root.google.cloud.aiplatform.v1.EncryptionSpec.decode(reader, reader.uint32());
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a Dataset message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.Dataset
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.Dataset} Dataset
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        Dataset.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a Dataset message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.Dataset
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        Dataset.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.name != null && message.hasOwnProperty("name"))
+                                if (!$util.isString(message.name))
+                                    return "name: string expected";
+                            if (message.displayName != null && message.hasOwnProperty("displayName"))
+                                if (!$util.isString(message.displayName))
+                                    return "displayName: string expected";
+                            if (message.description != null && message.hasOwnProperty("description"))
+                                if (!$util.isString(message.description))
+                                    return "description: string expected";
+                            if (message.metadataSchemaUri != null && message.hasOwnProperty("metadataSchemaUri"))
+                                if (!$util.isString(message.metadataSchemaUri))
+                                    return "metadataSchemaUri: string expected";
+                            if (message.metadata != null && message.hasOwnProperty("metadata")) {
+                                var error = $root.google.protobuf.Value.verify(message.metadata);
+                                if (error)
+                                    return "metadata." + error;
+                            }
+                            if (message.createTime != null && message.hasOwnProperty("createTime")) {
+                                var error = $root.google.protobuf.Timestamp.verify(message.createTime);
+                                if (error)
+                                    return "createTime." + error;
+                            }
+                            if (message.updateTime != null && message.hasOwnProperty("updateTime")) {
+                                var error = $root.google.protobuf.Timestamp.verify(message.updateTime);
+                                if (error)
+                                    return "updateTime." + error;
+                            }
+                            if (message.etag != null && message.hasOwnProperty("etag"))
+                                if (!$util.isString(message.etag))
+                                    return "etag: string expected";
+                            if (message.labels != null && message.hasOwnProperty("labels")) {
+                                if (!$util.isObject(message.labels))
+                                    return "labels: object expected";
+                                var key = Object.keys(message.labels);
+                                for (var i = 0; i < key.length; ++i)
+                                    if (!$util.isString(message.labels[key[i]]))
+                                        return "labels: string{k:string} expected";
+                            }
+                            if (message.encryptionSpec != null && message.hasOwnProperty("encryptionSpec")) {
+                                var error = $root.google.cloud.aiplatform.v1.EncryptionSpec.verify(message.encryptionSpec);
+                                if (error)
+                                    return "encryptionSpec." + error;
+                            }
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a Dataset message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.Dataset
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.Dataset} Dataset
+                         */
+                        Dataset.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.Dataset)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.Dataset();
+                            if (object.name != null)
+                                message.name = String(object.name);
+                            if (object.displayName != null)
+                                message.displayName = String(object.displayName);
+                            if (object.description != null)
+                                message.description = String(object.description);
+                            if (object.metadataSchemaUri != null)
+                                message.metadataSchemaUri = String(object.metadataSchemaUri);
+                            if (object.metadata != null) {
+                                if (typeof object.metadata !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.Dataset.metadata: object expected");
+                                message.metadata = $root.google.protobuf.Value.fromObject(object.metadata);
+                            }
+                            if (object.createTime != null) {
+                                if (typeof object.createTime !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.Dataset.createTime: object expected");
+                                message.createTime = $root.google.protobuf.Timestamp.fromObject(object.createTime);
+                            }
+                            if (object.updateTime != null) {
+                                if (typeof object.updateTime !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.Dataset.updateTime: object expected");
+                                message.updateTime = $root.google.protobuf.Timestamp.fromObject(object.updateTime);
+                            }
+                            if (object.etag != null)
+                                message.etag = String(object.etag);
+                            if (object.labels) {
+                                if (typeof object.labels !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.Dataset.labels: object expected");
+                                message.labels = {};
+                                for (var keys = Object.keys(object.labels), i = 0; i < keys.length; ++i)
+                                    message.labels[keys[i]] = String(object.labels[keys[i]]);
+                            }
+                            if (object.encryptionSpec != null) {
+                                if (typeof object.encryptionSpec !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.Dataset.encryptionSpec: object expected");
+                                message.encryptionSpec = $root.google.cloud.aiplatform.v1.EncryptionSpec.fromObject(object.encryptionSpec);
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a Dataset message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.Dataset
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.Dataset} message Dataset
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        Dataset.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.objects || options.defaults)
+                                object.labels = {};
+                            if (options.defaults) {
+                                object.name = "";
+                                object.displayName = "";
+                                object.metadataSchemaUri = "";
+                                object.createTime = null;
+                                object.updateTime = null;
+                                object.etag = "";
+                                object.metadata = null;
+                                object.encryptionSpec = null;
+                                object.description = "";
+                            }
+                            if (message.name != null && message.hasOwnProperty("name"))
+                                object.name = message.name;
+                            if (message.displayName != null && message.hasOwnProperty("displayName"))
+                                object.displayName = message.displayName;
+                            if (message.metadataSchemaUri != null && message.hasOwnProperty("metadataSchemaUri"))
+                                object.metadataSchemaUri = message.metadataSchemaUri;
+                            if (message.createTime != null && message.hasOwnProperty("createTime"))
+                                object.createTime = $root.google.protobuf.Timestamp.toObject(message.createTime, options);
+                            if (message.updateTime != null && message.hasOwnProperty("updateTime"))
+                                object.updateTime = $root.google.protobuf.Timestamp.toObject(message.updateTime, options);
+                            if (message.etag != null && message.hasOwnProperty("etag"))
+                                object.etag = message.etag;
+                            var keys2;
+                            if (message.labels && (keys2 = Object.keys(message.labels)).length) {
+                                object.labels = {};
+                                for (var j = 0; j < keys2.length; ++j)
+                                    object.labels[keys2[j]] = message.labels[keys2[j]];
+                            }
+                            if (message.metadata != null && message.hasOwnProperty("metadata"))
+                                object.metadata = $root.google.protobuf.Value.toObject(message.metadata, options);
+                            if (message.encryptionSpec != null && message.hasOwnProperty("encryptionSpec"))
+                                object.encryptionSpec = $root.google.cloud.aiplatform.v1.EncryptionSpec.toObject(message.encryptionSpec, options);
+                            if (message.description != null && message.hasOwnProperty("description"))
+                                object.description = message.description;
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this Dataset to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.Dataset
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        Dataset.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return Dataset;
+                    })();
+    
+                    v1.ImportDataConfig = (function() {
+    
+                        /**
+                         * Properties of an ImportDataConfig.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface IImportDataConfig
+                         * @property {google.cloud.aiplatform.v1.IGcsSource|null} [gcsSource] ImportDataConfig gcsSource
+                         * @property {Object.<string,string>|null} [dataItemLabels] ImportDataConfig dataItemLabels
+                         * @property {string|null} [importSchemaUri] ImportDataConfig importSchemaUri
+                         */
+    
+                        /**
+                         * Constructs a new ImportDataConfig.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents an ImportDataConfig.
+                         * @implements IImportDataConfig
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.IImportDataConfig=} [properties] Properties to set
+                         */
+                        function ImportDataConfig(properties) {
+                            this.dataItemLabels = {};
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * ImportDataConfig gcsSource.
+                         * @member {google.cloud.aiplatform.v1.IGcsSource|null|undefined} gcsSource
+                         * @memberof google.cloud.aiplatform.v1.ImportDataConfig
+                         * @instance
+                         */
+                        ImportDataConfig.prototype.gcsSource = null;
+    
+                        /**
+                         * ImportDataConfig dataItemLabels.
+                         * @member {Object.<string,string>} dataItemLabels
+                         * @memberof google.cloud.aiplatform.v1.ImportDataConfig
+                         * @instance
+                         */
+                        ImportDataConfig.prototype.dataItemLabels = $util.emptyObject;
+    
+                        /**
+                         * ImportDataConfig importSchemaUri.
+                         * @member {string} importSchemaUri
+                         * @memberof google.cloud.aiplatform.v1.ImportDataConfig
+                         * @instance
+                         */
+                        ImportDataConfig.prototype.importSchemaUri = "";
+    
+                        // OneOf field names bound to virtual getters and setters
+                        var $oneOfFields;
+    
+                        /**
+                         * ImportDataConfig source.
+                         * @member {"gcsSource"|undefined} source
+                         * @memberof google.cloud.aiplatform.v1.ImportDataConfig
+                         * @instance
+                         */
+                        Object.defineProperty(ImportDataConfig.prototype, "source", {
+                            get: $util.oneOfGetter($oneOfFields = ["gcsSource"]),
+                            set: $util.oneOfSetter($oneOfFields)
+                        });
+    
+                        /**
+                         * Creates a new ImportDataConfig instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.ImportDataConfig
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IImportDataConfig=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.ImportDataConfig} ImportDataConfig instance
+                         */
+                        ImportDataConfig.create = function create(properties) {
+                            return new ImportDataConfig(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified ImportDataConfig message. Does not implicitly {@link google.cloud.aiplatform.v1.ImportDataConfig.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.ImportDataConfig
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IImportDataConfig} message ImportDataConfig message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        ImportDataConfig.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.gcsSource != null && Object.hasOwnProperty.call(message, "gcsSource"))
+                                $root.google.cloud.aiplatform.v1.GcsSource.encode(message.gcsSource, writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+                            if (message.dataItemLabels != null && Object.hasOwnProperty.call(message, "dataItemLabels"))
+                                for (var keys = Object.keys(message.dataItemLabels), i = 0; i < keys.length; ++i)
+                                    writer.uint32(/* id 2, wireType 2 =*/18).fork().uint32(/* id 1, wireType 2 =*/10).string(keys[i]).uint32(/* id 2, wireType 2 =*/18).string(message.dataItemLabels[keys[i]]).ldelim();
+                            if (message.importSchemaUri != null && Object.hasOwnProperty.call(message, "importSchemaUri"))
+                                writer.uint32(/* id 4, wireType 2 =*/34).string(message.importSchemaUri);
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified ImportDataConfig message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.ImportDataConfig.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.ImportDataConfig
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IImportDataConfig} message ImportDataConfig message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        ImportDataConfig.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes an ImportDataConfig message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.ImportDataConfig
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.ImportDataConfig} ImportDataConfig
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        ImportDataConfig.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.ImportDataConfig(), key, value;
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.gcsSource = $root.google.cloud.aiplatform.v1.GcsSource.decode(reader, reader.uint32());
+                                    break;
+                                case 2:
+                                    if (message.dataItemLabels === $util.emptyObject)
+                                        message.dataItemLabels = {};
+                                    var end2 = reader.uint32() + reader.pos;
+                                    key = "";
+                                    value = "";
+                                    while (reader.pos < end2) {
+                                        var tag2 = reader.uint32();
+                                        switch (tag2 >>> 3) {
+                                        case 1:
+                                            key = reader.string();
+                                            break;
+                                        case 2:
+                                            value = reader.string();
+                                            break;
+                                        default:
+                                            reader.skipType(tag2 & 7);
+                                            break;
+                                        }
+                                    }
+                                    message.dataItemLabels[key] = value;
+                                    break;
+                                case 4:
+                                    message.importSchemaUri = reader.string();
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes an ImportDataConfig message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.ImportDataConfig
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.ImportDataConfig} ImportDataConfig
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        ImportDataConfig.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies an ImportDataConfig message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.ImportDataConfig
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        ImportDataConfig.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            var properties = {};
+                            if (message.gcsSource != null && message.hasOwnProperty("gcsSource")) {
+                                properties.source = 1;
+                                {
+                                    var error = $root.google.cloud.aiplatform.v1.GcsSource.verify(message.gcsSource);
+                                    if (error)
+                                        return "gcsSource." + error;
+                                }
+                            }
+                            if (message.dataItemLabels != null && message.hasOwnProperty("dataItemLabels")) {
+                                if (!$util.isObject(message.dataItemLabels))
+                                    return "dataItemLabels: object expected";
+                                var key = Object.keys(message.dataItemLabels);
+                                for (var i = 0; i < key.length; ++i)
+                                    if (!$util.isString(message.dataItemLabels[key[i]]))
+                                        return "dataItemLabels: string{k:string} expected";
+                            }
+                            if (message.importSchemaUri != null && message.hasOwnProperty("importSchemaUri"))
+                                if (!$util.isString(message.importSchemaUri))
+                                    return "importSchemaUri: string expected";
+                            return null;
+                        };
+    
+                        /**
+                         * Creates an ImportDataConfig message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.ImportDataConfig
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.ImportDataConfig} ImportDataConfig
+                         */
+                        ImportDataConfig.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.ImportDataConfig)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.ImportDataConfig();
+                            if (object.gcsSource != null) {
+                                if (typeof object.gcsSource !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.ImportDataConfig.gcsSource: object expected");
+                                message.gcsSource = $root.google.cloud.aiplatform.v1.GcsSource.fromObject(object.gcsSource);
+                            }
+                            if (object.dataItemLabels) {
+                                if (typeof object.dataItemLabels !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.ImportDataConfig.dataItemLabels: object expected");
+                                message.dataItemLabels = {};
+                                for (var keys = Object.keys(object.dataItemLabels), i = 0; i < keys.length; ++i)
+                                    message.dataItemLabels[keys[i]] = String(object.dataItemLabels[keys[i]]);
+                            }
+                            if (object.importSchemaUri != null)
+                                message.importSchemaUri = String(object.importSchemaUri);
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from an ImportDataConfig message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.ImportDataConfig
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.ImportDataConfig} message ImportDataConfig
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        ImportDataConfig.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.objects || options.defaults)
+                                object.dataItemLabels = {};
+                            if (options.defaults)
+                                object.importSchemaUri = "";
+                            if (message.gcsSource != null && message.hasOwnProperty("gcsSource")) {
+                                object.gcsSource = $root.google.cloud.aiplatform.v1.GcsSource.toObject(message.gcsSource, options);
+                                if (options.oneofs)
+                                    object.source = "gcsSource";
+                            }
+                            var keys2;
+                            if (message.dataItemLabels && (keys2 = Object.keys(message.dataItemLabels)).length) {
+                                object.dataItemLabels = {};
+                                for (var j = 0; j < keys2.length; ++j)
+                                    object.dataItemLabels[keys2[j]] = message.dataItemLabels[keys2[j]];
+                            }
+                            if (message.importSchemaUri != null && message.hasOwnProperty("importSchemaUri"))
+                                object.importSchemaUri = message.importSchemaUri;
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this ImportDataConfig to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.ImportDataConfig
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        ImportDataConfig.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return ImportDataConfig;
+                    })();
+    
+                    v1.ExportDataConfig = (function() {
+    
+                        /**
+                         * Properties of an ExportDataConfig.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface IExportDataConfig
+                         * @property {google.cloud.aiplatform.v1.IGcsDestination|null} [gcsDestination] ExportDataConfig gcsDestination
+                         * @property {string|null} [annotationsFilter] ExportDataConfig annotationsFilter
+                         */
+    
+                        /**
+                         * Constructs a new ExportDataConfig.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents an ExportDataConfig.
+                         * @implements IExportDataConfig
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.IExportDataConfig=} [properties] Properties to set
+                         */
+                        function ExportDataConfig(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * ExportDataConfig gcsDestination.
+                         * @member {google.cloud.aiplatform.v1.IGcsDestination|null|undefined} gcsDestination
+                         * @memberof google.cloud.aiplatform.v1.ExportDataConfig
+                         * @instance
+                         */
+                        ExportDataConfig.prototype.gcsDestination = null;
+    
+                        /**
+                         * ExportDataConfig annotationsFilter.
+                         * @member {string} annotationsFilter
+                         * @memberof google.cloud.aiplatform.v1.ExportDataConfig
+                         * @instance
+                         */
+                        ExportDataConfig.prototype.annotationsFilter = "";
+    
+                        // OneOf field names bound to virtual getters and setters
+                        var $oneOfFields;
+    
+                        /**
+                         * ExportDataConfig destination.
+                         * @member {"gcsDestination"|undefined} destination
+                         * @memberof google.cloud.aiplatform.v1.ExportDataConfig
+                         * @instance
+                         */
+                        Object.defineProperty(ExportDataConfig.prototype, "destination", {
+                            get: $util.oneOfGetter($oneOfFields = ["gcsDestination"]),
+                            set: $util.oneOfSetter($oneOfFields)
+                        });
+    
+                        /**
+                         * Creates a new ExportDataConfig instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.ExportDataConfig
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IExportDataConfig=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.ExportDataConfig} ExportDataConfig instance
+                         */
+                        ExportDataConfig.create = function create(properties) {
+                            return new ExportDataConfig(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified ExportDataConfig message. Does not implicitly {@link google.cloud.aiplatform.v1.ExportDataConfig.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.ExportDataConfig
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IExportDataConfig} message ExportDataConfig message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        ExportDataConfig.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.gcsDestination != null && Object.hasOwnProperty.call(message, "gcsDestination"))
+                                $root.google.cloud.aiplatform.v1.GcsDestination.encode(message.gcsDestination, writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+                            if (message.annotationsFilter != null && Object.hasOwnProperty.call(message, "annotationsFilter"))
+                                writer.uint32(/* id 2, wireType 2 =*/18).string(message.annotationsFilter);
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified ExportDataConfig message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.ExportDataConfig.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.ExportDataConfig
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IExportDataConfig} message ExportDataConfig message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        ExportDataConfig.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes an ExportDataConfig message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.ExportDataConfig
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.ExportDataConfig} ExportDataConfig
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        ExportDataConfig.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.ExportDataConfig();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.gcsDestination = $root.google.cloud.aiplatform.v1.GcsDestination.decode(reader, reader.uint32());
+                                    break;
+                                case 2:
+                                    message.annotationsFilter = reader.string();
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes an ExportDataConfig message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.ExportDataConfig
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.ExportDataConfig} ExportDataConfig
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        ExportDataConfig.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies an ExportDataConfig message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.ExportDataConfig
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        ExportDataConfig.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            var properties = {};
+                            if (message.gcsDestination != null && message.hasOwnProperty("gcsDestination")) {
+                                properties.destination = 1;
+                                {
+                                    var error = $root.google.cloud.aiplatform.v1.GcsDestination.verify(message.gcsDestination);
+                                    if (error)
+                                        return "gcsDestination." + error;
+                                }
+                            }
+                            if (message.annotationsFilter != null && message.hasOwnProperty("annotationsFilter"))
+                                if (!$util.isString(message.annotationsFilter))
+                                    return "annotationsFilter: string expected";
+                            return null;
+                        };
+    
+                        /**
+                         * Creates an ExportDataConfig message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.ExportDataConfig
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.ExportDataConfig} ExportDataConfig
+                         */
+                        ExportDataConfig.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.ExportDataConfig)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.ExportDataConfig();
+                            if (object.gcsDestination != null) {
+                                if (typeof object.gcsDestination !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.ExportDataConfig.gcsDestination: object expected");
+                                message.gcsDestination = $root.google.cloud.aiplatform.v1.GcsDestination.fromObject(object.gcsDestination);
+                            }
+                            if (object.annotationsFilter != null)
+                                message.annotationsFilter = String(object.annotationsFilter);
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from an ExportDataConfig message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.ExportDataConfig
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.ExportDataConfig} message ExportDataConfig
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        ExportDataConfig.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults)
+                                object.annotationsFilter = "";
+                            if (message.gcsDestination != null && message.hasOwnProperty("gcsDestination")) {
+                                object.gcsDestination = $root.google.cloud.aiplatform.v1.GcsDestination.toObject(message.gcsDestination, options);
+                                if (options.oneofs)
+                                    object.destination = "gcsDestination";
+                            }
+                            if (message.annotationsFilter != null && message.hasOwnProperty("annotationsFilter"))
+                                object.annotationsFilter = message.annotationsFilter;
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this ExportDataConfig to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.ExportDataConfig
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        ExportDataConfig.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return ExportDataConfig;
+                    })();
+    
+                    v1.DeployedModelRef = (function() {
+    
+                        /**
+                         * Properties of a DeployedModelRef.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface IDeployedModelRef
+                         * @property {string|null} [endpoint] DeployedModelRef endpoint
+                         * @property {string|null} [deployedModelId] DeployedModelRef deployedModelId
+                         */
+    
+                        /**
+                         * Constructs a new DeployedModelRef.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents a DeployedModelRef.
+                         * @implements IDeployedModelRef
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.IDeployedModelRef=} [properties] Properties to set
+                         */
+                        function DeployedModelRef(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * DeployedModelRef endpoint.
+                         * @member {string} endpoint
+                         * @memberof google.cloud.aiplatform.v1.DeployedModelRef
+                         * @instance
+                         */
+                        DeployedModelRef.prototype.endpoint = "";
+    
+                        /**
+                         * DeployedModelRef deployedModelId.
+                         * @member {string} deployedModelId
+                         * @memberof google.cloud.aiplatform.v1.DeployedModelRef
+                         * @instance
+                         */
+                        DeployedModelRef.prototype.deployedModelId = "";
+    
+                        /**
+                         * Creates a new DeployedModelRef instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.DeployedModelRef
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IDeployedModelRef=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.DeployedModelRef} DeployedModelRef instance
+                         */
+                        DeployedModelRef.create = function create(properties) {
+                            return new DeployedModelRef(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified DeployedModelRef message. Does not implicitly {@link google.cloud.aiplatform.v1.DeployedModelRef.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.DeployedModelRef
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IDeployedModelRef} message DeployedModelRef message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        DeployedModelRef.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.endpoint != null && Object.hasOwnProperty.call(message, "endpoint"))
+                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.endpoint);
+                            if (message.deployedModelId != null && Object.hasOwnProperty.call(message, "deployedModelId"))
+                                writer.uint32(/* id 2, wireType 2 =*/18).string(message.deployedModelId);
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified DeployedModelRef message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.DeployedModelRef.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.DeployedModelRef
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IDeployedModelRef} message DeployedModelRef message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        DeployedModelRef.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a DeployedModelRef message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.DeployedModelRef
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.DeployedModelRef} DeployedModelRef
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        DeployedModelRef.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.DeployedModelRef();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.endpoint = reader.string();
+                                    break;
+                                case 2:
+                                    message.deployedModelId = reader.string();
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a DeployedModelRef message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.DeployedModelRef
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.DeployedModelRef} DeployedModelRef
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        DeployedModelRef.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a DeployedModelRef message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.DeployedModelRef
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        DeployedModelRef.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.endpoint != null && message.hasOwnProperty("endpoint"))
+                                if (!$util.isString(message.endpoint))
+                                    return "endpoint: string expected";
+                            if (message.deployedModelId != null && message.hasOwnProperty("deployedModelId"))
+                                if (!$util.isString(message.deployedModelId))
+                                    return "deployedModelId: string expected";
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a DeployedModelRef message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.DeployedModelRef
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.DeployedModelRef} DeployedModelRef
+                         */
+                        DeployedModelRef.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.DeployedModelRef)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.DeployedModelRef();
+                            if (object.endpoint != null)
+                                message.endpoint = String(object.endpoint);
+                            if (object.deployedModelId != null)
+                                message.deployedModelId = String(object.deployedModelId);
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a DeployedModelRef message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.DeployedModelRef
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.DeployedModelRef} message DeployedModelRef
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        DeployedModelRef.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults) {
+                                object.endpoint = "";
+                                object.deployedModelId = "";
+                            }
+                            if (message.endpoint != null && message.hasOwnProperty("endpoint"))
+                                object.endpoint = message.endpoint;
+                            if (message.deployedModelId != null && message.hasOwnProperty("deployedModelId"))
+                                object.deployedModelId = message.deployedModelId;
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this DeployedModelRef to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.DeployedModelRef
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        DeployedModelRef.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return DeployedModelRef;
+                    })();
+    
+                    v1.EnvVar = (function() {
+    
+                        /**
+                         * Properties of an EnvVar.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface IEnvVar
+                         * @property {string|null} [name] EnvVar name
+                         * @property {string|null} [value] EnvVar value
+                         */
+    
+                        /**
+                         * Constructs a new EnvVar.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents an EnvVar.
+                         * @implements IEnvVar
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.IEnvVar=} [properties] Properties to set
+                         */
+                        function EnvVar(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * EnvVar name.
+                         * @member {string} name
+                         * @memberof google.cloud.aiplatform.v1.EnvVar
+                         * @instance
+                         */
+                        EnvVar.prototype.name = "";
+    
+                        /**
+                         * EnvVar value.
+                         * @member {string} value
+                         * @memberof google.cloud.aiplatform.v1.EnvVar
+                         * @instance
+                         */
+                        EnvVar.prototype.value = "";
+    
+                        /**
+                         * Creates a new EnvVar instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.EnvVar
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IEnvVar=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.EnvVar} EnvVar instance
+                         */
+                        EnvVar.create = function create(properties) {
+                            return new EnvVar(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified EnvVar message. Does not implicitly {@link google.cloud.aiplatform.v1.EnvVar.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.EnvVar
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IEnvVar} message EnvVar message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        EnvVar.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.name != null && Object.hasOwnProperty.call(message, "name"))
+                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.name);
+                            if (message.value != null && Object.hasOwnProperty.call(message, "value"))
+                                writer.uint32(/* id 2, wireType 2 =*/18).string(message.value);
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified EnvVar message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.EnvVar.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.EnvVar
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IEnvVar} message EnvVar message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        EnvVar.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes an EnvVar message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.EnvVar
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.EnvVar} EnvVar
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        EnvVar.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.EnvVar();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.name = reader.string();
+                                    break;
+                                case 2:
+                                    message.value = reader.string();
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes an EnvVar message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.EnvVar
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.EnvVar} EnvVar
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        EnvVar.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies an EnvVar message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.EnvVar
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        EnvVar.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.name != null && message.hasOwnProperty("name"))
+                                if (!$util.isString(message.name))
+                                    return "name: string expected";
+                            if (message.value != null && message.hasOwnProperty("value"))
+                                if (!$util.isString(message.value))
+                                    return "value: string expected";
+                            return null;
+                        };
+    
+                        /**
+                         * Creates an EnvVar message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.EnvVar
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.EnvVar} EnvVar
+                         */
+                        EnvVar.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.EnvVar)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.EnvVar();
+                            if (object.name != null)
+                                message.name = String(object.name);
+                            if (object.value != null)
+                                message.value = String(object.value);
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from an EnvVar message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.EnvVar
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.EnvVar} message EnvVar
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        EnvVar.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults) {
+                                object.name = "";
+                                object.value = "";
+                            }
+                            if (message.name != null && message.hasOwnProperty("name"))
+                                object.name = message.name;
+                            if (message.value != null && message.hasOwnProperty("value"))
+                                object.value = message.value;
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this EnvVar to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.EnvVar
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        EnvVar.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return EnvVar;
                     })();
     
                     v1.Context = (function() {
@@ -17922,216 +21741,6 @@
                         return Scheduling;
                     })();
     
-                    v1.EnvVar = (function() {
-    
-                        /**
-                         * Properties of an EnvVar.
-                         * @memberof google.cloud.aiplatform.v1
-                         * @interface IEnvVar
-                         * @property {string|null} [name] EnvVar name
-                         * @property {string|null} [value] EnvVar value
-                         */
-    
-                        /**
-                         * Constructs a new EnvVar.
-                         * @memberof google.cloud.aiplatform.v1
-                         * @classdesc Represents an EnvVar.
-                         * @implements IEnvVar
-                         * @constructor
-                         * @param {google.cloud.aiplatform.v1.IEnvVar=} [properties] Properties to set
-                         */
-                        function EnvVar(properties) {
-                            if (properties)
-                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
-                                    if (properties[keys[i]] != null)
-                                        this[keys[i]] = properties[keys[i]];
-                        }
-    
-                        /**
-                         * EnvVar name.
-                         * @member {string} name
-                         * @memberof google.cloud.aiplatform.v1.EnvVar
-                         * @instance
-                         */
-                        EnvVar.prototype.name = "";
-    
-                        /**
-                         * EnvVar value.
-                         * @member {string} value
-                         * @memberof google.cloud.aiplatform.v1.EnvVar
-                         * @instance
-                         */
-                        EnvVar.prototype.value = "";
-    
-                        /**
-                         * Creates a new EnvVar instance using the specified properties.
-                         * @function create
-                         * @memberof google.cloud.aiplatform.v1.EnvVar
-                         * @static
-                         * @param {google.cloud.aiplatform.v1.IEnvVar=} [properties] Properties to set
-                         * @returns {google.cloud.aiplatform.v1.EnvVar} EnvVar instance
-                         */
-                        EnvVar.create = function create(properties) {
-                            return new EnvVar(properties);
-                        };
-    
-                        /**
-                         * Encodes the specified EnvVar message. Does not implicitly {@link google.cloud.aiplatform.v1.EnvVar.verify|verify} messages.
-                         * @function encode
-                         * @memberof google.cloud.aiplatform.v1.EnvVar
-                         * @static
-                         * @param {google.cloud.aiplatform.v1.IEnvVar} message EnvVar message or plain object to encode
-                         * @param {$protobuf.Writer} [writer] Writer to encode to
-                         * @returns {$protobuf.Writer} Writer
-                         */
-                        EnvVar.encode = function encode(message, writer) {
-                            if (!writer)
-                                writer = $Writer.create();
-                            if (message.name != null && Object.hasOwnProperty.call(message, "name"))
-                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.name);
-                            if (message.value != null && Object.hasOwnProperty.call(message, "value"))
-                                writer.uint32(/* id 2, wireType 2 =*/18).string(message.value);
-                            return writer;
-                        };
-    
-                        /**
-                         * Encodes the specified EnvVar message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.EnvVar.verify|verify} messages.
-                         * @function encodeDelimited
-                         * @memberof google.cloud.aiplatform.v1.EnvVar
-                         * @static
-                         * @param {google.cloud.aiplatform.v1.IEnvVar} message EnvVar message or plain object to encode
-                         * @param {$protobuf.Writer} [writer] Writer to encode to
-                         * @returns {$protobuf.Writer} Writer
-                         */
-                        EnvVar.encodeDelimited = function encodeDelimited(message, writer) {
-                            return this.encode(message, writer).ldelim();
-                        };
-    
-                        /**
-                         * Decodes an EnvVar message from the specified reader or buffer.
-                         * @function decode
-                         * @memberof google.cloud.aiplatform.v1.EnvVar
-                         * @static
-                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
-                         * @param {number} [length] Message length if known beforehand
-                         * @returns {google.cloud.aiplatform.v1.EnvVar} EnvVar
-                         * @throws {Error} If the payload is not a reader or valid buffer
-                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
-                         */
-                        EnvVar.decode = function decode(reader, length) {
-                            if (!(reader instanceof $Reader))
-                                reader = $Reader.create(reader);
-                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.EnvVar();
-                            while (reader.pos < end) {
-                                var tag = reader.uint32();
-                                switch (tag >>> 3) {
-                                case 1:
-                                    message.name = reader.string();
-                                    break;
-                                case 2:
-                                    message.value = reader.string();
-                                    break;
-                                default:
-                                    reader.skipType(tag & 7);
-                                    break;
-                                }
-                            }
-                            return message;
-                        };
-    
-                        /**
-                         * Decodes an EnvVar message from the specified reader or buffer, length delimited.
-                         * @function decodeDelimited
-                         * @memberof google.cloud.aiplatform.v1.EnvVar
-                         * @static
-                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
-                         * @returns {google.cloud.aiplatform.v1.EnvVar} EnvVar
-                         * @throws {Error} If the payload is not a reader or valid buffer
-                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
-                         */
-                        EnvVar.decodeDelimited = function decodeDelimited(reader) {
-                            if (!(reader instanceof $Reader))
-                                reader = new $Reader(reader);
-                            return this.decode(reader, reader.uint32());
-                        };
-    
-                        /**
-                         * Verifies an EnvVar message.
-                         * @function verify
-                         * @memberof google.cloud.aiplatform.v1.EnvVar
-                         * @static
-                         * @param {Object.<string,*>} message Plain object to verify
-                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
-                         */
-                        EnvVar.verify = function verify(message) {
-                            if (typeof message !== "object" || message === null)
-                                return "object expected";
-                            if (message.name != null && message.hasOwnProperty("name"))
-                                if (!$util.isString(message.name))
-                                    return "name: string expected";
-                            if (message.value != null && message.hasOwnProperty("value"))
-                                if (!$util.isString(message.value))
-                                    return "value: string expected";
-                            return null;
-                        };
-    
-                        /**
-                         * Creates an EnvVar message from a plain object. Also converts values to their respective internal types.
-                         * @function fromObject
-                         * @memberof google.cloud.aiplatform.v1.EnvVar
-                         * @static
-                         * @param {Object.<string,*>} object Plain object
-                         * @returns {google.cloud.aiplatform.v1.EnvVar} EnvVar
-                         */
-                        EnvVar.fromObject = function fromObject(object) {
-                            if (object instanceof $root.google.cloud.aiplatform.v1.EnvVar)
-                                return object;
-                            var message = new $root.google.cloud.aiplatform.v1.EnvVar();
-                            if (object.name != null)
-                                message.name = String(object.name);
-                            if (object.value != null)
-                                message.value = String(object.value);
-                            return message;
-                        };
-    
-                        /**
-                         * Creates a plain object from an EnvVar message. Also converts values to other types if specified.
-                         * @function toObject
-                         * @memberof google.cloud.aiplatform.v1.EnvVar
-                         * @static
-                         * @param {google.cloud.aiplatform.v1.EnvVar} message EnvVar
-                         * @param {$protobuf.IConversionOptions} [options] Conversion options
-                         * @returns {Object.<string,*>} Plain object
-                         */
-                        EnvVar.toObject = function toObject(message, options) {
-                            if (!options)
-                                options = {};
-                            var object = {};
-                            if (options.defaults) {
-                                object.name = "";
-                                object.value = "";
-                            }
-                            if (message.name != null && message.hasOwnProperty("name"))
-                                object.name = message.name;
-                            if (message.value != null && message.hasOwnProperty("value"))
-                                object.value = message.value;
-                            return object;
-                        };
-    
-                        /**
-                         * Converts this EnvVar to JSON.
-                         * @function toJSON
-                         * @memberof google.cloud.aiplatform.v1.EnvVar
-                         * @instance
-                         * @returns {Object.<string,*>} JSON object
-                         */
-                        EnvVar.prototype.toJSON = function toJSON() {
-                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
-                        };
-    
-                        return EnvVar;
-                    })();
-    
                     v1.DataItem = (function() {
     
                         /**
@@ -20374,974 +23983,6 @@
                         };
     
                         return SpecialistPool;
-                    })();
-    
-                    v1.Dataset = (function() {
-    
-                        /**
-                         * Properties of a Dataset.
-                         * @memberof google.cloud.aiplatform.v1
-                         * @interface IDataset
-                         * @property {string|null} [name] Dataset name
-                         * @property {string|null} [displayName] Dataset displayName
-                         * @property {string|null} [description] Dataset description
-                         * @property {string|null} [metadataSchemaUri] Dataset metadataSchemaUri
-                         * @property {google.protobuf.IValue|null} [metadata] Dataset metadata
-                         * @property {google.protobuf.ITimestamp|null} [createTime] Dataset createTime
-                         * @property {google.protobuf.ITimestamp|null} [updateTime] Dataset updateTime
-                         * @property {string|null} [etag] Dataset etag
-                         * @property {Object.<string,string>|null} [labels] Dataset labels
-                         * @property {google.cloud.aiplatform.v1.IEncryptionSpec|null} [encryptionSpec] Dataset encryptionSpec
-                         */
-    
-                        /**
-                         * Constructs a new Dataset.
-                         * @memberof google.cloud.aiplatform.v1
-                         * @classdesc Represents a Dataset.
-                         * @implements IDataset
-                         * @constructor
-                         * @param {google.cloud.aiplatform.v1.IDataset=} [properties] Properties to set
-                         */
-                        function Dataset(properties) {
-                            this.labels = {};
-                            if (properties)
-                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
-                                    if (properties[keys[i]] != null)
-                                        this[keys[i]] = properties[keys[i]];
-                        }
-    
-                        /**
-                         * Dataset name.
-                         * @member {string} name
-                         * @memberof google.cloud.aiplatform.v1.Dataset
-                         * @instance
-                         */
-                        Dataset.prototype.name = "";
-    
-                        /**
-                         * Dataset displayName.
-                         * @member {string} displayName
-                         * @memberof google.cloud.aiplatform.v1.Dataset
-                         * @instance
-                         */
-                        Dataset.prototype.displayName = "";
-    
-                        /**
-                         * Dataset description.
-                         * @member {string} description
-                         * @memberof google.cloud.aiplatform.v1.Dataset
-                         * @instance
-                         */
-                        Dataset.prototype.description = "";
-    
-                        /**
-                         * Dataset metadataSchemaUri.
-                         * @member {string} metadataSchemaUri
-                         * @memberof google.cloud.aiplatform.v1.Dataset
-                         * @instance
-                         */
-                        Dataset.prototype.metadataSchemaUri = "";
-    
-                        /**
-                         * Dataset metadata.
-                         * @member {google.protobuf.IValue|null|undefined} metadata
-                         * @memberof google.cloud.aiplatform.v1.Dataset
-                         * @instance
-                         */
-                        Dataset.prototype.metadata = null;
-    
-                        /**
-                         * Dataset createTime.
-                         * @member {google.protobuf.ITimestamp|null|undefined} createTime
-                         * @memberof google.cloud.aiplatform.v1.Dataset
-                         * @instance
-                         */
-                        Dataset.prototype.createTime = null;
-    
-                        /**
-                         * Dataset updateTime.
-                         * @member {google.protobuf.ITimestamp|null|undefined} updateTime
-                         * @memberof google.cloud.aiplatform.v1.Dataset
-                         * @instance
-                         */
-                        Dataset.prototype.updateTime = null;
-    
-                        /**
-                         * Dataset etag.
-                         * @member {string} etag
-                         * @memberof google.cloud.aiplatform.v1.Dataset
-                         * @instance
-                         */
-                        Dataset.prototype.etag = "";
-    
-                        /**
-                         * Dataset labels.
-                         * @member {Object.<string,string>} labels
-                         * @memberof google.cloud.aiplatform.v1.Dataset
-                         * @instance
-                         */
-                        Dataset.prototype.labels = $util.emptyObject;
-    
-                        /**
-                         * Dataset encryptionSpec.
-                         * @member {google.cloud.aiplatform.v1.IEncryptionSpec|null|undefined} encryptionSpec
-                         * @memberof google.cloud.aiplatform.v1.Dataset
-                         * @instance
-                         */
-                        Dataset.prototype.encryptionSpec = null;
-    
-                        /**
-                         * Creates a new Dataset instance using the specified properties.
-                         * @function create
-                         * @memberof google.cloud.aiplatform.v1.Dataset
-                         * @static
-                         * @param {google.cloud.aiplatform.v1.IDataset=} [properties] Properties to set
-                         * @returns {google.cloud.aiplatform.v1.Dataset} Dataset instance
-                         */
-                        Dataset.create = function create(properties) {
-                            return new Dataset(properties);
-                        };
-    
-                        /**
-                         * Encodes the specified Dataset message. Does not implicitly {@link google.cloud.aiplatform.v1.Dataset.verify|verify} messages.
-                         * @function encode
-                         * @memberof google.cloud.aiplatform.v1.Dataset
-                         * @static
-                         * @param {google.cloud.aiplatform.v1.IDataset} message Dataset message or plain object to encode
-                         * @param {$protobuf.Writer} [writer] Writer to encode to
-                         * @returns {$protobuf.Writer} Writer
-                         */
-                        Dataset.encode = function encode(message, writer) {
-                            if (!writer)
-                                writer = $Writer.create();
-                            if (message.name != null && Object.hasOwnProperty.call(message, "name"))
-                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.name);
-                            if (message.displayName != null && Object.hasOwnProperty.call(message, "displayName"))
-                                writer.uint32(/* id 2, wireType 2 =*/18).string(message.displayName);
-                            if (message.metadataSchemaUri != null && Object.hasOwnProperty.call(message, "metadataSchemaUri"))
-                                writer.uint32(/* id 3, wireType 2 =*/26).string(message.metadataSchemaUri);
-                            if (message.createTime != null && Object.hasOwnProperty.call(message, "createTime"))
-                                $root.google.protobuf.Timestamp.encode(message.createTime, writer.uint32(/* id 4, wireType 2 =*/34).fork()).ldelim();
-                            if (message.updateTime != null && Object.hasOwnProperty.call(message, "updateTime"))
-                                $root.google.protobuf.Timestamp.encode(message.updateTime, writer.uint32(/* id 5, wireType 2 =*/42).fork()).ldelim();
-                            if (message.etag != null && Object.hasOwnProperty.call(message, "etag"))
-                                writer.uint32(/* id 6, wireType 2 =*/50).string(message.etag);
-                            if (message.labels != null && Object.hasOwnProperty.call(message, "labels"))
-                                for (var keys = Object.keys(message.labels), i = 0; i < keys.length; ++i)
-                                    writer.uint32(/* id 7, wireType 2 =*/58).fork().uint32(/* id 1, wireType 2 =*/10).string(keys[i]).uint32(/* id 2, wireType 2 =*/18).string(message.labels[keys[i]]).ldelim();
-                            if (message.metadata != null && Object.hasOwnProperty.call(message, "metadata"))
-                                $root.google.protobuf.Value.encode(message.metadata, writer.uint32(/* id 8, wireType 2 =*/66).fork()).ldelim();
-                            if (message.encryptionSpec != null && Object.hasOwnProperty.call(message, "encryptionSpec"))
-                                $root.google.cloud.aiplatform.v1.EncryptionSpec.encode(message.encryptionSpec, writer.uint32(/* id 11, wireType 2 =*/90).fork()).ldelim();
-                            if (message.description != null && Object.hasOwnProperty.call(message, "description"))
-                                writer.uint32(/* id 16, wireType 2 =*/130).string(message.description);
-                            return writer;
-                        };
-    
-                        /**
-                         * Encodes the specified Dataset message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.Dataset.verify|verify} messages.
-                         * @function encodeDelimited
-                         * @memberof google.cloud.aiplatform.v1.Dataset
-                         * @static
-                         * @param {google.cloud.aiplatform.v1.IDataset} message Dataset message or plain object to encode
-                         * @param {$protobuf.Writer} [writer] Writer to encode to
-                         * @returns {$protobuf.Writer} Writer
-                         */
-                        Dataset.encodeDelimited = function encodeDelimited(message, writer) {
-                            return this.encode(message, writer).ldelim();
-                        };
-    
-                        /**
-                         * Decodes a Dataset message from the specified reader or buffer.
-                         * @function decode
-                         * @memberof google.cloud.aiplatform.v1.Dataset
-                         * @static
-                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
-                         * @param {number} [length] Message length if known beforehand
-                         * @returns {google.cloud.aiplatform.v1.Dataset} Dataset
-                         * @throws {Error} If the payload is not a reader or valid buffer
-                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
-                         */
-                        Dataset.decode = function decode(reader, length) {
-                            if (!(reader instanceof $Reader))
-                                reader = $Reader.create(reader);
-                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.Dataset(), key, value;
-                            while (reader.pos < end) {
-                                var tag = reader.uint32();
-                                switch (tag >>> 3) {
-                                case 1:
-                                    message.name = reader.string();
-                                    break;
-                                case 2:
-                                    message.displayName = reader.string();
-                                    break;
-                                case 16:
-                                    message.description = reader.string();
-                                    break;
-                                case 3:
-                                    message.metadataSchemaUri = reader.string();
-                                    break;
-                                case 8:
-                                    message.metadata = $root.google.protobuf.Value.decode(reader, reader.uint32());
-                                    break;
-                                case 4:
-                                    message.createTime = $root.google.protobuf.Timestamp.decode(reader, reader.uint32());
-                                    break;
-                                case 5:
-                                    message.updateTime = $root.google.protobuf.Timestamp.decode(reader, reader.uint32());
-                                    break;
-                                case 6:
-                                    message.etag = reader.string();
-                                    break;
-                                case 7:
-                                    if (message.labels === $util.emptyObject)
-                                        message.labels = {};
-                                    var end2 = reader.uint32() + reader.pos;
-                                    key = "";
-                                    value = "";
-                                    while (reader.pos < end2) {
-                                        var tag2 = reader.uint32();
-                                        switch (tag2 >>> 3) {
-                                        case 1:
-                                            key = reader.string();
-                                            break;
-                                        case 2:
-                                            value = reader.string();
-                                            break;
-                                        default:
-                                            reader.skipType(tag2 & 7);
-                                            break;
-                                        }
-                                    }
-                                    message.labels[key] = value;
-                                    break;
-                                case 11:
-                                    message.encryptionSpec = $root.google.cloud.aiplatform.v1.EncryptionSpec.decode(reader, reader.uint32());
-                                    break;
-                                default:
-                                    reader.skipType(tag & 7);
-                                    break;
-                                }
-                            }
-                            return message;
-                        };
-    
-                        /**
-                         * Decodes a Dataset message from the specified reader or buffer, length delimited.
-                         * @function decodeDelimited
-                         * @memberof google.cloud.aiplatform.v1.Dataset
-                         * @static
-                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
-                         * @returns {google.cloud.aiplatform.v1.Dataset} Dataset
-                         * @throws {Error} If the payload is not a reader or valid buffer
-                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
-                         */
-                        Dataset.decodeDelimited = function decodeDelimited(reader) {
-                            if (!(reader instanceof $Reader))
-                                reader = new $Reader(reader);
-                            return this.decode(reader, reader.uint32());
-                        };
-    
-                        /**
-                         * Verifies a Dataset message.
-                         * @function verify
-                         * @memberof google.cloud.aiplatform.v1.Dataset
-                         * @static
-                         * @param {Object.<string,*>} message Plain object to verify
-                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
-                         */
-                        Dataset.verify = function verify(message) {
-                            if (typeof message !== "object" || message === null)
-                                return "object expected";
-                            if (message.name != null && message.hasOwnProperty("name"))
-                                if (!$util.isString(message.name))
-                                    return "name: string expected";
-                            if (message.displayName != null && message.hasOwnProperty("displayName"))
-                                if (!$util.isString(message.displayName))
-                                    return "displayName: string expected";
-                            if (message.description != null && message.hasOwnProperty("description"))
-                                if (!$util.isString(message.description))
-                                    return "description: string expected";
-                            if (message.metadataSchemaUri != null && message.hasOwnProperty("metadataSchemaUri"))
-                                if (!$util.isString(message.metadataSchemaUri))
-                                    return "metadataSchemaUri: string expected";
-                            if (message.metadata != null && message.hasOwnProperty("metadata")) {
-                                var error = $root.google.protobuf.Value.verify(message.metadata);
-                                if (error)
-                                    return "metadata." + error;
-                            }
-                            if (message.createTime != null && message.hasOwnProperty("createTime")) {
-                                var error = $root.google.protobuf.Timestamp.verify(message.createTime);
-                                if (error)
-                                    return "createTime." + error;
-                            }
-                            if (message.updateTime != null && message.hasOwnProperty("updateTime")) {
-                                var error = $root.google.protobuf.Timestamp.verify(message.updateTime);
-                                if (error)
-                                    return "updateTime." + error;
-                            }
-                            if (message.etag != null && message.hasOwnProperty("etag"))
-                                if (!$util.isString(message.etag))
-                                    return "etag: string expected";
-                            if (message.labels != null && message.hasOwnProperty("labels")) {
-                                if (!$util.isObject(message.labels))
-                                    return "labels: object expected";
-                                var key = Object.keys(message.labels);
-                                for (var i = 0; i < key.length; ++i)
-                                    if (!$util.isString(message.labels[key[i]]))
-                                        return "labels: string{k:string} expected";
-                            }
-                            if (message.encryptionSpec != null && message.hasOwnProperty("encryptionSpec")) {
-                                var error = $root.google.cloud.aiplatform.v1.EncryptionSpec.verify(message.encryptionSpec);
-                                if (error)
-                                    return "encryptionSpec." + error;
-                            }
-                            return null;
-                        };
-    
-                        /**
-                         * Creates a Dataset message from a plain object. Also converts values to their respective internal types.
-                         * @function fromObject
-                         * @memberof google.cloud.aiplatform.v1.Dataset
-                         * @static
-                         * @param {Object.<string,*>} object Plain object
-                         * @returns {google.cloud.aiplatform.v1.Dataset} Dataset
-                         */
-                        Dataset.fromObject = function fromObject(object) {
-                            if (object instanceof $root.google.cloud.aiplatform.v1.Dataset)
-                                return object;
-                            var message = new $root.google.cloud.aiplatform.v1.Dataset();
-                            if (object.name != null)
-                                message.name = String(object.name);
-                            if (object.displayName != null)
-                                message.displayName = String(object.displayName);
-                            if (object.description != null)
-                                message.description = String(object.description);
-                            if (object.metadataSchemaUri != null)
-                                message.metadataSchemaUri = String(object.metadataSchemaUri);
-                            if (object.metadata != null) {
-                                if (typeof object.metadata !== "object")
-                                    throw TypeError(".google.cloud.aiplatform.v1.Dataset.metadata: object expected");
-                                message.metadata = $root.google.protobuf.Value.fromObject(object.metadata);
-                            }
-                            if (object.createTime != null) {
-                                if (typeof object.createTime !== "object")
-                                    throw TypeError(".google.cloud.aiplatform.v1.Dataset.createTime: object expected");
-                                message.createTime = $root.google.protobuf.Timestamp.fromObject(object.createTime);
-                            }
-                            if (object.updateTime != null) {
-                                if (typeof object.updateTime !== "object")
-                                    throw TypeError(".google.cloud.aiplatform.v1.Dataset.updateTime: object expected");
-                                message.updateTime = $root.google.protobuf.Timestamp.fromObject(object.updateTime);
-                            }
-                            if (object.etag != null)
-                                message.etag = String(object.etag);
-                            if (object.labels) {
-                                if (typeof object.labels !== "object")
-                                    throw TypeError(".google.cloud.aiplatform.v1.Dataset.labels: object expected");
-                                message.labels = {};
-                                for (var keys = Object.keys(object.labels), i = 0; i < keys.length; ++i)
-                                    message.labels[keys[i]] = String(object.labels[keys[i]]);
-                            }
-                            if (object.encryptionSpec != null) {
-                                if (typeof object.encryptionSpec !== "object")
-                                    throw TypeError(".google.cloud.aiplatform.v1.Dataset.encryptionSpec: object expected");
-                                message.encryptionSpec = $root.google.cloud.aiplatform.v1.EncryptionSpec.fromObject(object.encryptionSpec);
-                            }
-                            return message;
-                        };
-    
-                        /**
-                         * Creates a plain object from a Dataset message. Also converts values to other types if specified.
-                         * @function toObject
-                         * @memberof google.cloud.aiplatform.v1.Dataset
-                         * @static
-                         * @param {google.cloud.aiplatform.v1.Dataset} message Dataset
-                         * @param {$protobuf.IConversionOptions} [options] Conversion options
-                         * @returns {Object.<string,*>} Plain object
-                         */
-                        Dataset.toObject = function toObject(message, options) {
-                            if (!options)
-                                options = {};
-                            var object = {};
-                            if (options.objects || options.defaults)
-                                object.labels = {};
-                            if (options.defaults) {
-                                object.name = "";
-                                object.displayName = "";
-                                object.metadataSchemaUri = "";
-                                object.createTime = null;
-                                object.updateTime = null;
-                                object.etag = "";
-                                object.metadata = null;
-                                object.encryptionSpec = null;
-                                object.description = "";
-                            }
-                            if (message.name != null && message.hasOwnProperty("name"))
-                                object.name = message.name;
-                            if (message.displayName != null && message.hasOwnProperty("displayName"))
-                                object.displayName = message.displayName;
-                            if (message.metadataSchemaUri != null && message.hasOwnProperty("metadataSchemaUri"))
-                                object.metadataSchemaUri = message.metadataSchemaUri;
-                            if (message.createTime != null && message.hasOwnProperty("createTime"))
-                                object.createTime = $root.google.protobuf.Timestamp.toObject(message.createTime, options);
-                            if (message.updateTime != null && message.hasOwnProperty("updateTime"))
-                                object.updateTime = $root.google.protobuf.Timestamp.toObject(message.updateTime, options);
-                            if (message.etag != null && message.hasOwnProperty("etag"))
-                                object.etag = message.etag;
-                            var keys2;
-                            if (message.labels && (keys2 = Object.keys(message.labels)).length) {
-                                object.labels = {};
-                                for (var j = 0; j < keys2.length; ++j)
-                                    object.labels[keys2[j]] = message.labels[keys2[j]];
-                            }
-                            if (message.metadata != null && message.hasOwnProperty("metadata"))
-                                object.metadata = $root.google.protobuf.Value.toObject(message.metadata, options);
-                            if (message.encryptionSpec != null && message.hasOwnProperty("encryptionSpec"))
-                                object.encryptionSpec = $root.google.cloud.aiplatform.v1.EncryptionSpec.toObject(message.encryptionSpec, options);
-                            if (message.description != null && message.hasOwnProperty("description"))
-                                object.description = message.description;
-                            return object;
-                        };
-    
-                        /**
-                         * Converts this Dataset to JSON.
-                         * @function toJSON
-                         * @memberof google.cloud.aiplatform.v1.Dataset
-                         * @instance
-                         * @returns {Object.<string,*>} JSON object
-                         */
-                        Dataset.prototype.toJSON = function toJSON() {
-                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
-                        };
-    
-                        return Dataset;
-                    })();
-    
-                    v1.ImportDataConfig = (function() {
-    
-                        /**
-                         * Properties of an ImportDataConfig.
-                         * @memberof google.cloud.aiplatform.v1
-                         * @interface IImportDataConfig
-                         * @property {google.cloud.aiplatform.v1.IGcsSource|null} [gcsSource] ImportDataConfig gcsSource
-                         * @property {Object.<string,string>|null} [dataItemLabels] ImportDataConfig dataItemLabels
-                         * @property {string|null} [importSchemaUri] ImportDataConfig importSchemaUri
-                         */
-    
-                        /**
-                         * Constructs a new ImportDataConfig.
-                         * @memberof google.cloud.aiplatform.v1
-                         * @classdesc Represents an ImportDataConfig.
-                         * @implements IImportDataConfig
-                         * @constructor
-                         * @param {google.cloud.aiplatform.v1.IImportDataConfig=} [properties] Properties to set
-                         */
-                        function ImportDataConfig(properties) {
-                            this.dataItemLabels = {};
-                            if (properties)
-                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
-                                    if (properties[keys[i]] != null)
-                                        this[keys[i]] = properties[keys[i]];
-                        }
-    
-                        /**
-                         * ImportDataConfig gcsSource.
-                         * @member {google.cloud.aiplatform.v1.IGcsSource|null|undefined} gcsSource
-                         * @memberof google.cloud.aiplatform.v1.ImportDataConfig
-                         * @instance
-                         */
-                        ImportDataConfig.prototype.gcsSource = null;
-    
-                        /**
-                         * ImportDataConfig dataItemLabels.
-                         * @member {Object.<string,string>} dataItemLabels
-                         * @memberof google.cloud.aiplatform.v1.ImportDataConfig
-                         * @instance
-                         */
-                        ImportDataConfig.prototype.dataItemLabels = $util.emptyObject;
-    
-                        /**
-                         * ImportDataConfig importSchemaUri.
-                         * @member {string} importSchemaUri
-                         * @memberof google.cloud.aiplatform.v1.ImportDataConfig
-                         * @instance
-                         */
-                        ImportDataConfig.prototype.importSchemaUri = "";
-    
-                        // OneOf field names bound to virtual getters and setters
-                        var $oneOfFields;
-    
-                        /**
-                         * ImportDataConfig source.
-                         * @member {"gcsSource"|undefined} source
-                         * @memberof google.cloud.aiplatform.v1.ImportDataConfig
-                         * @instance
-                         */
-                        Object.defineProperty(ImportDataConfig.prototype, "source", {
-                            get: $util.oneOfGetter($oneOfFields = ["gcsSource"]),
-                            set: $util.oneOfSetter($oneOfFields)
-                        });
-    
-                        /**
-                         * Creates a new ImportDataConfig instance using the specified properties.
-                         * @function create
-                         * @memberof google.cloud.aiplatform.v1.ImportDataConfig
-                         * @static
-                         * @param {google.cloud.aiplatform.v1.IImportDataConfig=} [properties] Properties to set
-                         * @returns {google.cloud.aiplatform.v1.ImportDataConfig} ImportDataConfig instance
-                         */
-                        ImportDataConfig.create = function create(properties) {
-                            return new ImportDataConfig(properties);
-                        };
-    
-                        /**
-                         * Encodes the specified ImportDataConfig message. Does not implicitly {@link google.cloud.aiplatform.v1.ImportDataConfig.verify|verify} messages.
-                         * @function encode
-                         * @memberof google.cloud.aiplatform.v1.ImportDataConfig
-                         * @static
-                         * @param {google.cloud.aiplatform.v1.IImportDataConfig} message ImportDataConfig message or plain object to encode
-                         * @param {$protobuf.Writer} [writer] Writer to encode to
-                         * @returns {$protobuf.Writer} Writer
-                         */
-                        ImportDataConfig.encode = function encode(message, writer) {
-                            if (!writer)
-                                writer = $Writer.create();
-                            if (message.gcsSource != null && Object.hasOwnProperty.call(message, "gcsSource"))
-                                $root.google.cloud.aiplatform.v1.GcsSource.encode(message.gcsSource, writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
-                            if (message.dataItemLabels != null && Object.hasOwnProperty.call(message, "dataItemLabels"))
-                                for (var keys = Object.keys(message.dataItemLabels), i = 0; i < keys.length; ++i)
-                                    writer.uint32(/* id 2, wireType 2 =*/18).fork().uint32(/* id 1, wireType 2 =*/10).string(keys[i]).uint32(/* id 2, wireType 2 =*/18).string(message.dataItemLabels[keys[i]]).ldelim();
-                            if (message.importSchemaUri != null && Object.hasOwnProperty.call(message, "importSchemaUri"))
-                                writer.uint32(/* id 4, wireType 2 =*/34).string(message.importSchemaUri);
-                            return writer;
-                        };
-    
-                        /**
-                         * Encodes the specified ImportDataConfig message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.ImportDataConfig.verify|verify} messages.
-                         * @function encodeDelimited
-                         * @memberof google.cloud.aiplatform.v1.ImportDataConfig
-                         * @static
-                         * @param {google.cloud.aiplatform.v1.IImportDataConfig} message ImportDataConfig message or plain object to encode
-                         * @param {$protobuf.Writer} [writer] Writer to encode to
-                         * @returns {$protobuf.Writer} Writer
-                         */
-                        ImportDataConfig.encodeDelimited = function encodeDelimited(message, writer) {
-                            return this.encode(message, writer).ldelim();
-                        };
-    
-                        /**
-                         * Decodes an ImportDataConfig message from the specified reader or buffer.
-                         * @function decode
-                         * @memberof google.cloud.aiplatform.v1.ImportDataConfig
-                         * @static
-                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
-                         * @param {number} [length] Message length if known beforehand
-                         * @returns {google.cloud.aiplatform.v1.ImportDataConfig} ImportDataConfig
-                         * @throws {Error} If the payload is not a reader or valid buffer
-                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
-                         */
-                        ImportDataConfig.decode = function decode(reader, length) {
-                            if (!(reader instanceof $Reader))
-                                reader = $Reader.create(reader);
-                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.ImportDataConfig(), key, value;
-                            while (reader.pos < end) {
-                                var tag = reader.uint32();
-                                switch (tag >>> 3) {
-                                case 1:
-                                    message.gcsSource = $root.google.cloud.aiplatform.v1.GcsSource.decode(reader, reader.uint32());
-                                    break;
-                                case 2:
-                                    if (message.dataItemLabels === $util.emptyObject)
-                                        message.dataItemLabels = {};
-                                    var end2 = reader.uint32() + reader.pos;
-                                    key = "";
-                                    value = "";
-                                    while (reader.pos < end2) {
-                                        var tag2 = reader.uint32();
-                                        switch (tag2 >>> 3) {
-                                        case 1:
-                                            key = reader.string();
-                                            break;
-                                        case 2:
-                                            value = reader.string();
-                                            break;
-                                        default:
-                                            reader.skipType(tag2 & 7);
-                                            break;
-                                        }
-                                    }
-                                    message.dataItemLabels[key] = value;
-                                    break;
-                                case 4:
-                                    message.importSchemaUri = reader.string();
-                                    break;
-                                default:
-                                    reader.skipType(tag & 7);
-                                    break;
-                                }
-                            }
-                            return message;
-                        };
-    
-                        /**
-                         * Decodes an ImportDataConfig message from the specified reader or buffer, length delimited.
-                         * @function decodeDelimited
-                         * @memberof google.cloud.aiplatform.v1.ImportDataConfig
-                         * @static
-                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
-                         * @returns {google.cloud.aiplatform.v1.ImportDataConfig} ImportDataConfig
-                         * @throws {Error} If the payload is not a reader or valid buffer
-                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
-                         */
-                        ImportDataConfig.decodeDelimited = function decodeDelimited(reader) {
-                            if (!(reader instanceof $Reader))
-                                reader = new $Reader(reader);
-                            return this.decode(reader, reader.uint32());
-                        };
-    
-                        /**
-                         * Verifies an ImportDataConfig message.
-                         * @function verify
-                         * @memberof google.cloud.aiplatform.v1.ImportDataConfig
-                         * @static
-                         * @param {Object.<string,*>} message Plain object to verify
-                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
-                         */
-                        ImportDataConfig.verify = function verify(message) {
-                            if (typeof message !== "object" || message === null)
-                                return "object expected";
-                            var properties = {};
-                            if (message.gcsSource != null && message.hasOwnProperty("gcsSource")) {
-                                properties.source = 1;
-                                {
-                                    var error = $root.google.cloud.aiplatform.v1.GcsSource.verify(message.gcsSource);
-                                    if (error)
-                                        return "gcsSource." + error;
-                                }
-                            }
-                            if (message.dataItemLabels != null && message.hasOwnProperty("dataItemLabels")) {
-                                if (!$util.isObject(message.dataItemLabels))
-                                    return "dataItemLabels: object expected";
-                                var key = Object.keys(message.dataItemLabels);
-                                for (var i = 0; i < key.length; ++i)
-                                    if (!$util.isString(message.dataItemLabels[key[i]]))
-                                        return "dataItemLabels: string{k:string} expected";
-                            }
-                            if (message.importSchemaUri != null && message.hasOwnProperty("importSchemaUri"))
-                                if (!$util.isString(message.importSchemaUri))
-                                    return "importSchemaUri: string expected";
-                            return null;
-                        };
-    
-                        /**
-                         * Creates an ImportDataConfig message from a plain object. Also converts values to their respective internal types.
-                         * @function fromObject
-                         * @memberof google.cloud.aiplatform.v1.ImportDataConfig
-                         * @static
-                         * @param {Object.<string,*>} object Plain object
-                         * @returns {google.cloud.aiplatform.v1.ImportDataConfig} ImportDataConfig
-                         */
-                        ImportDataConfig.fromObject = function fromObject(object) {
-                            if (object instanceof $root.google.cloud.aiplatform.v1.ImportDataConfig)
-                                return object;
-                            var message = new $root.google.cloud.aiplatform.v1.ImportDataConfig();
-                            if (object.gcsSource != null) {
-                                if (typeof object.gcsSource !== "object")
-                                    throw TypeError(".google.cloud.aiplatform.v1.ImportDataConfig.gcsSource: object expected");
-                                message.gcsSource = $root.google.cloud.aiplatform.v1.GcsSource.fromObject(object.gcsSource);
-                            }
-                            if (object.dataItemLabels) {
-                                if (typeof object.dataItemLabels !== "object")
-                                    throw TypeError(".google.cloud.aiplatform.v1.ImportDataConfig.dataItemLabels: object expected");
-                                message.dataItemLabels = {};
-                                for (var keys = Object.keys(object.dataItemLabels), i = 0; i < keys.length; ++i)
-                                    message.dataItemLabels[keys[i]] = String(object.dataItemLabels[keys[i]]);
-                            }
-                            if (object.importSchemaUri != null)
-                                message.importSchemaUri = String(object.importSchemaUri);
-                            return message;
-                        };
-    
-                        /**
-                         * Creates a plain object from an ImportDataConfig message. Also converts values to other types if specified.
-                         * @function toObject
-                         * @memberof google.cloud.aiplatform.v1.ImportDataConfig
-                         * @static
-                         * @param {google.cloud.aiplatform.v1.ImportDataConfig} message ImportDataConfig
-                         * @param {$protobuf.IConversionOptions} [options] Conversion options
-                         * @returns {Object.<string,*>} Plain object
-                         */
-                        ImportDataConfig.toObject = function toObject(message, options) {
-                            if (!options)
-                                options = {};
-                            var object = {};
-                            if (options.objects || options.defaults)
-                                object.dataItemLabels = {};
-                            if (options.defaults)
-                                object.importSchemaUri = "";
-                            if (message.gcsSource != null && message.hasOwnProperty("gcsSource")) {
-                                object.gcsSource = $root.google.cloud.aiplatform.v1.GcsSource.toObject(message.gcsSource, options);
-                                if (options.oneofs)
-                                    object.source = "gcsSource";
-                            }
-                            var keys2;
-                            if (message.dataItemLabels && (keys2 = Object.keys(message.dataItemLabels)).length) {
-                                object.dataItemLabels = {};
-                                for (var j = 0; j < keys2.length; ++j)
-                                    object.dataItemLabels[keys2[j]] = message.dataItemLabels[keys2[j]];
-                            }
-                            if (message.importSchemaUri != null && message.hasOwnProperty("importSchemaUri"))
-                                object.importSchemaUri = message.importSchemaUri;
-                            return object;
-                        };
-    
-                        /**
-                         * Converts this ImportDataConfig to JSON.
-                         * @function toJSON
-                         * @memberof google.cloud.aiplatform.v1.ImportDataConfig
-                         * @instance
-                         * @returns {Object.<string,*>} JSON object
-                         */
-                        ImportDataConfig.prototype.toJSON = function toJSON() {
-                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
-                        };
-    
-                        return ImportDataConfig;
-                    })();
-    
-                    v1.ExportDataConfig = (function() {
-    
-                        /**
-                         * Properties of an ExportDataConfig.
-                         * @memberof google.cloud.aiplatform.v1
-                         * @interface IExportDataConfig
-                         * @property {google.cloud.aiplatform.v1.IGcsDestination|null} [gcsDestination] ExportDataConfig gcsDestination
-                         * @property {string|null} [annotationsFilter] ExportDataConfig annotationsFilter
-                         */
-    
-                        /**
-                         * Constructs a new ExportDataConfig.
-                         * @memberof google.cloud.aiplatform.v1
-                         * @classdesc Represents an ExportDataConfig.
-                         * @implements IExportDataConfig
-                         * @constructor
-                         * @param {google.cloud.aiplatform.v1.IExportDataConfig=} [properties] Properties to set
-                         */
-                        function ExportDataConfig(properties) {
-                            if (properties)
-                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
-                                    if (properties[keys[i]] != null)
-                                        this[keys[i]] = properties[keys[i]];
-                        }
-    
-                        /**
-                         * ExportDataConfig gcsDestination.
-                         * @member {google.cloud.aiplatform.v1.IGcsDestination|null|undefined} gcsDestination
-                         * @memberof google.cloud.aiplatform.v1.ExportDataConfig
-                         * @instance
-                         */
-                        ExportDataConfig.prototype.gcsDestination = null;
-    
-                        /**
-                         * ExportDataConfig annotationsFilter.
-                         * @member {string} annotationsFilter
-                         * @memberof google.cloud.aiplatform.v1.ExportDataConfig
-                         * @instance
-                         */
-                        ExportDataConfig.prototype.annotationsFilter = "";
-    
-                        // OneOf field names bound to virtual getters and setters
-                        var $oneOfFields;
-    
-                        /**
-                         * ExportDataConfig destination.
-                         * @member {"gcsDestination"|undefined} destination
-                         * @memberof google.cloud.aiplatform.v1.ExportDataConfig
-                         * @instance
-                         */
-                        Object.defineProperty(ExportDataConfig.prototype, "destination", {
-                            get: $util.oneOfGetter($oneOfFields = ["gcsDestination"]),
-                            set: $util.oneOfSetter($oneOfFields)
-                        });
-    
-                        /**
-                         * Creates a new ExportDataConfig instance using the specified properties.
-                         * @function create
-                         * @memberof google.cloud.aiplatform.v1.ExportDataConfig
-                         * @static
-                         * @param {google.cloud.aiplatform.v1.IExportDataConfig=} [properties] Properties to set
-                         * @returns {google.cloud.aiplatform.v1.ExportDataConfig} ExportDataConfig instance
-                         */
-                        ExportDataConfig.create = function create(properties) {
-                            return new ExportDataConfig(properties);
-                        };
-    
-                        /**
-                         * Encodes the specified ExportDataConfig message. Does not implicitly {@link google.cloud.aiplatform.v1.ExportDataConfig.verify|verify} messages.
-                         * @function encode
-                         * @memberof google.cloud.aiplatform.v1.ExportDataConfig
-                         * @static
-                         * @param {google.cloud.aiplatform.v1.IExportDataConfig} message ExportDataConfig message or plain object to encode
-                         * @param {$protobuf.Writer} [writer] Writer to encode to
-                         * @returns {$protobuf.Writer} Writer
-                         */
-                        ExportDataConfig.encode = function encode(message, writer) {
-                            if (!writer)
-                                writer = $Writer.create();
-                            if (message.gcsDestination != null && Object.hasOwnProperty.call(message, "gcsDestination"))
-                                $root.google.cloud.aiplatform.v1.GcsDestination.encode(message.gcsDestination, writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
-                            if (message.annotationsFilter != null && Object.hasOwnProperty.call(message, "annotationsFilter"))
-                                writer.uint32(/* id 2, wireType 2 =*/18).string(message.annotationsFilter);
-                            return writer;
-                        };
-    
-                        /**
-                         * Encodes the specified ExportDataConfig message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.ExportDataConfig.verify|verify} messages.
-                         * @function encodeDelimited
-                         * @memberof google.cloud.aiplatform.v1.ExportDataConfig
-                         * @static
-                         * @param {google.cloud.aiplatform.v1.IExportDataConfig} message ExportDataConfig message or plain object to encode
-                         * @param {$protobuf.Writer} [writer] Writer to encode to
-                         * @returns {$protobuf.Writer} Writer
-                         */
-                        ExportDataConfig.encodeDelimited = function encodeDelimited(message, writer) {
-                            return this.encode(message, writer).ldelim();
-                        };
-    
-                        /**
-                         * Decodes an ExportDataConfig message from the specified reader or buffer.
-                         * @function decode
-                         * @memberof google.cloud.aiplatform.v1.ExportDataConfig
-                         * @static
-                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
-                         * @param {number} [length] Message length if known beforehand
-                         * @returns {google.cloud.aiplatform.v1.ExportDataConfig} ExportDataConfig
-                         * @throws {Error} If the payload is not a reader or valid buffer
-                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
-                         */
-                        ExportDataConfig.decode = function decode(reader, length) {
-                            if (!(reader instanceof $Reader))
-                                reader = $Reader.create(reader);
-                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.ExportDataConfig();
-                            while (reader.pos < end) {
-                                var tag = reader.uint32();
-                                switch (tag >>> 3) {
-                                case 1:
-                                    message.gcsDestination = $root.google.cloud.aiplatform.v1.GcsDestination.decode(reader, reader.uint32());
-                                    break;
-                                case 2:
-                                    message.annotationsFilter = reader.string();
-                                    break;
-                                default:
-                                    reader.skipType(tag & 7);
-                                    break;
-                                }
-                            }
-                            return message;
-                        };
-    
-                        /**
-                         * Decodes an ExportDataConfig message from the specified reader or buffer, length delimited.
-                         * @function decodeDelimited
-                         * @memberof google.cloud.aiplatform.v1.ExportDataConfig
-                         * @static
-                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
-                         * @returns {google.cloud.aiplatform.v1.ExportDataConfig} ExportDataConfig
-                         * @throws {Error} If the payload is not a reader or valid buffer
-                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
-                         */
-                        ExportDataConfig.decodeDelimited = function decodeDelimited(reader) {
-                            if (!(reader instanceof $Reader))
-                                reader = new $Reader(reader);
-                            return this.decode(reader, reader.uint32());
-                        };
-    
-                        /**
-                         * Verifies an ExportDataConfig message.
-                         * @function verify
-                         * @memberof google.cloud.aiplatform.v1.ExportDataConfig
-                         * @static
-                         * @param {Object.<string,*>} message Plain object to verify
-                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
-                         */
-                        ExportDataConfig.verify = function verify(message) {
-                            if (typeof message !== "object" || message === null)
-                                return "object expected";
-                            var properties = {};
-                            if (message.gcsDestination != null && message.hasOwnProperty("gcsDestination")) {
-                                properties.destination = 1;
-                                {
-                                    var error = $root.google.cloud.aiplatform.v1.GcsDestination.verify(message.gcsDestination);
-                                    if (error)
-                                        return "gcsDestination." + error;
-                                }
-                            }
-                            if (message.annotationsFilter != null && message.hasOwnProperty("annotationsFilter"))
-                                if (!$util.isString(message.annotationsFilter))
-                                    return "annotationsFilter: string expected";
-                            return null;
-                        };
-    
-                        /**
-                         * Creates an ExportDataConfig message from a plain object. Also converts values to their respective internal types.
-                         * @function fromObject
-                         * @memberof google.cloud.aiplatform.v1.ExportDataConfig
-                         * @static
-                         * @param {Object.<string,*>} object Plain object
-                         * @returns {google.cloud.aiplatform.v1.ExportDataConfig} ExportDataConfig
-                         */
-                        ExportDataConfig.fromObject = function fromObject(object) {
-                            if (object instanceof $root.google.cloud.aiplatform.v1.ExportDataConfig)
-                                return object;
-                            var message = new $root.google.cloud.aiplatform.v1.ExportDataConfig();
-                            if (object.gcsDestination != null) {
-                                if (typeof object.gcsDestination !== "object")
-                                    throw TypeError(".google.cloud.aiplatform.v1.ExportDataConfig.gcsDestination: object expected");
-                                message.gcsDestination = $root.google.cloud.aiplatform.v1.GcsDestination.fromObject(object.gcsDestination);
-                            }
-                            if (object.annotationsFilter != null)
-                                message.annotationsFilter = String(object.annotationsFilter);
-                            return message;
-                        };
-    
-                        /**
-                         * Creates a plain object from an ExportDataConfig message. Also converts values to other types if specified.
-                         * @function toObject
-                         * @memberof google.cloud.aiplatform.v1.ExportDataConfig
-                         * @static
-                         * @param {google.cloud.aiplatform.v1.ExportDataConfig} message ExportDataConfig
-                         * @param {$protobuf.IConversionOptions} [options] Conversion options
-                         * @returns {Object.<string,*>} Plain object
-                         */
-                        ExportDataConfig.toObject = function toObject(message, options) {
-                            if (!options)
-                                options = {};
-                            var object = {};
-                            if (options.defaults)
-                                object.annotationsFilter = "";
-                            if (message.gcsDestination != null && message.hasOwnProperty("gcsDestination")) {
-                                object.gcsDestination = $root.google.cloud.aiplatform.v1.GcsDestination.toObject(message.gcsDestination, options);
-                                if (options.oneofs)
-                                    object.destination = "gcsDestination";
-                            }
-                            if (message.annotationsFilter != null && message.hasOwnProperty("annotationsFilter"))
-                                object.annotationsFilter = message.annotationsFilter;
-                            return object;
-                        };
-    
-                        /**
-                         * Converts this ExportDataConfig to JSON.
-                         * @function toJSON
-                         * @memberof google.cloud.aiplatform.v1.ExportDataConfig
-                         * @instance
-                         * @returns {Object.<string,*>} JSON object
-                         */
-                        ExportDataConfig.prototype.toJSON = function toJSON() {
-                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
-                        };
-    
-                        return ExportDataConfig;
                     })();
     
                     v1.DatasetService = (function() {
@@ -26867,6 +29508,7 @@
                          * @property {google.cloud.aiplatform.v1.IFilterSplit|null} [filterSplit] InputDataConfig filterSplit
                          * @property {google.cloud.aiplatform.v1.IPredefinedSplit|null} [predefinedSplit] InputDataConfig predefinedSplit
                          * @property {google.cloud.aiplatform.v1.ITimestampSplit|null} [timestampSplit] InputDataConfig timestampSplit
+                         * @property {google.cloud.aiplatform.v1.IStratifiedSplit|null} [stratifiedSplit] InputDataConfig stratifiedSplit
                          * @property {google.cloud.aiplatform.v1.IGcsDestination|null} [gcsDestination] InputDataConfig gcsDestination
                          * @property {google.cloud.aiplatform.v1.IBigQueryDestination|null} [bigqueryDestination] InputDataConfig bigqueryDestination
                          * @property {string|null} [datasetId] InputDataConfig datasetId
@@ -26922,6 +29564,14 @@
                         InputDataConfig.prototype.timestampSplit = null;
     
                         /**
+                         * InputDataConfig stratifiedSplit.
+                         * @member {google.cloud.aiplatform.v1.IStratifiedSplit|null|undefined} stratifiedSplit
+                         * @memberof google.cloud.aiplatform.v1.InputDataConfig
+                         * @instance
+                         */
+                        InputDataConfig.prototype.stratifiedSplit = null;
+    
+                        /**
                          * InputDataConfig gcsDestination.
                          * @member {google.cloud.aiplatform.v1.IGcsDestination|null|undefined} gcsDestination
                          * @memberof google.cloud.aiplatform.v1.InputDataConfig
@@ -26966,12 +29616,12 @@
     
                         /**
                          * InputDataConfig split.
-                         * @member {"fractionSplit"|"filterSplit"|"predefinedSplit"|"timestampSplit"|undefined} split
+                         * @member {"fractionSplit"|"filterSplit"|"predefinedSplit"|"timestampSplit"|"stratifiedSplit"|undefined} split
                          * @memberof google.cloud.aiplatform.v1.InputDataConfig
                          * @instance
                          */
                         Object.defineProperty(InputDataConfig.prototype, "split", {
-                            get: $util.oneOfGetter($oneOfFields = ["fractionSplit", "filterSplit", "predefinedSplit", "timestampSplit"]),
+                            get: $util.oneOfGetter($oneOfFields = ["fractionSplit", "filterSplit", "predefinedSplit", "timestampSplit", "stratifiedSplit"]),
                             set: $util.oneOfSetter($oneOfFields)
                         });
     
@@ -27028,6 +29678,8 @@
                                 writer.uint32(/* id 9, wireType 2 =*/74).string(message.annotationSchemaUri);
                             if (message.bigqueryDestination != null && Object.hasOwnProperty.call(message, "bigqueryDestination"))
                                 $root.google.cloud.aiplatform.v1.BigQueryDestination.encode(message.bigqueryDestination, writer.uint32(/* id 10, wireType 2 =*/82).fork()).ldelim();
+                            if (message.stratifiedSplit != null && Object.hasOwnProperty.call(message, "stratifiedSplit"))
+                                $root.google.cloud.aiplatform.v1.StratifiedSplit.encode(message.stratifiedSplit, writer.uint32(/* id 12, wireType 2 =*/98).fork()).ldelim();
                             return writer;
                         };
     
@@ -27073,6 +29725,9 @@
                                     break;
                                 case 5:
                                     message.timestampSplit = $root.google.cloud.aiplatform.v1.TimestampSplit.decode(reader, reader.uint32());
+                                    break;
+                                case 12:
+                                    message.stratifiedSplit = $root.google.cloud.aiplatform.v1.StratifiedSplit.decode(reader, reader.uint32());
                                     break;
                                 case 8:
                                     message.gcsDestination = $root.google.cloud.aiplatform.v1.GcsDestination.decode(reader, reader.uint32());
@@ -27163,6 +29818,16 @@
                                         return "timestampSplit." + error;
                                 }
                             }
+                            if (message.stratifiedSplit != null && message.hasOwnProperty("stratifiedSplit")) {
+                                if (properties.split === 1)
+                                    return "split: multiple values";
+                                properties.split = 1;
+                                {
+                                    var error = $root.google.cloud.aiplatform.v1.StratifiedSplit.verify(message.stratifiedSplit);
+                                    if (error)
+                                        return "stratifiedSplit." + error;
+                                }
+                            }
                             if (message.gcsDestination != null && message.hasOwnProperty("gcsDestination")) {
                                 properties.destination = 1;
                                 {
@@ -27224,6 +29889,11 @@
                                 if (typeof object.timestampSplit !== "object")
                                     throw TypeError(".google.cloud.aiplatform.v1.InputDataConfig.timestampSplit: object expected");
                                 message.timestampSplit = $root.google.cloud.aiplatform.v1.TimestampSplit.fromObject(object.timestampSplit);
+                            }
+                            if (object.stratifiedSplit != null) {
+                                if (typeof object.stratifiedSplit !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.InputDataConfig.stratifiedSplit: object expected");
+                                message.stratifiedSplit = $root.google.cloud.aiplatform.v1.StratifiedSplit.fromObject(object.stratifiedSplit);
                             }
                             if (object.gcsDestination != null) {
                                 if (typeof object.gcsDestination !== "object")
@@ -27297,6 +29967,11 @@
                                 object.bigqueryDestination = $root.google.cloud.aiplatform.v1.BigQueryDestination.toObject(message.bigqueryDestination, options);
                                 if (options.oneofs)
                                     object.destination = "bigqueryDestination";
+                            }
+                            if (message.stratifiedSplit != null && message.hasOwnProperty("stratifiedSplit")) {
+                                object.stratifiedSplit = $root.google.cloud.aiplatform.v1.StratifiedSplit.toObject(message.stratifiedSplit, options);
+                                if (options.oneofs)
+                                    object.split = "stratifiedSplit";
                             }
                             return object;
                         };
@@ -28220,49 +30895,27 @@
                         return TimestampSplit;
                     })();
     
-                    v1.Model = (function() {
+                    v1.StratifiedSplit = (function() {
     
                         /**
-                         * Properties of a Model.
+                         * Properties of a StratifiedSplit.
                          * @memberof google.cloud.aiplatform.v1
-                         * @interface IModel
-                         * @property {string|null} [name] Model name
-                         * @property {string|null} [displayName] Model displayName
-                         * @property {string|null} [description] Model description
-                         * @property {google.cloud.aiplatform.v1.IPredictSchemata|null} [predictSchemata] Model predictSchemata
-                         * @property {string|null} [metadataSchemaUri] Model metadataSchemaUri
-                         * @property {google.protobuf.IValue|null} [metadata] Model metadata
-                         * @property {Array.<google.cloud.aiplatform.v1.Model.IExportFormat>|null} [supportedExportFormats] Model supportedExportFormats
-                         * @property {string|null} [trainingPipeline] Model trainingPipeline
-                         * @property {google.cloud.aiplatform.v1.IModelContainerSpec|null} [containerSpec] Model containerSpec
-                         * @property {string|null} [artifactUri] Model artifactUri
-                         * @property {Array.<google.cloud.aiplatform.v1.Model.DeploymentResourcesType>|null} [supportedDeploymentResourcesTypes] Model supportedDeploymentResourcesTypes
-                         * @property {Array.<string>|null} [supportedInputStorageFormats] Model supportedInputStorageFormats
-                         * @property {Array.<string>|null} [supportedOutputStorageFormats] Model supportedOutputStorageFormats
-                         * @property {google.protobuf.ITimestamp|null} [createTime] Model createTime
-                         * @property {google.protobuf.ITimestamp|null} [updateTime] Model updateTime
-                         * @property {Array.<google.cloud.aiplatform.v1.IDeployedModelRef>|null} [deployedModels] Model deployedModels
-                         * @property {google.cloud.aiplatform.v1.IExplanationSpec|null} [explanationSpec] Model explanationSpec
-                         * @property {string|null} [etag] Model etag
-                         * @property {Object.<string,string>|null} [labels] Model labels
-                         * @property {google.cloud.aiplatform.v1.IEncryptionSpec|null} [encryptionSpec] Model encryptionSpec
+                         * @interface IStratifiedSplit
+                         * @property {number|null} [trainingFraction] StratifiedSplit trainingFraction
+                         * @property {number|null} [validationFraction] StratifiedSplit validationFraction
+                         * @property {number|null} [testFraction] StratifiedSplit testFraction
+                         * @property {string|null} [key] StratifiedSplit key
                          */
     
                         /**
-                         * Constructs a new Model.
+                         * Constructs a new StratifiedSplit.
                          * @memberof google.cloud.aiplatform.v1
-                         * @classdesc Represents a Model.
-                         * @implements IModel
+                         * @classdesc Represents a StratifiedSplit.
+                         * @implements IStratifiedSplit
                          * @constructor
-                         * @param {google.cloud.aiplatform.v1.IModel=} [properties] Properties to set
+                         * @param {google.cloud.aiplatform.v1.IStratifiedSplit=} [properties] Properties to set
                          */
-                        function Model(properties) {
-                            this.supportedExportFormats = [];
-                            this.supportedDeploymentResourcesTypes = [];
-                            this.supportedInputStorageFormats = [];
-                            this.supportedOutputStorageFormats = [];
-                            this.deployedModels = [];
-                            this.labels = {};
+                        function StratifiedSplit(properties) {
                             if (properties)
                                 for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
                                     if (properties[keys[i]] != null)
@@ -28270,365 +30923,114 @@
                         }
     
                         /**
-                         * Model name.
-                         * @member {string} name
-                         * @memberof google.cloud.aiplatform.v1.Model
+                         * StratifiedSplit trainingFraction.
+                         * @member {number} trainingFraction
+                         * @memberof google.cloud.aiplatform.v1.StratifiedSplit
                          * @instance
                          */
-                        Model.prototype.name = "";
+                        StratifiedSplit.prototype.trainingFraction = 0;
     
                         /**
-                         * Model displayName.
-                         * @member {string} displayName
-                         * @memberof google.cloud.aiplatform.v1.Model
+                         * StratifiedSplit validationFraction.
+                         * @member {number} validationFraction
+                         * @memberof google.cloud.aiplatform.v1.StratifiedSplit
                          * @instance
                          */
-                        Model.prototype.displayName = "";
+                        StratifiedSplit.prototype.validationFraction = 0;
     
                         /**
-                         * Model description.
-                         * @member {string} description
-                         * @memberof google.cloud.aiplatform.v1.Model
+                         * StratifiedSplit testFraction.
+                         * @member {number} testFraction
+                         * @memberof google.cloud.aiplatform.v1.StratifiedSplit
                          * @instance
                          */
-                        Model.prototype.description = "";
+                        StratifiedSplit.prototype.testFraction = 0;
     
                         /**
-                         * Model predictSchemata.
-                         * @member {google.cloud.aiplatform.v1.IPredictSchemata|null|undefined} predictSchemata
-                         * @memberof google.cloud.aiplatform.v1.Model
+                         * StratifiedSplit key.
+                         * @member {string} key
+                         * @memberof google.cloud.aiplatform.v1.StratifiedSplit
                          * @instance
                          */
-                        Model.prototype.predictSchemata = null;
+                        StratifiedSplit.prototype.key = "";
     
                         /**
-                         * Model metadataSchemaUri.
-                         * @member {string} metadataSchemaUri
-                         * @memberof google.cloud.aiplatform.v1.Model
-                         * @instance
-                         */
-                        Model.prototype.metadataSchemaUri = "";
-    
-                        /**
-                         * Model metadata.
-                         * @member {google.protobuf.IValue|null|undefined} metadata
-                         * @memberof google.cloud.aiplatform.v1.Model
-                         * @instance
-                         */
-                        Model.prototype.metadata = null;
-    
-                        /**
-                         * Model supportedExportFormats.
-                         * @member {Array.<google.cloud.aiplatform.v1.Model.IExportFormat>} supportedExportFormats
-                         * @memberof google.cloud.aiplatform.v1.Model
-                         * @instance
-                         */
-                        Model.prototype.supportedExportFormats = $util.emptyArray;
-    
-                        /**
-                         * Model trainingPipeline.
-                         * @member {string} trainingPipeline
-                         * @memberof google.cloud.aiplatform.v1.Model
-                         * @instance
-                         */
-                        Model.prototype.trainingPipeline = "";
-    
-                        /**
-                         * Model containerSpec.
-                         * @member {google.cloud.aiplatform.v1.IModelContainerSpec|null|undefined} containerSpec
-                         * @memberof google.cloud.aiplatform.v1.Model
-                         * @instance
-                         */
-                        Model.prototype.containerSpec = null;
-    
-                        /**
-                         * Model artifactUri.
-                         * @member {string} artifactUri
-                         * @memberof google.cloud.aiplatform.v1.Model
-                         * @instance
-                         */
-                        Model.prototype.artifactUri = "";
-    
-                        /**
-                         * Model supportedDeploymentResourcesTypes.
-                         * @member {Array.<google.cloud.aiplatform.v1.Model.DeploymentResourcesType>} supportedDeploymentResourcesTypes
-                         * @memberof google.cloud.aiplatform.v1.Model
-                         * @instance
-                         */
-                        Model.prototype.supportedDeploymentResourcesTypes = $util.emptyArray;
-    
-                        /**
-                         * Model supportedInputStorageFormats.
-                         * @member {Array.<string>} supportedInputStorageFormats
-                         * @memberof google.cloud.aiplatform.v1.Model
-                         * @instance
-                         */
-                        Model.prototype.supportedInputStorageFormats = $util.emptyArray;
-    
-                        /**
-                         * Model supportedOutputStorageFormats.
-                         * @member {Array.<string>} supportedOutputStorageFormats
-                         * @memberof google.cloud.aiplatform.v1.Model
-                         * @instance
-                         */
-                        Model.prototype.supportedOutputStorageFormats = $util.emptyArray;
-    
-                        /**
-                         * Model createTime.
-                         * @member {google.protobuf.ITimestamp|null|undefined} createTime
-                         * @memberof google.cloud.aiplatform.v1.Model
-                         * @instance
-                         */
-                        Model.prototype.createTime = null;
-    
-                        /**
-                         * Model updateTime.
-                         * @member {google.protobuf.ITimestamp|null|undefined} updateTime
-                         * @memberof google.cloud.aiplatform.v1.Model
-                         * @instance
-                         */
-                        Model.prototype.updateTime = null;
-    
-                        /**
-                         * Model deployedModels.
-                         * @member {Array.<google.cloud.aiplatform.v1.IDeployedModelRef>} deployedModels
-                         * @memberof google.cloud.aiplatform.v1.Model
-                         * @instance
-                         */
-                        Model.prototype.deployedModels = $util.emptyArray;
-    
-                        /**
-                         * Model explanationSpec.
-                         * @member {google.cloud.aiplatform.v1.IExplanationSpec|null|undefined} explanationSpec
-                         * @memberof google.cloud.aiplatform.v1.Model
-                         * @instance
-                         */
-                        Model.prototype.explanationSpec = null;
-    
-                        /**
-                         * Model etag.
-                         * @member {string} etag
-                         * @memberof google.cloud.aiplatform.v1.Model
-                         * @instance
-                         */
-                        Model.prototype.etag = "";
-    
-                        /**
-                         * Model labels.
-                         * @member {Object.<string,string>} labels
-                         * @memberof google.cloud.aiplatform.v1.Model
-                         * @instance
-                         */
-                        Model.prototype.labels = $util.emptyObject;
-    
-                        /**
-                         * Model encryptionSpec.
-                         * @member {google.cloud.aiplatform.v1.IEncryptionSpec|null|undefined} encryptionSpec
-                         * @memberof google.cloud.aiplatform.v1.Model
-                         * @instance
-                         */
-                        Model.prototype.encryptionSpec = null;
-    
-                        /**
-                         * Creates a new Model instance using the specified properties.
+                         * Creates a new StratifiedSplit instance using the specified properties.
                          * @function create
-                         * @memberof google.cloud.aiplatform.v1.Model
+                         * @memberof google.cloud.aiplatform.v1.StratifiedSplit
                          * @static
-                         * @param {google.cloud.aiplatform.v1.IModel=} [properties] Properties to set
-                         * @returns {google.cloud.aiplatform.v1.Model} Model instance
+                         * @param {google.cloud.aiplatform.v1.IStratifiedSplit=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.StratifiedSplit} StratifiedSplit instance
                          */
-                        Model.create = function create(properties) {
-                            return new Model(properties);
+                        StratifiedSplit.create = function create(properties) {
+                            return new StratifiedSplit(properties);
                         };
     
                         /**
-                         * Encodes the specified Model message. Does not implicitly {@link google.cloud.aiplatform.v1.Model.verify|verify} messages.
+                         * Encodes the specified StratifiedSplit message. Does not implicitly {@link google.cloud.aiplatform.v1.StratifiedSplit.verify|verify} messages.
                          * @function encode
-                         * @memberof google.cloud.aiplatform.v1.Model
+                         * @memberof google.cloud.aiplatform.v1.StratifiedSplit
                          * @static
-                         * @param {google.cloud.aiplatform.v1.IModel} message Model message or plain object to encode
+                         * @param {google.cloud.aiplatform.v1.IStratifiedSplit} message StratifiedSplit message or plain object to encode
                          * @param {$protobuf.Writer} [writer] Writer to encode to
                          * @returns {$protobuf.Writer} Writer
                          */
-                        Model.encode = function encode(message, writer) {
+                        StratifiedSplit.encode = function encode(message, writer) {
                             if (!writer)
                                 writer = $Writer.create();
-                            if (message.name != null && Object.hasOwnProperty.call(message, "name"))
-                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.name);
-                            if (message.displayName != null && Object.hasOwnProperty.call(message, "displayName"))
-                                writer.uint32(/* id 2, wireType 2 =*/18).string(message.displayName);
-                            if (message.description != null && Object.hasOwnProperty.call(message, "description"))
-                                writer.uint32(/* id 3, wireType 2 =*/26).string(message.description);
-                            if (message.predictSchemata != null && Object.hasOwnProperty.call(message, "predictSchemata"))
-                                $root.google.cloud.aiplatform.v1.PredictSchemata.encode(message.predictSchemata, writer.uint32(/* id 4, wireType 2 =*/34).fork()).ldelim();
-                            if (message.metadataSchemaUri != null && Object.hasOwnProperty.call(message, "metadataSchemaUri"))
-                                writer.uint32(/* id 5, wireType 2 =*/42).string(message.metadataSchemaUri);
-                            if (message.metadata != null && Object.hasOwnProperty.call(message, "metadata"))
-                                $root.google.protobuf.Value.encode(message.metadata, writer.uint32(/* id 6, wireType 2 =*/50).fork()).ldelim();
-                            if (message.trainingPipeline != null && Object.hasOwnProperty.call(message, "trainingPipeline"))
-                                writer.uint32(/* id 7, wireType 2 =*/58).string(message.trainingPipeline);
-                            if (message.containerSpec != null && Object.hasOwnProperty.call(message, "containerSpec"))
-                                $root.google.cloud.aiplatform.v1.ModelContainerSpec.encode(message.containerSpec, writer.uint32(/* id 9, wireType 2 =*/74).fork()).ldelim();
-                            if (message.supportedDeploymentResourcesTypes != null && message.supportedDeploymentResourcesTypes.length) {
-                                writer.uint32(/* id 10, wireType 2 =*/82).fork();
-                                for (var i = 0; i < message.supportedDeploymentResourcesTypes.length; ++i)
-                                    writer.int32(message.supportedDeploymentResourcesTypes[i]);
-                                writer.ldelim();
-                            }
-                            if (message.supportedInputStorageFormats != null && message.supportedInputStorageFormats.length)
-                                for (var i = 0; i < message.supportedInputStorageFormats.length; ++i)
-                                    writer.uint32(/* id 11, wireType 2 =*/90).string(message.supportedInputStorageFormats[i]);
-                            if (message.supportedOutputStorageFormats != null && message.supportedOutputStorageFormats.length)
-                                for (var i = 0; i < message.supportedOutputStorageFormats.length; ++i)
-                                    writer.uint32(/* id 12, wireType 2 =*/98).string(message.supportedOutputStorageFormats[i]);
-                            if (message.createTime != null && Object.hasOwnProperty.call(message, "createTime"))
-                                $root.google.protobuf.Timestamp.encode(message.createTime, writer.uint32(/* id 13, wireType 2 =*/106).fork()).ldelim();
-                            if (message.updateTime != null && Object.hasOwnProperty.call(message, "updateTime"))
-                                $root.google.protobuf.Timestamp.encode(message.updateTime, writer.uint32(/* id 14, wireType 2 =*/114).fork()).ldelim();
-                            if (message.deployedModels != null && message.deployedModels.length)
-                                for (var i = 0; i < message.deployedModels.length; ++i)
-                                    $root.google.cloud.aiplatform.v1.DeployedModelRef.encode(message.deployedModels[i], writer.uint32(/* id 15, wireType 2 =*/122).fork()).ldelim();
-                            if (message.etag != null && Object.hasOwnProperty.call(message, "etag"))
-                                writer.uint32(/* id 16, wireType 2 =*/130).string(message.etag);
-                            if (message.labels != null && Object.hasOwnProperty.call(message, "labels"))
-                                for (var keys = Object.keys(message.labels), i = 0; i < keys.length; ++i)
-                                    writer.uint32(/* id 17, wireType 2 =*/138).fork().uint32(/* id 1, wireType 2 =*/10).string(keys[i]).uint32(/* id 2, wireType 2 =*/18).string(message.labels[keys[i]]).ldelim();
-                            if (message.supportedExportFormats != null && message.supportedExportFormats.length)
-                                for (var i = 0; i < message.supportedExportFormats.length; ++i)
-                                    $root.google.cloud.aiplatform.v1.Model.ExportFormat.encode(message.supportedExportFormats[i], writer.uint32(/* id 20, wireType 2 =*/162).fork()).ldelim();
-                            if (message.explanationSpec != null && Object.hasOwnProperty.call(message, "explanationSpec"))
-                                $root.google.cloud.aiplatform.v1.ExplanationSpec.encode(message.explanationSpec, writer.uint32(/* id 23, wireType 2 =*/186).fork()).ldelim();
-                            if (message.encryptionSpec != null && Object.hasOwnProperty.call(message, "encryptionSpec"))
-                                $root.google.cloud.aiplatform.v1.EncryptionSpec.encode(message.encryptionSpec, writer.uint32(/* id 24, wireType 2 =*/194).fork()).ldelim();
-                            if (message.artifactUri != null && Object.hasOwnProperty.call(message, "artifactUri"))
-                                writer.uint32(/* id 26, wireType 2 =*/210).string(message.artifactUri);
+                            if (message.trainingFraction != null && Object.hasOwnProperty.call(message, "trainingFraction"))
+                                writer.uint32(/* id 1, wireType 1 =*/9).double(message.trainingFraction);
+                            if (message.validationFraction != null && Object.hasOwnProperty.call(message, "validationFraction"))
+                                writer.uint32(/* id 2, wireType 1 =*/17).double(message.validationFraction);
+                            if (message.testFraction != null && Object.hasOwnProperty.call(message, "testFraction"))
+                                writer.uint32(/* id 3, wireType 1 =*/25).double(message.testFraction);
+                            if (message.key != null && Object.hasOwnProperty.call(message, "key"))
+                                writer.uint32(/* id 4, wireType 2 =*/34).string(message.key);
                             return writer;
                         };
     
                         /**
-                         * Encodes the specified Model message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.Model.verify|verify} messages.
+                         * Encodes the specified StratifiedSplit message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.StratifiedSplit.verify|verify} messages.
                          * @function encodeDelimited
-                         * @memberof google.cloud.aiplatform.v1.Model
+                         * @memberof google.cloud.aiplatform.v1.StratifiedSplit
                          * @static
-                         * @param {google.cloud.aiplatform.v1.IModel} message Model message or plain object to encode
+                         * @param {google.cloud.aiplatform.v1.IStratifiedSplit} message StratifiedSplit message or plain object to encode
                          * @param {$protobuf.Writer} [writer] Writer to encode to
                          * @returns {$protobuf.Writer} Writer
                          */
-                        Model.encodeDelimited = function encodeDelimited(message, writer) {
+                        StratifiedSplit.encodeDelimited = function encodeDelimited(message, writer) {
                             return this.encode(message, writer).ldelim();
                         };
     
                         /**
-                         * Decodes a Model message from the specified reader or buffer.
+                         * Decodes a StratifiedSplit message from the specified reader or buffer.
                          * @function decode
-                         * @memberof google.cloud.aiplatform.v1.Model
+                         * @memberof google.cloud.aiplatform.v1.StratifiedSplit
                          * @static
                          * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
                          * @param {number} [length] Message length if known beforehand
-                         * @returns {google.cloud.aiplatform.v1.Model} Model
+                         * @returns {google.cloud.aiplatform.v1.StratifiedSplit} StratifiedSplit
                          * @throws {Error} If the payload is not a reader or valid buffer
                          * @throws {$protobuf.util.ProtocolError} If required fields are missing
                          */
-                        Model.decode = function decode(reader, length) {
+                        StratifiedSplit.decode = function decode(reader, length) {
                             if (!(reader instanceof $Reader))
                                 reader = $Reader.create(reader);
-                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.Model(), key, value;
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.StratifiedSplit();
                             while (reader.pos < end) {
                                 var tag = reader.uint32();
                                 switch (tag >>> 3) {
                                 case 1:
-                                    message.name = reader.string();
+                                    message.trainingFraction = reader.double();
                                     break;
                                 case 2:
-                                    message.displayName = reader.string();
+                                    message.validationFraction = reader.double();
                                     break;
                                 case 3:
-                                    message.description = reader.string();
+                                    message.testFraction = reader.double();
                                     break;
                                 case 4:
-                                    message.predictSchemata = $root.google.cloud.aiplatform.v1.PredictSchemata.decode(reader, reader.uint32());
-                                    break;
-                                case 5:
-                                    message.metadataSchemaUri = reader.string();
-                                    break;
-                                case 6:
-                                    message.metadata = $root.google.protobuf.Value.decode(reader, reader.uint32());
-                                    break;
-                                case 20:
-                                    if (!(message.supportedExportFormats && message.supportedExportFormats.length))
-                                        message.supportedExportFormats = [];
-                                    message.supportedExportFormats.push($root.google.cloud.aiplatform.v1.Model.ExportFormat.decode(reader, reader.uint32()));
-                                    break;
-                                case 7:
-                                    message.trainingPipeline = reader.string();
-                                    break;
-                                case 9:
-                                    message.containerSpec = $root.google.cloud.aiplatform.v1.ModelContainerSpec.decode(reader, reader.uint32());
-                                    break;
-                                case 26:
-                                    message.artifactUri = reader.string();
-                                    break;
-                                case 10:
-                                    if (!(message.supportedDeploymentResourcesTypes && message.supportedDeploymentResourcesTypes.length))
-                                        message.supportedDeploymentResourcesTypes = [];
-                                    if ((tag & 7) === 2) {
-                                        var end2 = reader.uint32() + reader.pos;
-                                        while (reader.pos < end2)
-                                            message.supportedDeploymentResourcesTypes.push(reader.int32());
-                                    } else
-                                        message.supportedDeploymentResourcesTypes.push(reader.int32());
-                                    break;
-                                case 11:
-                                    if (!(message.supportedInputStorageFormats && message.supportedInputStorageFormats.length))
-                                        message.supportedInputStorageFormats = [];
-                                    message.supportedInputStorageFormats.push(reader.string());
-                                    break;
-                                case 12:
-                                    if (!(message.supportedOutputStorageFormats && message.supportedOutputStorageFormats.length))
-                                        message.supportedOutputStorageFormats = [];
-                                    message.supportedOutputStorageFormats.push(reader.string());
-                                    break;
-                                case 13:
-                                    message.createTime = $root.google.protobuf.Timestamp.decode(reader, reader.uint32());
-                                    break;
-                                case 14:
-                                    message.updateTime = $root.google.protobuf.Timestamp.decode(reader, reader.uint32());
-                                    break;
-                                case 15:
-                                    if (!(message.deployedModels && message.deployedModels.length))
-                                        message.deployedModels = [];
-                                    message.deployedModels.push($root.google.cloud.aiplatform.v1.DeployedModelRef.decode(reader, reader.uint32()));
-                                    break;
-                                case 23:
-                                    message.explanationSpec = $root.google.cloud.aiplatform.v1.ExplanationSpec.decode(reader, reader.uint32());
-                                    break;
-                                case 16:
-                                    message.etag = reader.string();
-                                    break;
-                                case 17:
-                                    if (message.labels === $util.emptyObject)
-                                        message.labels = {};
-                                    var end2 = reader.uint32() + reader.pos;
-                                    key = "";
-                                    value = "";
-                                    while (reader.pos < end2) {
-                                        var tag2 = reader.uint32();
-                                        switch (tag2 >>> 3) {
-                                        case 1:
-                                            key = reader.string();
-                                            break;
-                                        case 2:
-                                            value = reader.string();
-                                            break;
-                                        default:
-                                            reader.skipType(tag2 & 7);
-                                            break;
-                                        }
-                                    }
-                                    message.labels[key] = value;
-                                    break;
-                                case 24:
-                                    message.encryptionSpec = $root.google.cloud.aiplatform.v1.EncryptionSpec.decode(reader, reader.uint32());
+                                    message.key = reader.string();
                                     break;
                                 default:
                                     reader.skipType(tag & 7);
@@ -28639,1693 +31041,112 @@
                         };
     
                         /**
-                         * Decodes a Model message from the specified reader or buffer, length delimited.
+                         * Decodes a StratifiedSplit message from the specified reader or buffer, length delimited.
                          * @function decodeDelimited
-                         * @memberof google.cloud.aiplatform.v1.Model
+                         * @memberof google.cloud.aiplatform.v1.StratifiedSplit
                          * @static
                          * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
-                         * @returns {google.cloud.aiplatform.v1.Model} Model
+                         * @returns {google.cloud.aiplatform.v1.StratifiedSplit} StratifiedSplit
                          * @throws {Error} If the payload is not a reader or valid buffer
                          * @throws {$protobuf.util.ProtocolError} If required fields are missing
                          */
-                        Model.decodeDelimited = function decodeDelimited(reader) {
+                        StratifiedSplit.decodeDelimited = function decodeDelimited(reader) {
                             if (!(reader instanceof $Reader))
                                 reader = new $Reader(reader);
                             return this.decode(reader, reader.uint32());
                         };
     
                         /**
-                         * Verifies a Model message.
+                         * Verifies a StratifiedSplit message.
                          * @function verify
-                         * @memberof google.cloud.aiplatform.v1.Model
+                         * @memberof google.cloud.aiplatform.v1.StratifiedSplit
                          * @static
                          * @param {Object.<string,*>} message Plain object to verify
                          * @returns {string|null} `null` if valid, otherwise the reason why it is not
                          */
-                        Model.verify = function verify(message) {
+                        StratifiedSplit.verify = function verify(message) {
                             if (typeof message !== "object" || message === null)
                                 return "object expected";
-                            if (message.name != null && message.hasOwnProperty("name"))
-                                if (!$util.isString(message.name))
-                                    return "name: string expected";
-                            if (message.displayName != null && message.hasOwnProperty("displayName"))
-                                if (!$util.isString(message.displayName))
-                                    return "displayName: string expected";
-                            if (message.description != null && message.hasOwnProperty("description"))
-                                if (!$util.isString(message.description))
-                                    return "description: string expected";
-                            if (message.predictSchemata != null && message.hasOwnProperty("predictSchemata")) {
-                                var error = $root.google.cloud.aiplatform.v1.PredictSchemata.verify(message.predictSchemata);
-                                if (error)
-                                    return "predictSchemata." + error;
-                            }
-                            if (message.metadataSchemaUri != null && message.hasOwnProperty("metadataSchemaUri"))
-                                if (!$util.isString(message.metadataSchemaUri))
-                                    return "metadataSchemaUri: string expected";
-                            if (message.metadata != null && message.hasOwnProperty("metadata")) {
-                                var error = $root.google.protobuf.Value.verify(message.metadata);
-                                if (error)
-                                    return "metadata." + error;
-                            }
-                            if (message.supportedExportFormats != null && message.hasOwnProperty("supportedExportFormats")) {
-                                if (!Array.isArray(message.supportedExportFormats))
-                                    return "supportedExportFormats: array expected";
-                                for (var i = 0; i < message.supportedExportFormats.length; ++i) {
-                                    var error = $root.google.cloud.aiplatform.v1.Model.ExportFormat.verify(message.supportedExportFormats[i]);
-                                    if (error)
-                                        return "supportedExportFormats." + error;
-                                }
-                            }
-                            if (message.trainingPipeline != null && message.hasOwnProperty("trainingPipeline"))
-                                if (!$util.isString(message.trainingPipeline))
-                                    return "trainingPipeline: string expected";
-                            if (message.containerSpec != null && message.hasOwnProperty("containerSpec")) {
-                                var error = $root.google.cloud.aiplatform.v1.ModelContainerSpec.verify(message.containerSpec);
-                                if (error)
-                                    return "containerSpec." + error;
-                            }
-                            if (message.artifactUri != null && message.hasOwnProperty("artifactUri"))
-                                if (!$util.isString(message.artifactUri))
-                                    return "artifactUri: string expected";
-                            if (message.supportedDeploymentResourcesTypes != null && message.hasOwnProperty("supportedDeploymentResourcesTypes")) {
-                                if (!Array.isArray(message.supportedDeploymentResourcesTypes))
-                                    return "supportedDeploymentResourcesTypes: array expected";
-                                for (var i = 0; i < message.supportedDeploymentResourcesTypes.length; ++i)
-                                    switch (message.supportedDeploymentResourcesTypes[i]) {
-                                    default:
-                                        return "supportedDeploymentResourcesTypes: enum value[] expected";
-                                    case 0:
-                                    case 1:
-                                    case 2:
-                                        break;
-                                    }
-                            }
-                            if (message.supportedInputStorageFormats != null && message.hasOwnProperty("supportedInputStorageFormats")) {
-                                if (!Array.isArray(message.supportedInputStorageFormats))
-                                    return "supportedInputStorageFormats: array expected";
-                                for (var i = 0; i < message.supportedInputStorageFormats.length; ++i)
-                                    if (!$util.isString(message.supportedInputStorageFormats[i]))
-                                        return "supportedInputStorageFormats: string[] expected";
-                            }
-                            if (message.supportedOutputStorageFormats != null && message.hasOwnProperty("supportedOutputStorageFormats")) {
-                                if (!Array.isArray(message.supportedOutputStorageFormats))
-                                    return "supportedOutputStorageFormats: array expected";
-                                for (var i = 0; i < message.supportedOutputStorageFormats.length; ++i)
-                                    if (!$util.isString(message.supportedOutputStorageFormats[i]))
-                                        return "supportedOutputStorageFormats: string[] expected";
-                            }
-                            if (message.createTime != null && message.hasOwnProperty("createTime")) {
-                                var error = $root.google.protobuf.Timestamp.verify(message.createTime);
-                                if (error)
-                                    return "createTime." + error;
-                            }
-                            if (message.updateTime != null && message.hasOwnProperty("updateTime")) {
-                                var error = $root.google.protobuf.Timestamp.verify(message.updateTime);
-                                if (error)
-                                    return "updateTime." + error;
-                            }
-                            if (message.deployedModels != null && message.hasOwnProperty("deployedModels")) {
-                                if (!Array.isArray(message.deployedModels))
-                                    return "deployedModels: array expected";
-                                for (var i = 0; i < message.deployedModels.length; ++i) {
-                                    var error = $root.google.cloud.aiplatform.v1.DeployedModelRef.verify(message.deployedModels[i]);
-                                    if (error)
-                                        return "deployedModels." + error;
-                                }
-                            }
-                            if (message.explanationSpec != null && message.hasOwnProperty("explanationSpec")) {
-                                var error = $root.google.cloud.aiplatform.v1.ExplanationSpec.verify(message.explanationSpec);
-                                if (error)
-                                    return "explanationSpec." + error;
-                            }
-                            if (message.etag != null && message.hasOwnProperty("etag"))
-                                if (!$util.isString(message.etag))
-                                    return "etag: string expected";
-                            if (message.labels != null && message.hasOwnProperty("labels")) {
-                                if (!$util.isObject(message.labels))
-                                    return "labels: object expected";
-                                var key = Object.keys(message.labels);
-                                for (var i = 0; i < key.length; ++i)
-                                    if (!$util.isString(message.labels[key[i]]))
-                                        return "labels: string{k:string} expected";
-                            }
-                            if (message.encryptionSpec != null && message.hasOwnProperty("encryptionSpec")) {
-                                var error = $root.google.cloud.aiplatform.v1.EncryptionSpec.verify(message.encryptionSpec);
-                                if (error)
-                                    return "encryptionSpec." + error;
-                            }
+                            if (message.trainingFraction != null && message.hasOwnProperty("trainingFraction"))
+                                if (typeof message.trainingFraction !== "number")
+                                    return "trainingFraction: number expected";
+                            if (message.validationFraction != null && message.hasOwnProperty("validationFraction"))
+                                if (typeof message.validationFraction !== "number")
+                                    return "validationFraction: number expected";
+                            if (message.testFraction != null && message.hasOwnProperty("testFraction"))
+                                if (typeof message.testFraction !== "number")
+                                    return "testFraction: number expected";
+                            if (message.key != null && message.hasOwnProperty("key"))
+                                if (!$util.isString(message.key))
+                                    return "key: string expected";
                             return null;
                         };
     
                         /**
-                         * Creates a Model message from a plain object. Also converts values to their respective internal types.
+                         * Creates a StratifiedSplit message from a plain object. Also converts values to their respective internal types.
                          * @function fromObject
-                         * @memberof google.cloud.aiplatform.v1.Model
+                         * @memberof google.cloud.aiplatform.v1.StratifiedSplit
                          * @static
                          * @param {Object.<string,*>} object Plain object
-                         * @returns {google.cloud.aiplatform.v1.Model} Model
+                         * @returns {google.cloud.aiplatform.v1.StratifiedSplit} StratifiedSplit
                          */
-                        Model.fromObject = function fromObject(object) {
-                            if (object instanceof $root.google.cloud.aiplatform.v1.Model)
+                        StratifiedSplit.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.StratifiedSplit)
                                 return object;
-                            var message = new $root.google.cloud.aiplatform.v1.Model();
-                            if (object.name != null)
-                                message.name = String(object.name);
-                            if (object.displayName != null)
-                                message.displayName = String(object.displayName);
-                            if (object.description != null)
-                                message.description = String(object.description);
-                            if (object.predictSchemata != null) {
-                                if (typeof object.predictSchemata !== "object")
-                                    throw TypeError(".google.cloud.aiplatform.v1.Model.predictSchemata: object expected");
-                                message.predictSchemata = $root.google.cloud.aiplatform.v1.PredictSchemata.fromObject(object.predictSchemata);
-                            }
-                            if (object.metadataSchemaUri != null)
-                                message.metadataSchemaUri = String(object.metadataSchemaUri);
-                            if (object.metadata != null) {
-                                if (typeof object.metadata !== "object")
-                                    throw TypeError(".google.cloud.aiplatform.v1.Model.metadata: object expected");
-                                message.metadata = $root.google.protobuf.Value.fromObject(object.metadata);
-                            }
-                            if (object.supportedExportFormats) {
-                                if (!Array.isArray(object.supportedExportFormats))
-                                    throw TypeError(".google.cloud.aiplatform.v1.Model.supportedExportFormats: array expected");
-                                message.supportedExportFormats = [];
-                                for (var i = 0; i < object.supportedExportFormats.length; ++i) {
-                                    if (typeof object.supportedExportFormats[i] !== "object")
-                                        throw TypeError(".google.cloud.aiplatform.v1.Model.supportedExportFormats: object expected");
-                                    message.supportedExportFormats[i] = $root.google.cloud.aiplatform.v1.Model.ExportFormat.fromObject(object.supportedExportFormats[i]);
-                                }
-                            }
-                            if (object.trainingPipeline != null)
-                                message.trainingPipeline = String(object.trainingPipeline);
-                            if (object.containerSpec != null) {
-                                if (typeof object.containerSpec !== "object")
-                                    throw TypeError(".google.cloud.aiplatform.v1.Model.containerSpec: object expected");
-                                message.containerSpec = $root.google.cloud.aiplatform.v1.ModelContainerSpec.fromObject(object.containerSpec);
-                            }
-                            if (object.artifactUri != null)
-                                message.artifactUri = String(object.artifactUri);
-                            if (object.supportedDeploymentResourcesTypes) {
-                                if (!Array.isArray(object.supportedDeploymentResourcesTypes))
-                                    throw TypeError(".google.cloud.aiplatform.v1.Model.supportedDeploymentResourcesTypes: array expected");
-                                message.supportedDeploymentResourcesTypes = [];
-                                for (var i = 0; i < object.supportedDeploymentResourcesTypes.length; ++i)
-                                    switch (object.supportedDeploymentResourcesTypes[i]) {
-                                    default:
-                                    case "DEPLOYMENT_RESOURCES_TYPE_UNSPECIFIED":
-                                    case 0:
-                                        message.supportedDeploymentResourcesTypes[i] = 0;
-                                        break;
-                                    case "DEDICATED_RESOURCES":
-                                    case 1:
-                                        message.supportedDeploymentResourcesTypes[i] = 1;
-                                        break;
-                                    case "AUTOMATIC_RESOURCES":
-                                    case 2:
-                                        message.supportedDeploymentResourcesTypes[i] = 2;
-                                        break;
-                                    }
-                            }
-                            if (object.supportedInputStorageFormats) {
-                                if (!Array.isArray(object.supportedInputStorageFormats))
-                                    throw TypeError(".google.cloud.aiplatform.v1.Model.supportedInputStorageFormats: array expected");
-                                message.supportedInputStorageFormats = [];
-                                for (var i = 0; i < object.supportedInputStorageFormats.length; ++i)
-                                    message.supportedInputStorageFormats[i] = String(object.supportedInputStorageFormats[i]);
-                            }
-                            if (object.supportedOutputStorageFormats) {
-                                if (!Array.isArray(object.supportedOutputStorageFormats))
-                                    throw TypeError(".google.cloud.aiplatform.v1.Model.supportedOutputStorageFormats: array expected");
-                                message.supportedOutputStorageFormats = [];
-                                for (var i = 0; i < object.supportedOutputStorageFormats.length; ++i)
-                                    message.supportedOutputStorageFormats[i] = String(object.supportedOutputStorageFormats[i]);
-                            }
-                            if (object.createTime != null) {
-                                if (typeof object.createTime !== "object")
-                                    throw TypeError(".google.cloud.aiplatform.v1.Model.createTime: object expected");
-                                message.createTime = $root.google.protobuf.Timestamp.fromObject(object.createTime);
-                            }
-                            if (object.updateTime != null) {
-                                if (typeof object.updateTime !== "object")
-                                    throw TypeError(".google.cloud.aiplatform.v1.Model.updateTime: object expected");
-                                message.updateTime = $root.google.protobuf.Timestamp.fromObject(object.updateTime);
-                            }
-                            if (object.deployedModels) {
-                                if (!Array.isArray(object.deployedModels))
-                                    throw TypeError(".google.cloud.aiplatform.v1.Model.deployedModels: array expected");
-                                message.deployedModels = [];
-                                for (var i = 0; i < object.deployedModels.length; ++i) {
-                                    if (typeof object.deployedModels[i] !== "object")
-                                        throw TypeError(".google.cloud.aiplatform.v1.Model.deployedModels: object expected");
-                                    message.deployedModels[i] = $root.google.cloud.aiplatform.v1.DeployedModelRef.fromObject(object.deployedModels[i]);
-                                }
-                            }
-                            if (object.explanationSpec != null) {
-                                if (typeof object.explanationSpec !== "object")
-                                    throw TypeError(".google.cloud.aiplatform.v1.Model.explanationSpec: object expected");
-                                message.explanationSpec = $root.google.cloud.aiplatform.v1.ExplanationSpec.fromObject(object.explanationSpec);
-                            }
-                            if (object.etag != null)
-                                message.etag = String(object.etag);
-                            if (object.labels) {
-                                if (typeof object.labels !== "object")
-                                    throw TypeError(".google.cloud.aiplatform.v1.Model.labels: object expected");
-                                message.labels = {};
-                                for (var keys = Object.keys(object.labels), i = 0; i < keys.length; ++i)
-                                    message.labels[keys[i]] = String(object.labels[keys[i]]);
-                            }
-                            if (object.encryptionSpec != null) {
-                                if (typeof object.encryptionSpec !== "object")
-                                    throw TypeError(".google.cloud.aiplatform.v1.Model.encryptionSpec: object expected");
-                                message.encryptionSpec = $root.google.cloud.aiplatform.v1.EncryptionSpec.fromObject(object.encryptionSpec);
-                            }
+                            var message = new $root.google.cloud.aiplatform.v1.StratifiedSplit();
+                            if (object.trainingFraction != null)
+                                message.trainingFraction = Number(object.trainingFraction);
+                            if (object.validationFraction != null)
+                                message.validationFraction = Number(object.validationFraction);
+                            if (object.testFraction != null)
+                                message.testFraction = Number(object.testFraction);
+                            if (object.key != null)
+                                message.key = String(object.key);
                             return message;
                         };
     
                         /**
-                         * Creates a plain object from a Model message. Also converts values to other types if specified.
+                         * Creates a plain object from a StratifiedSplit message. Also converts values to other types if specified.
                          * @function toObject
-                         * @memberof google.cloud.aiplatform.v1.Model
+                         * @memberof google.cloud.aiplatform.v1.StratifiedSplit
                          * @static
-                         * @param {google.cloud.aiplatform.v1.Model} message Model
+                         * @param {google.cloud.aiplatform.v1.StratifiedSplit} message StratifiedSplit
                          * @param {$protobuf.IConversionOptions} [options] Conversion options
                          * @returns {Object.<string,*>} Plain object
                          */
-                        Model.toObject = function toObject(message, options) {
-                            if (!options)
-                                options = {};
-                            var object = {};
-                            if (options.arrays || options.defaults) {
-                                object.supportedDeploymentResourcesTypes = [];
-                                object.supportedInputStorageFormats = [];
-                                object.supportedOutputStorageFormats = [];
-                                object.deployedModels = [];
-                                object.supportedExportFormats = [];
-                            }
-                            if (options.objects || options.defaults)
-                                object.labels = {};
-                            if (options.defaults) {
-                                object.name = "";
-                                object.displayName = "";
-                                object.description = "";
-                                object.predictSchemata = null;
-                                object.metadataSchemaUri = "";
-                                object.metadata = null;
-                                object.trainingPipeline = "";
-                                object.containerSpec = null;
-                                object.createTime = null;
-                                object.updateTime = null;
-                                object.etag = "";
-                                object.explanationSpec = null;
-                                object.encryptionSpec = null;
-                                object.artifactUri = "";
-                            }
-                            if (message.name != null && message.hasOwnProperty("name"))
-                                object.name = message.name;
-                            if (message.displayName != null && message.hasOwnProperty("displayName"))
-                                object.displayName = message.displayName;
-                            if (message.description != null && message.hasOwnProperty("description"))
-                                object.description = message.description;
-                            if (message.predictSchemata != null && message.hasOwnProperty("predictSchemata"))
-                                object.predictSchemata = $root.google.cloud.aiplatform.v1.PredictSchemata.toObject(message.predictSchemata, options);
-                            if (message.metadataSchemaUri != null && message.hasOwnProperty("metadataSchemaUri"))
-                                object.metadataSchemaUri = message.metadataSchemaUri;
-                            if (message.metadata != null && message.hasOwnProperty("metadata"))
-                                object.metadata = $root.google.protobuf.Value.toObject(message.metadata, options);
-                            if (message.trainingPipeline != null && message.hasOwnProperty("trainingPipeline"))
-                                object.trainingPipeline = message.trainingPipeline;
-                            if (message.containerSpec != null && message.hasOwnProperty("containerSpec"))
-                                object.containerSpec = $root.google.cloud.aiplatform.v1.ModelContainerSpec.toObject(message.containerSpec, options);
-                            if (message.supportedDeploymentResourcesTypes && message.supportedDeploymentResourcesTypes.length) {
-                                object.supportedDeploymentResourcesTypes = [];
-                                for (var j = 0; j < message.supportedDeploymentResourcesTypes.length; ++j)
-                                    object.supportedDeploymentResourcesTypes[j] = options.enums === String ? $root.google.cloud.aiplatform.v1.Model.DeploymentResourcesType[message.supportedDeploymentResourcesTypes[j]] : message.supportedDeploymentResourcesTypes[j];
-                            }
-                            if (message.supportedInputStorageFormats && message.supportedInputStorageFormats.length) {
-                                object.supportedInputStorageFormats = [];
-                                for (var j = 0; j < message.supportedInputStorageFormats.length; ++j)
-                                    object.supportedInputStorageFormats[j] = message.supportedInputStorageFormats[j];
-                            }
-                            if (message.supportedOutputStorageFormats && message.supportedOutputStorageFormats.length) {
-                                object.supportedOutputStorageFormats = [];
-                                for (var j = 0; j < message.supportedOutputStorageFormats.length; ++j)
-                                    object.supportedOutputStorageFormats[j] = message.supportedOutputStorageFormats[j];
-                            }
-                            if (message.createTime != null && message.hasOwnProperty("createTime"))
-                                object.createTime = $root.google.protobuf.Timestamp.toObject(message.createTime, options);
-                            if (message.updateTime != null && message.hasOwnProperty("updateTime"))
-                                object.updateTime = $root.google.protobuf.Timestamp.toObject(message.updateTime, options);
-                            if (message.deployedModels && message.deployedModels.length) {
-                                object.deployedModels = [];
-                                for (var j = 0; j < message.deployedModels.length; ++j)
-                                    object.deployedModels[j] = $root.google.cloud.aiplatform.v1.DeployedModelRef.toObject(message.deployedModels[j], options);
-                            }
-                            if (message.etag != null && message.hasOwnProperty("etag"))
-                                object.etag = message.etag;
-                            var keys2;
-                            if (message.labels && (keys2 = Object.keys(message.labels)).length) {
-                                object.labels = {};
-                                for (var j = 0; j < keys2.length; ++j)
-                                    object.labels[keys2[j]] = message.labels[keys2[j]];
-                            }
-                            if (message.supportedExportFormats && message.supportedExportFormats.length) {
-                                object.supportedExportFormats = [];
-                                for (var j = 0; j < message.supportedExportFormats.length; ++j)
-                                    object.supportedExportFormats[j] = $root.google.cloud.aiplatform.v1.Model.ExportFormat.toObject(message.supportedExportFormats[j], options);
-                            }
-                            if (message.explanationSpec != null && message.hasOwnProperty("explanationSpec"))
-                                object.explanationSpec = $root.google.cloud.aiplatform.v1.ExplanationSpec.toObject(message.explanationSpec, options);
-                            if (message.encryptionSpec != null && message.hasOwnProperty("encryptionSpec"))
-                                object.encryptionSpec = $root.google.cloud.aiplatform.v1.EncryptionSpec.toObject(message.encryptionSpec, options);
-                            if (message.artifactUri != null && message.hasOwnProperty("artifactUri"))
-                                object.artifactUri = message.artifactUri;
-                            return object;
-                        };
-    
-                        /**
-                         * Converts this Model to JSON.
-                         * @function toJSON
-                         * @memberof google.cloud.aiplatform.v1.Model
-                         * @instance
-                         * @returns {Object.<string,*>} JSON object
-                         */
-                        Model.prototype.toJSON = function toJSON() {
-                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
-                        };
-    
-                        Model.ExportFormat = (function() {
-    
-                            /**
-                             * Properties of an ExportFormat.
-                             * @memberof google.cloud.aiplatform.v1.Model
-                             * @interface IExportFormat
-                             * @property {string|null} [id] ExportFormat id
-                             * @property {Array.<google.cloud.aiplatform.v1.Model.ExportFormat.ExportableContent>|null} [exportableContents] ExportFormat exportableContents
-                             */
-    
-                            /**
-                             * Constructs a new ExportFormat.
-                             * @memberof google.cloud.aiplatform.v1.Model
-                             * @classdesc Represents an ExportFormat.
-                             * @implements IExportFormat
-                             * @constructor
-                             * @param {google.cloud.aiplatform.v1.Model.IExportFormat=} [properties] Properties to set
-                             */
-                            function ExportFormat(properties) {
-                                this.exportableContents = [];
-                                if (properties)
-                                    for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
-                                        if (properties[keys[i]] != null)
-                                            this[keys[i]] = properties[keys[i]];
-                            }
-    
-                            /**
-                             * ExportFormat id.
-                             * @member {string} id
-                             * @memberof google.cloud.aiplatform.v1.Model.ExportFormat
-                             * @instance
-                             */
-                            ExportFormat.prototype.id = "";
-    
-                            /**
-                             * ExportFormat exportableContents.
-                             * @member {Array.<google.cloud.aiplatform.v1.Model.ExportFormat.ExportableContent>} exportableContents
-                             * @memberof google.cloud.aiplatform.v1.Model.ExportFormat
-                             * @instance
-                             */
-                            ExportFormat.prototype.exportableContents = $util.emptyArray;
-    
-                            /**
-                             * Creates a new ExportFormat instance using the specified properties.
-                             * @function create
-                             * @memberof google.cloud.aiplatform.v1.Model.ExportFormat
-                             * @static
-                             * @param {google.cloud.aiplatform.v1.Model.IExportFormat=} [properties] Properties to set
-                             * @returns {google.cloud.aiplatform.v1.Model.ExportFormat} ExportFormat instance
-                             */
-                            ExportFormat.create = function create(properties) {
-                                return new ExportFormat(properties);
-                            };
-    
-                            /**
-                             * Encodes the specified ExportFormat message. Does not implicitly {@link google.cloud.aiplatform.v1.Model.ExportFormat.verify|verify} messages.
-                             * @function encode
-                             * @memberof google.cloud.aiplatform.v1.Model.ExportFormat
-                             * @static
-                             * @param {google.cloud.aiplatform.v1.Model.IExportFormat} message ExportFormat message or plain object to encode
-                             * @param {$protobuf.Writer} [writer] Writer to encode to
-                             * @returns {$protobuf.Writer} Writer
-                             */
-                            ExportFormat.encode = function encode(message, writer) {
-                                if (!writer)
-                                    writer = $Writer.create();
-                                if (message.id != null && Object.hasOwnProperty.call(message, "id"))
-                                    writer.uint32(/* id 1, wireType 2 =*/10).string(message.id);
-                                if (message.exportableContents != null && message.exportableContents.length) {
-                                    writer.uint32(/* id 2, wireType 2 =*/18).fork();
-                                    for (var i = 0; i < message.exportableContents.length; ++i)
-                                        writer.int32(message.exportableContents[i]);
-                                    writer.ldelim();
-                                }
-                                return writer;
-                            };
-    
-                            /**
-                             * Encodes the specified ExportFormat message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.Model.ExportFormat.verify|verify} messages.
-                             * @function encodeDelimited
-                             * @memberof google.cloud.aiplatform.v1.Model.ExportFormat
-                             * @static
-                             * @param {google.cloud.aiplatform.v1.Model.IExportFormat} message ExportFormat message or plain object to encode
-                             * @param {$protobuf.Writer} [writer] Writer to encode to
-                             * @returns {$protobuf.Writer} Writer
-                             */
-                            ExportFormat.encodeDelimited = function encodeDelimited(message, writer) {
-                                return this.encode(message, writer).ldelim();
-                            };
-    
-                            /**
-                             * Decodes an ExportFormat message from the specified reader or buffer.
-                             * @function decode
-                             * @memberof google.cloud.aiplatform.v1.Model.ExportFormat
-                             * @static
-                             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
-                             * @param {number} [length] Message length if known beforehand
-                             * @returns {google.cloud.aiplatform.v1.Model.ExportFormat} ExportFormat
-                             * @throws {Error} If the payload is not a reader or valid buffer
-                             * @throws {$protobuf.util.ProtocolError} If required fields are missing
-                             */
-                            ExportFormat.decode = function decode(reader, length) {
-                                if (!(reader instanceof $Reader))
-                                    reader = $Reader.create(reader);
-                                var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.Model.ExportFormat();
-                                while (reader.pos < end) {
-                                    var tag = reader.uint32();
-                                    switch (tag >>> 3) {
-                                    case 1:
-                                        message.id = reader.string();
-                                        break;
-                                    case 2:
-                                        if (!(message.exportableContents && message.exportableContents.length))
-                                            message.exportableContents = [];
-                                        if ((tag & 7) === 2) {
-                                            var end2 = reader.uint32() + reader.pos;
-                                            while (reader.pos < end2)
-                                                message.exportableContents.push(reader.int32());
-                                        } else
-                                            message.exportableContents.push(reader.int32());
-                                        break;
-                                    default:
-                                        reader.skipType(tag & 7);
-                                        break;
-                                    }
-                                }
-                                return message;
-                            };
-    
-                            /**
-                             * Decodes an ExportFormat message from the specified reader or buffer, length delimited.
-                             * @function decodeDelimited
-                             * @memberof google.cloud.aiplatform.v1.Model.ExportFormat
-                             * @static
-                             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
-                             * @returns {google.cloud.aiplatform.v1.Model.ExportFormat} ExportFormat
-                             * @throws {Error} If the payload is not a reader or valid buffer
-                             * @throws {$protobuf.util.ProtocolError} If required fields are missing
-                             */
-                            ExportFormat.decodeDelimited = function decodeDelimited(reader) {
-                                if (!(reader instanceof $Reader))
-                                    reader = new $Reader(reader);
-                                return this.decode(reader, reader.uint32());
-                            };
-    
-                            /**
-                             * Verifies an ExportFormat message.
-                             * @function verify
-                             * @memberof google.cloud.aiplatform.v1.Model.ExportFormat
-                             * @static
-                             * @param {Object.<string,*>} message Plain object to verify
-                             * @returns {string|null} `null` if valid, otherwise the reason why it is not
-                             */
-                            ExportFormat.verify = function verify(message) {
-                                if (typeof message !== "object" || message === null)
-                                    return "object expected";
-                                if (message.id != null && message.hasOwnProperty("id"))
-                                    if (!$util.isString(message.id))
-                                        return "id: string expected";
-                                if (message.exportableContents != null && message.hasOwnProperty("exportableContents")) {
-                                    if (!Array.isArray(message.exportableContents))
-                                        return "exportableContents: array expected";
-                                    for (var i = 0; i < message.exportableContents.length; ++i)
-                                        switch (message.exportableContents[i]) {
-                                        default:
-                                            return "exportableContents: enum value[] expected";
-                                        case 0:
-                                        case 1:
-                                        case 2:
-                                            break;
-                                        }
-                                }
-                                return null;
-                            };
-    
-                            /**
-                             * Creates an ExportFormat message from a plain object. Also converts values to their respective internal types.
-                             * @function fromObject
-                             * @memberof google.cloud.aiplatform.v1.Model.ExportFormat
-                             * @static
-                             * @param {Object.<string,*>} object Plain object
-                             * @returns {google.cloud.aiplatform.v1.Model.ExportFormat} ExportFormat
-                             */
-                            ExportFormat.fromObject = function fromObject(object) {
-                                if (object instanceof $root.google.cloud.aiplatform.v1.Model.ExportFormat)
-                                    return object;
-                                var message = new $root.google.cloud.aiplatform.v1.Model.ExportFormat();
-                                if (object.id != null)
-                                    message.id = String(object.id);
-                                if (object.exportableContents) {
-                                    if (!Array.isArray(object.exportableContents))
-                                        throw TypeError(".google.cloud.aiplatform.v1.Model.ExportFormat.exportableContents: array expected");
-                                    message.exportableContents = [];
-                                    for (var i = 0; i < object.exportableContents.length; ++i)
-                                        switch (object.exportableContents[i]) {
-                                        default:
-                                        case "EXPORTABLE_CONTENT_UNSPECIFIED":
-                                        case 0:
-                                            message.exportableContents[i] = 0;
-                                            break;
-                                        case "ARTIFACT":
-                                        case 1:
-                                            message.exportableContents[i] = 1;
-                                            break;
-                                        case "IMAGE":
-                                        case 2:
-                                            message.exportableContents[i] = 2;
-                                            break;
-                                        }
-                                }
-                                return message;
-                            };
-    
-                            /**
-                             * Creates a plain object from an ExportFormat message. Also converts values to other types if specified.
-                             * @function toObject
-                             * @memberof google.cloud.aiplatform.v1.Model.ExportFormat
-                             * @static
-                             * @param {google.cloud.aiplatform.v1.Model.ExportFormat} message ExportFormat
-                             * @param {$protobuf.IConversionOptions} [options] Conversion options
-                             * @returns {Object.<string,*>} Plain object
-                             */
-                            ExportFormat.toObject = function toObject(message, options) {
-                                if (!options)
-                                    options = {};
-                                var object = {};
-                                if (options.arrays || options.defaults)
-                                    object.exportableContents = [];
-                                if (options.defaults)
-                                    object.id = "";
-                                if (message.id != null && message.hasOwnProperty("id"))
-                                    object.id = message.id;
-                                if (message.exportableContents && message.exportableContents.length) {
-                                    object.exportableContents = [];
-                                    for (var j = 0; j < message.exportableContents.length; ++j)
-                                        object.exportableContents[j] = options.enums === String ? $root.google.cloud.aiplatform.v1.Model.ExportFormat.ExportableContent[message.exportableContents[j]] : message.exportableContents[j];
-                                }
-                                return object;
-                            };
-    
-                            /**
-                             * Converts this ExportFormat to JSON.
-                             * @function toJSON
-                             * @memberof google.cloud.aiplatform.v1.Model.ExportFormat
-                             * @instance
-                             * @returns {Object.<string,*>} JSON object
-                             */
-                            ExportFormat.prototype.toJSON = function toJSON() {
-                                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
-                            };
-    
-                            /**
-                             * ExportableContent enum.
-                             * @name google.cloud.aiplatform.v1.Model.ExportFormat.ExportableContent
-                             * @enum {number}
-                             * @property {number} EXPORTABLE_CONTENT_UNSPECIFIED=0 EXPORTABLE_CONTENT_UNSPECIFIED value
-                             * @property {number} ARTIFACT=1 ARTIFACT value
-                             * @property {number} IMAGE=2 IMAGE value
-                             */
-                            ExportFormat.ExportableContent = (function() {
-                                var valuesById = {}, values = Object.create(valuesById);
-                                values[valuesById[0] = "EXPORTABLE_CONTENT_UNSPECIFIED"] = 0;
-                                values[valuesById[1] = "ARTIFACT"] = 1;
-                                values[valuesById[2] = "IMAGE"] = 2;
-                                return values;
-                            })();
-    
-                            return ExportFormat;
-                        })();
-    
-                        /**
-                         * DeploymentResourcesType enum.
-                         * @name google.cloud.aiplatform.v1.Model.DeploymentResourcesType
-                         * @enum {number}
-                         * @property {number} DEPLOYMENT_RESOURCES_TYPE_UNSPECIFIED=0 DEPLOYMENT_RESOURCES_TYPE_UNSPECIFIED value
-                         * @property {number} DEDICATED_RESOURCES=1 DEDICATED_RESOURCES value
-                         * @property {number} AUTOMATIC_RESOURCES=2 AUTOMATIC_RESOURCES value
-                         */
-                        Model.DeploymentResourcesType = (function() {
-                            var valuesById = {}, values = Object.create(valuesById);
-                            values[valuesById[0] = "DEPLOYMENT_RESOURCES_TYPE_UNSPECIFIED"] = 0;
-                            values[valuesById[1] = "DEDICATED_RESOURCES"] = 1;
-                            values[valuesById[2] = "AUTOMATIC_RESOURCES"] = 2;
-                            return values;
-                        })();
-    
-                        return Model;
-                    })();
-    
-                    v1.PredictSchemata = (function() {
-    
-                        /**
-                         * Properties of a PredictSchemata.
-                         * @memberof google.cloud.aiplatform.v1
-                         * @interface IPredictSchemata
-                         * @property {string|null} [instanceSchemaUri] PredictSchemata instanceSchemaUri
-                         * @property {string|null} [parametersSchemaUri] PredictSchemata parametersSchemaUri
-                         * @property {string|null} [predictionSchemaUri] PredictSchemata predictionSchemaUri
-                         */
-    
-                        /**
-                         * Constructs a new PredictSchemata.
-                         * @memberof google.cloud.aiplatform.v1
-                         * @classdesc Represents a PredictSchemata.
-                         * @implements IPredictSchemata
-                         * @constructor
-                         * @param {google.cloud.aiplatform.v1.IPredictSchemata=} [properties] Properties to set
-                         */
-                        function PredictSchemata(properties) {
-                            if (properties)
-                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
-                                    if (properties[keys[i]] != null)
-                                        this[keys[i]] = properties[keys[i]];
-                        }
-    
-                        /**
-                         * PredictSchemata instanceSchemaUri.
-                         * @member {string} instanceSchemaUri
-                         * @memberof google.cloud.aiplatform.v1.PredictSchemata
-                         * @instance
-                         */
-                        PredictSchemata.prototype.instanceSchemaUri = "";
-    
-                        /**
-                         * PredictSchemata parametersSchemaUri.
-                         * @member {string} parametersSchemaUri
-                         * @memberof google.cloud.aiplatform.v1.PredictSchemata
-                         * @instance
-                         */
-                        PredictSchemata.prototype.parametersSchemaUri = "";
-    
-                        /**
-                         * PredictSchemata predictionSchemaUri.
-                         * @member {string} predictionSchemaUri
-                         * @memberof google.cloud.aiplatform.v1.PredictSchemata
-                         * @instance
-                         */
-                        PredictSchemata.prototype.predictionSchemaUri = "";
-    
-                        /**
-                         * Creates a new PredictSchemata instance using the specified properties.
-                         * @function create
-                         * @memberof google.cloud.aiplatform.v1.PredictSchemata
-                         * @static
-                         * @param {google.cloud.aiplatform.v1.IPredictSchemata=} [properties] Properties to set
-                         * @returns {google.cloud.aiplatform.v1.PredictSchemata} PredictSchemata instance
-                         */
-                        PredictSchemata.create = function create(properties) {
-                            return new PredictSchemata(properties);
-                        };
-    
-                        /**
-                         * Encodes the specified PredictSchemata message. Does not implicitly {@link google.cloud.aiplatform.v1.PredictSchemata.verify|verify} messages.
-                         * @function encode
-                         * @memberof google.cloud.aiplatform.v1.PredictSchemata
-                         * @static
-                         * @param {google.cloud.aiplatform.v1.IPredictSchemata} message PredictSchemata message or plain object to encode
-                         * @param {$protobuf.Writer} [writer] Writer to encode to
-                         * @returns {$protobuf.Writer} Writer
-                         */
-                        PredictSchemata.encode = function encode(message, writer) {
-                            if (!writer)
-                                writer = $Writer.create();
-                            if (message.instanceSchemaUri != null && Object.hasOwnProperty.call(message, "instanceSchemaUri"))
-                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.instanceSchemaUri);
-                            if (message.parametersSchemaUri != null && Object.hasOwnProperty.call(message, "parametersSchemaUri"))
-                                writer.uint32(/* id 2, wireType 2 =*/18).string(message.parametersSchemaUri);
-                            if (message.predictionSchemaUri != null && Object.hasOwnProperty.call(message, "predictionSchemaUri"))
-                                writer.uint32(/* id 3, wireType 2 =*/26).string(message.predictionSchemaUri);
-                            return writer;
-                        };
-    
-                        /**
-                         * Encodes the specified PredictSchemata message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.PredictSchemata.verify|verify} messages.
-                         * @function encodeDelimited
-                         * @memberof google.cloud.aiplatform.v1.PredictSchemata
-                         * @static
-                         * @param {google.cloud.aiplatform.v1.IPredictSchemata} message PredictSchemata message or plain object to encode
-                         * @param {$protobuf.Writer} [writer] Writer to encode to
-                         * @returns {$protobuf.Writer} Writer
-                         */
-                        PredictSchemata.encodeDelimited = function encodeDelimited(message, writer) {
-                            return this.encode(message, writer).ldelim();
-                        };
-    
-                        /**
-                         * Decodes a PredictSchemata message from the specified reader or buffer.
-                         * @function decode
-                         * @memberof google.cloud.aiplatform.v1.PredictSchemata
-                         * @static
-                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
-                         * @param {number} [length] Message length if known beforehand
-                         * @returns {google.cloud.aiplatform.v1.PredictSchemata} PredictSchemata
-                         * @throws {Error} If the payload is not a reader or valid buffer
-                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
-                         */
-                        PredictSchemata.decode = function decode(reader, length) {
-                            if (!(reader instanceof $Reader))
-                                reader = $Reader.create(reader);
-                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.PredictSchemata();
-                            while (reader.pos < end) {
-                                var tag = reader.uint32();
-                                switch (tag >>> 3) {
-                                case 1:
-                                    message.instanceSchemaUri = reader.string();
-                                    break;
-                                case 2:
-                                    message.parametersSchemaUri = reader.string();
-                                    break;
-                                case 3:
-                                    message.predictionSchemaUri = reader.string();
-                                    break;
-                                default:
-                                    reader.skipType(tag & 7);
-                                    break;
-                                }
-                            }
-                            return message;
-                        };
-    
-                        /**
-                         * Decodes a PredictSchemata message from the specified reader or buffer, length delimited.
-                         * @function decodeDelimited
-                         * @memberof google.cloud.aiplatform.v1.PredictSchemata
-                         * @static
-                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
-                         * @returns {google.cloud.aiplatform.v1.PredictSchemata} PredictSchemata
-                         * @throws {Error} If the payload is not a reader or valid buffer
-                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
-                         */
-                        PredictSchemata.decodeDelimited = function decodeDelimited(reader) {
-                            if (!(reader instanceof $Reader))
-                                reader = new $Reader(reader);
-                            return this.decode(reader, reader.uint32());
-                        };
-    
-                        /**
-                         * Verifies a PredictSchemata message.
-                         * @function verify
-                         * @memberof google.cloud.aiplatform.v1.PredictSchemata
-                         * @static
-                         * @param {Object.<string,*>} message Plain object to verify
-                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
-                         */
-                        PredictSchemata.verify = function verify(message) {
-                            if (typeof message !== "object" || message === null)
-                                return "object expected";
-                            if (message.instanceSchemaUri != null && message.hasOwnProperty("instanceSchemaUri"))
-                                if (!$util.isString(message.instanceSchemaUri))
-                                    return "instanceSchemaUri: string expected";
-                            if (message.parametersSchemaUri != null && message.hasOwnProperty("parametersSchemaUri"))
-                                if (!$util.isString(message.parametersSchemaUri))
-                                    return "parametersSchemaUri: string expected";
-                            if (message.predictionSchemaUri != null && message.hasOwnProperty("predictionSchemaUri"))
-                                if (!$util.isString(message.predictionSchemaUri))
-                                    return "predictionSchemaUri: string expected";
-                            return null;
-                        };
-    
-                        /**
-                         * Creates a PredictSchemata message from a plain object. Also converts values to their respective internal types.
-                         * @function fromObject
-                         * @memberof google.cloud.aiplatform.v1.PredictSchemata
-                         * @static
-                         * @param {Object.<string,*>} object Plain object
-                         * @returns {google.cloud.aiplatform.v1.PredictSchemata} PredictSchemata
-                         */
-                        PredictSchemata.fromObject = function fromObject(object) {
-                            if (object instanceof $root.google.cloud.aiplatform.v1.PredictSchemata)
-                                return object;
-                            var message = new $root.google.cloud.aiplatform.v1.PredictSchemata();
-                            if (object.instanceSchemaUri != null)
-                                message.instanceSchemaUri = String(object.instanceSchemaUri);
-                            if (object.parametersSchemaUri != null)
-                                message.parametersSchemaUri = String(object.parametersSchemaUri);
-                            if (object.predictionSchemaUri != null)
-                                message.predictionSchemaUri = String(object.predictionSchemaUri);
-                            return message;
-                        };
-    
-                        /**
-                         * Creates a plain object from a PredictSchemata message. Also converts values to other types if specified.
-                         * @function toObject
-                         * @memberof google.cloud.aiplatform.v1.PredictSchemata
-                         * @static
-                         * @param {google.cloud.aiplatform.v1.PredictSchemata} message PredictSchemata
-                         * @param {$protobuf.IConversionOptions} [options] Conversion options
-                         * @returns {Object.<string,*>} Plain object
-                         */
-                        PredictSchemata.toObject = function toObject(message, options) {
+                        StratifiedSplit.toObject = function toObject(message, options) {
                             if (!options)
                                 options = {};
                             var object = {};
                             if (options.defaults) {
-                                object.instanceSchemaUri = "";
-                                object.parametersSchemaUri = "";
-                                object.predictionSchemaUri = "";
+                                object.trainingFraction = 0;
+                                object.validationFraction = 0;
+                                object.testFraction = 0;
+                                object.key = "";
                             }
-                            if (message.instanceSchemaUri != null && message.hasOwnProperty("instanceSchemaUri"))
-                                object.instanceSchemaUri = message.instanceSchemaUri;
-                            if (message.parametersSchemaUri != null && message.hasOwnProperty("parametersSchemaUri"))
-                                object.parametersSchemaUri = message.parametersSchemaUri;
-                            if (message.predictionSchemaUri != null && message.hasOwnProperty("predictionSchemaUri"))
-                                object.predictionSchemaUri = message.predictionSchemaUri;
+                            if (message.trainingFraction != null && message.hasOwnProperty("trainingFraction"))
+                                object.trainingFraction = options.json && !isFinite(message.trainingFraction) ? String(message.trainingFraction) : message.trainingFraction;
+                            if (message.validationFraction != null && message.hasOwnProperty("validationFraction"))
+                                object.validationFraction = options.json && !isFinite(message.validationFraction) ? String(message.validationFraction) : message.validationFraction;
+                            if (message.testFraction != null && message.hasOwnProperty("testFraction"))
+                                object.testFraction = options.json && !isFinite(message.testFraction) ? String(message.testFraction) : message.testFraction;
+                            if (message.key != null && message.hasOwnProperty("key"))
+                                object.key = message.key;
                             return object;
                         };
     
                         /**
-                         * Converts this PredictSchemata to JSON.
+                         * Converts this StratifiedSplit to JSON.
                          * @function toJSON
-                         * @memberof google.cloud.aiplatform.v1.PredictSchemata
+                         * @memberof google.cloud.aiplatform.v1.StratifiedSplit
                          * @instance
                          * @returns {Object.<string,*>} JSON object
                          */
-                        PredictSchemata.prototype.toJSON = function toJSON() {
+                        StratifiedSplit.prototype.toJSON = function toJSON() {
                             return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
                         };
     
-                        return PredictSchemata;
-                    })();
-    
-                    v1.ModelContainerSpec = (function() {
-    
-                        /**
-                         * Properties of a ModelContainerSpec.
-                         * @memberof google.cloud.aiplatform.v1
-                         * @interface IModelContainerSpec
-                         * @property {string|null} [imageUri] ModelContainerSpec imageUri
-                         * @property {Array.<string>|null} [command] ModelContainerSpec command
-                         * @property {Array.<string>|null} [args] ModelContainerSpec args
-                         * @property {Array.<google.cloud.aiplatform.v1.IEnvVar>|null} [env] ModelContainerSpec env
-                         * @property {Array.<google.cloud.aiplatform.v1.IPort>|null} [ports] ModelContainerSpec ports
-                         * @property {string|null} [predictRoute] ModelContainerSpec predictRoute
-                         * @property {string|null} [healthRoute] ModelContainerSpec healthRoute
-                         */
-    
-                        /**
-                         * Constructs a new ModelContainerSpec.
-                         * @memberof google.cloud.aiplatform.v1
-                         * @classdesc Represents a ModelContainerSpec.
-                         * @implements IModelContainerSpec
-                         * @constructor
-                         * @param {google.cloud.aiplatform.v1.IModelContainerSpec=} [properties] Properties to set
-                         */
-                        function ModelContainerSpec(properties) {
-                            this.command = [];
-                            this.args = [];
-                            this.env = [];
-                            this.ports = [];
-                            if (properties)
-                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
-                                    if (properties[keys[i]] != null)
-                                        this[keys[i]] = properties[keys[i]];
-                        }
-    
-                        /**
-                         * ModelContainerSpec imageUri.
-                         * @member {string} imageUri
-                         * @memberof google.cloud.aiplatform.v1.ModelContainerSpec
-                         * @instance
-                         */
-                        ModelContainerSpec.prototype.imageUri = "";
-    
-                        /**
-                         * ModelContainerSpec command.
-                         * @member {Array.<string>} command
-                         * @memberof google.cloud.aiplatform.v1.ModelContainerSpec
-                         * @instance
-                         */
-                        ModelContainerSpec.prototype.command = $util.emptyArray;
-    
-                        /**
-                         * ModelContainerSpec args.
-                         * @member {Array.<string>} args
-                         * @memberof google.cloud.aiplatform.v1.ModelContainerSpec
-                         * @instance
-                         */
-                        ModelContainerSpec.prototype.args = $util.emptyArray;
-    
-                        /**
-                         * ModelContainerSpec env.
-                         * @member {Array.<google.cloud.aiplatform.v1.IEnvVar>} env
-                         * @memberof google.cloud.aiplatform.v1.ModelContainerSpec
-                         * @instance
-                         */
-                        ModelContainerSpec.prototype.env = $util.emptyArray;
-    
-                        /**
-                         * ModelContainerSpec ports.
-                         * @member {Array.<google.cloud.aiplatform.v1.IPort>} ports
-                         * @memberof google.cloud.aiplatform.v1.ModelContainerSpec
-                         * @instance
-                         */
-                        ModelContainerSpec.prototype.ports = $util.emptyArray;
-    
-                        /**
-                         * ModelContainerSpec predictRoute.
-                         * @member {string} predictRoute
-                         * @memberof google.cloud.aiplatform.v1.ModelContainerSpec
-                         * @instance
-                         */
-                        ModelContainerSpec.prototype.predictRoute = "";
-    
-                        /**
-                         * ModelContainerSpec healthRoute.
-                         * @member {string} healthRoute
-                         * @memberof google.cloud.aiplatform.v1.ModelContainerSpec
-                         * @instance
-                         */
-                        ModelContainerSpec.prototype.healthRoute = "";
-    
-                        /**
-                         * Creates a new ModelContainerSpec instance using the specified properties.
-                         * @function create
-                         * @memberof google.cloud.aiplatform.v1.ModelContainerSpec
-                         * @static
-                         * @param {google.cloud.aiplatform.v1.IModelContainerSpec=} [properties] Properties to set
-                         * @returns {google.cloud.aiplatform.v1.ModelContainerSpec} ModelContainerSpec instance
-                         */
-                        ModelContainerSpec.create = function create(properties) {
-                            return new ModelContainerSpec(properties);
-                        };
-    
-                        /**
-                         * Encodes the specified ModelContainerSpec message. Does not implicitly {@link google.cloud.aiplatform.v1.ModelContainerSpec.verify|verify} messages.
-                         * @function encode
-                         * @memberof google.cloud.aiplatform.v1.ModelContainerSpec
-                         * @static
-                         * @param {google.cloud.aiplatform.v1.IModelContainerSpec} message ModelContainerSpec message or plain object to encode
-                         * @param {$protobuf.Writer} [writer] Writer to encode to
-                         * @returns {$protobuf.Writer} Writer
-                         */
-                        ModelContainerSpec.encode = function encode(message, writer) {
-                            if (!writer)
-                                writer = $Writer.create();
-                            if (message.imageUri != null && Object.hasOwnProperty.call(message, "imageUri"))
-                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.imageUri);
-                            if (message.command != null && message.command.length)
-                                for (var i = 0; i < message.command.length; ++i)
-                                    writer.uint32(/* id 2, wireType 2 =*/18).string(message.command[i]);
-                            if (message.args != null && message.args.length)
-                                for (var i = 0; i < message.args.length; ++i)
-                                    writer.uint32(/* id 3, wireType 2 =*/26).string(message.args[i]);
-                            if (message.env != null && message.env.length)
-                                for (var i = 0; i < message.env.length; ++i)
-                                    $root.google.cloud.aiplatform.v1.EnvVar.encode(message.env[i], writer.uint32(/* id 4, wireType 2 =*/34).fork()).ldelim();
-                            if (message.ports != null && message.ports.length)
-                                for (var i = 0; i < message.ports.length; ++i)
-                                    $root.google.cloud.aiplatform.v1.Port.encode(message.ports[i], writer.uint32(/* id 5, wireType 2 =*/42).fork()).ldelim();
-                            if (message.predictRoute != null && Object.hasOwnProperty.call(message, "predictRoute"))
-                                writer.uint32(/* id 6, wireType 2 =*/50).string(message.predictRoute);
-                            if (message.healthRoute != null && Object.hasOwnProperty.call(message, "healthRoute"))
-                                writer.uint32(/* id 7, wireType 2 =*/58).string(message.healthRoute);
-                            return writer;
-                        };
-    
-                        /**
-                         * Encodes the specified ModelContainerSpec message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.ModelContainerSpec.verify|verify} messages.
-                         * @function encodeDelimited
-                         * @memberof google.cloud.aiplatform.v1.ModelContainerSpec
-                         * @static
-                         * @param {google.cloud.aiplatform.v1.IModelContainerSpec} message ModelContainerSpec message or plain object to encode
-                         * @param {$protobuf.Writer} [writer] Writer to encode to
-                         * @returns {$protobuf.Writer} Writer
-                         */
-                        ModelContainerSpec.encodeDelimited = function encodeDelimited(message, writer) {
-                            return this.encode(message, writer).ldelim();
-                        };
-    
-                        /**
-                         * Decodes a ModelContainerSpec message from the specified reader or buffer.
-                         * @function decode
-                         * @memberof google.cloud.aiplatform.v1.ModelContainerSpec
-                         * @static
-                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
-                         * @param {number} [length] Message length if known beforehand
-                         * @returns {google.cloud.aiplatform.v1.ModelContainerSpec} ModelContainerSpec
-                         * @throws {Error} If the payload is not a reader or valid buffer
-                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
-                         */
-                        ModelContainerSpec.decode = function decode(reader, length) {
-                            if (!(reader instanceof $Reader))
-                                reader = $Reader.create(reader);
-                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.ModelContainerSpec();
-                            while (reader.pos < end) {
-                                var tag = reader.uint32();
-                                switch (tag >>> 3) {
-                                case 1:
-                                    message.imageUri = reader.string();
-                                    break;
-                                case 2:
-                                    if (!(message.command && message.command.length))
-                                        message.command = [];
-                                    message.command.push(reader.string());
-                                    break;
-                                case 3:
-                                    if (!(message.args && message.args.length))
-                                        message.args = [];
-                                    message.args.push(reader.string());
-                                    break;
-                                case 4:
-                                    if (!(message.env && message.env.length))
-                                        message.env = [];
-                                    message.env.push($root.google.cloud.aiplatform.v1.EnvVar.decode(reader, reader.uint32()));
-                                    break;
-                                case 5:
-                                    if (!(message.ports && message.ports.length))
-                                        message.ports = [];
-                                    message.ports.push($root.google.cloud.aiplatform.v1.Port.decode(reader, reader.uint32()));
-                                    break;
-                                case 6:
-                                    message.predictRoute = reader.string();
-                                    break;
-                                case 7:
-                                    message.healthRoute = reader.string();
-                                    break;
-                                default:
-                                    reader.skipType(tag & 7);
-                                    break;
-                                }
-                            }
-                            return message;
-                        };
-    
-                        /**
-                         * Decodes a ModelContainerSpec message from the specified reader or buffer, length delimited.
-                         * @function decodeDelimited
-                         * @memberof google.cloud.aiplatform.v1.ModelContainerSpec
-                         * @static
-                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
-                         * @returns {google.cloud.aiplatform.v1.ModelContainerSpec} ModelContainerSpec
-                         * @throws {Error} If the payload is not a reader or valid buffer
-                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
-                         */
-                        ModelContainerSpec.decodeDelimited = function decodeDelimited(reader) {
-                            if (!(reader instanceof $Reader))
-                                reader = new $Reader(reader);
-                            return this.decode(reader, reader.uint32());
-                        };
-    
-                        /**
-                         * Verifies a ModelContainerSpec message.
-                         * @function verify
-                         * @memberof google.cloud.aiplatform.v1.ModelContainerSpec
-                         * @static
-                         * @param {Object.<string,*>} message Plain object to verify
-                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
-                         */
-                        ModelContainerSpec.verify = function verify(message) {
-                            if (typeof message !== "object" || message === null)
-                                return "object expected";
-                            if (message.imageUri != null && message.hasOwnProperty("imageUri"))
-                                if (!$util.isString(message.imageUri))
-                                    return "imageUri: string expected";
-                            if (message.command != null && message.hasOwnProperty("command")) {
-                                if (!Array.isArray(message.command))
-                                    return "command: array expected";
-                                for (var i = 0; i < message.command.length; ++i)
-                                    if (!$util.isString(message.command[i]))
-                                        return "command: string[] expected";
-                            }
-                            if (message.args != null && message.hasOwnProperty("args")) {
-                                if (!Array.isArray(message.args))
-                                    return "args: array expected";
-                                for (var i = 0; i < message.args.length; ++i)
-                                    if (!$util.isString(message.args[i]))
-                                        return "args: string[] expected";
-                            }
-                            if (message.env != null && message.hasOwnProperty("env")) {
-                                if (!Array.isArray(message.env))
-                                    return "env: array expected";
-                                for (var i = 0; i < message.env.length; ++i) {
-                                    var error = $root.google.cloud.aiplatform.v1.EnvVar.verify(message.env[i]);
-                                    if (error)
-                                        return "env." + error;
-                                }
-                            }
-                            if (message.ports != null && message.hasOwnProperty("ports")) {
-                                if (!Array.isArray(message.ports))
-                                    return "ports: array expected";
-                                for (var i = 0; i < message.ports.length; ++i) {
-                                    var error = $root.google.cloud.aiplatform.v1.Port.verify(message.ports[i]);
-                                    if (error)
-                                        return "ports." + error;
-                                }
-                            }
-                            if (message.predictRoute != null && message.hasOwnProperty("predictRoute"))
-                                if (!$util.isString(message.predictRoute))
-                                    return "predictRoute: string expected";
-                            if (message.healthRoute != null && message.hasOwnProperty("healthRoute"))
-                                if (!$util.isString(message.healthRoute))
-                                    return "healthRoute: string expected";
-                            return null;
-                        };
-    
-                        /**
-                         * Creates a ModelContainerSpec message from a plain object. Also converts values to their respective internal types.
-                         * @function fromObject
-                         * @memberof google.cloud.aiplatform.v1.ModelContainerSpec
-                         * @static
-                         * @param {Object.<string,*>} object Plain object
-                         * @returns {google.cloud.aiplatform.v1.ModelContainerSpec} ModelContainerSpec
-                         */
-                        ModelContainerSpec.fromObject = function fromObject(object) {
-                            if (object instanceof $root.google.cloud.aiplatform.v1.ModelContainerSpec)
-                                return object;
-                            var message = new $root.google.cloud.aiplatform.v1.ModelContainerSpec();
-                            if (object.imageUri != null)
-                                message.imageUri = String(object.imageUri);
-                            if (object.command) {
-                                if (!Array.isArray(object.command))
-                                    throw TypeError(".google.cloud.aiplatform.v1.ModelContainerSpec.command: array expected");
-                                message.command = [];
-                                for (var i = 0; i < object.command.length; ++i)
-                                    message.command[i] = String(object.command[i]);
-                            }
-                            if (object.args) {
-                                if (!Array.isArray(object.args))
-                                    throw TypeError(".google.cloud.aiplatform.v1.ModelContainerSpec.args: array expected");
-                                message.args = [];
-                                for (var i = 0; i < object.args.length; ++i)
-                                    message.args[i] = String(object.args[i]);
-                            }
-                            if (object.env) {
-                                if (!Array.isArray(object.env))
-                                    throw TypeError(".google.cloud.aiplatform.v1.ModelContainerSpec.env: array expected");
-                                message.env = [];
-                                for (var i = 0; i < object.env.length; ++i) {
-                                    if (typeof object.env[i] !== "object")
-                                        throw TypeError(".google.cloud.aiplatform.v1.ModelContainerSpec.env: object expected");
-                                    message.env[i] = $root.google.cloud.aiplatform.v1.EnvVar.fromObject(object.env[i]);
-                                }
-                            }
-                            if (object.ports) {
-                                if (!Array.isArray(object.ports))
-                                    throw TypeError(".google.cloud.aiplatform.v1.ModelContainerSpec.ports: array expected");
-                                message.ports = [];
-                                for (var i = 0; i < object.ports.length; ++i) {
-                                    if (typeof object.ports[i] !== "object")
-                                        throw TypeError(".google.cloud.aiplatform.v1.ModelContainerSpec.ports: object expected");
-                                    message.ports[i] = $root.google.cloud.aiplatform.v1.Port.fromObject(object.ports[i]);
-                                }
-                            }
-                            if (object.predictRoute != null)
-                                message.predictRoute = String(object.predictRoute);
-                            if (object.healthRoute != null)
-                                message.healthRoute = String(object.healthRoute);
-                            return message;
-                        };
-    
-                        /**
-                         * Creates a plain object from a ModelContainerSpec message. Also converts values to other types if specified.
-                         * @function toObject
-                         * @memberof google.cloud.aiplatform.v1.ModelContainerSpec
-                         * @static
-                         * @param {google.cloud.aiplatform.v1.ModelContainerSpec} message ModelContainerSpec
-                         * @param {$protobuf.IConversionOptions} [options] Conversion options
-                         * @returns {Object.<string,*>} Plain object
-                         */
-                        ModelContainerSpec.toObject = function toObject(message, options) {
-                            if (!options)
-                                options = {};
-                            var object = {};
-                            if (options.arrays || options.defaults) {
-                                object.command = [];
-                                object.args = [];
-                                object.env = [];
-                                object.ports = [];
-                            }
-                            if (options.defaults) {
-                                object.imageUri = "";
-                                object.predictRoute = "";
-                                object.healthRoute = "";
-                            }
-                            if (message.imageUri != null && message.hasOwnProperty("imageUri"))
-                                object.imageUri = message.imageUri;
-                            if (message.command && message.command.length) {
-                                object.command = [];
-                                for (var j = 0; j < message.command.length; ++j)
-                                    object.command[j] = message.command[j];
-                            }
-                            if (message.args && message.args.length) {
-                                object.args = [];
-                                for (var j = 0; j < message.args.length; ++j)
-                                    object.args[j] = message.args[j];
-                            }
-                            if (message.env && message.env.length) {
-                                object.env = [];
-                                for (var j = 0; j < message.env.length; ++j)
-                                    object.env[j] = $root.google.cloud.aiplatform.v1.EnvVar.toObject(message.env[j], options);
-                            }
-                            if (message.ports && message.ports.length) {
-                                object.ports = [];
-                                for (var j = 0; j < message.ports.length; ++j)
-                                    object.ports[j] = $root.google.cloud.aiplatform.v1.Port.toObject(message.ports[j], options);
-                            }
-                            if (message.predictRoute != null && message.hasOwnProperty("predictRoute"))
-                                object.predictRoute = message.predictRoute;
-                            if (message.healthRoute != null && message.hasOwnProperty("healthRoute"))
-                                object.healthRoute = message.healthRoute;
-                            return object;
-                        };
-    
-                        /**
-                         * Converts this ModelContainerSpec to JSON.
-                         * @function toJSON
-                         * @memberof google.cloud.aiplatform.v1.ModelContainerSpec
-                         * @instance
-                         * @returns {Object.<string,*>} JSON object
-                         */
-                        ModelContainerSpec.prototype.toJSON = function toJSON() {
-                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
-                        };
-    
-                        return ModelContainerSpec;
-                    })();
-    
-                    v1.Port = (function() {
-    
-                        /**
-                         * Properties of a Port.
-                         * @memberof google.cloud.aiplatform.v1
-                         * @interface IPort
-                         * @property {number|null} [containerPort] Port containerPort
-                         */
-    
-                        /**
-                         * Constructs a new Port.
-                         * @memberof google.cloud.aiplatform.v1
-                         * @classdesc Represents a Port.
-                         * @implements IPort
-                         * @constructor
-                         * @param {google.cloud.aiplatform.v1.IPort=} [properties] Properties to set
-                         */
-                        function Port(properties) {
-                            if (properties)
-                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
-                                    if (properties[keys[i]] != null)
-                                        this[keys[i]] = properties[keys[i]];
-                        }
-    
-                        /**
-                         * Port containerPort.
-                         * @member {number} containerPort
-                         * @memberof google.cloud.aiplatform.v1.Port
-                         * @instance
-                         */
-                        Port.prototype.containerPort = 0;
-    
-                        /**
-                         * Creates a new Port instance using the specified properties.
-                         * @function create
-                         * @memberof google.cloud.aiplatform.v1.Port
-                         * @static
-                         * @param {google.cloud.aiplatform.v1.IPort=} [properties] Properties to set
-                         * @returns {google.cloud.aiplatform.v1.Port} Port instance
-                         */
-                        Port.create = function create(properties) {
-                            return new Port(properties);
-                        };
-    
-                        /**
-                         * Encodes the specified Port message. Does not implicitly {@link google.cloud.aiplatform.v1.Port.verify|verify} messages.
-                         * @function encode
-                         * @memberof google.cloud.aiplatform.v1.Port
-                         * @static
-                         * @param {google.cloud.aiplatform.v1.IPort} message Port message or plain object to encode
-                         * @param {$protobuf.Writer} [writer] Writer to encode to
-                         * @returns {$protobuf.Writer} Writer
-                         */
-                        Port.encode = function encode(message, writer) {
-                            if (!writer)
-                                writer = $Writer.create();
-                            if (message.containerPort != null && Object.hasOwnProperty.call(message, "containerPort"))
-                                writer.uint32(/* id 3, wireType 0 =*/24).int32(message.containerPort);
-                            return writer;
-                        };
-    
-                        /**
-                         * Encodes the specified Port message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.Port.verify|verify} messages.
-                         * @function encodeDelimited
-                         * @memberof google.cloud.aiplatform.v1.Port
-                         * @static
-                         * @param {google.cloud.aiplatform.v1.IPort} message Port message or plain object to encode
-                         * @param {$protobuf.Writer} [writer] Writer to encode to
-                         * @returns {$protobuf.Writer} Writer
-                         */
-                        Port.encodeDelimited = function encodeDelimited(message, writer) {
-                            return this.encode(message, writer).ldelim();
-                        };
-    
-                        /**
-                         * Decodes a Port message from the specified reader or buffer.
-                         * @function decode
-                         * @memberof google.cloud.aiplatform.v1.Port
-                         * @static
-                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
-                         * @param {number} [length] Message length if known beforehand
-                         * @returns {google.cloud.aiplatform.v1.Port} Port
-                         * @throws {Error} If the payload is not a reader or valid buffer
-                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
-                         */
-                        Port.decode = function decode(reader, length) {
-                            if (!(reader instanceof $Reader))
-                                reader = $Reader.create(reader);
-                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.Port();
-                            while (reader.pos < end) {
-                                var tag = reader.uint32();
-                                switch (tag >>> 3) {
-                                case 3:
-                                    message.containerPort = reader.int32();
-                                    break;
-                                default:
-                                    reader.skipType(tag & 7);
-                                    break;
-                                }
-                            }
-                            return message;
-                        };
-    
-                        /**
-                         * Decodes a Port message from the specified reader or buffer, length delimited.
-                         * @function decodeDelimited
-                         * @memberof google.cloud.aiplatform.v1.Port
-                         * @static
-                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
-                         * @returns {google.cloud.aiplatform.v1.Port} Port
-                         * @throws {Error} If the payload is not a reader or valid buffer
-                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
-                         */
-                        Port.decodeDelimited = function decodeDelimited(reader) {
-                            if (!(reader instanceof $Reader))
-                                reader = new $Reader(reader);
-                            return this.decode(reader, reader.uint32());
-                        };
-    
-                        /**
-                         * Verifies a Port message.
-                         * @function verify
-                         * @memberof google.cloud.aiplatform.v1.Port
-                         * @static
-                         * @param {Object.<string,*>} message Plain object to verify
-                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
-                         */
-                        Port.verify = function verify(message) {
-                            if (typeof message !== "object" || message === null)
-                                return "object expected";
-                            if (message.containerPort != null && message.hasOwnProperty("containerPort"))
-                                if (!$util.isInteger(message.containerPort))
-                                    return "containerPort: integer expected";
-                            return null;
-                        };
-    
-                        /**
-                         * Creates a Port message from a plain object. Also converts values to their respective internal types.
-                         * @function fromObject
-                         * @memberof google.cloud.aiplatform.v1.Port
-                         * @static
-                         * @param {Object.<string,*>} object Plain object
-                         * @returns {google.cloud.aiplatform.v1.Port} Port
-                         */
-                        Port.fromObject = function fromObject(object) {
-                            if (object instanceof $root.google.cloud.aiplatform.v1.Port)
-                                return object;
-                            var message = new $root.google.cloud.aiplatform.v1.Port();
-                            if (object.containerPort != null)
-                                message.containerPort = object.containerPort | 0;
-                            return message;
-                        };
-    
-                        /**
-                         * Creates a plain object from a Port message. Also converts values to other types if specified.
-                         * @function toObject
-                         * @memberof google.cloud.aiplatform.v1.Port
-                         * @static
-                         * @param {google.cloud.aiplatform.v1.Port} message Port
-                         * @param {$protobuf.IConversionOptions} [options] Conversion options
-                         * @returns {Object.<string,*>} Plain object
-                         */
-                        Port.toObject = function toObject(message, options) {
-                            if (!options)
-                                options = {};
-                            var object = {};
-                            if (options.defaults)
-                                object.containerPort = 0;
-                            if (message.containerPort != null && message.hasOwnProperty("containerPort"))
-                                object.containerPort = message.containerPort;
-                            return object;
-                        };
-    
-                        /**
-                         * Converts this Port to JSON.
-                         * @function toJSON
-                         * @memberof google.cloud.aiplatform.v1.Port
-                         * @instance
-                         * @returns {Object.<string,*>} JSON object
-                         */
-                        Port.prototype.toJSON = function toJSON() {
-                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
-                        };
-    
-                        return Port;
-                    })();
-    
-                    v1.DeployedModelRef = (function() {
-    
-                        /**
-                         * Properties of a DeployedModelRef.
-                         * @memberof google.cloud.aiplatform.v1
-                         * @interface IDeployedModelRef
-                         * @property {string|null} [endpoint] DeployedModelRef endpoint
-                         * @property {string|null} [deployedModelId] DeployedModelRef deployedModelId
-                         */
-    
-                        /**
-                         * Constructs a new DeployedModelRef.
-                         * @memberof google.cloud.aiplatform.v1
-                         * @classdesc Represents a DeployedModelRef.
-                         * @implements IDeployedModelRef
-                         * @constructor
-                         * @param {google.cloud.aiplatform.v1.IDeployedModelRef=} [properties] Properties to set
-                         */
-                        function DeployedModelRef(properties) {
-                            if (properties)
-                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
-                                    if (properties[keys[i]] != null)
-                                        this[keys[i]] = properties[keys[i]];
-                        }
-    
-                        /**
-                         * DeployedModelRef endpoint.
-                         * @member {string} endpoint
-                         * @memberof google.cloud.aiplatform.v1.DeployedModelRef
-                         * @instance
-                         */
-                        DeployedModelRef.prototype.endpoint = "";
-    
-                        /**
-                         * DeployedModelRef deployedModelId.
-                         * @member {string} deployedModelId
-                         * @memberof google.cloud.aiplatform.v1.DeployedModelRef
-                         * @instance
-                         */
-                        DeployedModelRef.prototype.deployedModelId = "";
-    
-                        /**
-                         * Creates a new DeployedModelRef instance using the specified properties.
-                         * @function create
-                         * @memberof google.cloud.aiplatform.v1.DeployedModelRef
-                         * @static
-                         * @param {google.cloud.aiplatform.v1.IDeployedModelRef=} [properties] Properties to set
-                         * @returns {google.cloud.aiplatform.v1.DeployedModelRef} DeployedModelRef instance
-                         */
-                        DeployedModelRef.create = function create(properties) {
-                            return new DeployedModelRef(properties);
-                        };
-    
-                        /**
-                         * Encodes the specified DeployedModelRef message. Does not implicitly {@link google.cloud.aiplatform.v1.DeployedModelRef.verify|verify} messages.
-                         * @function encode
-                         * @memberof google.cloud.aiplatform.v1.DeployedModelRef
-                         * @static
-                         * @param {google.cloud.aiplatform.v1.IDeployedModelRef} message DeployedModelRef message or plain object to encode
-                         * @param {$protobuf.Writer} [writer] Writer to encode to
-                         * @returns {$protobuf.Writer} Writer
-                         */
-                        DeployedModelRef.encode = function encode(message, writer) {
-                            if (!writer)
-                                writer = $Writer.create();
-                            if (message.endpoint != null && Object.hasOwnProperty.call(message, "endpoint"))
-                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.endpoint);
-                            if (message.deployedModelId != null && Object.hasOwnProperty.call(message, "deployedModelId"))
-                                writer.uint32(/* id 2, wireType 2 =*/18).string(message.deployedModelId);
-                            return writer;
-                        };
-    
-                        /**
-                         * Encodes the specified DeployedModelRef message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.DeployedModelRef.verify|verify} messages.
-                         * @function encodeDelimited
-                         * @memberof google.cloud.aiplatform.v1.DeployedModelRef
-                         * @static
-                         * @param {google.cloud.aiplatform.v1.IDeployedModelRef} message DeployedModelRef message or plain object to encode
-                         * @param {$protobuf.Writer} [writer] Writer to encode to
-                         * @returns {$protobuf.Writer} Writer
-                         */
-                        DeployedModelRef.encodeDelimited = function encodeDelimited(message, writer) {
-                            return this.encode(message, writer).ldelim();
-                        };
-    
-                        /**
-                         * Decodes a DeployedModelRef message from the specified reader or buffer.
-                         * @function decode
-                         * @memberof google.cloud.aiplatform.v1.DeployedModelRef
-                         * @static
-                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
-                         * @param {number} [length] Message length if known beforehand
-                         * @returns {google.cloud.aiplatform.v1.DeployedModelRef} DeployedModelRef
-                         * @throws {Error} If the payload is not a reader or valid buffer
-                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
-                         */
-                        DeployedModelRef.decode = function decode(reader, length) {
-                            if (!(reader instanceof $Reader))
-                                reader = $Reader.create(reader);
-                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.DeployedModelRef();
-                            while (reader.pos < end) {
-                                var tag = reader.uint32();
-                                switch (tag >>> 3) {
-                                case 1:
-                                    message.endpoint = reader.string();
-                                    break;
-                                case 2:
-                                    message.deployedModelId = reader.string();
-                                    break;
-                                default:
-                                    reader.skipType(tag & 7);
-                                    break;
-                                }
-                            }
-                            return message;
-                        };
-    
-                        /**
-                         * Decodes a DeployedModelRef message from the specified reader or buffer, length delimited.
-                         * @function decodeDelimited
-                         * @memberof google.cloud.aiplatform.v1.DeployedModelRef
-                         * @static
-                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
-                         * @returns {google.cloud.aiplatform.v1.DeployedModelRef} DeployedModelRef
-                         * @throws {Error} If the payload is not a reader or valid buffer
-                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
-                         */
-                        DeployedModelRef.decodeDelimited = function decodeDelimited(reader) {
-                            if (!(reader instanceof $Reader))
-                                reader = new $Reader(reader);
-                            return this.decode(reader, reader.uint32());
-                        };
-    
-                        /**
-                         * Verifies a DeployedModelRef message.
-                         * @function verify
-                         * @memberof google.cloud.aiplatform.v1.DeployedModelRef
-                         * @static
-                         * @param {Object.<string,*>} message Plain object to verify
-                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
-                         */
-                        DeployedModelRef.verify = function verify(message) {
-                            if (typeof message !== "object" || message === null)
-                                return "object expected";
-                            if (message.endpoint != null && message.hasOwnProperty("endpoint"))
-                                if (!$util.isString(message.endpoint))
-                                    return "endpoint: string expected";
-                            if (message.deployedModelId != null && message.hasOwnProperty("deployedModelId"))
-                                if (!$util.isString(message.deployedModelId))
-                                    return "deployedModelId: string expected";
-                            return null;
-                        };
-    
-                        /**
-                         * Creates a DeployedModelRef message from a plain object. Also converts values to their respective internal types.
-                         * @function fromObject
-                         * @memberof google.cloud.aiplatform.v1.DeployedModelRef
-                         * @static
-                         * @param {Object.<string,*>} object Plain object
-                         * @returns {google.cloud.aiplatform.v1.DeployedModelRef} DeployedModelRef
-                         */
-                        DeployedModelRef.fromObject = function fromObject(object) {
-                            if (object instanceof $root.google.cloud.aiplatform.v1.DeployedModelRef)
-                                return object;
-                            var message = new $root.google.cloud.aiplatform.v1.DeployedModelRef();
-                            if (object.endpoint != null)
-                                message.endpoint = String(object.endpoint);
-                            if (object.deployedModelId != null)
-                                message.deployedModelId = String(object.deployedModelId);
-                            return message;
-                        };
-    
-                        /**
-                         * Creates a plain object from a DeployedModelRef message. Also converts values to other types if specified.
-                         * @function toObject
-                         * @memberof google.cloud.aiplatform.v1.DeployedModelRef
-                         * @static
-                         * @param {google.cloud.aiplatform.v1.DeployedModelRef} message DeployedModelRef
-                         * @param {$protobuf.IConversionOptions} [options] Conversion options
-                         * @returns {Object.<string,*>} Plain object
-                         */
-                        DeployedModelRef.toObject = function toObject(message, options) {
-                            if (!options)
-                                options = {};
-                            var object = {};
-                            if (options.defaults) {
-                                object.endpoint = "";
-                                object.deployedModelId = "";
-                            }
-                            if (message.endpoint != null && message.hasOwnProperty("endpoint"))
-                                object.endpoint = message.endpoint;
-                            if (message.deployedModelId != null && message.hasOwnProperty("deployedModelId"))
-                                object.deployedModelId = message.deployedModelId;
-                            return object;
-                        };
-    
-                        /**
-                         * Converts this DeployedModelRef to JSON.
-                         * @function toJSON
-                         * @memberof google.cloud.aiplatform.v1.DeployedModelRef
-                         * @instance
-                         * @returns {Object.<string,*>} JSON object
-                         */
-                        DeployedModelRef.prototype.toJSON = function toJSON() {
-                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
-                        };
-    
-                        return DeployedModelRef;
+                        return StratifiedSplit;
                     })();
     
                     /**
@@ -30583,6 +31404,7 @@
                          * @property {google.protobuf.ITimestamp|null} [updateTime] Endpoint updateTime
                          * @property {google.cloud.aiplatform.v1.IEncryptionSpec|null} [encryptionSpec] Endpoint encryptionSpec
                          * @property {string|null} [network] Endpoint network
+                         * @property {boolean|null} [enablePrivateServiceConnect] Endpoint enablePrivateServiceConnect
                          * @property {string|null} [modelDeploymentMonitoringJob] Endpoint modelDeploymentMonitoringJob
                          */
     
@@ -30693,6 +31515,14 @@
                         Endpoint.prototype.network = "";
     
                         /**
+                         * Endpoint enablePrivateServiceConnect.
+                         * @member {boolean} enablePrivateServiceConnect
+                         * @memberof google.cloud.aiplatform.v1.Endpoint
+                         * @instance
+                         */
+                        Endpoint.prototype.enablePrivateServiceConnect = false;
+    
+                        /**
                          * Endpoint modelDeploymentMonitoringJob.
                          * @member {string} modelDeploymentMonitoringJob
                          * @memberof google.cloud.aiplatform.v1.Endpoint
@@ -30751,6 +31581,8 @@
                                 writer.uint32(/* id 13, wireType 2 =*/106).string(message.network);
                             if (message.modelDeploymentMonitoringJob != null && Object.hasOwnProperty.call(message, "modelDeploymentMonitoringJob"))
                                 writer.uint32(/* id 14, wireType 2 =*/114).string(message.modelDeploymentMonitoringJob);
+                            if (message.enablePrivateServiceConnect != null && Object.hasOwnProperty.call(message, "enablePrivateServiceConnect"))
+                                writer.uint32(/* id 17, wireType 0 =*/136).bool(message.enablePrivateServiceConnect);
                             return writer;
                         };
     
@@ -30858,6 +31690,9 @@
                                 case 13:
                                     message.network = reader.string();
                                     break;
+                                case 17:
+                                    message.enablePrivateServiceConnect = reader.bool();
+                                    break;
                                 case 14:
                                     message.modelDeploymentMonitoringJob = reader.string();
                                     break;
@@ -30951,6 +31786,9 @@
                             if (message.network != null && message.hasOwnProperty("network"))
                                 if (!$util.isString(message.network))
                                     return "network: string expected";
+                            if (message.enablePrivateServiceConnect != null && message.hasOwnProperty("enablePrivateServiceConnect"))
+                                if (typeof message.enablePrivateServiceConnect !== "boolean")
+                                    return "enablePrivateServiceConnect: boolean expected";
                             if (message.modelDeploymentMonitoringJob != null && message.hasOwnProperty("modelDeploymentMonitoringJob"))
                                 if (!$util.isString(message.modelDeploymentMonitoringJob))
                                     return "modelDeploymentMonitoringJob: string expected";
@@ -31018,6 +31856,8 @@
                             }
                             if (object.network != null)
                                 message.network = String(object.network);
+                            if (object.enablePrivateServiceConnect != null)
+                                message.enablePrivateServiceConnect = Boolean(object.enablePrivateServiceConnect);
                             if (object.modelDeploymentMonitoringJob != null)
                                 message.modelDeploymentMonitoringJob = String(object.modelDeploymentMonitoringJob);
                             return message;
@@ -31052,6 +31892,7 @@
                                 object.encryptionSpec = null;
                                 object.network = "";
                                 object.modelDeploymentMonitoringJob = "";
+                                object.enablePrivateServiceConnect = false;
                             }
                             if (message.name != null && message.hasOwnProperty("name"))
                                 object.name = message.name;
@@ -31087,6 +31928,8 @@
                                 object.network = message.network;
                             if (message.modelDeploymentMonitoringJob != null && message.hasOwnProperty("modelDeploymentMonitoringJob"))
                                 object.modelDeploymentMonitoringJob = message.modelDeploymentMonitoringJob;
+                            if (message.enablePrivateServiceConnect != null && message.hasOwnProperty("enablePrivateServiceConnect"))
+                                object.enablePrivateServiceConnect = message.enablePrivateServiceConnect;
                             return object;
                         };
     
@@ -31573,6 +32416,7 @@
                          * @property {string|null} [predictHttpUri] PrivateEndpoints predictHttpUri
                          * @property {string|null} [explainHttpUri] PrivateEndpoints explainHttpUri
                          * @property {string|null} [healthHttpUri] PrivateEndpoints healthHttpUri
+                         * @property {string|null} [serviceAttachment] PrivateEndpoints serviceAttachment
                          */
     
                         /**
@@ -31615,6 +32459,14 @@
                         PrivateEndpoints.prototype.healthHttpUri = "";
     
                         /**
+                         * PrivateEndpoints serviceAttachment.
+                         * @member {string} serviceAttachment
+                         * @memberof google.cloud.aiplatform.v1.PrivateEndpoints
+                         * @instance
+                         */
+                        PrivateEndpoints.prototype.serviceAttachment = "";
+    
+                        /**
                          * Creates a new PrivateEndpoints instance using the specified properties.
                          * @function create
                          * @memberof google.cloud.aiplatform.v1.PrivateEndpoints
@@ -31644,6 +32496,8 @@
                                 writer.uint32(/* id 2, wireType 2 =*/18).string(message.explainHttpUri);
                             if (message.healthHttpUri != null && Object.hasOwnProperty.call(message, "healthHttpUri"))
                                 writer.uint32(/* id 3, wireType 2 =*/26).string(message.healthHttpUri);
+                            if (message.serviceAttachment != null && Object.hasOwnProperty.call(message, "serviceAttachment"))
+                                writer.uint32(/* id 4, wireType 2 =*/34).string(message.serviceAttachment);
                             return writer;
                         };
     
@@ -31686,6 +32540,9 @@
                                     break;
                                 case 3:
                                     message.healthHttpUri = reader.string();
+                                    break;
+                                case 4:
+                                    message.serviceAttachment = reader.string();
                                     break;
                                 default:
                                     reader.skipType(tag & 7);
@@ -31731,6 +32588,9 @@
                             if (message.healthHttpUri != null && message.hasOwnProperty("healthHttpUri"))
                                 if (!$util.isString(message.healthHttpUri))
                                     return "healthHttpUri: string expected";
+                            if (message.serviceAttachment != null && message.hasOwnProperty("serviceAttachment"))
+                                if (!$util.isString(message.serviceAttachment))
+                                    return "serviceAttachment: string expected";
                             return null;
                         };
     
@@ -31752,6 +32612,8 @@
                                 message.explainHttpUri = String(object.explainHttpUri);
                             if (object.healthHttpUri != null)
                                 message.healthHttpUri = String(object.healthHttpUri);
+                            if (object.serviceAttachment != null)
+                                message.serviceAttachment = String(object.serviceAttachment);
                             return message;
                         };
     
@@ -31772,6 +32634,7 @@
                                 object.predictHttpUri = "";
                                 object.explainHttpUri = "";
                                 object.healthHttpUri = "";
+                                object.serviceAttachment = "";
                             }
                             if (message.predictHttpUri != null && message.hasOwnProperty("predictHttpUri"))
                                 object.predictHttpUri = message.predictHttpUri;
@@ -31779,6 +32642,8 @@
                                 object.explainHttpUri = message.explainHttpUri;
                             if (message.healthHttpUri != null && message.hasOwnProperty("healthHttpUri"))
                                 object.healthHttpUri = message.healthHttpUri;
+                            if (message.serviceAttachment != null && message.hasOwnProperty("serviceAttachment"))
+                                object.serviceAttachment = message.serviceAttachment;
                             return object;
                         };
     
@@ -34596,6 +35461,7 @@
                          * @interface ICreateEndpointRequest
                          * @property {string|null} [parent] CreateEndpointRequest parent
                          * @property {google.cloud.aiplatform.v1.IEndpoint|null} [endpoint] CreateEndpointRequest endpoint
+                         * @property {string|null} [endpointId] CreateEndpointRequest endpointId
                          */
     
                         /**
@@ -34630,6 +35496,14 @@
                         CreateEndpointRequest.prototype.endpoint = null;
     
                         /**
+                         * CreateEndpointRequest endpointId.
+                         * @member {string} endpointId
+                         * @memberof google.cloud.aiplatform.v1.CreateEndpointRequest
+                         * @instance
+                         */
+                        CreateEndpointRequest.prototype.endpointId = "";
+    
+                        /**
                          * Creates a new CreateEndpointRequest instance using the specified properties.
                          * @function create
                          * @memberof google.cloud.aiplatform.v1.CreateEndpointRequest
@@ -34657,6 +35531,8 @@
                                 writer.uint32(/* id 1, wireType 2 =*/10).string(message.parent);
                             if (message.endpoint != null && Object.hasOwnProperty.call(message, "endpoint"))
                                 $root.google.cloud.aiplatform.v1.Endpoint.encode(message.endpoint, writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim();
+                            if (message.endpointId != null && Object.hasOwnProperty.call(message, "endpointId"))
+                                writer.uint32(/* id 4, wireType 2 =*/34).string(message.endpointId);
                             return writer;
                         };
     
@@ -34696,6 +35572,9 @@
                                     break;
                                 case 2:
                                     message.endpoint = $root.google.cloud.aiplatform.v1.Endpoint.decode(reader, reader.uint32());
+                                    break;
+                                case 4:
+                                    message.endpointId = reader.string();
                                     break;
                                 default:
                                     reader.skipType(tag & 7);
@@ -34740,6 +35619,9 @@
                                 if (error)
                                     return "endpoint." + error;
                             }
+                            if (message.endpointId != null && message.hasOwnProperty("endpointId"))
+                                if (!$util.isString(message.endpointId))
+                                    return "endpointId: string expected";
                             return null;
                         };
     
@@ -34762,6 +35644,8 @@
                                     throw TypeError(".google.cloud.aiplatform.v1.CreateEndpointRequest.endpoint: object expected");
                                 message.endpoint = $root.google.cloud.aiplatform.v1.Endpoint.fromObject(object.endpoint);
                             }
+                            if (object.endpointId != null)
+                                message.endpointId = String(object.endpointId);
                             return message;
                         };
     
@@ -34781,11 +35665,14 @@
                             if (options.defaults) {
                                 object.parent = "";
                                 object.endpoint = null;
+                                object.endpointId = "";
                             }
                             if (message.parent != null && message.hasOwnProperty("parent"))
                                 object.parent = message.parent;
                             if (message.endpoint != null && message.hasOwnProperty("endpoint"))
                                 object.endpoint = $root.google.cloud.aiplatform.v1.Endpoint.toObject(message.endpoint, options);
+                            if (message.endpointId != null && message.hasOwnProperty("endpointId"))
+                                object.endpointId = message.endpointId;
                             return object;
                         };
     
@@ -47413,6 +48300,7 @@
                          * @memberof google.cloud.aiplatform.v1
                          * @interface IExportFeatureValuesRequest
                          * @property {google.cloud.aiplatform.v1.ExportFeatureValuesRequest.ISnapshotExport|null} [snapshotExport] ExportFeatureValuesRequest snapshotExport
+                         * @property {google.cloud.aiplatform.v1.ExportFeatureValuesRequest.IFullExport|null} [fullExport] ExportFeatureValuesRequest fullExport
                          * @property {string|null} [entityType] ExportFeatureValuesRequest entityType
                          * @property {google.cloud.aiplatform.v1.IFeatureValueDestination|null} [destination] ExportFeatureValuesRequest destination
                          * @property {google.cloud.aiplatform.v1.IFeatureSelector|null} [featureSelector] ExportFeatureValuesRequest featureSelector
@@ -47442,6 +48330,14 @@
                          * @instance
                          */
                         ExportFeatureValuesRequest.prototype.snapshotExport = null;
+    
+                        /**
+                         * ExportFeatureValuesRequest fullExport.
+                         * @member {google.cloud.aiplatform.v1.ExportFeatureValuesRequest.IFullExport|null|undefined} fullExport
+                         * @memberof google.cloud.aiplatform.v1.ExportFeatureValuesRequest
+                         * @instance
+                         */
+                        ExportFeatureValuesRequest.prototype.fullExport = null;
     
                         /**
                          * ExportFeatureValuesRequest entityType.
@@ -47480,12 +48376,12 @@
     
                         /**
                          * ExportFeatureValuesRequest mode.
-                         * @member {"snapshotExport"|undefined} mode
+                         * @member {"snapshotExport"|"fullExport"|undefined} mode
                          * @memberof google.cloud.aiplatform.v1.ExportFeatureValuesRequest
                          * @instance
                          */
                         Object.defineProperty(ExportFeatureValuesRequest.prototype, "mode", {
-                            get: $util.oneOfGetter($oneOfFields = ["snapshotExport"]),
+                            get: $util.oneOfGetter($oneOfFields = ["snapshotExport", "fullExport"]),
                             set: $util.oneOfSetter($oneOfFields)
                         });
     
@@ -47524,6 +48420,8 @@
                             if (message.settings != null && message.settings.length)
                                 for (var i = 0; i < message.settings.length; ++i)
                                     $root.google.cloud.aiplatform.v1.DestinationFeatureSetting.encode(message.settings[i], writer.uint32(/* id 6, wireType 2 =*/50).fork()).ldelim();
+                            if (message.fullExport != null && Object.hasOwnProperty.call(message, "fullExport"))
+                                $root.google.cloud.aiplatform.v1.ExportFeatureValuesRequest.FullExport.encode(message.fullExport, writer.uint32(/* id 7, wireType 2 =*/58).fork()).ldelim();
                             return writer;
                         };
     
@@ -47560,6 +48458,9 @@
                                 switch (tag >>> 3) {
                                 case 3:
                                     message.snapshotExport = $root.google.cloud.aiplatform.v1.ExportFeatureValuesRequest.SnapshotExport.decode(reader, reader.uint32());
+                                    break;
+                                case 7:
+                                    message.fullExport = $root.google.cloud.aiplatform.v1.ExportFeatureValuesRequest.FullExport.decode(reader, reader.uint32());
                                     break;
                                 case 1:
                                     message.entityType = reader.string();
@@ -47619,6 +48520,16 @@
                                         return "snapshotExport." + error;
                                 }
                             }
+                            if (message.fullExport != null && message.hasOwnProperty("fullExport")) {
+                                if (properties.mode === 1)
+                                    return "mode: multiple values";
+                                properties.mode = 1;
+                                {
+                                    var error = $root.google.cloud.aiplatform.v1.ExportFeatureValuesRequest.FullExport.verify(message.fullExport);
+                                    if (error)
+                                        return "fullExport." + error;
+                                }
+                            }
                             if (message.entityType != null && message.hasOwnProperty("entityType"))
                                 if (!$util.isString(message.entityType))
                                     return "entityType: string expected";
@@ -47660,6 +48571,11 @@
                                 if (typeof object.snapshotExport !== "object")
                                     throw TypeError(".google.cloud.aiplatform.v1.ExportFeatureValuesRequest.snapshotExport: object expected");
                                 message.snapshotExport = $root.google.cloud.aiplatform.v1.ExportFeatureValuesRequest.SnapshotExport.fromObject(object.snapshotExport);
+                            }
+                            if (object.fullExport != null) {
+                                if (typeof object.fullExport !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.ExportFeatureValuesRequest.fullExport: object expected");
+                                message.fullExport = $root.google.cloud.aiplatform.v1.ExportFeatureValuesRequest.FullExport.fromObject(object.fullExport);
                             }
                             if (object.entityType != null)
                                 message.entityType = String(object.entityType);
@@ -47722,6 +48638,11 @@
                                 for (var j = 0; j < message.settings.length; ++j)
                                     object.settings[j] = $root.google.cloud.aiplatform.v1.DestinationFeatureSetting.toObject(message.settings[j], options);
                             }
+                            if (message.fullExport != null && message.hasOwnProperty("fullExport")) {
+                                object.fullExport = $root.google.cloud.aiplatform.v1.ExportFeatureValuesRequest.FullExport.toObject(message.fullExport, options);
+                                if (options.oneofs)
+                                    object.mode = "fullExport";
+                            }
                             return object;
                         };
     
@@ -47743,6 +48664,7 @@
                              * @memberof google.cloud.aiplatform.v1.ExportFeatureValuesRequest
                              * @interface ISnapshotExport
                              * @property {google.protobuf.ITimestamp|null} [snapshotTime] SnapshotExport snapshotTime
+                             * @property {google.protobuf.ITimestamp|null} [startTime] SnapshotExport startTime
                              */
     
                             /**
@@ -47767,6 +48689,14 @@
                              * @instance
                              */
                             SnapshotExport.prototype.snapshotTime = null;
+    
+                            /**
+                             * SnapshotExport startTime.
+                             * @member {google.protobuf.ITimestamp|null|undefined} startTime
+                             * @memberof google.cloud.aiplatform.v1.ExportFeatureValuesRequest.SnapshotExport
+                             * @instance
+                             */
+                            SnapshotExport.prototype.startTime = null;
     
                             /**
                              * Creates a new SnapshotExport instance using the specified properties.
@@ -47794,6 +48724,8 @@
                                     writer = $Writer.create();
                                 if (message.snapshotTime != null && Object.hasOwnProperty.call(message, "snapshotTime"))
                                     $root.google.protobuf.Timestamp.encode(message.snapshotTime, writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+                                if (message.startTime != null && Object.hasOwnProperty.call(message, "startTime"))
+                                    $root.google.protobuf.Timestamp.encode(message.startTime, writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim();
                                 return writer;
                             };
     
@@ -47830,6 +48762,9 @@
                                     switch (tag >>> 3) {
                                     case 1:
                                         message.snapshotTime = $root.google.protobuf.Timestamp.decode(reader, reader.uint32());
+                                        break;
+                                    case 2:
+                                        message.startTime = $root.google.protobuf.Timestamp.decode(reader, reader.uint32());
                                         break;
                                     default:
                                         reader.skipType(tag & 7);
@@ -47871,6 +48806,11 @@
                                     if (error)
                                         return "snapshotTime." + error;
                                 }
+                                if (message.startTime != null && message.hasOwnProperty("startTime")) {
+                                    var error = $root.google.protobuf.Timestamp.verify(message.startTime);
+                                    if (error)
+                                        return "startTime." + error;
+                                }
                                 return null;
                             };
     
@@ -47891,6 +48831,11 @@
                                         throw TypeError(".google.cloud.aiplatform.v1.ExportFeatureValuesRequest.SnapshotExport.snapshotTime: object expected");
                                     message.snapshotTime = $root.google.protobuf.Timestamp.fromObject(object.snapshotTime);
                                 }
+                                if (object.startTime != null) {
+                                    if (typeof object.startTime !== "object")
+                                        throw TypeError(".google.cloud.aiplatform.v1.ExportFeatureValuesRequest.SnapshotExport.startTime: object expected");
+                                    message.startTime = $root.google.protobuf.Timestamp.fromObject(object.startTime);
+                                }
                                 return message;
                             };
     
@@ -47907,10 +48852,14 @@
                                 if (!options)
                                     options = {};
                                 var object = {};
-                                if (options.defaults)
+                                if (options.defaults) {
                                     object.snapshotTime = null;
+                                    object.startTime = null;
+                                }
                                 if (message.snapshotTime != null && message.hasOwnProperty("snapshotTime"))
                                     object.snapshotTime = $root.google.protobuf.Timestamp.toObject(message.snapshotTime, options);
+                                if (message.startTime != null && message.hasOwnProperty("startTime"))
+                                    object.startTime = $root.google.protobuf.Timestamp.toObject(message.startTime, options);
                                 return object;
                             };
     
@@ -47926,6 +48875,226 @@
                             };
     
                             return SnapshotExport;
+                        })();
+    
+                        ExportFeatureValuesRequest.FullExport = (function() {
+    
+                            /**
+                             * Properties of a FullExport.
+                             * @memberof google.cloud.aiplatform.v1.ExportFeatureValuesRequest
+                             * @interface IFullExport
+                             * @property {google.protobuf.ITimestamp|null} [startTime] FullExport startTime
+                             * @property {google.protobuf.ITimestamp|null} [endTime] FullExport endTime
+                             */
+    
+                            /**
+                             * Constructs a new FullExport.
+                             * @memberof google.cloud.aiplatform.v1.ExportFeatureValuesRequest
+                             * @classdesc Represents a FullExport.
+                             * @implements IFullExport
+                             * @constructor
+                             * @param {google.cloud.aiplatform.v1.ExportFeatureValuesRequest.IFullExport=} [properties] Properties to set
+                             */
+                            function FullExport(properties) {
+                                if (properties)
+                                    for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                        if (properties[keys[i]] != null)
+                                            this[keys[i]] = properties[keys[i]];
+                            }
+    
+                            /**
+                             * FullExport startTime.
+                             * @member {google.protobuf.ITimestamp|null|undefined} startTime
+                             * @memberof google.cloud.aiplatform.v1.ExportFeatureValuesRequest.FullExport
+                             * @instance
+                             */
+                            FullExport.prototype.startTime = null;
+    
+                            /**
+                             * FullExport endTime.
+                             * @member {google.protobuf.ITimestamp|null|undefined} endTime
+                             * @memberof google.cloud.aiplatform.v1.ExportFeatureValuesRequest.FullExport
+                             * @instance
+                             */
+                            FullExport.prototype.endTime = null;
+    
+                            /**
+                             * Creates a new FullExport instance using the specified properties.
+                             * @function create
+                             * @memberof google.cloud.aiplatform.v1.ExportFeatureValuesRequest.FullExport
+                             * @static
+                             * @param {google.cloud.aiplatform.v1.ExportFeatureValuesRequest.IFullExport=} [properties] Properties to set
+                             * @returns {google.cloud.aiplatform.v1.ExportFeatureValuesRequest.FullExport} FullExport instance
+                             */
+                            FullExport.create = function create(properties) {
+                                return new FullExport(properties);
+                            };
+    
+                            /**
+                             * Encodes the specified FullExport message. Does not implicitly {@link google.cloud.aiplatform.v1.ExportFeatureValuesRequest.FullExport.verify|verify} messages.
+                             * @function encode
+                             * @memberof google.cloud.aiplatform.v1.ExportFeatureValuesRequest.FullExport
+                             * @static
+                             * @param {google.cloud.aiplatform.v1.ExportFeatureValuesRequest.IFullExport} message FullExport message or plain object to encode
+                             * @param {$protobuf.Writer} [writer] Writer to encode to
+                             * @returns {$protobuf.Writer} Writer
+                             */
+                            FullExport.encode = function encode(message, writer) {
+                                if (!writer)
+                                    writer = $Writer.create();
+                                if (message.endTime != null && Object.hasOwnProperty.call(message, "endTime"))
+                                    $root.google.protobuf.Timestamp.encode(message.endTime, writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+                                if (message.startTime != null && Object.hasOwnProperty.call(message, "startTime"))
+                                    $root.google.protobuf.Timestamp.encode(message.startTime, writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim();
+                                return writer;
+                            };
+    
+                            /**
+                             * Encodes the specified FullExport message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.ExportFeatureValuesRequest.FullExport.verify|verify} messages.
+                             * @function encodeDelimited
+                             * @memberof google.cloud.aiplatform.v1.ExportFeatureValuesRequest.FullExport
+                             * @static
+                             * @param {google.cloud.aiplatform.v1.ExportFeatureValuesRequest.IFullExport} message FullExport message or plain object to encode
+                             * @param {$protobuf.Writer} [writer] Writer to encode to
+                             * @returns {$protobuf.Writer} Writer
+                             */
+                            FullExport.encodeDelimited = function encodeDelimited(message, writer) {
+                                return this.encode(message, writer).ldelim();
+                            };
+    
+                            /**
+                             * Decodes a FullExport message from the specified reader or buffer.
+                             * @function decode
+                             * @memberof google.cloud.aiplatform.v1.ExportFeatureValuesRequest.FullExport
+                             * @static
+                             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                             * @param {number} [length] Message length if known beforehand
+                             * @returns {google.cloud.aiplatform.v1.ExportFeatureValuesRequest.FullExport} FullExport
+                             * @throws {Error} If the payload is not a reader or valid buffer
+                             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                             */
+                            FullExport.decode = function decode(reader, length) {
+                                if (!(reader instanceof $Reader))
+                                    reader = $Reader.create(reader);
+                                var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.ExportFeatureValuesRequest.FullExport();
+                                while (reader.pos < end) {
+                                    var tag = reader.uint32();
+                                    switch (tag >>> 3) {
+                                    case 2:
+                                        message.startTime = $root.google.protobuf.Timestamp.decode(reader, reader.uint32());
+                                        break;
+                                    case 1:
+                                        message.endTime = $root.google.protobuf.Timestamp.decode(reader, reader.uint32());
+                                        break;
+                                    default:
+                                        reader.skipType(tag & 7);
+                                        break;
+                                    }
+                                }
+                                return message;
+                            };
+    
+                            /**
+                             * Decodes a FullExport message from the specified reader or buffer, length delimited.
+                             * @function decodeDelimited
+                             * @memberof google.cloud.aiplatform.v1.ExportFeatureValuesRequest.FullExport
+                             * @static
+                             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                             * @returns {google.cloud.aiplatform.v1.ExportFeatureValuesRequest.FullExport} FullExport
+                             * @throws {Error} If the payload is not a reader or valid buffer
+                             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                             */
+                            FullExport.decodeDelimited = function decodeDelimited(reader) {
+                                if (!(reader instanceof $Reader))
+                                    reader = new $Reader(reader);
+                                return this.decode(reader, reader.uint32());
+                            };
+    
+                            /**
+                             * Verifies a FullExport message.
+                             * @function verify
+                             * @memberof google.cloud.aiplatform.v1.ExportFeatureValuesRequest.FullExport
+                             * @static
+                             * @param {Object.<string,*>} message Plain object to verify
+                             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                             */
+                            FullExport.verify = function verify(message) {
+                                if (typeof message !== "object" || message === null)
+                                    return "object expected";
+                                if (message.startTime != null && message.hasOwnProperty("startTime")) {
+                                    var error = $root.google.protobuf.Timestamp.verify(message.startTime);
+                                    if (error)
+                                        return "startTime." + error;
+                                }
+                                if (message.endTime != null && message.hasOwnProperty("endTime")) {
+                                    var error = $root.google.protobuf.Timestamp.verify(message.endTime);
+                                    if (error)
+                                        return "endTime." + error;
+                                }
+                                return null;
+                            };
+    
+                            /**
+                             * Creates a FullExport message from a plain object. Also converts values to their respective internal types.
+                             * @function fromObject
+                             * @memberof google.cloud.aiplatform.v1.ExportFeatureValuesRequest.FullExport
+                             * @static
+                             * @param {Object.<string,*>} object Plain object
+                             * @returns {google.cloud.aiplatform.v1.ExportFeatureValuesRequest.FullExport} FullExport
+                             */
+                            FullExport.fromObject = function fromObject(object) {
+                                if (object instanceof $root.google.cloud.aiplatform.v1.ExportFeatureValuesRequest.FullExport)
+                                    return object;
+                                var message = new $root.google.cloud.aiplatform.v1.ExportFeatureValuesRequest.FullExport();
+                                if (object.startTime != null) {
+                                    if (typeof object.startTime !== "object")
+                                        throw TypeError(".google.cloud.aiplatform.v1.ExportFeatureValuesRequest.FullExport.startTime: object expected");
+                                    message.startTime = $root.google.protobuf.Timestamp.fromObject(object.startTime);
+                                }
+                                if (object.endTime != null) {
+                                    if (typeof object.endTime !== "object")
+                                        throw TypeError(".google.cloud.aiplatform.v1.ExportFeatureValuesRequest.FullExport.endTime: object expected");
+                                    message.endTime = $root.google.protobuf.Timestamp.fromObject(object.endTime);
+                                }
+                                return message;
+                            };
+    
+                            /**
+                             * Creates a plain object from a FullExport message. Also converts values to other types if specified.
+                             * @function toObject
+                             * @memberof google.cloud.aiplatform.v1.ExportFeatureValuesRequest.FullExport
+                             * @static
+                             * @param {google.cloud.aiplatform.v1.ExportFeatureValuesRequest.FullExport} message FullExport
+                             * @param {$protobuf.IConversionOptions} [options] Conversion options
+                             * @returns {Object.<string,*>} Plain object
+                             */
+                            FullExport.toObject = function toObject(message, options) {
+                                if (!options)
+                                    options = {};
+                                var object = {};
+                                if (options.defaults) {
+                                    object.endTime = null;
+                                    object.startTime = null;
+                                }
+                                if (message.endTime != null && message.hasOwnProperty("endTime"))
+                                    object.endTime = $root.google.protobuf.Timestamp.toObject(message.endTime, options);
+                                if (message.startTime != null && message.hasOwnProperty("startTime"))
+                                    object.startTime = $root.google.protobuf.Timestamp.toObject(message.startTime, options);
+                                return object;
+                            };
+    
+                            /**
+                             * Converts this FullExport to JSON.
+                             * @function toJSON
+                             * @memberof google.cloud.aiplatform.v1.ExportFeatureValuesRequest.FullExport
+                             * @instance
+                             * @returns {Object.<string,*>} JSON object
+                             */
+                            FullExport.prototype.toJSON = function toJSON() {
+                                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                            };
+    
+                            return FullExport;
                         })();
     
                         return ExportFeatureValuesRequest;
@@ -60397,6 +61566,7 @@
                          * @property {google.protobuf.ITimestamp|null} [createTime] IndexEndpoint createTime
                          * @property {google.protobuf.ITimestamp|null} [updateTime] IndexEndpoint updateTime
                          * @property {string|null} [network] IndexEndpoint network
+                         * @property {boolean|null} [enablePrivateServiceConnect] IndexEndpoint enablePrivateServiceConnect
                          */
     
                         /**
@@ -60489,6 +61659,14 @@
                         IndexEndpoint.prototype.network = "";
     
                         /**
+                         * IndexEndpoint enablePrivateServiceConnect.
+                         * @member {boolean} enablePrivateServiceConnect
+                         * @memberof google.cloud.aiplatform.v1.IndexEndpoint
+                         * @instance
+                         */
+                        IndexEndpoint.prototype.enablePrivateServiceConnect = false;
+    
+                        /**
                          * Creates a new IndexEndpoint instance using the specified properties.
                          * @function create
                          * @memberof google.cloud.aiplatform.v1.IndexEndpoint
@@ -60532,6 +61710,8 @@
                                 $root.google.protobuf.Timestamp.encode(message.updateTime, writer.uint32(/* id 8, wireType 2 =*/66).fork()).ldelim();
                             if (message.network != null && Object.hasOwnProperty.call(message, "network"))
                                 writer.uint32(/* id 9, wireType 2 =*/74).string(message.network);
+                            if (message.enablePrivateServiceConnect != null && Object.hasOwnProperty.call(message, "enablePrivateServiceConnect"))
+                                writer.uint32(/* id 10, wireType 0 =*/80).bool(message.enablePrivateServiceConnect);
                             return writer;
                         };
     
@@ -60614,6 +61794,9 @@
                                 case 9:
                                     message.network = reader.string();
                                     break;
+                                case 10:
+                                    message.enablePrivateServiceConnect = reader.bool();
+                                    break;
                                 default:
                                     reader.skipType(tag & 7);
                                     break;
@@ -60691,6 +61874,9 @@
                             if (message.network != null && message.hasOwnProperty("network"))
                                 if (!$util.isString(message.network))
                                     return "network: string expected";
+                            if (message.enablePrivateServiceConnect != null && message.hasOwnProperty("enablePrivateServiceConnect"))
+                                if (typeof message.enablePrivateServiceConnect !== "boolean")
+                                    return "enablePrivateServiceConnect: boolean expected";
                             return null;
                         };
     
@@ -60743,6 +61929,8 @@
                             }
                             if (object.network != null)
                                 message.network = String(object.network);
+                            if (object.enablePrivateServiceConnect != null)
+                                message.enablePrivateServiceConnect = Boolean(object.enablePrivateServiceConnect);
                             return message;
                         };
     
@@ -60771,6 +61959,7 @@
                                 object.createTime = null;
                                 object.updateTime = null;
                                 object.network = "";
+                                object.enablePrivateServiceConnect = false;
                             }
                             if (message.name != null && message.hasOwnProperty("name"))
                                 object.name = message.name;
@@ -60797,6 +61986,8 @@
                                 object.updateTime = $root.google.protobuf.Timestamp.toObject(message.updateTime, options);
                             if (message.network != null && message.hasOwnProperty("network"))
                                 object.network = message.network;
+                            if (message.enablePrivateServiceConnect != null && message.hasOwnProperty("enablePrivateServiceConnect"))
+                                object.enablePrivateServiceConnect = message.enablePrivateServiceConnect;
                             return object;
                         };
     
@@ -61705,6 +62896,7 @@
                          * @memberof google.cloud.aiplatform.v1
                          * @interface IIndexPrivateEndpoints
                          * @property {string|null} [matchGrpcAddress] IndexPrivateEndpoints matchGrpcAddress
+                         * @property {string|null} [serviceAttachment] IndexPrivateEndpoints serviceAttachment
                          */
     
                         /**
@@ -61729,6 +62921,14 @@
                          * @instance
                          */
                         IndexPrivateEndpoints.prototype.matchGrpcAddress = "";
+    
+                        /**
+                         * IndexPrivateEndpoints serviceAttachment.
+                         * @member {string} serviceAttachment
+                         * @memberof google.cloud.aiplatform.v1.IndexPrivateEndpoints
+                         * @instance
+                         */
+                        IndexPrivateEndpoints.prototype.serviceAttachment = "";
     
                         /**
                          * Creates a new IndexPrivateEndpoints instance using the specified properties.
@@ -61756,6 +62956,8 @@
                                 writer = $Writer.create();
                             if (message.matchGrpcAddress != null && Object.hasOwnProperty.call(message, "matchGrpcAddress"))
                                 writer.uint32(/* id 1, wireType 2 =*/10).string(message.matchGrpcAddress);
+                            if (message.serviceAttachment != null && Object.hasOwnProperty.call(message, "serviceAttachment"))
+                                writer.uint32(/* id 2, wireType 2 =*/18).string(message.serviceAttachment);
                             return writer;
                         };
     
@@ -61792,6 +62994,9 @@
                                 switch (tag >>> 3) {
                                 case 1:
                                     message.matchGrpcAddress = reader.string();
+                                    break;
+                                case 2:
+                                    message.serviceAttachment = reader.string();
                                     break;
                                 default:
                                     reader.skipType(tag & 7);
@@ -61831,6 +63036,9 @@
                             if (message.matchGrpcAddress != null && message.hasOwnProperty("matchGrpcAddress"))
                                 if (!$util.isString(message.matchGrpcAddress))
                                     return "matchGrpcAddress: string expected";
+                            if (message.serviceAttachment != null && message.hasOwnProperty("serviceAttachment"))
+                                if (!$util.isString(message.serviceAttachment))
+                                    return "serviceAttachment: string expected";
                             return null;
                         };
     
@@ -61848,6 +63056,8 @@
                             var message = new $root.google.cloud.aiplatform.v1.IndexPrivateEndpoints();
                             if (object.matchGrpcAddress != null)
                                 message.matchGrpcAddress = String(object.matchGrpcAddress);
+                            if (object.serviceAttachment != null)
+                                message.serviceAttachment = String(object.serviceAttachment);
                             return message;
                         };
     
@@ -61864,10 +63074,14 @@
                             if (!options)
                                 options = {};
                             var object = {};
-                            if (options.defaults)
+                            if (options.defaults) {
                                 object.matchGrpcAddress = "";
+                                object.serviceAttachment = "";
+                            }
                             if (message.matchGrpcAddress != null && message.hasOwnProperty("matchGrpcAddress"))
                                 object.matchGrpcAddress = message.matchGrpcAddress;
+                            if (message.serviceAttachment != null && message.hasOwnProperty("serviceAttachment"))
+                                object.serviceAttachment = message.serviceAttachment;
                             return object;
                         };
     
@@ -62144,6 +63358,39 @@
                          * @memberof google.cloud.aiplatform.v1.IndexEndpointService
                          * @instance
                          * @param {google.cloud.aiplatform.v1.IUndeployIndexRequest} request UndeployIndexRequest message or plain object
+                         * @returns {Promise<google.longrunning.Operation>} Promise
+                         * @variation 2
+                         */
+    
+                        /**
+                         * Callback as used by {@link google.cloud.aiplatform.v1.IndexEndpointService#mutateDeployedIndex}.
+                         * @memberof google.cloud.aiplatform.v1.IndexEndpointService
+                         * @typedef MutateDeployedIndexCallback
+                         * @type {function}
+                         * @param {Error|null} error Error, if any
+                         * @param {google.longrunning.Operation} [response] Operation
+                         */
+    
+                        /**
+                         * Calls MutateDeployedIndex.
+                         * @function mutateDeployedIndex
+                         * @memberof google.cloud.aiplatform.v1.IndexEndpointService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1.IMutateDeployedIndexRequest} request MutateDeployedIndexRequest message or plain object
+                         * @param {google.cloud.aiplatform.v1.IndexEndpointService.MutateDeployedIndexCallback} callback Node-style callback called with the error, if any, and Operation
+                         * @returns {undefined}
+                         * @variation 1
+                         */
+                        Object.defineProperty(IndexEndpointService.prototype.mutateDeployedIndex = function mutateDeployedIndex(request, callback) {
+                            return this.rpcCall(mutateDeployedIndex, $root.google.cloud.aiplatform.v1.MutateDeployedIndexRequest, $root.google.longrunning.Operation, request, callback);
+                        }, "name", { value: "MutateDeployedIndex" });
+    
+                        /**
+                         * Calls MutateDeployedIndex.
+                         * @function mutateDeployedIndex
+                         * @memberof google.cloud.aiplatform.v1.IndexEndpointService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1.IMutateDeployedIndexRequest} request MutateDeployedIndexRequest message or plain object
                          * @returns {Promise<google.longrunning.Operation>} Promise
                          * @variation 2
                          */
@@ -64846,6 +66093,628 @@
                         };
     
                         return UndeployIndexOperationMetadata;
+                    })();
+    
+                    v1.MutateDeployedIndexRequest = (function() {
+    
+                        /**
+                         * Properties of a MutateDeployedIndexRequest.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface IMutateDeployedIndexRequest
+                         * @property {string|null} [indexEndpoint] MutateDeployedIndexRequest indexEndpoint
+                         * @property {google.cloud.aiplatform.v1.IDeployedIndex|null} [deployedIndex] MutateDeployedIndexRequest deployedIndex
+                         */
+    
+                        /**
+                         * Constructs a new MutateDeployedIndexRequest.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents a MutateDeployedIndexRequest.
+                         * @implements IMutateDeployedIndexRequest
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.IMutateDeployedIndexRequest=} [properties] Properties to set
+                         */
+                        function MutateDeployedIndexRequest(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * MutateDeployedIndexRequest indexEndpoint.
+                         * @member {string} indexEndpoint
+                         * @memberof google.cloud.aiplatform.v1.MutateDeployedIndexRequest
+                         * @instance
+                         */
+                        MutateDeployedIndexRequest.prototype.indexEndpoint = "";
+    
+                        /**
+                         * MutateDeployedIndexRequest deployedIndex.
+                         * @member {google.cloud.aiplatform.v1.IDeployedIndex|null|undefined} deployedIndex
+                         * @memberof google.cloud.aiplatform.v1.MutateDeployedIndexRequest
+                         * @instance
+                         */
+                        MutateDeployedIndexRequest.prototype.deployedIndex = null;
+    
+                        /**
+                         * Creates a new MutateDeployedIndexRequest instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.MutateDeployedIndexRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IMutateDeployedIndexRequest=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.MutateDeployedIndexRequest} MutateDeployedIndexRequest instance
+                         */
+                        MutateDeployedIndexRequest.create = function create(properties) {
+                            return new MutateDeployedIndexRequest(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified MutateDeployedIndexRequest message. Does not implicitly {@link google.cloud.aiplatform.v1.MutateDeployedIndexRequest.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.MutateDeployedIndexRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IMutateDeployedIndexRequest} message MutateDeployedIndexRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        MutateDeployedIndexRequest.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.indexEndpoint != null && Object.hasOwnProperty.call(message, "indexEndpoint"))
+                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.indexEndpoint);
+                            if (message.deployedIndex != null && Object.hasOwnProperty.call(message, "deployedIndex"))
+                                $root.google.cloud.aiplatform.v1.DeployedIndex.encode(message.deployedIndex, writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim();
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified MutateDeployedIndexRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.MutateDeployedIndexRequest.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.MutateDeployedIndexRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IMutateDeployedIndexRequest} message MutateDeployedIndexRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        MutateDeployedIndexRequest.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a MutateDeployedIndexRequest message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.MutateDeployedIndexRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.MutateDeployedIndexRequest} MutateDeployedIndexRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        MutateDeployedIndexRequest.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.MutateDeployedIndexRequest();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.indexEndpoint = reader.string();
+                                    break;
+                                case 2:
+                                    message.deployedIndex = $root.google.cloud.aiplatform.v1.DeployedIndex.decode(reader, reader.uint32());
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a MutateDeployedIndexRequest message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.MutateDeployedIndexRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.MutateDeployedIndexRequest} MutateDeployedIndexRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        MutateDeployedIndexRequest.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a MutateDeployedIndexRequest message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.MutateDeployedIndexRequest
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        MutateDeployedIndexRequest.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.indexEndpoint != null && message.hasOwnProperty("indexEndpoint"))
+                                if (!$util.isString(message.indexEndpoint))
+                                    return "indexEndpoint: string expected";
+                            if (message.deployedIndex != null && message.hasOwnProperty("deployedIndex")) {
+                                var error = $root.google.cloud.aiplatform.v1.DeployedIndex.verify(message.deployedIndex);
+                                if (error)
+                                    return "deployedIndex." + error;
+                            }
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a MutateDeployedIndexRequest message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.MutateDeployedIndexRequest
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.MutateDeployedIndexRequest} MutateDeployedIndexRequest
+                         */
+                        MutateDeployedIndexRequest.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.MutateDeployedIndexRequest)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.MutateDeployedIndexRequest();
+                            if (object.indexEndpoint != null)
+                                message.indexEndpoint = String(object.indexEndpoint);
+                            if (object.deployedIndex != null) {
+                                if (typeof object.deployedIndex !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.MutateDeployedIndexRequest.deployedIndex: object expected");
+                                message.deployedIndex = $root.google.cloud.aiplatform.v1.DeployedIndex.fromObject(object.deployedIndex);
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a MutateDeployedIndexRequest message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.MutateDeployedIndexRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.MutateDeployedIndexRequest} message MutateDeployedIndexRequest
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        MutateDeployedIndexRequest.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults) {
+                                object.indexEndpoint = "";
+                                object.deployedIndex = null;
+                            }
+                            if (message.indexEndpoint != null && message.hasOwnProperty("indexEndpoint"))
+                                object.indexEndpoint = message.indexEndpoint;
+                            if (message.deployedIndex != null && message.hasOwnProperty("deployedIndex"))
+                                object.deployedIndex = $root.google.cloud.aiplatform.v1.DeployedIndex.toObject(message.deployedIndex, options);
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this MutateDeployedIndexRequest to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.MutateDeployedIndexRequest
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        MutateDeployedIndexRequest.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return MutateDeployedIndexRequest;
+                    })();
+    
+                    v1.MutateDeployedIndexResponse = (function() {
+    
+                        /**
+                         * Properties of a MutateDeployedIndexResponse.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface IMutateDeployedIndexResponse
+                         * @property {google.cloud.aiplatform.v1.IDeployedIndex|null} [deployedIndex] MutateDeployedIndexResponse deployedIndex
+                         */
+    
+                        /**
+                         * Constructs a new MutateDeployedIndexResponse.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents a MutateDeployedIndexResponse.
+                         * @implements IMutateDeployedIndexResponse
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.IMutateDeployedIndexResponse=} [properties] Properties to set
+                         */
+                        function MutateDeployedIndexResponse(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * MutateDeployedIndexResponse deployedIndex.
+                         * @member {google.cloud.aiplatform.v1.IDeployedIndex|null|undefined} deployedIndex
+                         * @memberof google.cloud.aiplatform.v1.MutateDeployedIndexResponse
+                         * @instance
+                         */
+                        MutateDeployedIndexResponse.prototype.deployedIndex = null;
+    
+                        /**
+                         * Creates a new MutateDeployedIndexResponse instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.MutateDeployedIndexResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IMutateDeployedIndexResponse=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.MutateDeployedIndexResponse} MutateDeployedIndexResponse instance
+                         */
+                        MutateDeployedIndexResponse.create = function create(properties) {
+                            return new MutateDeployedIndexResponse(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified MutateDeployedIndexResponse message. Does not implicitly {@link google.cloud.aiplatform.v1.MutateDeployedIndexResponse.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.MutateDeployedIndexResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IMutateDeployedIndexResponse} message MutateDeployedIndexResponse message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        MutateDeployedIndexResponse.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.deployedIndex != null && Object.hasOwnProperty.call(message, "deployedIndex"))
+                                $root.google.cloud.aiplatform.v1.DeployedIndex.encode(message.deployedIndex, writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified MutateDeployedIndexResponse message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.MutateDeployedIndexResponse.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.MutateDeployedIndexResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IMutateDeployedIndexResponse} message MutateDeployedIndexResponse message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        MutateDeployedIndexResponse.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a MutateDeployedIndexResponse message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.MutateDeployedIndexResponse
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.MutateDeployedIndexResponse} MutateDeployedIndexResponse
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        MutateDeployedIndexResponse.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.MutateDeployedIndexResponse();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.deployedIndex = $root.google.cloud.aiplatform.v1.DeployedIndex.decode(reader, reader.uint32());
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a MutateDeployedIndexResponse message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.MutateDeployedIndexResponse
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.MutateDeployedIndexResponse} MutateDeployedIndexResponse
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        MutateDeployedIndexResponse.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a MutateDeployedIndexResponse message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.MutateDeployedIndexResponse
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        MutateDeployedIndexResponse.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.deployedIndex != null && message.hasOwnProperty("deployedIndex")) {
+                                var error = $root.google.cloud.aiplatform.v1.DeployedIndex.verify(message.deployedIndex);
+                                if (error)
+                                    return "deployedIndex." + error;
+                            }
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a MutateDeployedIndexResponse message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.MutateDeployedIndexResponse
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.MutateDeployedIndexResponse} MutateDeployedIndexResponse
+                         */
+                        MutateDeployedIndexResponse.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.MutateDeployedIndexResponse)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.MutateDeployedIndexResponse();
+                            if (object.deployedIndex != null) {
+                                if (typeof object.deployedIndex !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.MutateDeployedIndexResponse.deployedIndex: object expected");
+                                message.deployedIndex = $root.google.cloud.aiplatform.v1.DeployedIndex.fromObject(object.deployedIndex);
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a MutateDeployedIndexResponse message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.MutateDeployedIndexResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.MutateDeployedIndexResponse} message MutateDeployedIndexResponse
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        MutateDeployedIndexResponse.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults)
+                                object.deployedIndex = null;
+                            if (message.deployedIndex != null && message.hasOwnProperty("deployedIndex"))
+                                object.deployedIndex = $root.google.cloud.aiplatform.v1.DeployedIndex.toObject(message.deployedIndex, options);
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this MutateDeployedIndexResponse to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.MutateDeployedIndexResponse
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        MutateDeployedIndexResponse.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return MutateDeployedIndexResponse;
+                    })();
+    
+                    v1.MutateDeployedIndexOperationMetadata = (function() {
+    
+                        /**
+                         * Properties of a MutateDeployedIndexOperationMetadata.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface IMutateDeployedIndexOperationMetadata
+                         * @property {google.cloud.aiplatform.v1.IGenericOperationMetadata|null} [genericMetadata] MutateDeployedIndexOperationMetadata genericMetadata
+                         * @property {string|null} [deployedIndexId] MutateDeployedIndexOperationMetadata deployedIndexId
+                         */
+    
+                        /**
+                         * Constructs a new MutateDeployedIndexOperationMetadata.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents a MutateDeployedIndexOperationMetadata.
+                         * @implements IMutateDeployedIndexOperationMetadata
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.IMutateDeployedIndexOperationMetadata=} [properties] Properties to set
+                         */
+                        function MutateDeployedIndexOperationMetadata(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * MutateDeployedIndexOperationMetadata genericMetadata.
+                         * @member {google.cloud.aiplatform.v1.IGenericOperationMetadata|null|undefined} genericMetadata
+                         * @memberof google.cloud.aiplatform.v1.MutateDeployedIndexOperationMetadata
+                         * @instance
+                         */
+                        MutateDeployedIndexOperationMetadata.prototype.genericMetadata = null;
+    
+                        /**
+                         * MutateDeployedIndexOperationMetadata deployedIndexId.
+                         * @member {string} deployedIndexId
+                         * @memberof google.cloud.aiplatform.v1.MutateDeployedIndexOperationMetadata
+                         * @instance
+                         */
+                        MutateDeployedIndexOperationMetadata.prototype.deployedIndexId = "";
+    
+                        /**
+                         * Creates a new MutateDeployedIndexOperationMetadata instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.MutateDeployedIndexOperationMetadata
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IMutateDeployedIndexOperationMetadata=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.MutateDeployedIndexOperationMetadata} MutateDeployedIndexOperationMetadata instance
+                         */
+                        MutateDeployedIndexOperationMetadata.create = function create(properties) {
+                            return new MutateDeployedIndexOperationMetadata(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified MutateDeployedIndexOperationMetadata message. Does not implicitly {@link google.cloud.aiplatform.v1.MutateDeployedIndexOperationMetadata.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.MutateDeployedIndexOperationMetadata
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IMutateDeployedIndexOperationMetadata} message MutateDeployedIndexOperationMetadata message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        MutateDeployedIndexOperationMetadata.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.genericMetadata != null && Object.hasOwnProperty.call(message, "genericMetadata"))
+                                $root.google.cloud.aiplatform.v1.GenericOperationMetadata.encode(message.genericMetadata, writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+                            if (message.deployedIndexId != null && Object.hasOwnProperty.call(message, "deployedIndexId"))
+                                writer.uint32(/* id 2, wireType 2 =*/18).string(message.deployedIndexId);
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified MutateDeployedIndexOperationMetadata message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.MutateDeployedIndexOperationMetadata.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.MutateDeployedIndexOperationMetadata
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IMutateDeployedIndexOperationMetadata} message MutateDeployedIndexOperationMetadata message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        MutateDeployedIndexOperationMetadata.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a MutateDeployedIndexOperationMetadata message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.MutateDeployedIndexOperationMetadata
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.MutateDeployedIndexOperationMetadata} MutateDeployedIndexOperationMetadata
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        MutateDeployedIndexOperationMetadata.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.MutateDeployedIndexOperationMetadata();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.genericMetadata = $root.google.cloud.aiplatform.v1.GenericOperationMetadata.decode(reader, reader.uint32());
+                                    break;
+                                case 2:
+                                    message.deployedIndexId = reader.string();
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a MutateDeployedIndexOperationMetadata message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.MutateDeployedIndexOperationMetadata
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.MutateDeployedIndexOperationMetadata} MutateDeployedIndexOperationMetadata
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        MutateDeployedIndexOperationMetadata.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a MutateDeployedIndexOperationMetadata message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.MutateDeployedIndexOperationMetadata
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        MutateDeployedIndexOperationMetadata.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.genericMetadata != null && message.hasOwnProperty("genericMetadata")) {
+                                var error = $root.google.cloud.aiplatform.v1.GenericOperationMetadata.verify(message.genericMetadata);
+                                if (error)
+                                    return "genericMetadata." + error;
+                            }
+                            if (message.deployedIndexId != null && message.hasOwnProperty("deployedIndexId"))
+                                if (!$util.isString(message.deployedIndexId))
+                                    return "deployedIndexId: string expected";
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a MutateDeployedIndexOperationMetadata message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.MutateDeployedIndexOperationMetadata
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.MutateDeployedIndexOperationMetadata} MutateDeployedIndexOperationMetadata
+                         */
+                        MutateDeployedIndexOperationMetadata.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.MutateDeployedIndexOperationMetadata)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.MutateDeployedIndexOperationMetadata();
+                            if (object.genericMetadata != null) {
+                                if (typeof object.genericMetadata !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.MutateDeployedIndexOperationMetadata.genericMetadata: object expected");
+                                message.genericMetadata = $root.google.cloud.aiplatform.v1.GenericOperationMetadata.fromObject(object.genericMetadata);
+                            }
+                            if (object.deployedIndexId != null)
+                                message.deployedIndexId = String(object.deployedIndexId);
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a MutateDeployedIndexOperationMetadata message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.MutateDeployedIndexOperationMetadata
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.MutateDeployedIndexOperationMetadata} message MutateDeployedIndexOperationMetadata
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        MutateDeployedIndexOperationMetadata.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults) {
+                                object.genericMetadata = null;
+                                object.deployedIndexId = "";
+                            }
+                            if (message.genericMetadata != null && message.hasOwnProperty("genericMetadata"))
+                                object.genericMetadata = $root.google.cloud.aiplatform.v1.GenericOperationMetadata.toObject(message.genericMetadata, options);
+                            if (message.deployedIndexId != null && message.hasOwnProperty("deployedIndexId"))
+                                object.deployedIndexId = message.deployedIndexId;
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this MutateDeployedIndexOperationMetadata to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.MutateDeployedIndexOperationMetadata
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        MutateDeployedIndexOperationMetadata.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return MutateDeployedIndexOperationMetadata;
                     })();
     
                     v1.IndexService = (function() {
