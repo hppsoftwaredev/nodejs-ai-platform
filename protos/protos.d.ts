@@ -76614,6 +76614,9 @@ export namespace google {
 
                         /** OnlineServingConfig fixedNodeCount */
                         fixedNodeCount?: (number|null);
+
+                        /** OnlineServingConfig scaling */
+                        scaling?: (google.cloud.aiplatform.v1beta1.Featurestore.OnlineServingConfig.IScaling|null);
                     }
 
                     /** Represents an OnlineServingConfig. */
@@ -76627,6 +76630,9 @@ export namespace google {
 
                         /** OnlineServingConfig fixedNodeCount. */
                         public fixedNodeCount: number;
+
+                        /** OnlineServingConfig scaling. */
+                        public scaling?: (google.cloud.aiplatform.v1beta1.Featurestore.OnlineServingConfig.IScaling|null);
 
                         /**
                          * Creates a new OnlineServingConfig instance using the specified properties.
@@ -76697,6 +76703,105 @@ export namespace google {
                          * @returns JSON object
                          */
                         public toJSON(): { [k: string]: any };
+                    }
+
+                    namespace OnlineServingConfig {
+
+                        /** Properties of a Scaling. */
+                        interface IScaling {
+
+                            /** Scaling minNodeCount */
+                            minNodeCount?: (number|null);
+
+                            /** Scaling maxNodeCount */
+                            maxNodeCount?: (number|null);
+                        }
+
+                        /** Represents a Scaling. */
+                        class Scaling implements IScaling {
+
+                            /**
+                             * Constructs a new Scaling.
+                             * @param [properties] Properties to set
+                             */
+                            constructor(properties?: google.cloud.aiplatform.v1beta1.Featurestore.OnlineServingConfig.IScaling);
+
+                            /** Scaling minNodeCount. */
+                            public minNodeCount: number;
+
+                            /** Scaling maxNodeCount. */
+                            public maxNodeCount: number;
+
+                            /**
+                             * Creates a new Scaling instance using the specified properties.
+                             * @param [properties] Properties to set
+                             * @returns Scaling instance
+                             */
+                            public static create(properties?: google.cloud.aiplatform.v1beta1.Featurestore.OnlineServingConfig.IScaling): google.cloud.aiplatform.v1beta1.Featurestore.OnlineServingConfig.Scaling;
+
+                            /**
+                             * Encodes the specified Scaling message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.Featurestore.OnlineServingConfig.Scaling.verify|verify} messages.
+                             * @param message Scaling message or plain object to encode
+                             * @param [writer] Writer to encode to
+                             * @returns Writer
+                             */
+                            public static encode(message: google.cloud.aiplatform.v1beta1.Featurestore.OnlineServingConfig.IScaling, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                            /**
+                             * Encodes the specified Scaling message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.Featurestore.OnlineServingConfig.Scaling.verify|verify} messages.
+                             * @param message Scaling message or plain object to encode
+                             * @param [writer] Writer to encode to
+                             * @returns Writer
+                             */
+                            public static encodeDelimited(message: google.cloud.aiplatform.v1beta1.Featurestore.OnlineServingConfig.IScaling, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                            /**
+                             * Decodes a Scaling message from the specified reader or buffer.
+                             * @param reader Reader or buffer to decode from
+                             * @param [length] Message length if known beforehand
+                             * @returns Scaling
+                             * @throws {Error} If the payload is not a reader or valid buffer
+                             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                             */
+                            public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1beta1.Featurestore.OnlineServingConfig.Scaling;
+
+                            /**
+                             * Decodes a Scaling message from the specified reader or buffer, length delimited.
+                             * @param reader Reader or buffer to decode from
+                             * @returns Scaling
+                             * @throws {Error} If the payload is not a reader or valid buffer
+                             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                             */
+                            public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1beta1.Featurestore.OnlineServingConfig.Scaling;
+
+                            /**
+                             * Verifies a Scaling message.
+                             * @param message Plain object to verify
+                             * @returns `null` if valid, otherwise the reason why it is not
+                             */
+                            public static verify(message: { [k: string]: any }): (string|null);
+
+                            /**
+                             * Creates a Scaling message from a plain object. Also converts values to their respective internal types.
+                             * @param object Plain object
+                             * @returns Scaling
+                             */
+                            public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1beta1.Featurestore.OnlineServingConfig.Scaling;
+
+                            /**
+                             * Creates a plain object from a Scaling message. Also converts values to other types if specified.
+                             * @param message Scaling
+                             * @param [options] Conversion options
+                             * @returns Plain object
+                             */
+                            public static toObject(message: google.cloud.aiplatform.v1beta1.Featurestore.OnlineServingConfig.Scaling, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                            /**
+                             * Converts this Scaling to JSON.
+                             * @returns JSON object
+                             */
+                            public toJSON(): { [k: string]: any };
+                        }
                     }
 
                     /** State enum. */
@@ -85458,6 +85563,9 @@ export namespace google {
                     /** DeployedIndex automaticResources */
                     automaticResources?: (google.cloud.aiplatform.v1beta1.IAutomaticResources|null);
 
+                    /** DeployedIndex dedicatedResources */
+                    dedicatedResources?: (google.cloud.aiplatform.v1beta1.IDedicatedResources|null);
+
                     /** DeployedIndex enableAccessLogging */
                     enableAccessLogging?: (boolean|null);
 
@@ -85500,6 +85608,9 @@ export namespace google {
 
                     /** DeployedIndex automaticResources. */
                     public automaticResources?: (google.cloud.aiplatform.v1beta1.IAutomaticResources|null);
+
+                    /** DeployedIndex dedicatedResources. */
+                    public dedicatedResources?: (google.cloud.aiplatform.v1beta1.IDedicatedResources|null);
 
                     /** DeployedIndex enableAccessLogging. */
                     public enableAccessLogging: boolean;
