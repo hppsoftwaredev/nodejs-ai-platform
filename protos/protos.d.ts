@@ -24571,6 +24571,9 @@ export namespace google {
                     /** DeployedIndex automaticResources */
                     automaticResources?: (google.cloud.aiplatform.v1.IAutomaticResources|null);
 
+                    /** DeployedIndex dedicatedResources */
+                    dedicatedResources?: (google.cloud.aiplatform.v1.IDedicatedResources|null);
+
                     /** DeployedIndex enableAccessLogging */
                     enableAccessLogging?: (boolean|null);
 
@@ -24613,6 +24616,9 @@ export namespace google {
 
                     /** DeployedIndex automaticResources. */
                     public automaticResources?: (google.cloud.aiplatform.v1.IAutomaticResources|null);
+
+                    /** DeployedIndex dedicatedResources. */
+                    public dedicatedResources?: (google.cloud.aiplatform.v1.IDedicatedResources|null);
 
                     /** DeployedIndex enableAccessLogging. */
                     public enableAccessLogging: boolean;

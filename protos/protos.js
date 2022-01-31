@@ -62018,6 +62018,7 @@
                          * @property {google.cloud.aiplatform.v1.IIndexPrivateEndpoints|null} [privateEndpoints] DeployedIndex privateEndpoints
                          * @property {google.protobuf.ITimestamp|null} [indexSyncTime] DeployedIndex indexSyncTime
                          * @property {google.cloud.aiplatform.v1.IAutomaticResources|null} [automaticResources] DeployedIndex automaticResources
+                         * @property {google.cloud.aiplatform.v1.IDedicatedResources|null} [dedicatedResources] DeployedIndex dedicatedResources
                          * @property {boolean|null} [enableAccessLogging] DeployedIndex enableAccessLogging
                          * @property {google.cloud.aiplatform.v1.IDeployedIndexAuthConfig|null} [deployedIndexAuthConfig] DeployedIndex deployedIndexAuthConfig
                          * @property {Array.<string>|null} [reservedIpRanges] DeployedIndex reservedIpRanges
@@ -62095,6 +62096,14 @@
                          * @instance
                          */
                         DeployedIndex.prototype.automaticResources = null;
+    
+                        /**
+                         * DeployedIndex dedicatedResources.
+                         * @member {google.cloud.aiplatform.v1.IDedicatedResources|null|undefined} dedicatedResources
+                         * @memberof google.cloud.aiplatform.v1.DeployedIndex
+                         * @instance
+                         */
+                        DeployedIndex.prototype.dedicatedResources = null;
     
                         /**
                          * DeployedIndex enableAccessLogging.
@@ -62175,6 +62184,8 @@
                                     writer.uint32(/* id 10, wireType 2 =*/82).string(message.reservedIpRanges[i]);
                             if (message.deploymentGroup != null && Object.hasOwnProperty.call(message, "deploymentGroup"))
                                 writer.uint32(/* id 11, wireType 2 =*/90).string(message.deploymentGroup);
+                            if (message.dedicatedResources != null && Object.hasOwnProperty.call(message, "dedicatedResources"))
+                                $root.google.cloud.aiplatform.v1.DedicatedResources.encode(message.dedicatedResources, writer.uint32(/* id 16, wireType 2 =*/130).fork()).ldelim();
                             return writer;
                         };
     
@@ -62229,6 +62240,9 @@
                                     break;
                                 case 7:
                                     message.automaticResources = $root.google.cloud.aiplatform.v1.AutomaticResources.decode(reader, reader.uint32());
+                                    break;
+                                case 16:
+                                    message.dedicatedResources = $root.google.cloud.aiplatform.v1.DedicatedResources.decode(reader, reader.uint32());
                                     break;
                                 case 8:
                                     message.enableAccessLogging = reader.bool();
@@ -62308,6 +62322,11 @@
                                 if (error)
                                     return "automaticResources." + error;
                             }
+                            if (message.dedicatedResources != null && message.hasOwnProperty("dedicatedResources")) {
+                                var error = $root.google.cloud.aiplatform.v1.DedicatedResources.verify(message.dedicatedResources);
+                                if (error)
+                                    return "dedicatedResources." + error;
+                            }
                             if (message.enableAccessLogging != null && message.hasOwnProperty("enableAccessLogging"))
                                 if (typeof message.enableAccessLogging !== "boolean")
                                     return "enableAccessLogging: boolean expected";
@@ -62367,6 +62386,11 @@
                                     throw TypeError(".google.cloud.aiplatform.v1.DeployedIndex.automaticResources: object expected");
                                 message.automaticResources = $root.google.cloud.aiplatform.v1.AutomaticResources.fromObject(object.automaticResources);
                             }
+                            if (object.dedicatedResources != null) {
+                                if (typeof object.dedicatedResources !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.DeployedIndex.dedicatedResources: object expected");
+                                message.dedicatedResources = $root.google.cloud.aiplatform.v1.DedicatedResources.fromObject(object.dedicatedResources);
+                            }
                             if (object.enableAccessLogging != null)
                                 message.enableAccessLogging = Boolean(object.enableAccessLogging);
                             if (object.deployedIndexAuthConfig != null) {
@@ -62412,6 +62436,7 @@
                                 object.enableAccessLogging = false;
                                 object.deployedIndexAuthConfig = null;
                                 object.deploymentGroup = "";
+                                object.dedicatedResources = null;
                             }
                             if (message.id != null && message.hasOwnProperty("id"))
                                 object.id = message.id;
@@ -62438,6 +62463,8 @@
                             }
                             if (message.deploymentGroup != null && message.hasOwnProperty("deploymentGroup"))
                                 object.deploymentGroup = message.deploymentGroup;
+                            if (message.dedicatedResources != null && message.hasOwnProperty("dedicatedResources"))
+                                object.dedicatedResources = $root.google.cloud.aiplatform.v1.DedicatedResources.toObject(message.dedicatedResources, options);
                             return object;
                         };
     
