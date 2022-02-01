@@ -62018,6 +62018,7 @@
                          * @property {google.cloud.aiplatform.v1.IIndexPrivateEndpoints|null} [privateEndpoints] DeployedIndex privateEndpoints
                          * @property {google.protobuf.ITimestamp|null} [indexSyncTime] DeployedIndex indexSyncTime
                          * @property {google.cloud.aiplatform.v1.IAutomaticResources|null} [automaticResources] DeployedIndex automaticResources
+                         * @property {google.cloud.aiplatform.v1.IDedicatedResources|null} [dedicatedResources] DeployedIndex dedicatedResources
                          * @property {boolean|null} [enableAccessLogging] DeployedIndex enableAccessLogging
                          * @property {google.cloud.aiplatform.v1.IDeployedIndexAuthConfig|null} [deployedIndexAuthConfig] DeployedIndex deployedIndexAuthConfig
                          * @property {Array.<string>|null} [reservedIpRanges] DeployedIndex reservedIpRanges
@@ -62095,6 +62096,14 @@
                          * @instance
                          */
                         DeployedIndex.prototype.automaticResources = null;
+    
+                        /**
+                         * DeployedIndex dedicatedResources.
+                         * @member {google.cloud.aiplatform.v1.IDedicatedResources|null|undefined} dedicatedResources
+                         * @memberof google.cloud.aiplatform.v1.DeployedIndex
+                         * @instance
+                         */
+                        DeployedIndex.prototype.dedicatedResources = null;
     
                         /**
                          * DeployedIndex enableAccessLogging.
@@ -62175,6 +62184,8 @@
                                     writer.uint32(/* id 10, wireType 2 =*/82).string(message.reservedIpRanges[i]);
                             if (message.deploymentGroup != null && Object.hasOwnProperty.call(message, "deploymentGroup"))
                                 writer.uint32(/* id 11, wireType 2 =*/90).string(message.deploymentGroup);
+                            if (message.dedicatedResources != null && Object.hasOwnProperty.call(message, "dedicatedResources"))
+                                $root.google.cloud.aiplatform.v1.DedicatedResources.encode(message.dedicatedResources, writer.uint32(/* id 16, wireType 2 =*/130).fork()).ldelim();
                             return writer;
                         };
     
@@ -62229,6 +62240,9 @@
                                     break;
                                 case 7:
                                     message.automaticResources = $root.google.cloud.aiplatform.v1.AutomaticResources.decode(reader, reader.uint32());
+                                    break;
+                                case 16:
+                                    message.dedicatedResources = $root.google.cloud.aiplatform.v1.DedicatedResources.decode(reader, reader.uint32());
                                     break;
                                 case 8:
                                     message.enableAccessLogging = reader.bool();
@@ -62308,6 +62322,11 @@
                                 if (error)
                                     return "automaticResources." + error;
                             }
+                            if (message.dedicatedResources != null && message.hasOwnProperty("dedicatedResources")) {
+                                var error = $root.google.cloud.aiplatform.v1.DedicatedResources.verify(message.dedicatedResources);
+                                if (error)
+                                    return "dedicatedResources." + error;
+                            }
                             if (message.enableAccessLogging != null && message.hasOwnProperty("enableAccessLogging"))
                                 if (typeof message.enableAccessLogging !== "boolean")
                                     return "enableAccessLogging: boolean expected";
@@ -62367,6 +62386,11 @@
                                     throw TypeError(".google.cloud.aiplatform.v1.DeployedIndex.automaticResources: object expected");
                                 message.automaticResources = $root.google.cloud.aiplatform.v1.AutomaticResources.fromObject(object.automaticResources);
                             }
+                            if (object.dedicatedResources != null) {
+                                if (typeof object.dedicatedResources !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.DeployedIndex.dedicatedResources: object expected");
+                                message.dedicatedResources = $root.google.cloud.aiplatform.v1.DedicatedResources.fromObject(object.dedicatedResources);
+                            }
                             if (object.enableAccessLogging != null)
                                 message.enableAccessLogging = Boolean(object.enableAccessLogging);
                             if (object.deployedIndexAuthConfig != null) {
@@ -62412,6 +62436,7 @@
                                 object.enableAccessLogging = false;
                                 object.deployedIndexAuthConfig = null;
                                 object.deploymentGroup = "";
+                                object.dedicatedResources = null;
                             }
                             if (message.id != null && message.hasOwnProperty("id"))
                                 object.id = message.id;
@@ -62438,6 +62463,8 @@
                             }
                             if (message.deploymentGroup != null && message.hasOwnProperty("deploymentGroup"))
                                 object.deploymentGroup = message.deploymentGroup;
+                            if (message.dedicatedResources != null && message.hasOwnProperty("dedicatedResources"))
+                                object.dedicatedResources = $root.google.cloud.aiplatform.v1.DedicatedResources.toObject(message.dedicatedResources, options);
                             return object;
                         };
     
@@ -185214,6 +185241,7 @@
                              * @memberof google.cloud.aiplatform.v1beta1.Featurestore
                              * @interface IOnlineServingConfig
                              * @property {number|null} [fixedNodeCount] OnlineServingConfig fixedNodeCount
+                             * @property {google.cloud.aiplatform.v1beta1.Featurestore.OnlineServingConfig.IScaling|null} [scaling] OnlineServingConfig scaling
                              */
     
                             /**
@@ -185238,6 +185266,14 @@
                              * @instance
                              */
                             OnlineServingConfig.prototype.fixedNodeCount = 0;
+    
+                            /**
+                             * OnlineServingConfig scaling.
+                             * @member {google.cloud.aiplatform.v1beta1.Featurestore.OnlineServingConfig.IScaling|null|undefined} scaling
+                             * @memberof google.cloud.aiplatform.v1beta1.Featurestore.OnlineServingConfig
+                             * @instance
+                             */
+                            OnlineServingConfig.prototype.scaling = null;
     
                             /**
                              * Creates a new OnlineServingConfig instance using the specified properties.
@@ -185265,6 +185301,8 @@
                                     writer = $Writer.create();
                                 if (message.fixedNodeCount != null && Object.hasOwnProperty.call(message, "fixedNodeCount"))
                                     writer.uint32(/* id 2, wireType 0 =*/16).int32(message.fixedNodeCount);
+                                if (message.scaling != null && Object.hasOwnProperty.call(message, "scaling"))
+                                    $root.google.cloud.aiplatform.v1beta1.Featurestore.OnlineServingConfig.Scaling.encode(message.scaling, writer.uint32(/* id 4, wireType 2 =*/34).fork()).ldelim();
                                 return writer;
                             };
     
@@ -185301,6 +185339,9 @@
                                     switch (tag >>> 3) {
                                     case 2:
                                         message.fixedNodeCount = reader.int32();
+                                        break;
+                                    case 4:
+                                        message.scaling = $root.google.cloud.aiplatform.v1beta1.Featurestore.OnlineServingConfig.Scaling.decode(reader, reader.uint32());
                                         break;
                                     default:
                                         reader.skipType(tag & 7);
@@ -185340,6 +185381,11 @@
                                 if (message.fixedNodeCount != null && message.hasOwnProperty("fixedNodeCount"))
                                     if (!$util.isInteger(message.fixedNodeCount))
                                         return "fixedNodeCount: integer expected";
+                                if (message.scaling != null && message.hasOwnProperty("scaling")) {
+                                    var error = $root.google.cloud.aiplatform.v1beta1.Featurestore.OnlineServingConfig.Scaling.verify(message.scaling);
+                                    if (error)
+                                        return "scaling." + error;
+                                }
                                 return null;
                             };
     
@@ -185357,6 +185403,11 @@
                                 var message = new $root.google.cloud.aiplatform.v1beta1.Featurestore.OnlineServingConfig();
                                 if (object.fixedNodeCount != null)
                                     message.fixedNodeCount = object.fixedNodeCount | 0;
+                                if (object.scaling != null) {
+                                    if (typeof object.scaling !== "object")
+                                        throw TypeError(".google.cloud.aiplatform.v1beta1.Featurestore.OnlineServingConfig.scaling: object expected");
+                                    message.scaling = $root.google.cloud.aiplatform.v1beta1.Featurestore.OnlineServingConfig.Scaling.fromObject(object.scaling);
+                                }
                                 return message;
                             };
     
@@ -185373,10 +185424,14 @@
                                 if (!options)
                                     options = {};
                                 var object = {};
-                                if (options.defaults)
+                                if (options.defaults) {
                                     object.fixedNodeCount = 0;
+                                    object.scaling = null;
+                                }
                                 if (message.fixedNodeCount != null && message.hasOwnProperty("fixedNodeCount"))
                                     object.fixedNodeCount = message.fixedNodeCount;
+                                if (message.scaling != null && message.hasOwnProperty("scaling"))
+                                    object.scaling = $root.google.cloud.aiplatform.v1beta1.Featurestore.OnlineServingConfig.Scaling.toObject(message.scaling, options);
                                 return object;
                             };
     
@@ -185390,6 +185445,216 @@
                             OnlineServingConfig.prototype.toJSON = function toJSON() {
                                 return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
                             };
+    
+                            OnlineServingConfig.Scaling = (function() {
+    
+                                /**
+                                 * Properties of a Scaling.
+                                 * @memberof google.cloud.aiplatform.v1beta1.Featurestore.OnlineServingConfig
+                                 * @interface IScaling
+                                 * @property {number|null} [minNodeCount] Scaling minNodeCount
+                                 * @property {number|null} [maxNodeCount] Scaling maxNodeCount
+                                 */
+    
+                                /**
+                                 * Constructs a new Scaling.
+                                 * @memberof google.cloud.aiplatform.v1beta1.Featurestore.OnlineServingConfig
+                                 * @classdesc Represents a Scaling.
+                                 * @implements IScaling
+                                 * @constructor
+                                 * @param {google.cloud.aiplatform.v1beta1.Featurestore.OnlineServingConfig.IScaling=} [properties] Properties to set
+                                 */
+                                function Scaling(properties) {
+                                    if (properties)
+                                        for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                            if (properties[keys[i]] != null)
+                                                this[keys[i]] = properties[keys[i]];
+                                }
+    
+                                /**
+                                 * Scaling minNodeCount.
+                                 * @member {number} minNodeCount
+                                 * @memberof google.cloud.aiplatform.v1beta1.Featurestore.OnlineServingConfig.Scaling
+                                 * @instance
+                                 */
+                                Scaling.prototype.minNodeCount = 0;
+    
+                                /**
+                                 * Scaling maxNodeCount.
+                                 * @member {number} maxNodeCount
+                                 * @memberof google.cloud.aiplatform.v1beta1.Featurestore.OnlineServingConfig.Scaling
+                                 * @instance
+                                 */
+                                Scaling.prototype.maxNodeCount = 0;
+    
+                                /**
+                                 * Creates a new Scaling instance using the specified properties.
+                                 * @function create
+                                 * @memberof google.cloud.aiplatform.v1beta1.Featurestore.OnlineServingConfig.Scaling
+                                 * @static
+                                 * @param {google.cloud.aiplatform.v1beta1.Featurestore.OnlineServingConfig.IScaling=} [properties] Properties to set
+                                 * @returns {google.cloud.aiplatform.v1beta1.Featurestore.OnlineServingConfig.Scaling} Scaling instance
+                                 */
+                                Scaling.create = function create(properties) {
+                                    return new Scaling(properties);
+                                };
+    
+                                /**
+                                 * Encodes the specified Scaling message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.Featurestore.OnlineServingConfig.Scaling.verify|verify} messages.
+                                 * @function encode
+                                 * @memberof google.cloud.aiplatform.v1beta1.Featurestore.OnlineServingConfig.Scaling
+                                 * @static
+                                 * @param {google.cloud.aiplatform.v1beta1.Featurestore.OnlineServingConfig.IScaling} message Scaling message or plain object to encode
+                                 * @param {$protobuf.Writer} [writer] Writer to encode to
+                                 * @returns {$protobuf.Writer} Writer
+                                 */
+                                Scaling.encode = function encode(message, writer) {
+                                    if (!writer)
+                                        writer = $Writer.create();
+                                    if (message.minNodeCount != null && Object.hasOwnProperty.call(message, "minNodeCount"))
+                                        writer.uint32(/* id 1, wireType 0 =*/8).int32(message.minNodeCount);
+                                    if (message.maxNodeCount != null && Object.hasOwnProperty.call(message, "maxNodeCount"))
+                                        writer.uint32(/* id 2, wireType 0 =*/16).int32(message.maxNodeCount);
+                                    return writer;
+                                };
+    
+                                /**
+                                 * Encodes the specified Scaling message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.Featurestore.OnlineServingConfig.Scaling.verify|verify} messages.
+                                 * @function encodeDelimited
+                                 * @memberof google.cloud.aiplatform.v1beta1.Featurestore.OnlineServingConfig.Scaling
+                                 * @static
+                                 * @param {google.cloud.aiplatform.v1beta1.Featurestore.OnlineServingConfig.IScaling} message Scaling message or plain object to encode
+                                 * @param {$protobuf.Writer} [writer] Writer to encode to
+                                 * @returns {$protobuf.Writer} Writer
+                                 */
+                                Scaling.encodeDelimited = function encodeDelimited(message, writer) {
+                                    return this.encode(message, writer).ldelim();
+                                };
+    
+                                /**
+                                 * Decodes a Scaling message from the specified reader or buffer.
+                                 * @function decode
+                                 * @memberof google.cloud.aiplatform.v1beta1.Featurestore.OnlineServingConfig.Scaling
+                                 * @static
+                                 * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                                 * @param {number} [length] Message length if known beforehand
+                                 * @returns {google.cloud.aiplatform.v1beta1.Featurestore.OnlineServingConfig.Scaling} Scaling
+                                 * @throws {Error} If the payload is not a reader or valid buffer
+                                 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                                 */
+                                Scaling.decode = function decode(reader, length) {
+                                    if (!(reader instanceof $Reader))
+                                        reader = $Reader.create(reader);
+                                    var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1beta1.Featurestore.OnlineServingConfig.Scaling();
+                                    while (reader.pos < end) {
+                                        var tag = reader.uint32();
+                                        switch (tag >>> 3) {
+                                        case 1:
+                                            message.minNodeCount = reader.int32();
+                                            break;
+                                        case 2:
+                                            message.maxNodeCount = reader.int32();
+                                            break;
+                                        default:
+                                            reader.skipType(tag & 7);
+                                            break;
+                                        }
+                                    }
+                                    return message;
+                                };
+    
+                                /**
+                                 * Decodes a Scaling message from the specified reader or buffer, length delimited.
+                                 * @function decodeDelimited
+                                 * @memberof google.cloud.aiplatform.v1beta1.Featurestore.OnlineServingConfig.Scaling
+                                 * @static
+                                 * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                                 * @returns {google.cloud.aiplatform.v1beta1.Featurestore.OnlineServingConfig.Scaling} Scaling
+                                 * @throws {Error} If the payload is not a reader or valid buffer
+                                 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                                 */
+                                Scaling.decodeDelimited = function decodeDelimited(reader) {
+                                    if (!(reader instanceof $Reader))
+                                        reader = new $Reader(reader);
+                                    return this.decode(reader, reader.uint32());
+                                };
+    
+                                /**
+                                 * Verifies a Scaling message.
+                                 * @function verify
+                                 * @memberof google.cloud.aiplatform.v1beta1.Featurestore.OnlineServingConfig.Scaling
+                                 * @static
+                                 * @param {Object.<string,*>} message Plain object to verify
+                                 * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                                 */
+                                Scaling.verify = function verify(message) {
+                                    if (typeof message !== "object" || message === null)
+                                        return "object expected";
+                                    if (message.minNodeCount != null && message.hasOwnProperty("minNodeCount"))
+                                        if (!$util.isInteger(message.minNodeCount))
+                                            return "minNodeCount: integer expected";
+                                    if (message.maxNodeCount != null && message.hasOwnProperty("maxNodeCount"))
+                                        if (!$util.isInteger(message.maxNodeCount))
+                                            return "maxNodeCount: integer expected";
+                                    return null;
+                                };
+    
+                                /**
+                                 * Creates a Scaling message from a plain object. Also converts values to their respective internal types.
+                                 * @function fromObject
+                                 * @memberof google.cloud.aiplatform.v1beta1.Featurestore.OnlineServingConfig.Scaling
+                                 * @static
+                                 * @param {Object.<string,*>} object Plain object
+                                 * @returns {google.cloud.aiplatform.v1beta1.Featurestore.OnlineServingConfig.Scaling} Scaling
+                                 */
+                                Scaling.fromObject = function fromObject(object) {
+                                    if (object instanceof $root.google.cloud.aiplatform.v1beta1.Featurestore.OnlineServingConfig.Scaling)
+                                        return object;
+                                    var message = new $root.google.cloud.aiplatform.v1beta1.Featurestore.OnlineServingConfig.Scaling();
+                                    if (object.minNodeCount != null)
+                                        message.minNodeCount = object.minNodeCount | 0;
+                                    if (object.maxNodeCount != null)
+                                        message.maxNodeCount = object.maxNodeCount | 0;
+                                    return message;
+                                };
+    
+                                /**
+                                 * Creates a plain object from a Scaling message. Also converts values to other types if specified.
+                                 * @function toObject
+                                 * @memberof google.cloud.aiplatform.v1beta1.Featurestore.OnlineServingConfig.Scaling
+                                 * @static
+                                 * @param {google.cloud.aiplatform.v1beta1.Featurestore.OnlineServingConfig.Scaling} message Scaling
+                                 * @param {$protobuf.IConversionOptions} [options] Conversion options
+                                 * @returns {Object.<string,*>} Plain object
+                                 */
+                                Scaling.toObject = function toObject(message, options) {
+                                    if (!options)
+                                        options = {};
+                                    var object = {};
+                                    if (options.defaults) {
+                                        object.minNodeCount = 0;
+                                        object.maxNodeCount = 0;
+                                    }
+                                    if (message.minNodeCount != null && message.hasOwnProperty("minNodeCount"))
+                                        object.minNodeCount = message.minNodeCount;
+                                    if (message.maxNodeCount != null && message.hasOwnProperty("maxNodeCount"))
+                                        object.maxNodeCount = message.maxNodeCount;
+                                    return object;
+                                };
+    
+                                /**
+                                 * Converts this Scaling to JSON.
+                                 * @function toJSON
+                                 * @memberof google.cloud.aiplatform.v1beta1.Featurestore.OnlineServingConfig.Scaling
+                                 * @instance
+                                 * @returns {Object.<string,*>} JSON object
+                                 */
+                                Scaling.prototype.toJSON = function toJSON() {
+                                    return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                                };
+    
+                                return Scaling;
+                            })();
     
                             return OnlineServingConfig;
                         })();
@@ -206817,6 +207082,7 @@
                          * @property {google.cloud.aiplatform.v1beta1.IIndexPrivateEndpoints|null} [privateEndpoints] DeployedIndex privateEndpoints
                          * @property {google.protobuf.ITimestamp|null} [indexSyncTime] DeployedIndex indexSyncTime
                          * @property {google.cloud.aiplatform.v1beta1.IAutomaticResources|null} [automaticResources] DeployedIndex automaticResources
+                         * @property {google.cloud.aiplatform.v1beta1.IDedicatedResources|null} [dedicatedResources] DeployedIndex dedicatedResources
                          * @property {boolean|null} [enableAccessLogging] DeployedIndex enableAccessLogging
                          * @property {google.cloud.aiplatform.v1beta1.IDeployedIndexAuthConfig|null} [deployedIndexAuthConfig] DeployedIndex deployedIndexAuthConfig
                          * @property {Array.<string>|null} [reservedIpRanges] DeployedIndex reservedIpRanges
@@ -206894,6 +207160,14 @@
                          * @instance
                          */
                         DeployedIndex.prototype.automaticResources = null;
+    
+                        /**
+                         * DeployedIndex dedicatedResources.
+                         * @member {google.cloud.aiplatform.v1beta1.IDedicatedResources|null|undefined} dedicatedResources
+                         * @memberof google.cloud.aiplatform.v1beta1.DeployedIndex
+                         * @instance
+                         */
+                        DeployedIndex.prototype.dedicatedResources = null;
     
                         /**
                          * DeployedIndex enableAccessLogging.
@@ -206974,6 +207248,8 @@
                                     writer.uint32(/* id 10, wireType 2 =*/82).string(message.reservedIpRanges[i]);
                             if (message.deploymentGroup != null && Object.hasOwnProperty.call(message, "deploymentGroup"))
                                 writer.uint32(/* id 11, wireType 2 =*/90).string(message.deploymentGroup);
+                            if (message.dedicatedResources != null && Object.hasOwnProperty.call(message, "dedicatedResources"))
+                                $root.google.cloud.aiplatform.v1beta1.DedicatedResources.encode(message.dedicatedResources, writer.uint32(/* id 16, wireType 2 =*/130).fork()).ldelim();
                             return writer;
                         };
     
@@ -207028,6 +207304,9 @@
                                     break;
                                 case 7:
                                     message.automaticResources = $root.google.cloud.aiplatform.v1beta1.AutomaticResources.decode(reader, reader.uint32());
+                                    break;
+                                case 16:
+                                    message.dedicatedResources = $root.google.cloud.aiplatform.v1beta1.DedicatedResources.decode(reader, reader.uint32());
                                     break;
                                 case 8:
                                     message.enableAccessLogging = reader.bool();
@@ -207107,6 +207386,11 @@
                                 if (error)
                                     return "automaticResources." + error;
                             }
+                            if (message.dedicatedResources != null && message.hasOwnProperty("dedicatedResources")) {
+                                var error = $root.google.cloud.aiplatform.v1beta1.DedicatedResources.verify(message.dedicatedResources);
+                                if (error)
+                                    return "dedicatedResources." + error;
+                            }
                             if (message.enableAccessLogging != null && message.hasOwnProperty("enableAccessLogging"))
                                 if (typeof message.enableAccessLogging !== "boolean")
                                     return "enableAccessLogging: boolean expected";
@@ -207166,6 +207450,11 @@
                                     throw TypeError(".google.cloud.aiplatform.v1beta1.DeployedIndex.automaticResources: object expected");
                                 message.automaticResources = $root.google.cloud.aiplatform.v1beta1.AutomaticResources.fromObject(object.automaticResources);
                             }
+                            if (object.dedicatedResources != null) {
+                                if (typeof object.dedicatedResources !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1beta1.DeployedIndex.dedicatedResources: object expected");
+                                message.dedicatedResources = $root.google.cloud.aiplatform.v1beta1.DedicatedResources.fromObject(object.dedicatedResources);
+                            }
                             if (object.enableAccessLogging != null)
                                 message.enableAccessLogging = Boolean(object.enableAccessLogging);
                             if (object.deployedIndexAuthConfig != null) {
@@ -207211,6 +207500,7 @@
                                 object.enableAccessLogging = false;
                                 object.deployedIndexAuthConfig = null;
                                 object.deploymentGroup = "";
+                                object.dedicatedResources = null;
                             }
                             if (message.id != null && message.hasOwnProperty("id"))
                                 object.id = message.id;
@@ -207237,6 +207527,8 @@
                             }
                             if (message.deploymentGroup != null && message.hasOwnProperty("deploymentGroup"))
                                 object.deploymentGroup = message.deploymentGroup;
+                            if (message.dedicatedResources != null && message.hasOwnProperty("dedicatedResources"))
+                                object.dedicatedResources = $root.google.cloud.aiplatform.v1beta1.DedicatedResources.toObject(message.dedicatedResources, options);
                             return object;
                         };
     
