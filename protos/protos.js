@@ -77,6 +77,8 @@
                      * @property {number} NVIDIA_TESLA_P4=4 NVIDIA_TESLA_P4 value
                      * @property {number} NVIDIA_TESLA_T4=5 NVIDIA_TESLA_T4 value
                      * @property {number} NVIDIA_TESLA_A100=8 NVIDIA_TESLA_A100 value
+                     * @property {number} TPU_V2=6 TPU_V2 value
+                     * @property {number} TPU_V3=7 TPU_V3 value
                      */
                     v1.AcceleratorType = (function() {
                         var valuesById = {}, values = Object.create(valuesById);
@@ -87,6 +89,8 @@
                         values[valuesById[4] = "NVIDIA_TESLA_P4"] = 4;
                         values[valuesById[5] = "NVIDIA_TESLA_T4"] = 5;
                         values[valuesById[8] = "NVIDIA_TESLA_A100"] = 8;
+                        values[valuesById[6] = "TPU_V2"] = 6;
+                        values[valuesById[7] = "TPU_V3"] = 7;
                         return values;
                     })();
     
@@ -11241,6 +11245,8 @@
                                 case 4:
                                 case 5:
                                 case 8:
+                                case 6:
+                                case 7:
                                     break;
                                 }
                             if (message.acceleratorCount != null && message.hasOwnProperty("acceleratorCount"))
@@ -11291,6 +11297,14 @@
                             case "NVIDIA_TESLA_A100":
                             case 8:
                                 message.acceleratorType = 8;
+                                break;
+                            case "TPU_V2":
+                            case 6:
+                                message.acceleratorType = 6;
+                                break;
+                            case "TPU_V3":
+                            case 7:
+                                message.acceleratorType = 7;
                                 break;
                             }
                             if (object.acceleratorCount != null)
@@ -143878,6 +143892,8 @@
                      * @property {number} NVIDIA_TESLA_P4=4 NVIDIA_TESLA_P4 value
                      * @property {number} NVIDIA_TESLA_T4=5 NVIDIA_TESLA_T4 value
                      * @property {number} NVIDIA_TESLA_A100=8 NVIDIA_TESLA_A100 value
+                     * @property {number} TPU_V2=6 TPU_V2 value
+                     * @property {number} TPU_V3=7 TPU_V3 value
                      */
                     v1beta1.AcceleratorType = (function() {
                         var valuesById = {}, values = Object.create(valuesById);
@@ -143888,6 +143904,8 @@
                         values[valuesById[4] = "NVIDIA_TESLA_P4"] = 4;
                         values[valuesById[5] = "NVIDIA_TESLA_T4"] = 5;
                         values[valuesById[8] = "NVIDIA_TESLA_A100"] = 8;
+                        values[valuesById[6] = "TPU_V2"] = 6;
+                        values[valuesById[7] = "TPU_V3"] = 7;
                         return values;
                     })();
     
@@ -155296,6 +155314,8 @@
                                 case 4:
                                 case 5:
                                 case 8:
+                                case 6:
+                                case 7:
                                     break;
                                 }
                             if (message.acceleratorCount != null && message.hasOwnProperty("acceleratorCount"))
@@ -155346,6 +155366,14 @@
                             case "NVIDIA_TESLA_A100":
                             case 8:
                                 message.acceleratorType = 8;
+                                break;
+                            case "TPU_V2":
+                            case 6:
+                                message.acceleratorType = 6;
+                                break;
+                            case "TPU_V3":
+                            case 7:
+                                message.acceleratorType = 7;
                                 break;
                             }
                             if (object.acceleratorCount != null)
