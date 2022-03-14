@@ -30379,6 +30379,7 @@
                          * @property {google.protobuf.ITimestamp|null} [updateTime] EntityType updateTime
                          * @property {Object.<string,string>|null} [labels] EntityType labels
                          * @property {string|null} [etag] EntityType etag
+                         * @property {google.cloud.aiplatform.v1.IFeaturestoreMonitoringConfig|null} [monitoringConfig] EntityType monitoringConfig
                          */
     
                         /**
@@ -30446,6 +30447,14 @@
                         EntityType.prototype.etag = "";
     
                         /**
+                         * EntityType monitoringConfig.
+                         * @member {google.cloud.aiplatform.v1.IFeaturestoreMonitoringConfig|null|undefined} monitoringConfig
+                         * @memberof google.cloud.aiplatform.v1.EntityType
+                         * @instance
+                         */
+                        EntityType.prototype.monitoringConfig = null;
+    
+                        /**
                          * Creates a new EntityType instance using the specified properties.
                          * @function create
                          * @memberof google.cloud.aiplatform.v1.EntityType
@@ -30482,6 +30491,8 @@
                                     writer.uint32(/* id 6, wireType 2 =*/50).fork().uint32(/* id 1, wireType 2 =*/10).string(keys[i]).uint32(/* id 2, wireType 2 =*/18).string(message.labels[keys[i]]).ldelim();
                             if (message.etag != null && Object.hasOwnProperty.call(message, "etag"))
                                 writer.uint32(/* id 7, wireType 2 =*/58).string(message.etag);
+                            if (message.monitoringConfig != null && Object.hasOwnProperty.call(message, "monitoringConfig"))
+                                $root.google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.encode(message.monitoringConfig, writer.uint32(/* id 8, wireType 2 =*/66).fork()).ldelim();
                             return writer;
                         };
     
@@ -30553,6 +30564,9 @@
                                 case 7:
                                     message.etag = reader.string();
                                     break;
+                                case 8:
+                                    message.monitoringConfig = $root.google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.decode(reader, reader.uint32());
+                                    break;
                                 default:
                                     reader.skipType(tag & 7);
                                     break;
@@ -30615,6 +30629,11 @@
                             if (message.etag != null && message.hasOwnProperty("etag"))
                                 if (!$util.isString(message.etag))
                                     return "etag: string expected";
+                            if (message.monitoringConfig != null && message.hasOwnProperty("monitoringConfig")) {
+                                var error = $root.google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.verify(message.monitoringConfig);
+                                if (error)
+                                    return "monitoringConfig." + error;
+                            }
                             return null;
                         };
     
@@ -30653,6 +30672,11 @@
                             }
                             if (object.etag != null)
                                 message.etag = String(object.etag);
+                            if (object.monitoringConfig != null) {
+                                if (typeof object.monitoringConfig !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.EntityType.monitoringConfig: object expected");
+                                message.monitoringConfig = $root.google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.fromObject(object.monitoringConfig);
+                            }
                             return message;
                         };
     
@@ -30677,6 +30701,7 @@
                                 object.createTime = null;
                                 object.updateTime = null;
                                 object.etag = "";
+                                object.monitoringConfig = null;
                             }
                             if (message.name != null && message.hasOwnProperty("name"))
                                 object.name = message.name;
@@ -30694,6 +30719,8 @@
                             }
                             if (message.etag != null && message.hasOwnProperty("etag"))
                                 object.etag = message.etag;
+                            if (message.monitoringConfig != null && message.hasOwnProperty("monitoringConfig"))
+                                object.monitoringConfig = $root.google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.toObject(message.monitoringConfig, options);
                             return object;
                         };
     
@@ -30709,6 +30736,1009 @@
                         };
     
                         return EntityType;
+                    })();
+    
+                    v1.FeaturestoreMonitoringConfig = (function() {
+    
+                        /**
+                         * Properties of a FeaturestoreMonitoringConfig.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface IFeaturestoreMonitoringConfig
+                         * @property {google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ISnapshotAnalysis|null} [snapshotAnalysis] FeaturestoreMonitoringConfig snapshotAnalysis
+                         * @property {google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.IImportFeaturesAnalysis|null} [importFeaturesAnalysis] FeaturestoreMonitoringConfig importFeaturesAnalysis
+                         * @property {google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.IThresholdConfig|null} [numericalThresholdConfig] FeaturestoreMonitoringConfig numericalThresholdConfig
+                         * @property {google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.IThresholdConfig|null} [categoricalThresholdConfig] FeaturestoreMonitoringConfig categoricalThresholdConfig
+                         */
+    
+                        /**
+                         * Constructs a new FeaturestoreMonitoringConfig.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents a FeaturestoreMonitoringConfig.
+                         * @implements IFeaturestoreMonitoringConfig
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.IFeaturestoreMonitoringConfig=} [properties] Properties to set
+                         */
+                        function FeaturestoreMonitoringConfig(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * FeaturestoreMonitoringConfig snapshotAnalysis.
+                         * @member {google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ISnapshotAnalysis|null|undefined} snapshotAnalysis
+                         * @memberof google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig
+                         * @instance
+                         */
+                        FeaturestoreMonitoringConfig.prototype.snapshotAnalysis = null;
+    
+                        /**
+                         * FeaturestoreMonitoringConfig importFeaturesAnalysis.
+                         * @member {google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.IImportFeaturesAnalysis|null|undefined} importFeaturesAnalysis
+                         * @memberof google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig
+                         * @instance
+                         */
+                        FeaturestoreMonitoringConfig.prototype.importFeaturesAnalysis = null;
+    
+                        /**
+                         * FeaturestoreMonitoringConfig numericalThresholdConfig.
+                         * @member {google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.IThresholdConfig|null|undefined} numericalThresholdConfig
+                         * @memberof google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig
+                         * @instance
+                         */
+                        FeaturestoreMonitoringConfig.prototype.numericalThresholdConfig = null;
+    
+                        /**
+                         * FeaturestoreMonitoringConfig categoricalThresholdConfig.
+                         * @member {google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.IThresholdConfig|null|undefined} categoricalThresholdConfig
+                         * @memberof google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig
+                         * @instance
+                         */
+                        FeaturestoreMonitoringConfig.prototype.categoricalThresholdConfig = null;
+    
+                        /**
+                         * Creates a new FeaturestoreMonitoringConfig instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IFeaturestoreMonitoringConfig=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig} FeaturestoreMonitoringConfig instance
+                         */
+                        FeaturestoreMonitoringConfig.create = function create(properties) {
+                            return new FeaturestoreMonitoringConfig(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified FeaturestoreMonitoringConfig message. Does not implicitly {@link google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IFeaturestoreMonitoringConfig} message FeaturestoreMonitoringConfig message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        FeaturestoreMonitoringConfig.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.snapshotAnalysis != null && Object.hasOwnProperty.call(message, "snapshotAnalysis"))
+                                $root.google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.SnapshotAnalysis.encode(message.snapshotAnalysis, writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+                            if (message.importFeaturesAnalysis != null && Object.hasOwnProperty.call(message, "importFeaturesAnalysis"))
+                                $root.google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.encode(message.importFeaturesAnalysis, writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim();
+                            if (message.numericalThresholdConfig != null && Object.hasOwnProperty.call(message, "numericalThresholdConfig"))
+                                $root.google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ThresholdConfig.encode(message.numericalThresholdConfig, writer.uint32(/* id 3, wireType 2 =*/26).fork()).ldelim();
+                            if (message.categoricalThresholdConfig != null && Object.hasOwnProperty.call(message, "categoricalThresholdConfig"))
+                                $root.google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ThresholdConfig.encode(message.categoricalThresholdConfig, writer.uint32(/* id 4, wireType 2 =*/34).fork()).ldelim();
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified FeaturestoreMonitoringConfig message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IFeaturestoreMonitoringConfig} message FeaturestoreMonitoringConfig message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        FeaturestoreMonitoringConfig.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a FeaturestoreMonitoringConfig message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig} FeaturestoreMonitoringConfig
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        FeaturestoreMonitoringConfig.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.snapshotAnalysis = $root.google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.SnapshotAnalysis.decode(reader, reader.uint32());
+                                    break;
+                                case 2:
+                                    message.importFeaturesAnalysis = $root.google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.decode(reader, reader.uint32());
+                                    break;
+                                case 3:
+                                    message.numericalThresholdConfig = $root.google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ThresholdConfig.decode(reader, reader.uint32());
+                                    break;
+                                case 4:
+                                    message.categoricalThresholdConfig = $root.google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ThresholdConfig.decode(reader, reader.uint32());
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a FeaturestoreMonitoringConfig message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig} FeaturestoreMonitoringConfig
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        FeaturestoreMonitoringConfig.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a FeaturestoreMonitoringConfig message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        FeaturestoreMonitoringConfig.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.snapshotAnalysis != null && message.hasOwnProperty("snapshotAnalysis")) {
+                                var error = $root.google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.SnapshotAnalysis.verify(message.snapshotAnalysis);
+                                if (error)
+                                    return "snapshotAnalysis." + error;
+                            }
+                            if (message.importFeaturesAnalysis != null && message.hasOwnProperty("importFeaturesAnalysis")) {
+                                var error = $root.google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.verify(message.importFeaturesAnalysis);
+                                if (error)
+                                    return "importFeaturesAnalysis." + error;
+                            }
+                            if (message.numericalThresholdConfig != null && message.hasOwnProperty("numericalThresholdConfig")) {
+                                var error = $root.google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ThresholdConfig.verify(message.numericalThresholdConfig);
+                                if (error)
+                                    return "numericalThresholdConfig." + error;
+                            }
+                            if (message.categoricalThresholdConfig != null && message.hasOwnProperty("categoricalThresholdConfig")) {
+                                var error = $root.google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ThresholdConfig.verify(message.categoricalThresholdConfig);
+                                if (error)
+                                    return "categoricalThresholdConfig." + error;
+                            }
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a FeaturestoreMonitoringConfig message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig} FeaturestoreMonitoringConfig
+                         */
+                        FeaturestoreMonitoringConfig.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig();
+                            if (object.snapshotAnalysis != null) {
+                                if (typeof object.snapshotAnalysis !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.snapshotAnalysis: object expected");
+                                message.snapshotAnalysis = $root.google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.SnapshotAnalysis.fromObject(object.snapshotAnalysis);
+                            }
+                            if (object.importFeaturesAnalysis != null) {
+                                if (typeof object.importFeaturesAnalysis !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.importFeaturesAnalysis: object expected");
+                                message.importFeaturesAnalysis = $root.google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.fromObject(object.importFeaturesAnalysis);
+                            }
+                            if (object.numericalThresholdConfig != null) {
+                                if (typeof object.numericalThresholdConfig !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.numericalThresholdConfig: object expected");
+                                message.numericalThresholdConfig = $root.google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ThresholdConfig.fromObject(object.numericalThresholdConfig);
+                            }
+                            if (object.categoricalThresholdConfig != null) {
+                                if (typeof object.categoricalThresholdConfig !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.categoricalThresholdConfig: object expected");
+                                message.categoricalThresholdConfig = $root.google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ThresholdConfig.fromObject(object.categoricalThresholdConfig);
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a FeaturestoreMonitoringConfig message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig} message FeaturestoreMonitoringConfig
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        FeaturestoreMonitoringConfig.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults) {
+                                object.snapshotAnalysis = null;
+                                object.importFeaturesAnalysis = null;
+                                object.numericalThresholdConfig = null;
+                                object.categoricalThresholdConfig = null;
+                            }
+                            if (message.snapshotAnalysis != null && message.hasOwnProperty("snapshotAnalysis"))
+                                object.snapshotAnalysis = $root.google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.SnapshotAnalysis.toObject(message.snapshotAnalysis, options);
+                            if (message.importFeaturesAnalysis != null && message.hasOwnProperty("importFeaturesAnalysis"))
+                                object.importFeaturesAnalysis = $root.google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.toObject(message.importFeaturesAnalysis, options);
+                            if (message.numericalThresholdConfig != null && message.hasOwnProperty("numericalThresholdConfig"))
+                                object.numericalThresholdConfig = $root.google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ThresholdConfig.toObject(message.numericalThresholdConfig, options);
+                            if (message.categoricalThresholdConfig != null && message.hasOwnProperty("categoricalThresholdConfig"))
+                                object.categoricalThresholdConfig = $root.google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ThresholdConfig.toObject(message.categoricalThresholdConfig, options);
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this FeaturestoreMonitoringConfig to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        FeaturestoreMonitoringConfig.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        FeaturestoreMonitoringConfig.SnapshotAnalysis = (function() {
+    
+                            /**
+                             * Properties of a SnapshotAnalysis.
+                             * @memberof google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig
+                             * @interface ISnapshotAnalysis
+                             * @property {boolean|null} [disabled] SnapshotAnalysis disabled
+                             * @property {number|null} [monitoringIntervalDays] SnapshotAnalysis monitoringIntervalDays
+                             * @property {number|null} [stalenessDays] SnapshotAnalysis stalenessDays
+                             */
+    
+                            /**
+                             * Constructs a new SnapshotAnalysis.
+                             * @memberof google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig
+                             * @classdesc Represents a SnapshotAnalysis.
+                             * @implements ISnapshotAnalysis
+                             * @constructor
+                             * @param {google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ISnapshotAnalysis=} [properties] Properties to set
+                             */
+                            function SnapshotAnalysis(properties) {
+                                if (properties)
+                                    for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                        if (properties[keys[i]] != null)
+                                            this[keys[i]] = properties[keys[i]];
+                            }
+    
+                            /**
+                             * SnapshotAnalysis disabled.
+                             * @member {boolean} disabled
+                             * @memberof google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.SnapshotAnalysis
+                             * @instance
+                             */
+                            SnapshotAnalysis.prototype.disabled = false;
+    
+                            /**
+                             * SnapshotAnalysis monitoringIntervalDays.
+                             * @member {number} monitoringIntervalDays
+                             * @memberof google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.SnapshotAnalysis
+                             * @instance
+                             */
+                            SnapshotAnalysis.prototype.monitoringIntervalDays = 0;
+    
+                            /**
+                             * SnapshotAnalysis stalenessDays.
+                             * @member {number} stalenessDays
+                             * @memberof google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.SnapshotAnalysis
+                             * @instance
+                             */
+                            SnapshotAnalysis.prototype.stalenessDays = 0;
+    
+                            /**
+                             * Creates a new SnapshotAnalysis instance using the specified properties.
+                             * @function create
+                             * @memberof google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.SnapshotAnalysis
+                             * @static
+                             * @param {google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ISnapshotAnalysis=} [properties] Properties to set
+                             * @returns {google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.SnapshotAnalysis} SnapshotAnalysis instance
+                             */
+                            SnapshotAnalysis.create = function create(properties) {
+                                return new SnapshotAnalysis(properties);
+                            };
+    
+                            /**
+                             * Encodes the specified SnapshotAnalysis message. Does not implicitly {@link google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.SnapshotAnalysis.verify|verify} messages.
+                             * @function encode
+                             * @memberof google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.SnapshotAnalysis
+                             * @static
+                             * @param {google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ISnapshotAnalysis} message SnapshotAnalysis message or plain object to encode
+                             * @param {$protobuf.Writer} [writer] Writer to encode to
+                             * @returns {$protobuf.Writer} Writer
+                             */
+                            SnapshotAnalysis.encode = function encode(message, writer) {
+                                if (!writer)
+                                    writer = $Writer.create();
+                                if (message.disabled != null && Object.hasOwnProperty.call(message, "disabled"))
+                                    writer.uint32(/* id 1, wireType 0 =*/8).bool(message.disabled);
+                                if (message.monitoringIntervalDays != null && Object.hasOwnProperty.call(message, "monitoringIntervalDays"))
+                                    writer.uint32(/* id 3, wireType 0 =*/24).int32(message.monitoringIntervalDays);
+                                if (message.stalenessDays != null && Object.hasOwnProperty.call(message, "stalenessDays"))
+                                    writer.uint32(/* id 4, wireType 0 =*/32).int32(message.stalenessDays);
+                                return writer;
+                            };
+    
+                            /**
+                             * Encodes the specified SnapshotAnalysis message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.SnapshotAnalysis.verify|verify} messages.
+                             * @function encodeDelimited
+                             * @memberof google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.SnapshotAnalysis
+                             * @static
+                             * @param {google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ISnapshotAnalysis} message SnapshotAnalysis message or plain object to encode
+                             * @param {$protobuf.Writer} [writer] Writer to encode to
+                             * @returns {$protobuf.Writer} Writer
+                             */
+                            SnapshotAnalysis.encodeDelimited = function encodeDelimited(message, writer) {
+                                return this.encode(message, writer).ldelim();
+                            };
+    
+                            /**
+                             * Decodes a SnapshotAnalysis message from the specified reader or buffer.
+                             * @function decode
+                             * @memberof google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.SnapshotAnalysis
+                             * @static
+                             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                             * @param {number} [length] Message length if known beforehand
+                             * @returns {google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.SnapshotAnalysis} SnapshotAnalysis
+                             * @throws {Error} If the payload is not a reader or valid buffer
+                             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                             */
+                            SnapshotAnalysis.decode = function decode(reader, length) {
+                                if (!(reader instanceof $Reader))
+                                    reader = $Reader.create(reader);
+                                var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.SnapshotAnalysis();
+                                while (reader.pos < end) {
+                                    var tag = reader.uint32();
+                                    switch (tag >>> 3) {
+                                    case 1:
+                                        message.disabled = reader.bool();
+                                        break;
+                                    case 3:
+                                        message.monitoringIntervalDays = reader.int32();
+                                        break;
+                                    case 4:
+                                        message.stalenessDays = reader.int32();
+                                        break;
+                                    default:
+                                        reader.skipType(tag & 7);
+                                        break;
+                                    }
+                                }
+                                return message;
+                            };
+    
+                            /**
+                             * Decodes a SnapshotAnalysis message from the specified reader or buffer, length delimited.
+                             * @function decodeDelimited
+                             * @memberof google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.SnapshotAnalysis
+                             * @static
+                             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                             * @returns {google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.SnapshotAnalysis} SnapshotAnalysis
+                             * @throws {Error} If the payload is not a reader or valid buffer
+                             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                             */
+                            SnapshotAnalysis.decodeDelimited = function decodeDelimited(reader) {
+                                if (!(reader instanceof $Reader))
+                                    reader = new $Reader(reader);
+                                return this.decode(reader, reader.uint32());
+                            };
+    
+                            /**
+                             * Verifies a SnapshotAnalysis message.
+                             * @function verify
+                             * @memberof google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.SnapshotAnalysis
+                             * @static
+                             * @param {Object.<string,*>} message Plain object to verify
+                             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                             */
+                            SnapshotAnalysis.verify = function verify(message) {
+                                if (typeof message !== "object" || message === null)
+                                    return "object expected";
+                                if (message.disabled != null && message.hasOwnProperty("disabled"))
+                                    if (typeof message.disabled !== "boolean")
+                                        return "disabled: boolean expected";
+                                if (message.monitoringIntervalDays != null && message.hasOwnProperty("monitoringIntervalDays"))
+                                    if (!$util.isInteger(message.monitoringIntervalDays))
+                                        return "monitoringIntervalDays: integer expected";
+                                if (message.stalenessDays != null && message.hasOwnProperty("stalenessDays"))
+                                    if (!$util.isInteger(message.stalenessDays))
+                                        return "stalenessDays: integer expected";
+                                return null;
+                            };
+    
+                            /**
+                             * Creates a SnapshotAnalysis message from a plain object. Also converts values to their respective internal types.
+                             * @function fromObject
+                             * @memberof google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.SnapshotAnalysis
+                             * @static
+                             * @param {Object.<string,*>} object Plain object
+                             * @returns {google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.SnapshotAnalysis} SnapshotAnalysis
+                             */
+                            SnapshotAnalysis.fromObject = function fromObject(object) {
+                                if (object instanceof $root.google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.SnapshotAnalysis)
+                                    return object;
+                                var message = new $root.google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.SnapshotAnalysis();
+                                if (object.disabled != null)
+                                    message.disabled = Boolean(object.disabled);
+                                if (object.monitoringIntervalDays != null)
+                                    message.monitoringIntervalDays = object.monitoringIntervalDays | 0;
+                                if (object.stalenessDays != null)
+                                    message.stalenessDays = object.stalenessDays | 0;
+                                return message;
+                            };
+    
+                            /**
+                             * Creates a plain object from a SnapshotAnalysis message. Also converts values to other types if specified.
+                             * @function toObject
+                             * @memberof google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.SnapshotAnalysis
+                             * @static
+                             * @param {google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.SnapshotAnalysis} message SnapshotAnalysis
+                             * @param {$protobuf.IConversionOptions} [options] Conversion options
+                             * @returns {Object.<string,*>} Plain object
+                             */
+                            SnapshotAnalysis.toObject = function toObject(message, options) {
+                                if (!options)
+                                    options = {};
+                                var object = {};
+                                if (options.defaults) {
+                                    object.disabled = false;
+                                    object.monitoringIntervalDays = 0;
+                                    object.stalenessDays = 0;
+                                }
+                                if (message.disabled != null && message.hasOwnProperty("disabled"))
+                                    object.disabled = message.disabled;
+                                if (message.monitoringIntervalDays != null && message.hasOwnProperty("monitoringIntervalDays"))
+                                    object.monitoringIntervalDays = message.monitoringIntervalDays;
+                                if (message.stalenessDays != null && message.hasOwnProperty("stalenessDays"))
+                                    object.stalenessDays = message.stalenessDays;
+                                return object;
+                            };
+    
+                            /**
+                             * Converts this SnapshotAnalysis to JSON.
+                             * @function toJSON
+                             * @memberof google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.SnapshotAnalysis
+                             * @instance
+                             * @returns {Object.<string,*>} JSON object
+                             */
+                            SnapshotAnalysis.prototype.toJSON = function toJSON() {
+                                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                            };
+    
+                            return SnapshotAnalysis;
+                        })();
+    
+                        FeaturestoreMonitoringConfig.ImportFeaturesAnalysis = (function() {
+    
+                            /**
+                             * Properties of an ImportFeaturesAnalysis.
+                             * @memberof google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig
+                             * @interface IImportFeaturesAnalysis
+                             * @property {google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.State|null} [state] ImportFeaturesAnalysis state
+                             * @property {google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.Baseline|null} [anomalyDetectionBaseline] ImportFeaturesAnalysis anomalyDetectionBaseline
+                             */
+    
+                            /**
+                             * Constructs a new ImportFeaturesAnalysis.
+                             * @memberof google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig
+                             * @classdesc Represents an ImportFeaturesAnalysis.
+                             * @implements IImportFeaturesAnalysis
+                             * @constructor
+                             * @param {google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.IImportFeaturesAnalysis=} [properties] Properties to set
+                             */
+                            function ImportFeaturesAnalysis(properties) {
+                                if (properties)
+                                    for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                        if (properties[keys[i]] != null)
+                                            this[keys[i]] = properties[keys[i]];
+                            }
+    
+                            /**
+                             * ImportFeaturesAnalysis state.
+                             * @member {google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.State} state
+                             * @memberof google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis
+                             * @instance
+                             */
+                            ImportFeaturesAnalysis.prototype.state = 0;
+    
+                            /**
+                             * ImportFeaturesAnalysis anomalyDetectionBaseline.
+                             * @member {google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.Baseline} anomalyDetectionBaseline
+                             * @memberof google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis
+                             * @instance
+                             */
+                            ImportFeaturesAnalysis.prototype.anomalyDetectionBaseline = 0;
+    
+                            /**
+                             * Creates a new ImportFeaturesAnalysis instance using the specified properties.
+                             * @function create
+                             * @memberof google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis
+                             * @static
+                             * @param {google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.IImportFeaturesAnalysis=} [properties] Properties to set
+                             * @returns {google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis} ImportFeaturesAnalysis instance
+                             */
+                            ImportFeaturesAnalysis.create = function create(properties) {
+                                return new ImportFeaturesAnalysis(properties);
+                            };
+    
+                            /**
+                             * Encodes the specified ImportFeaturesAnalysis message. Does not implicitly {@link google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.verify|verify} messages.
+                             * @function encode
+                             * @memberof google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis
+                             * @static
+                             * @param {google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.IImportFeaturesAnalysis} message ImportFeaturesAnalysis message or plain object to encode
+                             * @param {$protobuf.Writer} [writer] Writer to encode to
+                             * @returns {$protobuf.Writer} Writer
+                             */
+                            ImportFeaturesAnalysis.encode = function encode(message, writer) {
+                                if (!writer)
+                                    writer = $Writer.create();
+                                if (message.state != null && Object.hasOwnProperty.call(message, "state"))
+                                    writer.uint32(/* id 1, wireType 0 =*/8).int32(message.state);
+                                if (message.anomalyDetectionBaseline != null && Object.hasOwnProperty.call(message, "anomalyDetectionBaseline"))
+                                    writer.uint32(/* id 2, wireType 0 =*/16).int32(message.anomalyDetectionBaseline);
+                                return writer;
+                            };
+    
+                            /**
+                             * Encodes the specified ImportFeaturesAnalysis message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.verify|verify} messages.
+                             * @function encodeDelimited
+                             * @memberof google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis
+                             * @static
+                             * @param {google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.IImportFeaturesAnalysis} message ImportFeaturesAnalysis message or plain object to encode
+                             * @param {$protobuf.Writer} [writer] Writer to encode to
+                             * @returns {$protobuf.Writer} Writer
+                             */
+                            ImportFeaturesAnalysis.encodeDelimited = function encodeDelimited(message, writer) {
+                                return this.encode(message, writer).ldelim();
+                            };
+    
+                            /**
+                             * Decodes an ImportFeaturesAnalysis message from the specified reader or buffer.
+                             * @function decode
+                             * @memberof google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis
+                             * @static
+                             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                             * @param {number} [length] Message length if known beforehand
+                             * @returns {google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis} ImportFeaturesAnalysis
+                             * @throws {Error} If the payload is not a reader or valid buffer
+                             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                             */
+                            ImportFeaturesAnalysis.decode = function decode(reader, length) {
+                                if (!(reader instanceof $Reader))
+                                    reader = $Reader.create(reader);
+                                var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis();
+                                while (reader.pos < end) {
+                                    var tag = reader.uint32();
+                                    switch (tag >>> 3) {
+                                    case 1:
+                                        message.state = reader.int32();
+                                        break;
+                                    case 2:
+                                        message.anomalyDetectionBaseline = reader.int32();
+                                        break;
+                                    default:
+                                        reader.skipType(tag & 7);
+                                        break;
+                                    }
+                                }
+                                return message;
+                            };
+    
+                            /**
+                             * Decodes an ImportFeaturesAnalysis message from the specified reader or buffer, length delimited.
+                             * @function decodeDelimited
+                             * @memberof google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis
+                             * @static
+                             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                             * @returns {google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis} ImportFeaturesAnalysis
+                             * @throws {Error} If the payload is not a reader or valid buffer
+                             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                             */
+                            ImportFeaturesAnalysis.decodeDelimited = function decodeDelimited(reader) {
+                                if (!(reader instanceof $Reader))
+                                    reader = new $Reader(reader);
+                                return this.decode(reader, reader.uint32());
+                            };
+    
+                            /**
+                             * Verifies an ImportFeaturesAnalysis message.
+                             * @function verify
+                             * @memberof google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis
+                             * @static
+                             * @param {Object.<string,*>} message Plain object to verify
+                             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                             */
+                            ImportFeaturesAnalysis.verify = function verify(message) {
+                                if (typeof message !== "object" || message === null)
+                                    return "object expected";
+                                if (message.state != null && message.hasOwnProperty("state"))
+                                    switch (message.state) {
+                                    default:
+                                        return "state: enum value expected";
+                                    case 0:
+                                    case 1:
+                                    case 2:
+                                    case 3:
+                                        break;
+                                    }
+                                if (message.anomalyDetectionBaseline != null && message.hasOwnProperty("anomalyDetectionBaseline"))
+                                    switch (message.anomalyDetectionBaseline) {
+                                    default:
+                                        return "anomalyDetectionBaseline: enum value expected";
+                                    case 0:
+                                    case 1:
+                                    case 2:
+                                    case 3:
+                                        break;
+                                    }
+                                return null;
+                            };
+    
+                            /**
+                             * Creates an ImportFeaturesAnalysis message from a plain object. Also converts values to their respective internal types.
+                             * @function fromObject
+                             * @memberof google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis
+                             * @static
+                             * @param {Object.<string,*>} object Plain object
+                             * @returns {google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis} ImportFeaturesAnalysis
+                             */
+                            ImportFeaturesAnalysis.fromObject = function fromObject(object) {
+                                if (object instanceof $root.google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis)
+                                    return object;
+                                var message = new $root.google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis();
+                                switch (object.state) {
+                                case "STATE_UNSPECIFIED":
+                                case 0:
+                                    message.state = 0;
+                                    break;
+                                case "DEFAULT":
+                                case 1:
+                                    message.state = 1;
+                                    break;
+                                case "ENABLED":
+                                case 2:
+                                    message.state = 2;
+                                    break;
+                                case "DISABLED":
+                                case 3:
+                                    message.state = 3;
+                                    break;
+                                }
+                                switch (object.anomalyDetectionBaseline) {
+                                case "BASELINE_UNSPECIFIED":
+                                case 0:
+                                    message.anomalyDetectionBaseline = 0;
+                                    break;
+                                case "LATEST_STATS":
+                                case 1:
+                                    message.anomalyDetectionBaseline = 1;
+                                    break;
+                                case "MOST_RECENT_SNAPSHOT_STATS":
+                                case 2:
+                                    message.anomalyDetectionBaseline = 2;
+                                    break;
+                                case "PREVIOUS_IMPORT_FEATURES_STATS":
+                                case 3:
+                                    message.anomalyDetectionBaseline = 3;
+                                    break;
+                                }
+                                return message;
+                            };
+    
+                            /**
+                             * Creates a plain object from an ImportFeaturesAnalysis message. Also converts values to other types if specified.
+                             * @function toObject
+                             * @memberof google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis
+                             * @static
+                             * @param {google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis} message ImportFeaturesAnalysis
+                             * @param {$protobuf.IConversionOptions} [options] Conversion options
+                             * @returns {Object.<string,*>} Plain object
+                             */
+                            ImportFeaturesAnalysis.toObject = function toObject(message, options) {
+                                if (!options)
+                                    options = {};
+                                var object = {};
+                                if (options.defaults) {
+                                    object.state = options.enums === String ? "STATE_UNSPECIFIED" : 0;
+                                    object.anomalyDetectionBaseline = options.enums === String ? "BASELINE_UNSPECIFIED" : 0;
+                                }
+                                if (message.state != null && message.hasOwnProperty("state"))
+                                    object.state = options.enums === String ? $root.google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.State[message.state] : message.state;
+                                if (message.anomalyDetectionBaseline != null && message.hasOwnProperty("anomalyDetectionBaseline"))
+                                    object.anomalyDetectionBaseline = options.enums === String ? $root.google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.Baseline[message.anomalyDetectionBaseline] : message.anomalyDetectionBaseline;
+                                return object;
+                            };
+    
+                            /**
+                             * Converts this ImportFeaturesAnalysis to JSON.
+                             * @function toJSON
+                             * @memberof google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis
+                             * @instance
+                             * @returns {Object.<string,*>} JSON object
+                             */
+                            ImportFeaturesAnalysis.prototype.toJSON = function toJSON() {
+                                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                            };
+    
+                            /**
+                             * State enum.
+                             * @name google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.State
+                             * @enum {number}
+                             * @property {number} STATE_UNSPECIFIED=0 STATE_UNSPECIFIED value
+                             * @property {number} DEFAULT=1 DEFAULT value
+                             * @property {number} ENABLED=2 ENABLED value
+                             * @property {number} DISABLED=3 DISABLED value
+                             */
+                            ImportFeaturesAnalysis.State = (function() {
+                                var valuesById = {}, values = Object.create(valuesById);
+                                values[valuesById[0] = "STATE_UNSPECIFIED"] = 0;
+                                values[valuesById[1] = "DEFAULT"] = 1;
+                                values[valuesById[2] = "ENABLED"] = 2;
+                                values[valuesById[3] = "DISABLED"] = 3;
+                                return values;
+                            })();
+    
+                            /**
+                             * Baseline enum.
+                             * @name google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.Baseline
+                             * @enum {number}
+                             * @property {number} BASELINE_UNSPECIFIED=0 BASELINE_UNSPECIFIED value
+                             * @property {number} LATEST_STATS=1 LATEST_STATS value
+                             * @property {number} MOST_RECENT_SNAPSHOT_STATS=2 MOST_RECENT_SNAPSHOT_STATS value
+                             * @property {number} PREVIOUS_IMPORT_FEATURES_STATS=3 PREVIOUS_IMPORT_FEATURES_STATS value
+                             */
+                            ImportFeaturesAnalysis.Baseline = (function() {
+                                var valuesById = {}, values = Object.create(valuesById);
+                                values[valuesById[0] = "BASELINE_UNSPECIFIED"] = 0;
+                                values[valuesById[1] = "LATEST_STATS"] = 1;
+                                values[valuesById[2] = "MOST_RECENT_SNAPSHOT_STATS"] = 2;
+                                values[valuesById[3] = "PREVIOUS_IMPORT_FEATURES_STATS"] = 3;
+                                return values;
+                            })();
+    
+                            return ImportFeaturesAnalysis;
+                        })();
+    
+                        FeaturestoreMonitoringConfig.ThresholdConfig = (function() {
+    
+                            /**
+                             * Properties of a ThresholdConfig.
+                             * @memberof google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig
+                             * @interface IThresholdConfig
+                             * @property {number|null} [value] ThresholdConfig value
+                             */
+    
+                            /**
+                             * Constructs a new ThresholdConfig.
+                             * @memberof google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig
+                             * @classdesc Represents a ThresholdConfig.
+                             * @implements IThresholdConfig
+                             * @constructor
+                             * @param {google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.IThresholdConfig=} [properties] Properties to set
+                             */
+                            function ThresholdConfig(properties) {
+                                if (properties)
+                                    for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                        if (properties[keys[i]] != null)
+                                            this[keys[i]] = properties[keys[i]];
+                            }
+    
+                            /**
+                             * ThresholdConfig value.
+                             * @member {number|null|undefined} value
+                             * @memberof google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ThresholdConfig
+                             * @instance
+                             */
+                            ThresholdConfig.prototype.value = null;
+    
+                            // OneOf field names bound to virtual getters and setters
+                            var $oneOfFields;
+    
+                            /**
+                             * ThresholdConfig threshold.
+                             * @member {"value"|undefined} threshold
+                             * @memberof google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ThresholdConfig
+                             * @instance
+                             */
+                            Object.defineProperty(ThresholdConfig.prototype, "threshold", {
+                                get: $util.oneOfGetter($oneOfFields = ["value"]),
+                                set: $util.oneOfSetter($oneOfFields)
+                            });
+    
+                            /**
+                             * Creates a new ThresholdConfig instance using the specified properties.
+                             * @function create
+                             * @memberof google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ThresholdConfig
+                             * @static
+                             * @param {google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.IThresholdConfig=} [properties] Properties to set
+                             * @returns {google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ThresholdConfig} ThresholdConfig instance
+                             */
+                            ThresholdConfig.create = function create(properties) {
+                                return new ThresholdConfig(properties);
+                            };
+    
+                            /**
+                             * Encodes the specified ThresholdConfig message. Does not implicitly {@link google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ThresholdConfig.verify|verify} messages.
+                             * @function encode
+                             * @memberof google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ThresholdConfig
+                             * @static
+                             * @param {google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.IThresholdConfig} message ThresholdConfig message or plain object to encode
+                             * @param {$protobuf.Writer} [writer] Writer to encode to
+                             * @returns {$protobuf.Writer} Writer
+                             */
+                            ThresholdConfig.encode = function encode(message, writer) {
+                                if (!writer)
+                                    writer = $Writer.create();
+                                if (message.value != null && Object.hasOwnProperty.call(message, "value"))
+                                    writer.uint32(/* id 1, wireType 1 =*/9).double(message.value);
+                                return writer;
+                            };
+    
+                            /**
+                             * Encodes the specified ThresholdConfig message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ThresholdConfig.verify|verify} messages.
+                             * @function encodeDelimited
+                             * @memberof google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ThresholdConfig
+                             * @static
+                             * @param {google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.IThresholdConfig} message ThresholdConfig message or plain object to encode
+                             * @param {$protobuf.Writer} [writer] Writer to encode to
+                             * @returns {$protobuf.Writer} Writer
+                             */
+                            ThresholdConfig.encodeDelimited = function encodeDelimited(message, writer) {
+                                return this.encode(message, writer).ldelim();
+                            };
+    
+                            /**
+                             * Decodes a ThresholdConfig message from the specified reader or buffer.
+                             * @function decode
+                             * @memberof google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ThresholdConfig
+                             * @static
+                             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                             * @param {number} [length] Message length if known beforehand
+                             * @returns {google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ThresholdConfig} ThresholdConfig
+                             * @throws {Error} If the payload is not a reader or valid buffer
+                             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                             */
+                            ThresholdConfig.decode = function decode(reader, length) {
+                                if (!(reader instanceof $Reader))
+                                    reader = $Reader.create(reader);
+                                var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ThresholdConfig();
+                                while (reader.pos < end) {
+                                    var tag = reader.uint32();
+                                    switch (tag >>> 3) {
+                                    case 1:
+                                        message.value = reader.double();
+                                        break;
+                                    default:
+                                        reader.skipType(tag & 7);
+                                        break;
+                                    }
+                                }
+                                return message;
+                            };
+    
+                            /**
+                             * Decodes a ThresholdConfig message from the specified reader or buffer, length delimited.
+                             * @function decodeDelimited
+                             * @memberof google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ThresholdConfig
+                             * @static
+                             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                             * @returns {google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ThresholdConfig} ThresholdConfig
+                             * @throws {Error} If the payload is not a reader or valid buffer
+                             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                             */
+                            ThresholdConfig.decodeDelimited = function decodeDelimited(reader) {
+                                if (!(reader instanceof $Reader))
+                                    reader = new $Reader(reader);
+                                return this.decode(reader, reader.uint32());
+                            };
+    
+                            /**
+                             * Verifies a ThresholdConfig message.
+                             * @function verify
+                             * @memberof google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ThresholdConfig
+                             * @static
+                             * @param {Object.<string,*>} message Plain object to verify
+                             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                             */
+                            ThresholdConfig.verify = function verify(message) {
+                                if (typeof message !== "object" || message === null)
+                                    return "object expected";
+                                var properties = {};
+                                if (message.value != null && message.hasOwnProperty("value")) {
+                                    properties.threshold = 1;
+                                    if (typeof message.value !== "number")
+                                        return "value: number expected";
+                                }
+                                return null;
+                            };
+    
+                            /**
+                             * Creates a ThresholdConfig message from a plain object. Also converts values to their respective internal types.
+                             * @function fromObject
+                             * @memberof google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ThresholdConfig
+                             * @static
+                             * @param {Object.<string,*>} object Plain object
+                             * @returns {google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ThresholdConfig} ThresholdConfig
+                             */
+                            ThresholdConfig.fromObject = function fromObject(object) {
+                                if (object instanceof $root.google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ThresholdConfig)
+                                    return object;
+                                var message = new $root.google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ThresholdConfig();
+                                if (object.value != null)
+                                    message.value = Number(object.value);
+                                return message;
+                            };
+    
+                            /**
+                             * Creates a plain object from a ThresholdConfig message. Also converts values to other types if specified.
+                             * @function toObject
+                             * @memberof google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ThresholdConfig
+                             * @static
+                             * @param {google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ThresholdConfig} message ThresholdConfig
+                             * @param {$protobuf.IConversionOptions} [options] Conversion options
+                             * @returns {Object.<string,*>} Plain object
+                             */
+                            ThresholdConfig.toObject = function toObject(message, options) {
+                                if (!options)
+                                    options = {};
+                                var object = {};
+                                if (message.value != null && message.hasOwnProperty("value")) {
+                                    object.value = options.json && !isFinite(message.value) ? String(message.value) : message.value;
+                                    if (options.oneofs)
+                                        object.threshold = "value";
+                                }
+                                return object;
+                            };
+    
+                            /**
+                             * Converts this ThresholdConfig to JSON.
+                             * @function toJSON
+                             * @memberof google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ThresholdConfig
+                             * @instance
+                             * @returns {Object.<string,*>} JSON object
+                             */
+                            ThresholdConfig.prototype.toJSON = function toJSON() {
+                                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                            };
+    
+                            return ThresholdConfig;
+                        })();
+    
+                        return FeaturestoreMonitoringConfig;
                     })();
     
                     v1.Event = (function() {
@@ -31596,6 +32626,8 @@
                          * @property {google.protobuf.ITimestamp|null} [updateTime] Feature updateTime
                          * @property {Object.<string,string>|null} [labels] Feature labels
                          * @property {string|null} [etag] Feature etag
+                         * @property {boolean|null} [disableMonitoring] Feature disableMonitoring
+                         * @property {Array.<google.cloud.aiplatform.v1.Feature.IMonitoringStatsAnomaly>|null} [monitoringStatsAnomalies] Feature monitoringStatsAnomalies
                          */
     
                         /**
@@ -31608,6 +32640,7 @@
                          */
                         function Feature(properties) {
                             this.labels = {};
+                            this.monitoringStatsAnomalies = [];
                             if (properties)
                                 for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
                                     if (properties[keys[i]] != null)
@@ -31671,6 +32704,22 @@
                         Feature.prototype.etag = "";
     
                         /**
+                         * Feature disableMonitoring.
+                         * @member {boolean} disableMonitoring
+                         * @memberof google.cloud.aiplatform.v1.Feature
+                         * @instance
+                         */
+                        Feature.prototype.disableMonitoring = false;
+    
+                        /**
+                         * Feature monitoringStatsAnomalies.
+                         * @member {Array.<google.cloud.aiplatform.v1.Feature.IMonitoringStatsAnomaly>} monitoringStatsAnomalies
+                         * @memberof google.cloud.aiplatform.v1.Feature
+                         * @instance
+                         */
+                        Feature.prototype.monitoringStatsAnomalies = $util.emptyArray;
+    
+                        /**
                          * Creates a new Feature instance using the specified properties.
                          * @function create
                          * @memberof google.cloud.aiplatform.v1.Feature
@@ -31709,6 +32758,11 @@
                                     writer.uint32(/* id 6, wireType 2 =*/50).fork().uint32(/* id 1, wireType 2 =*/10).string(keys[i]).uint32(/* id 2, wireType 2 =*/18).string(message.labels[keys[i]]).ldelim();
                             if (message.etag != null && Object.hasOwnProperty.call(message, "etag"))
                                 writer.uint32(/* id 7, wireType 2 =*/58).string(message.etag);
+                            if (message.monitoringStatsAnomalies != null && message.monitoringStatsAnomalies.length)
+                                for (var i = 0; i < message.monitoringStatsAnomalies.length; ++i)
+                                    $root.google.cloud.aiplatform.v1.Feature.MonitoringStatsAnomaly.encode(message.monitoringStatsAnomalies[i], writer.uint32(/* id 11, wireType 2 =*/90).fork()).ldelim();
+                            if (message.disableMonitoring != null && Object.hasOwnProperty.call(message, "disableMonitoring"))
+                                writer.uint32(/* id 12, wireType 0 =*/96).bool(message.disableMonitoring);
                             return writer;
                         };
     
@@ -31782,6 +32836,14 @@
                                     break;
                                 case 7:
                                     message.etag = reader.string();
+                                    break;
+                                case 12:
+                                    message.disableMonitoring = reader.bool();
+                                    break;
+                                case 11:
+                                    if (!(message.monitoringStatsAnomalies && message.monitoringStatsAnomalies.length))
+                                        message.monitoringStatsAnomalies = [];
+                                    message.monitoringStatsAnomalies.push($root.google.cloud.aiplatform.v1.Feature.MonitoringStatsAnomaly.decode(reader, reader.uint32()));
                                     break;
                                 default:
                                     reader.skipType(tag & 7);
@@ -31861,6 +32923,18 @@
                             if (message.etag != null && message.hasOwnProperty("etag"))
                                 if (!$util.isString(message.etag))
                                     return "etag: string expected";
+                            if (message.disableMonitoring != null && message.hasOwnProperty("disableMonitoring"))
+                                if (typeof message.disableMonitoring !== "boolean")
+                                    return "disableMonitoring: boolean expected";
+                            if (message.monitoringStatsAnomalies != null && message.hasOwnProperty("monitoringStatsAnomalies")) {
+                                if (!Array.isArray(message.monitoringStatsAnomalies))
+                                    return "monitoringStatsAnomalies: array expected";
+                                for (var i = 0; i < message.monitoringStatsAnomalies.length; ++i) {
+                                    var error = $root.google.cloud.aiplatform.v1.Feature.MonitoringStatsAnomaly.verify(message.monitoringStatsAnomalies[i]);
+                                    if (error)
+                                        return "monitoringStatsAnomalies." + error;
+                                }
+                            }
                             return null;
                         };
     
@@ -31941,6 +33015,18 @@
                             }
                             if (object.etag != null)
                                 message.etag = String(object.etag);
+                            if (object.disableMonitoring != null)
+                                message.disableMonitoring = Boolean(object.disableMonitoring);
+                            if (object.monitoringStatsAnomalies) {
+                                if (!Array.isArray(object.monitoringStatsAnomalies))
+                                    throw TypeError(".google.cloud.aiplatform.v1.Feature.monitoringStatsAnomalies: array expected");
+                                message.monitoringStatsAnomalies = [];
+                                for (var i = 0; i < object.monitoringStatsAnomalies.length; ++i) {
+                                    if (typeof object.monitoringStatsAnomalies[i] !== "object")
+                                        throw TypeError(".google.cloud.aiplatform.v1.Feature.monitoringStatsAnomalies: object expected");
+                                    message.monitoringStatsAnomalies[i] = $root.google.cloud.aiplatform.v1.Feature.MonitoringStatsAnomaly.fromObject(object.monitoringStatsAnomalies[i]);
+                                }
+                            }
                             return message;
                         };
     
@@ -31957,6 +33043,8 @@
                             if (!options)
                                 options = {};
                             var object = {};
+                            if (options.arrays || options.defaults)
+                                object.monitoringStatsAnomalies = [];
                             if (options.objects || options.defaults)
                                 object.labels = {};
                             if (options.defaults) {
@@ -31966,6 +33054,7 @@
                                 object.createTime = null;
                                 object.updateTime = null;
                                 object.etag = "";
+                                object.disableMonitoring = false;
                             }
                             if (message.name != null && message.hasOwnProperty("name"))
                                 object.name = message.name;
@@ -31985,6 +33074,13 @@
                             }
                             if (message.etag != null && message.hasOwnProperty("etag"))
                                 object.etag = message.etag;
+                            if (message.monitoringStatsAnomalies && message.monitoringStatsAnomalies.length) {
+                                object.monitoringStatsAnomalies = [];
+                                for (var j = 0; j < message.monitoringStatsAnomalies.length; ++j)
+                                    object.monitoringStatsAnomalies[j] = $root.google.cloud.aiplatform.v1.Feature.MonitoringStatsAnomaly.toObject(message.monitoringStatsAnomalies[j], options);
+                            }
+                            if (message.disableMonitoring != null && message.hasOwnProperty("disableMonitoring"))
+                                object.disableMonitoring = message.disableMonitoring;
                             return object;
                         };
     
@@ -31998,6 +33094,255 @@
                         Feature.prototype.toJSON = function toJSON() {
                             return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
                         };
+    
+                        Feature.MonitoringStatsAnomaly = (function() {
+    
+                            /**
+                             * Properties of a MonitoringStatsAnomaly.
+                             * @memberof google.cloud.aiplatform.v1.Feature
+                             * @interface IMonitoringStatsAnomaly
+                             * @property {google.cloud.aiplatform.v1.Feature.MonitoringStatsAnomaly.Objective|null} [objective] MonitoringStatsAnomaly objective
+                             * @property {google.cloud.aiplatform.v1.IFeatureStatsAnomaly|null} [featureStatsAnomaly] MonitoringStatsAnomaly featureStatsAnomaly
+                             */
+    
+                            /**
+                             * Constructs a new MonitoringStatsAnomaly.
+                             * @memberof google.cloud.aiplatform.v1.Feature
+                             * @classdesc Represents a MonitoringStatsAnomaly.
+                             * @implements IMonitoringStatsAnomaly
+                             * @constructor
+                             * @param {google.cloud.aiplatform.v1.Feature.IMonitoringStatsAnomaly=} [properties] Properties to set
+                             */
+                            function MonitoringStatsAnomaly(properties) {
+                                if (properties)
+                                    for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                        if (properties[keys[i]] != null)
+                                            this[keys[i]] = properties[keys[i]];
+                            }
+    
+                            /**
+                             * MonitoringStatsAnomaly objective.
+                             * @member {google.cloud.aiplatform.v1.Feature.MonitoringStatsAnomaly.Objective} objective
+                             * @memberof google.cloud.aiplatform.v1.Feature.MonitoringStatsAnomaly
+                             * @instance
+                             */
+                            MonitoringStatsAnomaly.prototype.objective = 0;
+    
+                            /**
+                             * MonitoringStatsAnomaly featureStatsAnomaly.
+                             * @member {google.cloud.aiplatform.v1.IFeatureStatsAnomaly|null|undefined} featureStatsAnomaly
+                             * @memberof google.cloud.aiplatform.v1.Feature.MonitoringStatsAnomaly
+                             * @instance
+                             */
+                            MonitoringStatsAnomaly.prototype.featureStatsAnomaly = null;
+    
+                            /**
+                             * Creates a new MonitoringStatsAnomaly instance using the specified properties.
+                             * @function create
+                             * @memberof google.cloud.aiplatform.v1.Feature.MonitoringStatsAnomaly
+                             * @static
+                             * @param {google.cloud.aiplatform.v1.Feature.IMonitoringStatsAnomaly=} [properties] Properties to set
+                             * @returns {google.cloud.aiplatform.v1.Feature.MonitoringStatsAnomaly} MonitoringStatsAnomaly instance
+                             */
+                            MonitoringStatsAnomaly.create = function create(properties) {
+                                return new MonitoringStatsAnomaly(properties);
+                            };
+    
+                            /**
+                             * Encodes the specified MonitoringStatsAnomaly message. Does not implicitly {@link google.cloud.aiplatform.v1.Feature.MonitoringStatsAnomaly.verify|verify} messages.
+                             * @function encode
+                             * @memberof google.cloud.aiplatform.v1.Feature.MonitoringStatsAnomaly
+                             * @static
+                             * @param {google.cloud.aiplatform.v1.Feature.IMonitoringStatsAnomaly} message MonitoringStatsAnomaly message or plain object to encode
+                             * @param {$protobuf.Writer} [writer] Writer to encode to
+                             * @returns {$protobuf.Writer} Writer
+                             */
+                            MonitoringStatsAnomaly.encode = function encode(message, writer) {
+                                if (!writer)
+                                    writer = $Writer.create();
+                                if (message.objective != null && Object.hasOwnProperty.call(message, "objective"))
+                                    writer.uint32(/* id 1, wireType 0 =*/8).int32(message.objective);
+                                if (message.featureStatsAnomaly != null && Object.hasOwnProperty.call(message, "featureStatsAnomaly"))
+                                    $root.google.cloud.aiplatform.v1.FeatureStatsAnomaly.encode(message.featureStatsAnomaly, writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim();
+                                return writer;
+                            };
+    
+                            /**
+                             * Encodes the specified MonitoringStatsAnomaly message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.Feature.MonitoringStatsAnomaly.verify|verify} messages.
+                             * @function encodeDelimited
+                             * @memberof google.cloud.aiplatform.v1.Feature.MonitoringStatsAnomaly
+                             * @static
+                             * @param {google.cloud.aiplatform.v1.Feature.IMonitoringStatsAnomaly} message MonitoringStatsAnomaly message or plain object to encode
+                             * @param {$protobuf.Writer} [writer] Writer to encode to
+                             * @returns {$protobuf.Writer} Writer
+                             */
+                            MonitoringStatsAnomaly.encodeDelimited = function encodeDelimited(message, writer) {
+                                return this.encode(message, writer).ldelim();
+                            };
+    
+                            /**
+                             * Decodes a MonitoringStatsAnomaly message from the specified reader or buffer.
+                             * @function decode
+                             * @memberof google.cloud.aiplatform.v1.Feature.MonitoringStatsAnomaly
+                             * @static
+                             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                             * @param {number} [length] Message length if known beforehand
+                             * @returns {google.cloud.aiplatform.v1.Feature.MonitoringStatsAnomaly} MonitoringStatsAnomaly
+                             * @throws {Error} If the payload is not a reader or valid buffer
+                             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                             */
+                            MonitoringStatsAnomaly.decode = function decode(reader, length) {
+                                if (!(reader instanceof $Reader))
+                                    reader = $Reader.create(reader);
+                                var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.Feature.MonitoringStatsAnomaly();
+                                while (reader.pos < end) {
+                                    var tag = reader.uint32();
+                                    switch (tag >>> 3) {
+                                    case 1:
+                                        message.objective = reader.int32();
+                                        break;
+                                    case 2:
+                                        message.featureStatsAnomaly = $root.google.cloud.aiplatform.v1.FeatureStatsAnomaly.decode(reader, reader.uint32());
+                                        break;
+                                    default:
+                                        reader.skipType(tag & 7);
+                                        break;
+                                    }
+                                }
+                                return message;
+                            };
+    
+                            /**
+                             * Decodes a MonitoringStatsAnomaly message from the specified reader or buffer, length delimited.
+                             * @function decodeDelimited
+                             * @memberof google.cloud.aiplatform.v1.Feature.MonitoringStatsAnomaly
+                             * @static
+                             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                             * @returns {google.cloud.aiplatform.v1.Feature.MonitoringStatsAnomaly} MonitoringStatsAnomaly
+                             * @throws {Error} If the payload is not a reader or valid buffer
+                             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                             */
+                            MonitoringStatsAnomaly.decodeDelimited = function decodeDelimited(reader) {
+                                if (!(reader instanceof $Reader))
+                                    reader = new $Reader(reader);
+                                return this.decode(reader, reader.uint32());
+                            };
+    
+                            /**
+                             * Verifies a MonitoringStatsAnomaly message.
+                             * @function verify
+                             * @memberof google.cloud.aiplatform.v1.Feature.MonitoringStatsAnomaly
+                             * @static
+                             * @param {Object.<string,*>} message Plain object to verify
+                             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                             */
+                            MonitoringStatsAnomaly.verify = function verify(message) {
+                                if (typeof message !== "object" || message === null)
+                                    return "object expected";
+                                if (message.objective != null && message.hasOwnProperty("objective"))
+                                    switch (message.objective) {
+                                    default:
+                                        return "objective: enum value expected";
+                                    case 0:
+                                    case 1:
+                                    case 2:
+                                        break;
+                                    }
+                                if (message.featureStatsAnomaly != null && message.hasOwnProperty("featureStatsAnomaly")) {
+                                    var error = $root.google.cloud.aiplatform.v1.FeatureStatsAnomaly.verify(message.featureStatsAnomaly);
+                                    if (error)
+                                        return "featureStatsAnomaly." + error;
+                                }
+                                return null;
+                            };
+    
+                            /**
+                             * Creates a MonitoringStatsAnomaly message from a plain object. Also converts values to their respective internal types.
+                             * @function fromObject
+                             * @memberof google.cloud.aiplatform.v1.Feature.MonitoringStatsAnomaly
+                             * @static
+                             * @param {Object.<string,*>} object Plain object
+                             * @returns {google.cloud.aiplatform.v1.Feature.MonitoringStatsAnomaly} MonitoringStatsAnomaly
+                             */
+                            MonitoringStatsAnomaly.fromObject = function fromObject(object) {
+                                if (object instanceof $root.google.cloud.aiplatform.v1.Feature.MonitoringStatsAnomaly)
+                                    return object;
+                                var message = new $root.google.cloud.aiplatform.v1.Feature.MonitoringStatsAnomaly();
+                                switch (object.objective) {
+                                case "OBJECTIVE_UNSPECIFIED":
+                                case 0:
+                                    message.objective = 0;
+                                    break;
+                                case "IMPORT_FEATURE_ANALYSIS":
+                                case 1:
+                                    message.objective = 1;
+                                    break;
+                                case "SNAPSHOT_ANALYSIS":
+                                case 2:
+                                    message.objective = 2;
+                                    break;
+                                }
+                                if (object.featureStatsAnomaly != null) {
+                                    if (typeof object.featureStatsAnomaly !== "object")
+                                        throw TypeError(".google.cloud.aiplatform.v1.Feature.MonitoringStatsAnomaly.featureStatsAnomaly: object expected");
+                                    message.featureStatsAnomaly = $root.google.cloud.aiplatform.v1.FeatureStatsAnomaly.fromObject(object.featureStatsAnomaly);
+                                }
+                                return message;
+                            };
+    
+                            /**
+                             * Creates a plain object from a MonitoringStatsAnomaly message. Also converts values to other types if specified.
+                             * @function toObject
+                             * @memberof google.cloud.aiplatform.v1.Feature.MonitoringStatsAnomaly
+                             * @static
+                             * @param {google.cloud.aiplatform.v1.Feature.MonitoringStatsAnomaly} message MonitoringStatsAnomaly
+                             * @param {$protobuf.IConversionOptions} [options] Conversion options
+                             * @returns {Object.<string,*>} Plain object
+                             */
+                            MonitoringStatsAnomaly.toObject = function toObject(message, options) {
+                                if (!options)
+                                    options = {};
+                                var object = {};
+                                if (options.defaults) {
+                                    object.objective = options.enums === String ? "OBJECTIVE_UNSPECIFIED" : 0;
+                                    object.featureStatsAnomaly = null;
+                                }
+                                if (message.objective != null && message.hasOwnProperty("objective"))
+                                    object.objective = options.enums === String ? $root.google.cloud.aiplatform.v1.Feature.MonitoringStatsAnomaly.Objective[message.objective] : message.objective;
+                                if (message.featureStatsAnomaly != null && message.hasOwnProperty("featureStatsAnomaly"))
+                                    object.featureStatsAnomaly = $root.google.cloud.aiplatform.v1.FeatureStatsAnomaly.toObject(message.featureStatsAnomaly, options);
+                                return object;
+                            };
+    
+                            /**
+                             * Converts this MonitoringStatsAnomaly to JSON.
+                             * @function toJSON
+                             * @memberof google.cloud.aiplatform.v1.Feature.MonitoringStatsAnomaly
+                             * @instance
+                             * @returns {Object.<string,*>} JSON object
+                             */
+                            MonitoringStatsAnomaly.prototype.toJSON = function toJSON() {
+                                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                            };
+    
+                            /**
+                             * Objective enum.
+                             * @name google.cloud.aiplatform.v1.Feature.MonitoringStatsAnomaly.Objective
+                             * @enum {number}
+                             * @property {number} OBJECTIVE_UNSPECIFIED=0 OBJECTIVE_UNSPECIFIED value
+                             * @property {number} IMPORT_FEATURE_ANALYSIS=1 IMPORT_FEATURE_ANALYSIS value
+                             * @property {number} SNAPSHOT_ANALYSIS=2 SNAPSHOT_ANALYSIS value
+                             */
+                            MonitoringStatsAnomaly.Objective = (function() {
+                                var valuesById = {}, values = Object.create(valuesById);
+                                values[valuesById[0] = "OBJECTIVE_UNSPECIFIED"] = 0;
+                                values[valuesById[1] = "IMPORT_FEATURE_ANALYSIS"] = 1;
+                                values[valuesById[2] = "SNAPSHOT_ANALYSIS"] = 2;
+                                return values;
+                            })();
+    
+                            return MonitoringStatsAnomaly;
+                        })();
     
                         /**
                          * ValueType enum.
@@ -38921,6 +40266,7 @@
                          * @property {Array.<google.cloud.aiplatform.v1.ImportFeatureValuesRequest.IFeatureSpec>|null} [featureSpecs] ImportFeatureValuesRequest featureSpecs
                          * @property {boolean|null} [disableOnlineServing] ImportFeatureValuesRequest disableOnlineServing
                          * @property {number|null} [workerCount] ImportFeatureValuesRequest workerCount
+                         * @property {boolean|null} [disableIngestionAnalysis] ImportFeatureValuesRequest disableIngestionAnalysis
                          */
     
                         /**
@@ -39019,6 +40365,14 @@
                          */
                         ImportFeatureValuesRequest.prototype.workerCount = 0;
     
+                        /**
+                         * ImportFeatureValuesRequest disableIngestionAnalysis.
+                         * @member {boolean} disableIngestionAnalysis
+                         * @memberof google.cloud.aiplatform.v1.ImportFeatureValuesRequest
+                         * @instance
+                         */
+                        ImportFeatureValuesRequest.prototype.disableIngestionAnalysis = false;
+    
                         // OneOf field names bound to virtual getters and setters
                         var $oneOfFields;
     
@@ -39089,6 +40443,8 @@
                                 writer.uint32(/* id 9, wireType 0 =*/72).bool(message.disableOnlineServing);
                             if (message.workerCount != null && Object.hasOwnProperty.call(message, "workerCount"))
                                 writer.uint32(/* id 11, wireType 0 =*/88).int32(message.workerCount);
+                            if (message.disableIngestionAnalysis != null && Object.hasOwnProperty.call(message, "disableIngestionAnalysis"))
+                                writer.uint32(/* id 12, wireType 0 =*/96).bool(message.disableIngestionAnalysis);
                             return writer;
                         };
     
@@ -39154,6 +40510,9 @@
                                     break;
                                 case 11:
                                     message.workerCount = reader.int32();
+                                    break;
+                                case 12:
+                                    message.disableIngestionAnalysis = reader.bool();
                                     break;
                                 default:
                                     reader.skipType(tag & 7);
@@ -39255,6 +40614,9 @@
                             if (message.workerCount != null && message.hasOwnProperty("workerCount"))
                                 if (!$util.isInteger(message.workerCount))
                                     return "workerCount: integer expected";
+                            if (message.disableIngestionAnalysis != null && message.hasOwnProperty("disableIngestionAnalysis"))
+                                if (typeof message.disableIngestionAnalysis !== "boolean")
+                                    return "disableIngestionAnalysis: boolean expected";
                             return null;
                         };
     
@@ -39310,6 +40672,8 @@
                                 message.disableOnlineServing = Boolean(object.disableOnlineServing);
                             if (object.workerCount != null)
                                 message.workerCount = object.workerCount | 0;
+                            if (object.disableIngestionAnalysis != null)
+                                message.disableIngestionAnalysis = Boolean(object.disableIngestionAnalysis);
                             return message;
                         };
     
@@ -39333,6 +40697,7 @@
                                 object.entityIdField = "";
                                 object.disableOnlineServing = false;
                                 object.workerCount = 0;
+                                object.disableIngestionAnalysis = false;
                             }
                             if (message.entityType != null && message.hasOwnProperty("entityType"))
                                 object.entityType = message.entityType;
@@ -39372,6 +40737,8 @@
                                 object.disableOnlineServing = message.disableOnlineServing;
                             if (message.workerCount != null && message.hasOwnProperty("workerCount"))
                                 object.workerCount = message.workerCount;
+                            if (message.disableIngestionAnalysis != null && message.hasOwnProperty("disableIngestionAnalysis"))
+                                object.disableIngestionAnalysis = message.disableIngestionAnalysis;
                             return object;
                         };
     
@@ -182911,7 +184278,9 @@
                          * @property {Object.<string,string>|null} [labels] Feature labels
                          * @property {string|null} [etag] Feature etag
                          * @property {google.cloud.aiplatform.v1beta1.IFeaturestoreMonitoringConfig|null} [monitoringConfig] Feature monitoringConfig
+                         * @property {boolean|null} [disableMonitoring] Feature disableMonitoring
                          * @property {Array.<google.cloud.aiplatform.v1beta1.IFeatureStatsAnomaly>|null} [monitoringStats] Feature monitoringStats
+                         * @property {Array.<google.cloud.aiplatform.v1beta1.Feature.IMonitoringStatsAnomaly>|null} [monitoringStatsAnomalies] Feature monitoringStatsAnomalies
                          */
     
                         /**
@@ -182925,6 +184294,7 @@
                         function Feature(properties) {
                             this.labels = {};
                             this.monitoringStats = [];
+                            this.monitoringStatsAnomalies = [];
                             if (properties)
                                 for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
                                     if (properties[keys[i]] != null)
@@ -182996,12 +184366,28 @@
                         Feature.prototype.monitoringConfig = null;
     
                         /**
+                         * Feature disableMonitoring.
+                         * @member {boolean} disableMonitoring
+                         * @memberof google.cloud.aiplatform.v1beta1.Feature
+                         * @instance
+                         */
+                        Feature.prototype.disableMonitoring = false;
+    
+                        /**
                          * Feature monitoringStats.
                          * @member {Array.<google.cloud.aiplatform.v1beta1.IFeatureStatsAnomaly>} monitoringStats
                          * @memberof google.cloud.aiplatform.v1beta1.Feature
                          * @instance
                          */
                         Feature.prototype.monitoringStats = $util.emptyArray;
+    
+                        /**
+                         * Feature monitoringStatsAnomalies.
+                         * @member {Array.<google.cloud.aiplatform.v1beta1.Feature.IMonitoringStatsAnomaly>} monitoringStatsAnomalies
+                         * @memberof google.cloud.aiplatform.v1beta1.Feature
+                         * @instance
+                         */
+                        Feature.prototype.monitoringStatsAnomalies = $util.emptyArray;
     
                         /**
                          * Creates a new Feature instance using the specified properties.
@@ -183047,6 +184433,11 @@
                             if (message.monitoringStats != null && message.monitoringStats.length)
                                 for (var i = 0; i < message.monitoringStats.length; ++i)
                                     $root.google.cloud.aiplatform.v1beta1.FeatureStatsAnomaly.encode(message.monitoringStats[i], writer.uint32(/* id 10, wireType 2 =*/82).fork()).ldelim();
+                            if (message.monitoringStatsAnomalies != null && message.monitoringStatsAnomalies.length)
+                                for (var i = 0; i < message.monitoringStatsAnomalies.length; ++i)
+                                    $root.google.cloud.aiplatform.v1beta1.Feature.MonitoringStatsAnomaly.encode(message.monitoringStatsAnomalies[i], writer.uint32(/* id 11, wireType 2 =*/90).fork()).ldelim();
+                            if (message.disableMonitoring != null && Object.hasOwnProperty.call(message, "disableMonitoring"))
+                                writer.uint32(/* id 12, wireType 0 =*/96).bool(message.disableMonitoring);
                             return writer;
                         };
     
@@ -183124,10 +184515,18 @@
                                 case 9:
                                     message.monitoringConfig = $root.google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.decode(reader, reader.uint32());
                                     break;
+                                case 12:
+                                    message.disableMonitoring = reader.bool();
+                                    break;
                                 case 10:
                                     if (!(message.monitoringStats && message.monitoringStats.length))
                                         message.monitoringStats = [];
                                     message.monitoringStats.push($root.google.cloud.aiplatform.v1beta1.FeatureStatsAnomaly.decode(reader, reader.uint32()));
+                                    break;
+                                case 11:
+                                    if (!(message.monitoringStatsAnomalies && message.monitoringStatsAnomalies.length))
+                                        message.monitoringStatsAnomalies = [];
+                                    message.monitoringStatsAnomalies.push($root.google.cloud.aiplatform.v1beta1.Feature.MonitoringStatsAnomaly.decode(reader, reader.uint32()));
                                     break;
                                 default:
                                     reader.skipType(tag & 7);
@@ -183212,6 +184611,9 @@
                                 if (error)
                                     return "monitoringConfig." + error;
                             }
+                            if (message.disableMonitoring != null && message.hasOwnProperty("disableMonitoring"))
+                                if (typeof message.disableMonitoring !== "boolean")
+                                    return "disableMonitoring: boolean expected";
                             if (message.monitoringStats != null && message.hasOwnProperty("monitoringStats")) {
                                 if (!Array.isArray(message.monitoringStats))
                                     return "monitoringStats: array expected";
@@ -183219,6 +184621,15 @@
                                     var error = $root.google.cloud.aiplatform.v1beta1.FeatureStatsAnomaly.verify(message.monitoringStats[i]);
                                     if (error)
                                         return "monitoringStats." + error;
+                                }
+                            }
+                            if (message.monitoringStatsAnomalies != null && message.hasOwnProperty("monitoringStatsAnomalies")) {
+                                if (!Array.isArray(message.monitoringStatsAnomalies))
+                                    return "monitoringStatsAnomalies: array expected";
+                                for (var i = 0; i < message.monitoringStatsAnomalies.length; ++i) {
+                                    var error = $root.google.cloud.aiplatform.v1beta1.Feature.MonitoringStatsAnomaly.verify(message.monitoringStatsAnomalies[i]);
+                                    if (error)
+                                        return "monitoringStatsAnomalies." + error;
                                 }
                             }
                             return null;
@@ -183306,6 +184717,8 @@
                                     throw TypeError(".google.cloud.aiplatform.v1beta1.Feature.monitoringConfig: object expected");
                                 message.monitoringConfig = $root.google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.fromObject(object.monitoringConfig);
                             }
+                            if (object.disableMonitoring != null)
+                                message.disableMonitoring = Boolean(object.disableMonitoring);
                             if (object.monitoringStats) {
                                 if (!Array.isArray(object.monitoringStats))
                                     throw TypeError(".google.cloud.aiplatform.v1beta1.Feature.monitoringStats: array expected");
@@ -183314,6 +184727,16 @@
                                     if (typeof object.monitoringStats[i] !== "object")
                                         throw TypeError(".google.cloud.aiplatform.v1beta1.Feature.monitoringStats: object expected");
                                     message.monitoringStats[i] = $root.google.cloud.aiplatform.v1beta1.FeatureStatsAnomaly.fromObject(object.monitoringStats[i]);
+                                }
+                            }
+                            if (object.monitoringStatsAnomalies) {
+                                if (!Array.isArray(object.monitoringStatsAnomalies))
+                                    throw TypeError(".google.cloud.aiplatform.v1beta1.Feature.monitoringStatsAnomalies: array expected");
+                                message.monitoringStatsAnomalies = [];
+                                for (var i = 0; i < object.monitoringStatsAnomalies.length; ++i) {
+                                    if (typeof object.monitoringStatsAnomalies[i] !== "object")
+                                        throw TypeError(".google.cloud.aiplatform.v1beta1.Feature.monitoringStatsAnomalies: object expected");
+                                    message.monitoringStatsAnomalies[i] = $root.google.cloud.aiplatform.v1beta1.Feature.MonitoringStatsAnomaly.fromObject(object.monitoringStatsAnomalies[i]);
                                 }
                             }
                             return message;
@@ -183332,8 +184755,10 @@
                             if (!options)
                                 options = {};
                             var object = {};
-                            if (options.arrays || options.defaults)
+                            if (options.arrays || options.defaults) {
                                 object.monitoringStats = [];
+                                object.monitoringStatsAnomalies = [];
+                            }
                             if (options.objects || options.defaults)
                                 object.labels = {};
                             if (options.defaults) {
@@ -183344,6 +184769,7 @@
                                 object.updateTime = null;
                                 object.etag = "";
                                 object.monitoringConfig = null;
+                                object.disableMonitoring = false;
                             }
                             if (message.name != null && message.hasOwnProperty("name"))
                                 object.name = message.name;
@@ -183370,6 +184796,13 @@
                                 for (var j = 0; j < message.monitoringStats.length; ++j)
                                     object.monitoringStats[j] = $root.google.cloud.aiplatform.v1beta1.FeatureStatsAnomaly.toObject(message.monitoringStats[j], options);
                             }
+                            if (message.monitoringStatsAnomalies && message.monitoringStatsAnomalies.length) {
+                                object.monitoringStatsAnomalies = [];
+                                for (var j = 0; j < message.monitoringStatsAnomalies.length; ++j)
+                                    object.monitoringStatsAnomalies[j] = $root.google.cloud.aiplatform.v1beta1.Feature.MonitoringStatsAnomaly.toObject(message.monitoringStatsAnomalies[j], options);
+                            }
+                            if (message.disableMonitoring != null && message.hasOwnProperty("disableMonitoring"))
+                                object.disableMonitoring = message.disableMonitoring;
                             return object;
                         };
     
@@ -183383,6 +184816,255 @@
                         Feature.prototype.toJSON = function toJSON() {
                             return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
                         };
+    
+                        Feature.MonitoringStatsAnomaly = (function() {
+    
+                            /**
+                             * Properties of a MonitoringStatsAnomaly.
+                             * @memberof google.cloud.aiplatform.v1beta1.Feature
+                             * @interface IMonitoringStatsAnomaly
+                             * @property {google.cloud.aiplatform.v1beta1.Feature.MonitoringStatsAnomaly.Objective|null} [objective] MonitoringStatsAnomaly objective
+                             * @property {google.cloud.aiplatform.v1beta1.IFeatureStatsAnomaly|null} [featureStatsAnomaly] MonitoringStatsAnomaly featureStatsAnomaly
+                             */
+    
+                            /**
+                             * Constructs a new MonitoringStatsAnomaly.
+                             * @memberof google.cloud.aiplatform.v1beta1.Feature
+                             * @classdesc Represents a MonitoringStatsAnomaly.
+                             * @implements IMonitoringStatsAnomaly
+                             * @constructor
+                             * @param {google.cloud.aiplatform.v1beta1.Feature.IMonitoringStatsAnomaly=} [properties] Properties to set
+                             */
+                            function MonitoringStatsAnomaly(properties) {
+                                if (properties)
+                                    for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                        if (properties[keys[i]] != null)
+                                            this[keys[i]] = properties[keys[i]];
+                            }
+    
+                            /**
+                             * MonitoringStatsAnomaly objective.
+                             * @member {google.cloud.aiplatform.v1beta1.Feature.MonitoringStatsAnomaly.Objective} objective
+                             * @memberof google.cloud.aiplatform.v1beta1.Feature.MonitoringStatsAnomaly
+                             * @instance
+                             */
+                            MonitoringStatsAnomaly.prototype.objective = 0;
+    
+                            /**
+                             * MonitoringStatsAnomaly featureStatsAnomaly.
+                             * @member {google.cloud.aiplatform.v1beta1.IFeatureStatsAnomaly|null|undefined} featureStatsAnomaly
+                             * @memberof google.cloud.aiplatform.v1beta1.Feature.MonitoringStatsAnomaly
+                             * @instance
+                             */
+                            MonitoringStatsAnomaly.prototype.featureStatsAnomaly = null;
+    
+                            /**
+                             * Creates a new MonitoringStatsAnomaly instance using the specified properties.
+                             * @function create
+                             * @memberof google.cloud.aiplatform.v1beta1.Feature.MonitoringStatsAnomaly
+                             * @static
+                             * @param {google.cloud.aiplatform.v1beta1.Feature.IMonitoringStatsAnomaly=} [properties] Properties to set
+                             * @returns {google.cloud.aiplatform.v1beta1.Feature.MonitoringStatsAnomaly} MonitoringStatsAnomaly instance
+                             */
+                            MonitoringStatsAnomaly.create = function create(properties) {
+                                return new MonitoringStatsAnomaly(properties);
+                            };
+    
+                            /**
+                             * Encodes the specified MonitoringStatsAnomaly message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.Feature.MonitoringStatsAnomaly.verify|verify} messages.
+                             * @function encode
+                             * @memberof google.cloud.aiplatform.v1beta1.Feature.MonitoringStatsAnomaly
+                             * @static
+                             * @param {google.cloud.aiplatform.v1beta1.Feature.IMonitoringStatsAnomaly} message MonitoringStatsAnomaly message or plain object to encode
+                             * @param {$protobuf.Writer} [writer] Writer to encode to
+                             * @returns {$protobuf.Writer} Writer
+                             */
+                            MonitoringStatsAnomaly.encode = function encode(message, writer) {
+                                if (!writer)
+                                    writer = $Writer.create();
+                                if (message.objective != null && Object.hasOwnProperty.call(message, "objective"))
+                                    writer.uint32(/* id 1, wireType 0 =*/8).int32(message.objective);
+                                if (message.featureStatsAnomaly != null && Object.hasOwnProperty.call(message, "featureStatsAnomaly"))
+                                    $root.google.cloud.aiplatform.v1beta1.FeatureStatsAnomaly.encode(message.featureStatsAnomaly, writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim();
+                                return writer;
+                            };
+    
+                            /**
+                             * Encodes the specified MonitoringStatsAnomaly message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.Feature.MonitoringStatsAnomaly.verify|verify} messages.
+                             * @function encodeDelimited
+                             * @memberof google.cloud.aiplatform.v1beta1.Feature.MonitoringStatsAnomaly
+                             * @static
+                             * @param {google.cloud.aiplatform.v1beta1.Feature.IMonitoringStatsAnomaly} message MonitoringStatsAnomaly message or plain object to encode
+                             * @param {$protobuf.Writer} [writer] Writer to encode to
+                             * @returns {$protobuf.Writer} Writer
+                             */
+                            MonitoringStatsAnomaly.encodeDelimited = function encodeDelimited(message, writer) {
+                                return this.encode(message, writer).ldelim();
+                            };
+    
+                            /**
+                             * Decodes a MonitoringStatsAnomaly message from the specified reader or buffer.
+                             * @function decode
+                             * @memberof google.cloud.aiplatform.v1beta1.Feature.MonitoringStatsAnomaly
+                             * @static
+                             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                             * @param {number} [length] Message length if known beforehand
+                             * @returns {google.cloud.aiplatform.v1beta1.Feature.MonitoringStatsAnomaly} MonitoringStatsAnomaly
+                             * @throws {Error} If the payload is not a reader or valid buffer
+                             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                             */
+                            MonitoringStatsAnomaly.decode = function decode(reader, length) {
+                                if (!(reader instanceof $Reader))
+                                    reader = $Reader.create(reader);
+                                var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1beta1.Feature.MonitoringStatsAnomaly();
+                                while (reader.pos < end) {
+                                    var tag = reader.uint32();
+                                    switch (tag >>> 3) {
+                                    case 1:
+                                        message.objective = reader.int32();
+                                        break;
+                                    case 2:
+                                        message.featureStatsAnomaly = $root.google.cloud.aiplatform.v1beta1.FeatureStatsAnomaly.decode(reader, reader.uint32());
+                                        break;
+                                    default:
+                                        reader.skipType(tag & 7);
+                                        break;
+                                    }
+                                }
+                                return message;
+                            };
+    
+                            /**
+                             * Decodes a MonitoringStatsAnomaly message from the specified reader or buffer, length delimited.
+                             * @function decodeDelimited
+                             * @memberof google.cloud.aiplatform.v1beta1.Feature.MonitoringStatsAnomaly
+                             * @static
+                             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                             * @returns {google.cloud.aiplatform.v1beta1.Feature.MonitoringStatsAnomaly} MonitoringStatsAnomaly
+                             * @throws {Error} If the payload is not a reader or valid buffer
+                             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                             */
+                            MonitoringStatsAnomaly.decodeDelimited = function decodeDelimited(reader) {
+                                if (!(reader instanceof $Reader))
+                                    reader = new $Reader(reader);
+                                return this.decode(reader, reader.uint32());
+                            };
+    
+                            /**
+                             * Verifies a MonitoringStatsAnomaly message.
+                             * @function verify
+                             * @memberof google.cloud.aiplatform.v1beta1.Feature.MonitoringStatsAnomaly
+                             * @static
+                             * @param {Object.<string,*>} message Plain object to verify
+                             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                             */
+                            MonitoringStatsAnomaly.verify = function verify(message) {
+                                if (typeof message !== "object" || message === null)
+                                    return "object expected";
+                                if (message.objective != null && message.hasOwnProperty("objective"))
+                                    switch (message.objective) {
+                                    default:
+                                        return "objective: enum value expected";
+                                    case 0:
+                                    case 1:
+                                    case 2:
+                                        break;
+                                    }
+                                if (message.featureStatsAnomaly != null && message.hasOwnProperty("featureStatsAnomaly")) {
+                                    var error = $root.google.cloud.aiplatform.v1beta1.FeatureStatsAnomaly.verify(message.featureStatsAnomaly);
+                                    if (error)
+                                        return "featureStatsAnomaly." + error;
+                                }
+                                return null;
+                            };
+    
+                            /**
+                             * Creates a MonitoringStatsAnomaly message from a plain object. Also converts values to their respective internal types.
+                             * @function fromObject
+                             * @memberof google.cloud.aiplatform.v1beta1.Feature.MonitoringStatsAnomaly
+                             * @static
+                             * @param {Object.<string,*>} object Plain object
+                             * @returns {google.cloud.aiplatform.v1beta1.Feature.MonitoringStatsAnomaly} MonitoringStatsAnomaly
+                             */
+                            MonitoringStatsAnomaly.fromObject = function fromObject(object) {
+                                if (object instanceof $root.google.cloud.aiplatform.v1beta1.Feature.MonitoringStatsAnomaly)
+                                    return object;
+                                var message = new $root.google.cloud.aiplatform.v1beta1.Feature.MonitoringStatsAnomaly();
+                                switch (object.objective) {
+                                case "OBJECTIVE_UNSPECIFIED":
+                                case 0:
+                                    message.objective = 0;
+                                    break;
+                                case "IMPORT_FEATURE_ANALYSIS":
+                                case 1:
+                                    message.objective = 1;
+                                    break;
+                                case "SNAPSHOT_ANALYSIS":
+                                case 2:
+                                    message.objective = 2;
+                                    break;
+                                }
+                                if (object.featureStatsAnomaly != null) {
+                                    if (typeof object.featureStatsAnomaly !== "object")
+                                        throw TypeError(".google.cloud.aiplatform.v1beta1.Feature.MonitoringStatsAnomaly.featureStatsAnomaly: object expected");
+                                    message.featureStatsAnomaly = $root.google.cloud.aiplatform.v1beta1.FeatureStatsAnomaly.fromObject(object.featureStatsAnomaly);
+                                }
+                                return message;
+                            };
+    
+                            /**
+                             * Creates a plain object from a MonitoringStatsAnomaly message. Also converts values to other types if specified.
+                             * @function toObject
+                             * @memberof google.cloud.aiplatform.v1beta1.Feature.MonitoringStatsAnomaly
+                             * @static
+                             * @param {google.cloud.aiplatform.v1beta1.Feature.MonitoringStatsAnomaly} message MonitoringStatsAnomaly
+                             * @param {$protobuf.IConversionOptions} [options] Conversion options
+                             * @returns {Object.<string,*>} Plain object
+                             */
+                            MonitoringStatsAnomaly.toObject = function toObject(message, options) {
+                                if (!options)
+                                    options = {};
+                                var object = {};
+                                if (options.defaults) {
+                                    object.objective = options.enums === String ? "OBJECTIVE_UNSPECIFIED" : 0;
+                                    object.featureStatsAnomaly = null;
+                                }
+                                if (message.objective != null && message.hasOwnProperty("objective"))
+                                    object.objective = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.Feature.MonitoringStatsAnomaly.Objective[message.objective] : message.objective;
+                                if (message.featureStatsAnomaly != null && message.hasOwnProperty("featureStatsAnomaly"))
+                                    object.featureStatsAnomaly = $root.google.cloud.aiplatform.v1beta1.FeatureStatsAnomaly.toObject(message.featureStatsAnomaly, options);
+                                return object;
+                            };
+    
+                            /**
+                             * Converts this MonitoringStatsAnomaly to JSON.
+                             * @function toJSON
+                             * @memberof google.cloud.aiplatform.v1beta1.Feature.MonitoringStatsAnomaly
+                             * @instance
+                             * @returns {Object.<string,*>} JSON object
+                             */
+                            MonitoringStatsAnomaly.prototype.toJSON = function toJSON() {
+                                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                            };
+    
+                            /**
+                             * Objective enum.
+                             * @name google.cloud.aiplatform.v1beta1.Feature.MonitoringStatsAnomaly.Objective
+                             * @enum {number}
+                             * @property {number} OBJECTIVE_UNSPECIFIED=0 OBJECTIVE_UNSPECIFIED value
+                             * @property {number} IMPORT_FEATURE_ANALYSIS=1 IMPORT_FEATURE_ANALYSIS value
+                             * @property {number} SNAPSHOT_ANALYSIS=2 SNAPSHOT_ANALYSIS value
+                             */
+                            MonitoringStatsAnomaly.Objective = (function() {
+                                var valuesById = {}, values = Object.create(valuesById);
+                                values[valuesById[0] = "OBJECTIVE_UNSPECIFIED"] = 0;
+                                values[valuesById[1] = "IMPORT_FEATURE_ANALYSIS"] = 1;
+                                values[valuesById[2] = "SNAPSHOT_ANALYSIS"] = 2;
+                                return values;
+                            })();
+    
+                            return MonitoringStatsAnomaly;
+                        })();
     
                         /**
                          * ValueType enum.
@@ -183424,6 +185106,9 @@
                          * @memberof google.cloud.aiplatform.v1beta1
                          * @interface IFeaturestoreMonitoringConfig
                          * @property {google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ISnapshotAnalysis|null} [snapshotAnalysis] FeaturestoreMonitoringConfig snapshotAnalysis
+                         * @property {google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.IImportFeaturesAnalysis|null} [importFeaturesAnalysis] FeaturestoreMonitoringConfig importFeaturesAnalysis
+                         * @property {google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.IThresholdConfig|null} [numericalThresholdConfig] FeaturestoreMonitoringConfig numericalThresholdConfig
+                         * @property {google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.IThresholdConfig|null} [categoricalThresholdConfig] FeaturestoreMonitoringConfig categoricalThresholdConfig
                          */
     
                         /**
@@ -183448,6 +185133,30 @@
                          * @instance
                          */
                         FeaturestoreMonitoringConfig.prototype.snapshotAnalysis = null;
+    
+                        /**
+                         * FeaturestoreMonitoringConfig importFeaturesAnalysis.
+                         * @member {google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.IImportFeaturesAnalysis|null|undefined} importFeaturesAnalysis
+                         * @memberof google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig
+                         * @instance
+                         */
+                        FeaturestoreMonitoringConfig.prototype.importFeaturesAnalysis = null;
+    
+                        /**
+                         * FeaturestoreMonitoringConfig numericalThresholdConfig.
+                         * @member {google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.IThresholdConfig|null|undefined} numericalThresholdConfig
+                         * @memberof google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig
+                         * @instance
+                         */
+                        FeaturestoreMonitoringConfig.prototype.numericalThresholdConfig = null;
+    
+                        /**
+                         * FeaturestoreMonitoringConfig categoricalThresholdConfig.
+                         * @member {google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.IThresholdConfig|null|undefined} categoricalThresholdConfig
+                         * @memberof google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig
+                         * @instance
+                         */
+                        FeaturestoreMonitoringConfig.prototype.categoricalThresholdConfig = null;
     
                         /**
                          * Creates a new FeaturestoreMonitoringConfig instance using the specified properties.
@@ -183475,6 +185184,12 @@
                                 writer = $Writer.create();
                             if (message.snapshotAnalysis != null && Object.hasOwnProperty.call(message, "snapshotAnalysis"))
                                 $root.google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.SnapshotAnalysis.encode(message.snapshotAnalysis, writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+                            if (message.importFeaturesAnalysis != null && Object.hasOwnProperty.call(message, "importFeaturesAnalysis"))
+                                $root.google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.encode(message.importFeaturesAnalysis, writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim();
+                            if (message.numericalThresholdConfig != null && Object.hasOwnProperty.call(message, "numericalThresholdConfig"))
+                                $root.google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ThresholdConfig.encode(message.numericalThresholdConfig, writer.uint32(/* id 3, wireType 2 =*/26).fork()).ldelim();
+                            if (message.categoricalThresholdConfig != null && Object.hasOwnProperty.call(message, "categoricalThresholdConfig"))
+                                $root.google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ThresholdConfig.encode(message.categoricalThresholdConfig, writer.uint32(/* id 4, wireType 2 =*/34).fork()).ldelim();
                             return writer;
                         };
     
@@ -183511,6 +185226,15 @@
                                 switch (tag >>> 3) {
                                 case 1:
                                     message.snapshotAnalysis = $root.google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.SnapshotAnalysis.decode(reader, reader.uint32());
+                                    break;
+                                case 2:
+                                    message.importFeaturesAnalysis = $root.google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.decode(reader, reader.uint32());
+                                    break;
+                                case 3:
+                                    message.numericalThresholdConfig = $root.google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ThresholdConfig.decode(reader, reader.uint32());
+                                    break;
+                                case 4:
+                                    message.categoricalThresholdConfig = $root.google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ThresholdConfig.decode(reader, reader.uint32());
                                     break;
                                 default:
                                     reader.skipType(tag & 7);
@@ -183552,6 +185276,21 @@
                                 if (error)
                                     return "snapshotAnalysis." + error;
                             }
+                            if (message.importFeaturesAnalysis != null && message.hasOwnProperty("importFeaturesAnalysis")) {
+                                var error = $root.google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.verify(message.importFeaturesAnalysis);
+                                if (error)
+                                    return "importFeaturesAnalysis." + error;
+                            }
+                            if (message.numericalThresholdConfig != null && message.hasOwnProperty("numericalThresholdConfig")) {
+                                var error = $root.google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ThresholdConfig.verify(message.numericalThresholdConfig);
+                                if (error)
+                                    return "numericalThresholdConfig." + error;
+                            }
+                            if (message.categoricalThresholdConfig != null && message.hasOwnProperty("categoricalThresholdConfig")) {
+                                var error = $root.google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ThresholdConfig.verify(message.categoricalThresholdConfig);
+                                if (error)
+                                    return "categoricalThresholdConfig." + error;
+                            }
                             return null;
                         };
     
@@ -183572,6 +185311,21 @@
                                     throw TypeError(".google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.snapshotAnalysis: object expected");
                                 message.snapshotAnalysis = $root.google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.SnapshotAnalysis.fromObject(object.snapshotAnalysis);
                             }
+                            if (object.importFeaturesAnalysis != null) {
+                                if (typeof object.importFeaturesAnalysis !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.importFeaturesAnalysis: object expected");
+                                message.importFeaturesAnalysis = $root.google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.fromObject(object.importFeaturesAnalysis);
+                            }
+                            if (object.numericalThresholdConfig != null) {
+                                if (typeof object.numericalThresholdConfig !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.numericalThresholdConfig: object expected");
+                                message.numericalThresholdConfig = $root.google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ThresholdConfig.fromObject(object.numericalThresholdConfig);
+                            }
+                            if (object.categoricalThresholdConfig != null) {
+                                if (typeof object.categoricalThresholdConfig !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.categoricalThresholdConfig: object expected");
+                                message.categoricalThresholdConfig = $root.google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ThresholdConfig.fromObject(object.categoricalThresholdConfig);
+                            }
                             return message;
                         };
     
@@ -183588,10 +185342,20 @@
                             if (!options)
                                 options = {};
                             var object = {};
-                            if (options.defaults)
+                            if (options.defaults) {
                                 object.snapshotAnalysis = null;
+                                object.importFeaturesAnalysis = null;
+                                object.numericalThresholdConfig = null;
+                                object.categoricalThresholdConfig = null;
+                            }
                             if (message.snapshotAnalysis != null && message.hasOwnProperty("snapshotAnalysis"))
                                 object.snapshotAnalysis = $root.google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.SnapshotAnalysis.toObject(message.snapshotAnalysis, options);
+                            if (message.importFeaturesAnalysis != null && message.hasOwnProperty("importFeaturesAnalysis"))
+                                object.importFeaturesAnalysis = $root.google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.toObject(message.importFeaturesAnalysis, options);
+                            if (message.numericalThresholdConfig != null && message.hasOwnProperty("numericalThresholdConfig"))
+                                object.numericalThresholdConfig = $root.google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ThresholdConfig.toObject(message.numericalThresholdConfig, options);
+                            if (message.categoricalThresholdConfig != null && message.hasOwnProperty("categoricalThresholdConfig"))
+                                object.categoricalThresholdConfig = $root.google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ThresholdConfig.toObject(message.categoricalThresholdConfig, options);
                             return object;
                         };
     
@@ -183615,6 +185379,7 @@
                              * @property {boolean|null} [disabled] SnapshotAnalysis disabled
                              * @property {google.protobuf.IDuration|null} [monitoringInterval] SnapshotAnalysis monitoringInterval
                              * @property {number|null} [monitoringIntervalDays] SnapshotAnalysis monitoringIntervalDays
+                             * @property {number|null} [stalenessDays] SnapshotAnalysis stalenessDays
                              */
     
                             /**
@@ -183657,6 +185422,14 @@
                             SnapshotAnalysis.prototype.monitoringIntervalDays = 0;
     
                             /**
+                             * SnapshotAnalysis stalenessDays.
+                             * @member {number} stalenessDays
+                             * @memberof google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.SnapshotAnalysis
+                             * @instance
+                             */
+                            SnapshotAnalysis.prototype.stalenessDays = 0;
+    
+                            /**
                              * Creates a new SnapshotAnalysis instance using the specified properties.
                              * @function create
                              * @memberof google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.SnapshotAnalysis
@@ -183686,6 +185459,8 @@
                                     $root.google.protobuf.Duration.encode(message.monitoringInterval, writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim();
                                 if (message.monitoringIntervalDays != null && Object.hasOwnProperty.call(message, "monitoringIntervalDays"))
                                     writer.uint32(/* id 3, wireType 0 =*/24).int32(message.monitoringIntervalDays);
+                                if (message.stalenessDays != null && Object.hasOwnProperty.call(message, "stalenessDays"))
+                                    writer.uint32(/* id 4, wireType 0 =*/32).int32(message.stalenessDays);
                                 return writer;
                             };
     
@@ -183728,6 +185503,9 @@
                                         break;
                                     case 3:
                                         message.monitoringIntervalDays = reader.int32();
+                                        break;
+                                    case 4:
+                                        message.stalenessDays = reader.int32();
                                         break;
                                     default:
                                         reader.skipType(tag & 7);
@@ -183775,6 +185553,9 @@
                                 if (message.monitoringIntervalDays != null && message.hasOwnProperty("monitoringIntervalDays"))
                                     if (!$util.isInteger(message.monitoringIntervalDays))
                                         return "monitoringIntervalDays: integer expected";
+                                if (message.stalenessDays != null && message.hasOwnProperty("stalenessDays"))
+                                    if (!$util.isInteger(message.stalenessDays))
+                                        return "stalenessDays: integer expected";
                                 return null;
                             };
     
@@ -183799,6 +185580,8 @@
                                 }
                                 if (object.monitoringIntervalDays != null)
                                     message.monitoringIntervalDays = object.monitoringIntervalDays | 0;
+                                if (object.stalenessDays != null)
+                                    message.stalenessDays = object.stalenessDays | 0;
                                 return message;
                             };
     
@@ -183819,6 +185602,7 @@
                                     object.disabled = false;
                                     object.monitoringInterval = null;
                                     object.monitoringIntervalDays = 0;
+                                    object.stalenessDays = 0;
                                 }
                                 if (message.disabled != null && message.hasOwnProperty("disabled"))
                                     object.disabled = message.disabled;
@@ -183826,6 +185610,8 @@
                                     object.monitoringInterval = $root.google.protobuf.Duration.toObject(message.monitoringInterval, options);
                                 if (message.monitoringIntervalDays != null && message.hasOwnProperty("monitoringIntervalDays"))
                                     object.monitoringIntervalDays = message.monitoringIntervalDays;
+                                if (message.stalenessDays != null && message.hasOwnProperty("stalenessDays"))
+                                    object.stalenessDays = message.stalenessDays;
                                 return object;
                             };
     
@@ -183841,6 +185627,503 @@
                             };
     
                             return SnapshotAnalysis;
+                        })();
+    
+                        FeaturestoreMonitoringConfig.ImportFeaturesAnalysis = (function() {
+    
+                            /**
+                             * Properties of an ImportFeaturesAnalysis.
+                             * @memberof google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig
+                             * @interface IImportFeaturesAnalysis
+                             * @property {google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.State|null} [state] ImportFeaturesAnalysis state
+                             * @property {google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.Baseline|null} [anomalyDetectionBaseline] ImportFeaturesAnalysis anomalyDetectionBaseline
+                             */
+    
+                            /**
+                             * Constructs a new ImportFeaturesAnalysis.
+                             * @memberof google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig
+                             * @classdesc Represents an ImportFeaturesAnalysis.
+                             * @implements IImportFeaturesAnalysis
+                             * @constructor
+                             * @param {google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.IImportFeaturesAnalysis=} [properties] Properties to set
+                             */
+                            function ImportFeaturesAnalysis(properties) {
+                                if (properties)
+                                    for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                        if (properties[keys[i]] != null)
+                                            this[keys[i]] = properties[keys[i]];
+                            }
+    
+                            /**
+                             * ImportFeaturesAnalysis state.
+                             * @member {google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.State} state
+                             * @memberof google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis
+                             * @instance
+                             */
+                            ImportFeaturesAnalysis.prototype.state = 0;
+    
+                            /**
+                             * ImportFeaturesAnalysis anomalyDetectionBaseline.
+                             * @member {google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.Baseline} anomalyDetectionBaseline
+                             * @memberof google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis
+                             * @instance
+                             */
+                            ImportFeaturesAnalysis.prototype.anomalyDetectionBaseline = 0;
+    
+                            /**
+                             * Creates a new ImportFeaturesAnalysis instance using the specified properties.
+                             * @function create
+                             * @memberof google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis
+                             * @static
+                             * @param {google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.IImportFeaturesAnalysis=} [properties] Properties to set
+                             * @returns {google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis} ImportFeaturesAnalysis instance
+                             */
+                            ImportFeaturesAnalysis.create = function create(properties) {
+                                return new ImportFeaturesAnalysis(properties);
+                            };
+    
+                            /**
+                             * Encodes the specified ImportFeaturesAnalysis message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.verify|verify} messages.
+                             * @function encode
+                             * @memberof google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis
+                             * @static
+                             * @param {google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.IImportFeaturesAnalysis} message ImportFeaturesAnalysis message or plain object to encode
+                             * @param {$protobuf.Writer} [writer] Writer to encode to
+                             * @returns {$protobuf.Writer} Writer
+                             */
+                            ImportFeaturesAnalysis.encode = function encode(message, writer) {
+                                if (!writer)
+                                    writer = $Writer.create();
+                                if (message.state != null && Object.hasOwnProperty.call(message, "state"))
+                                    writer.uint32(/* id 1, wireType 0 =*/8).int32(message.state);
+                                if (message.anomalyDetectionBaseline != null && Object.hasOwnProperty.call(message, "anomalyDetectionBaseline"))
+                                    writer.uint32(/* id 2, wireType 0 =*/16).int32(message.anomalyDetectionBaseline);
+                                return writer;
+                            };
+    
+                            /**
+                             * Encodes the specified ImportFeaturesAnalysis message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.verify|verify} messages.
+                             * @function encodeDelimited
+                             * @memberof google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis
+                             * @static
+                             * @param {google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.IImportFeaturesAnalysis} message ImportFeaturesAnalysis message or plain object to encode
+                             * @param {$protobuf.Writer} [writer] Writer to encode to
+                             * @returns {$protobuf.Writer} Writer
+                             */
+                            ImportFeaturesAnalysis.encodeDelimited = function encodeDelimited(message, writer) {
+                                return this.encode(message, writer).ldelim();
+                            };
+    
+                            /**
+                             * Decodes an ImportFeaturesAnalysis message from the specified reader or buffer.
+                             * @function decode
+                             * @memberof google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis
+                             * @static
+                             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                             * @param {number} [length] Message length if known beforehand
+                             * @returns {google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis} ImportFeaturesAnalysis
+                             * @throws {Error} If the payload is not a reader or valid buffer
+                             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                             */
+                            ImportFeaturesAnalysis.decode = function decode(reader, length) {
+                                if (!(reader instanceof $Reader))
+                                    reader = $Reader.create(reader);
+                                var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis();
+                                while (reader.pos < end) {
+                                    var tag = reader.uint32();
+                                    switch (tag >>> 3) {
+                                    case 1:
+                                        message.state = reader.int32();
+                                        break;
+                                    case 2:
+                                        message.anomalyDetectionBaseline = reader.int32();
+                                        break;
+                                    default:
+                                        reader.skipType(tag & 7);
+                                        break;
+                                    }
+                                }
+                                return message;
+                            };
+    
+                            /**
+                             * Decodes an ImportFeaturesAnalysis message from the specified reader or buffer, length delimited.
+                             * @function decodeDelimited
+                             * @memberof google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis
+                             * @static
+                             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                             * @returns {google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis} ImportFeaturesAnalysis
+                             * @throws {Error} If the payload is not a reader or valid buffer
+                             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                             */
+                            ImportFeaturesAnalysis.decodeDelimited = function decodeDelimited(reader) {
+                                if (!(reader instanceof $Reader))
+                                    reader = new $Reader(reader);
+                                return this.decode(reader, reader.uint32());
+                            };
+    
+                            /**
+                             * Verifies an ImportFeaturesAnalysis message.
+                             * @function verify
+                             * @memberof google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis
+                             * @static
+                             * @param {Object.<string,*>} message Plain object to verify
+                             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                             */
+                            ImportFeaturesAnalysis.verify = function verify(message) {
+                                if (typeof message !== "object" || message === null)
+                                    return "object expected";
+                                if (message.state != null && message.hasOwnProperty("state"))
+                                    switch (message.state) {
+                                    default:
+                                        return "state: enum value expected";
+                                    case 0:
+                                    case 1:
+                                    case 2:
+                                    case 3:
+                                        break;
+                                    }
+                                if (message.anomalyDetectionBaseline != null && message.hasOwnProperty("anomalyDetectionBaseline"))
+                                    switch (message.anomalyDetectionBaseline) {
+                                    default:
+                                        return "anomalyDetectionBaseline: enum value expected";
+                                    case 0:
+                                    case 1:
+                                    case 2:
+                                    case 3:
+                                        break;
+                                    }
+                                return null;
+                            };
+    
+                            /**
+                             * Creates an ImportFeaturesAnalysis message from a plain object. Also converts values to their respective internal types.
+                             * @function fromObject
+                             * @memberof google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis
+                             * @static
+                             * @param {Object.<string,*>} object Plain object
+                             * @returns {google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis} ImportFeaturesAnalysis
+                             */
+                            ImportFeaturesAnalysis.fromObject = function fromObject(object) {
+                                if (object instanceof $root.google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis)
+                                    return object;
+                                var message = new $root.google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis();
+                                switch (object.state) {
+                                case "STATE_UNSPECIFIED":
+                                case 0:
+                                    message.state = 0;
+                                    break;
+                                case "DEFAULT":
+                                case 1:
+                                    message.state = 1;
+                                    break;
+                                case "ENABLED":
+                                case 2:
+                                    message.state = 2;
+                                    break;
+                                case "DISABLED":
+                                case 3:
+                                    message.state = 3;
+                                    break;
+                                }
+                                switch (object.anomalyDetectionBaseline) {
+                                case "BASELINE_UNSPECIFIED":
+                                case 0:
+                                    message.anomalyDetectionBaseline = 0;
+                                    break;
+                                case "LATEST_STATS":
+                                case 1:
+                                    message.anomalyDetectionBaseline = 1;
+                                    break;
+                                case "MOST_RECENT_SNAPSHOT_STATS":
+                                case 2:
+                                    message.anomalyDetectionBaseline = 2;
+                                    break;
+                                case "PREVIOUS_IMPORT_FEATURES_STATS":
+                                case 3:
+                                    message.anomalyDetectionBaseline = 3;
+                                    break;
+                                }
+                                return message;
+                            };
+    
+                            /**
+                             * Creates a plain object from an ImportFeaturesAnalysis message. Also converts values to other types if specified.
+                             * @function toObject
+                             * @memberof google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis
+                             * @static
+                             * @param {google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis} message ImportFeaturesAnalysis
+                             * @param {$protobuf.IConversionOptions} [options] Conversion options
+                             * @returns {Object.<string,*>} Plain object
+                             */
+                            ImportFeaturesAnalysis.toObject = function toObject(message, options) {
+                                if (!options)
+                                    options = {};
+                                var object = {};
+                                if (options.defaults) {
+                                    object.state = options.enums === String ? "STATE_UNSPECIFIED" : 0;
+                                    object.anomalyDetectionBaseline = options.enums === String ? "BASELINE_UNSPECIFIED" : 0;
+                                }
+                                if (message.state != null && message.hasOwnProperty("state"))
+                                    object.state = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.State[message.state] : message.state;
+                                if (message.anomalyDetectionBaseline != null && message.hasOwnProperty("anomalyDetectionBaseline"))
+                                    object.anomalyDetectionBaseline = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.Baseline[message.anomalyDetectionBaseline] : message.anomalyDetectionBaseline;
+                                return object;
+                            };
+    
+                            /**
+                             * Converts this ImportFeaturesAnalysis to JSON.
+                             * @function toJSON
+                             * @memberof google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis
+                             * @instance
+                             * @returns {Object.<string,*>} JSON object
+                             */
+                            ImportFeaturesAnalysis.prototype.toJSON = function toJSON() {
+                                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                            };
+    
+                            /**
+                             * State enum.
+                             * @name google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.State
+                             * @enum {number}
+                             * @property {number} STATE_UNSPECIFIED=0 STATE_UNSPECIFIED value
+                             * @property {number} DEFAULT=1 DEFAULT value
+                             * @property {number} ENABLED=2 ENABLED value
+                             * @property {number} DISABLED=3 DISABLED value
+                             */
+                            ImportFeaturesAnalysis.State = (function() {
+                                var valuesById = {}, values = Object.create(valuesById);
+                                values[valuesById[0] = "STATE_UNSPECIFIED"] = 0;
+                                values[valuesById[1] = "DEFAULT"] = 1;
+                                values[valuesById[2] = "ENABLED"] = 2;
+                                values[valuesById[3] = "DISABLED"] = 3;
+                                return values;
+                            })();
+    
+                            /**
+                             * Baseline enum.
+                             * @name google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.Baseline
+                             * @enum {number}
+                             * @property {number} BASELINE_UNSPECIFIED=0 BASELINE_UNSPECIFIED value
+                             * @property {number} LATEST_STATS=1 LATEST_STATS value
+                             * @property {number} MOST_RECENT_SNAPSHOT_STATS=2 MOST_RECENT_SNAPSHOT_STATS value
+                             * @property {number} PREVIOUS_IMPORT_FEATURES_STATS=3 PREVIOUS_IMPORT_FEATURES_STATS value
+                             */
+                            ImportFeaturesAnalysis.Baseline = (function() {
+                                var valuesById = {}, values = Object.create(valuesById);
+                                values[valuesById[0] = "BASELINE_UNSPECIFIED"] = 0;
+                                values[valuesById[1] = "LATEST_STATS"] = 1;
+                                values[valuesById[2] = "MOST_RECENT_SNAPSHOT_STATS"] = 2;
+                                values[valuesById[3] = "PREVIOUS_IMPORT_FEATURES_STATS"] = 3;
+                                return values;
+                            })();
+    
+                            return ImportFeaturesAnalysis;
+                        })();
+    
+                        FeaturestoreMonitoringConfig.ThresholdConfig = (function() {
+    
+                            /**
+                             * Properties of a ThresholdConfig.
+                             * @memberof google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig
+                             * @interface IThresholdConfig
+                             * @property {number|null} [value] ThresholdConfig value
+                             */
+    
+                            /**
+                             * Constructs a new ThresholdConfig.
+                             * @memberof google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig
+                             * @classdesc Represents a ThresholdConfig.
+                             * @implements IThresholdConfig
+                             * @constructor
+                             * @param {google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.IThresholdConfig=} [properties] Properties to set
+                             */
+                            function ThresholdConfig(properties) {
+                                if (properties)
+                                    for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                        if (properties[keys[i]] != null)
+                                            this[keys[i]] = properties[keys[i]];
+                            }
+    
+                            /**
+                             * ThresholdConfig value.
+                             * @member {number|null|undefined} value
+                             * @memberof google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ThresholdConfig
+                             * @instance
+                             */
+                            ThresholdConfig.prototype.value = null;
+    
+                            // OneOf field names bound to virtual getters and setters
+                            var $oneOfFields;
+    
+                            /**
+                             * ThresholdConfig threshold.
+                             * @member {"value"|undefined} threshold
+                             * @memberof google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ThresholdConfig
+                             * @instance
+                             */
+                            Object.defineProperty(ThresholdConfig.prototype, "threshold", {
+                                get: $util.oneOfGetter($oneOfFields = ["value"]),
+                                set: $util.oneOfSetter($oneOfFields)
+                            });
+    
+                            /**
+                             * Creates a new ThresholdConfig instance using the specified properties.
+                             * @function create
+                             * @memberof google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ThresholdConfig
+                             * @static
+                             * @param {google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.IThresholdConfig=} [properties] Properties to set
+                             * @returns {google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ThresholdConfig} ThresholdConfig instance
+                             */
+                            ThresholdConfig.create = function create(properties) {
+                                return new ThresholdConfig(properties);
+                            };
+    
+                            /**
+                             * Encodes the specified ThresholdConfig message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ThresholdConfig.verify|verify} messages.
+                             * @function encode
+                             * @memberof google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ThresholdConfig
+                             * @static
+                             * @param {google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.IThresholdConfig} message ThresholdConfig message or plain object to encode
+                             * @param {$protobuf.Writer} [writer] Writer to encode to
+                             * @returns {$protobuf.Writer} Writer
+                             */
+                            ThresholdConfig.encode = function encode(message, writer) {
+                                if (!writer)
+                                    writer = $Writer.create();
+                                if (message.value != null && Object.hasOwnProperty.call(message, "value"))
+                                    writer.uint32(/* id 1, wireType 1 =*/9).double(message.value);
+                                return writer;
+                            };
+    
+                            /**
+                             * Encodes the specified ThresholdConfig message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ThresholdConfig.verify|verify} messages.
+                             * @function encodeDelimited
+                             * @memberof google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ThresholdConfig
+                             * @static
+                             * @param {google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.IThresholdConfig} message ThresholdConfig message or plain object to encode
+                             * @param {$protobuf.Writer} [writer] Writer to encode to
+                             * @returns {$protobuf.Writer} Writer
+                             */
+                            ThresholdConfig.encodeDelimited = function encodeDelimited(message, writer) {
+                                return this.encode(message, writer).ldelim();
+                            };
+    
+                            /**
+                             * Decodes a ThresholdConfig message from the specified reader or buffer.
+                             * @function decode
+                             * @memberof google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ThresholdConfig
+                             * @static
+                             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                             * @param {number} [length] Message length if known beforehand
+                             * @returns {google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ThresholdConfig} ThresholdConfig
+                             * @throws {Error} If the payload is not a reader or valid buffer
+                             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                             */
+                            ThresholdConfig.decode = function decode(reader, length) {
+                                if (!(reader instanceof $Reader))
+                                    reader = $Reader.create(reader);
+                                var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ThresholdConfig();
+                                while (reader.pos < end) {
+                                    var tag = reader.uint32();
+                                    switch (tag >>> 3) {
+                                    case 1:
+                                        message.value = reader.double();
+                                        break;
+                                    default:
+                                        reader.skipType(tag & 7);
+                                        break;
+                                    }
+                                }
+                                return message;
+                            };
+    
+                            /**
+                             * Decodes a ThresholdConfig message from the specified reader or buffer, length delimited.
+                             * @function decodeDelimited
+                             * @memberof google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ThresholdConfig
+                             * @static
+                             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                             * @returns {google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ThresholdConfig} ThresholdConfig
+                             * @throws {Error} If the payload is not a reader or valid buffer
+                             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                             */
+                            ThresholdConfig.decodeDelimited = function decodeDelimited(reader) {
+                                if (!(reader instanceof $Reader))
+                                    reader = new $Reader(reader);
+                                return this.decode(reader, reader.uint32());
+                            };
+    
+                            /**
+                             * Verifies a ThresholdConfig message.
+                             * @function verify
+                             * @memberof google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ThresholdConfig
+                             * @static
+                             * @param {Object.<string,*>} message Plain object to verify
+                             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                             */
+                            ThresholdConfig.verify = function verify(message) {
+                                if (typeof message !== "object" || message === null)
+                                    return "object expected";
+                                var properties = {};
+                                if (message.value != null && message.hasOwnProperty("value")) {
+                                    properties.threshold = 1;
+                                    if (typeof message.value !== "number")
+                                        return "value: number expected";
+                                }
+                                return null;
+                            };
+    
+                            /**
+                             * Creates a ThresholdConfig message from a plain object. Also converts values to their respective internal types.
+                             * @function fromObject
+                             * @memberof google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ThresholdConfig
+                             * @static
+                             * @param {Object.<string,*>} object Plain object
+                             * @returns {google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ThresholdConfig} ThresholdConfig
+                             */
+                            ThresholdConfig.fromObject = function fromObject(object) {
+                                if (object instanceof $root.google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ThresholdConfig)
+                                    return object;
+                                var message = new $root.google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ThresholdConfig();
+                                if (object.value != null)
+                                    message.value = Number(object.value);
+                                return message;
+                            };
+    
+                            /**
+                             * Creates a plain object from a ThresholdConfig message. Also converts values to other types if specified.
+                             * @function toObject
+                             * @memberof google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ThresholdConfig
+                             * @static
+                             * @param {google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ThresholdConfig} message ThresholdConfig
+                             * @param {$protobuf.IConversionOptions} [options] Conversion options
+                             * @returns {Object.<string,*>} Plain object
+                             */
+                            ThresholdConfig.toObject = function toObject(message, options) {
+                                if (!options)
+                                    options = {};
+                                var object = {};
+                                if (message.value != null && message.hasOwnProperty("value")) {
+                                    object.value = options.json && !isFinite(message.value) ? String(message.value) : message.value;
+                                    if (options.oneofs)
+                                        object.threshold = "value";
+                                }
+                                return object;
+                            };
+    
+                            /**
+                             * Converts this ThresholdConfig to JSON.
+                             * @function toJSON
+                             * @memberof google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ThresholdConfig
+                             * @instance
+                             * @returns {Object.<string,*>} JSON object
+                             */
+                            ThresholdConfig.prototype.toJSON = function toJSON() {
+                                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                            };
+    
+                            return ThresholdConfig;
                         })();
     
                         return FeaturestoreMonitoringConfig;
@@ -191515,6 +193798,7 @@
                          * @property {Array.<google.cloud.aiplatform.v1beta1.ImportFeatureValuesRequest.IFeatureSpec>|null} [featureSpecs] ImportFeatureValuesRequest featureSpecs
                          * @property {boolean|null} [disableOnlineServing] ImportFeatureValuesRequest disableOnlineServing
                          * @property {number|null} [workerCount] ImportFeatureValuesRequest workerCount
+                         * @property {boolean|null} [disableIngestionAnalysis] ImportFeatureValuesRequest disableIngestionAnalysis
                          */
     
                         /**
@@ -191613,6 +193897,14 @@
                          */
                         ImportFeatureValuesRequest.prototype.workerCount = 0;
     
+                        /**
+                         * ImportFeatureValuesRequest disableIngestionAnalysis.
+                         * @member {boolean} disableIngestionAnalysis
+                         * @memberof google.cloud.aiplatform.v1beta1.ImportFeatureValuesRequest
+                         * @instance
+                         */
+                        ImportFeatureValuesRequest.prototype.disableIngestionAnalysis = false;
+    
                         // OneOf field names bound to virtual getters and setters
                         var $oneOfFields;
     
@@ -191683,6 +193975,8 @@
                                 writer.uint32(/* id 9, wireType 0 =*/72).bool(message.disableOnlineServing);
                             if (message.workerCount != null && Object.hasOwnProperty.call(message, "workerCount"))
                                 writer.uint32(/* id 11, wireType 0 =*/88).int32(message.workerCount);
+                            if (message.disableIngestionAnalysis != null && Object.hasOwnProperty.call(message, "disableIngestionAnalysis"))
+                                writer.uint32(/* id 12, wireType 0 =*/96).bool(message.disableIngestionAnalysis);
                             return writer;
                         };
     
@@ -191748,6 +194042,9 @@
                                     break;
                                 case 11:
                                     message.workerCount = reader.int32();
+                                    break;
+                                case 12:
+                                    message.disableIngestionAnalysis = reader.bool();
                                     break;
                                 default:
                                     reader.skipType(tag & 7);
@@ -191849,6 +194146,9 @@
                             if (message.workerCount != null && message.hasOwnProperty("workerCount"))
                                 if (!$util.isInteger(message.workerCount))
                                     return "workerCount: integer expected";
+                            if (message.disableIngestionAnalysis != null && message.hasOwnProperty("disableIngestionAnalysis"))
+                                if (typeof message.disableIngestionAnalysis !== "boolean")
+                                    return "disableIngestionAnalysis: boolean expected";
                             return null;
                         };
     
@@ -191904,6 +194204,8 @@
                                 message.disableOnlineServing = Boolean(object.disableOnlineServing);
                             if (object.workerCount != null)
                                 message.workerCount = object.workerCount | 0;
+                            if (object.disableIngestionAnalysis != null)
+                                message.disableIngestionAnalysis = Boolean(object.disableIngestionAnalysis);
                             return message;
                         };
     
@@ -191927,6 +194229,7 @@
                                 object.entityIdField = "";
                                 object.disableOnlineServing = false;
                                 object.workerCount = 0;
+                                object.disableIngestionAnalysis = false;
                             }
                             if (message.entityType != null && message.hasOwnProperty("entityType"))
                                 object.entityType = message.entityType;
@@ -191966,6 +194269,8 @@
                                 object.disableOnlineServing = message.disableOnlineServing;
                             if (message.workerCount != null && message.hasOwnProperty("workerCount"))
                                 object.workerCount = message.workerCount;
+                            if (message.disableIngestionAnalysis != null && message.hasOwnProperty("disableIngestionAnalysis"))
+                                object.disableIngestionAnalysis = message.disableIngestionAnalysis;
                             return object;
                         };
     

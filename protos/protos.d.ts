@@ -12041,6 +12041,9 @@ export namespace google {
 
                     /** EntityType etag */
                     etag?: (string|null);
+
+                    /** EntityType monitoringConfig */
+                    monitoringConfig?: (google.cloud.aiplatform.v1.IFeaturestoreMonitoringConfig|null);
                 }
 
                 /** Represents an EntityType. */
@@ -12069,6 +12072,9 @@ export namespace google {
 
                     /** EntityType etag. */
                     public etag: string;
+
+                    /** EntityType monitoringConfig. */
+                    public monitoringConfig?: (google.cloud.aiplatform.v1.IFeaturestoreMonitoringConfig|null);
 
                     /**
                      * Creates a new EntityType instance using the specified properties.
@@ -12139,6 +12145,427 @@ export namespace google {
                      * @returns JSON object
                      */
                     public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of a FeaturestoreMonitoringConfig. */
+                interface IFeaturestoreMonitoringConfig {
+
+                    /** FeaturestoreMonitoringConfig snapshotAnalysis */
+                    snapshotAnalysis?: (google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ISnapshotAnalysis|null);
+
+                    /** FeaturestoreMonitoringConfig importFeaturesAnalysis */
+                    importFeaturesAnalysis?: (google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.IImportFeaturesAnalysis|null);
+
+                    /** FeaturestoreMonitoringConfig numericalThresholdConfig */
+                    numericalThresholdConfig?: (google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.IThresholdConfig|null);
+
+                    /** FeaturestoreMonitoringConfig categoricalThresholdConfig */
+                    categoricalThresholdConfig?: (google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.IThresholdConfig|null);
+                }
+
+                /** Represents a FeaturestoreMonitoringConfig. */
+                class FeaturestoreMonitoringConfig implements IFeaturestoreMonitoringConfig {
+
+                    /**
+                     * Constructs a new FeaturestoreMonitoringConfig.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IFeaturestoreMonitoringConfig);
+
+                    /** FeaturestoreMonitoringConfig snapshotAnalysis. */
+                    public snapshotAnalysis?: (google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ISnapshotAnalysis|null);
+
+                    /** FeaturestoreMonitoringConfig importFeaturesAnalysis. */
+                    public importFeaturesAnalysis?: (google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.IImportFeaturesAnalysis|null);
+
+                    /** FeaturestoreMonitoringConfig numericalThresholdConfig. */
+                    public numericalThresholdConfig?: (google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.IThresholdConfig|null);
+
+                    /** FeaturestoreMonitoringConfig categoricalThresholdConfig. */
+                    public categoricalThresholdConfig?: (google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.IThresholdConfig|null);
+
+                    /**
+                     * Creates a new FeaturestoreMonitoringConfig instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns FeaturestoreMonitoringConfig instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IFeaturestoreMonitoringConfig): google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig;
+
+                    /**
+                     * Encodes the specified FeaturestoreMonitoringConfig message. Does not implicitly {@link google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.verify|verify} messages.
+                     * @param message FeaturestoreMonitoringConfig message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IFeaturestoreMonitoringConfig, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified FeaturestoreMonitoringConfig message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.verify|verify} messages.
+                     * @param message FeaturestoreMonitoringConfig message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IFeaturestoreMonitoringConfig, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a FeaturestoreMonitoringConfig message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns FeaturestoreMonitoringConfig
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig;
+
+                    /**
+                     * Decodes a FeaturestoreMonitoringConfig message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns FeaturestoreMonitoringConfig
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig;
+
+                    /**
+                     * Verifies a FeaturestoreMonitoringConfig message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a FeaturestoreMonitoringConfig message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns FeaturestoreMonitoringConfig
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig;
+
+                    /**
+                     * Creates a plain object from a FeaturestoreMonitoringConfig message. Also converts values to other types if specified.
+                     * @param message FeaturestoreMonitoringConfig
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this FeaturestoreMonitoringConfig to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                namespace FeaturestoreMonitoringConfig {
+
+                    /** Properties of a SnapshotAnalysis. */
+                    interface ISnapshotAnalysis {
+
+                        /** SnapshotAnalysis disabled */
+                        disabled?: (boolean|null);
+
+                        /** SnapshotAnalysis monitoringIntervalDays */
+                        monitoringIntervalDays?: (number|null);
+
+                        /** SnapshotAnalysis stalenessDays */
+                        stalenessDays?: (number|null);
+                    }
+
+                    /** Represents a SnapshotAnalysis. */
+                    class SnapshotAnalysis implements ISnapshotAnalysis {
+
+                        /**
+                         * Constructs a new SnapshotAnalysis.
+                         * @param [properties] Properties to set
+                         */
+                        constructor(properties?: google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ISnapshotAnalysis);
+
+                        /** SnapshotAnalysis disabled. */
+                        public disabled: boolean;
+
+                        /** SnapshotAnalysis monitoringIntervalDays. */
+                        public monitoringIntervalDays: number;
+
+                        /** SnapshotAnalysis stalenessDays. */
+                        public stalenessDays: number;
+
+                        /**
+                         * Creates a new SnapshotAnalysis instance using the specified properties.
+                         * @param [properties] Properties to set
+                         * @returns SnapshotAnalysis instance
+                         */
+                        public static create(properties?: google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ISnapshotAnalysis): google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.SnapshotAnalysis;
+
+                        /**
+                         * Encodes the specified SnapshotAnalysis message. Does not implicitly {@link google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.SnapshotAnalysis.verify|verify} messages.
+                         * @param message SnapshotAnalysis message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encode(message: google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ISnapshotAnalysis, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Encodes the specified SnapshotAnalysis message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.SnapshotAnalysis.verify|verify} messages.
+                         * @param message SnapshotAnalysis message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encodeDelimited(message: google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ISnapshotAnalysis, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Decodes a SnapshotAnalysis message from the specified reader or buffer.
+                         * @param reader Reader or buffer to decode from
+                         * @param [length] Message length if known beforehand
+                         * @returns SnapshotAnalysis
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.SnapshotAnalysis;
+
+                        /**
+                         * Decodes a SnapshotAnalysis message from the specified reader or buffer, length delimited.
+                         * @param reader Reader or buffer to decode from
+                         * @returns SnapshotAnalysis
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.SnapshotAnalysis;
+
+                        /**
+                         * Verifies a SnapshotAnalysis message.
+                         * @param message Plain object to verify
+                         * @returns `null` if valid, otherwise the reason why it is not
+                         */
+                        public static verify(message: { [k: string]: any }): (string|null);
+
+                        /**
+                         * Creates a SnapshotAnalysis message from a plain object. Also converts values to their respective internal types.
+                         * @param object Plain object
+                         * @returns SnapshotAnalysis
+                         */
+                        public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.SnapshotAnalysis;
+
+                        /**
+                         * Creates a plain object from a SnapshotAnalysis message. Also converts values to other types if specified.
+                         * @param message SnapshotAnalysis
+                         * @param [options] Conversion options
+                         * @returns Plain object
+                         */
+                        public static toObject(message: google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.SnapshotAnalysis, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                        /**
+                         * Converts this SnapshotAnalysis to JSON.
+                         * @returns JSON object
+                         */
+                        public toJSON(): { [k: string]: any };
+                    }
+
+                    /** Properties of an ImportFeaturesAnalysis. */
+                    interface IImportFeaturesAnalysis {
+
+                        /** ImportFeaturesAnalysis state */
+                        state?: (google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.State|keyof typeof google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.State|null);
+
+                        /** ImportFeaturesAnalysis anomalyDetectionBaseline */
+                        anomalyDetectionBaseline?: (google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.Baseline|keyof typeof google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.Baseline|null);
+                    }
+
+                    /** Represents an ImportFeaturesAnalysis. */
+                    class ImportFeaturesAnalysis implements IImportFeaturesAnalysis {
+
+                        /**
+                         * Constructs a new ImportFeaturesAnalysis.
+                         * @param [properties] Properties to set
+                         */
+                        constructor(properties?: google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.IImportFeaturesAnalysis);
+
+                        /** ImportFeaturesAnalysis state. */
+                        public state: (google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.State|keyof typeof google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.State);
+
+                        /** ImportFeaturesAnalysis anomalyDetectionBaseline. */
+                        public anomalyDetectionBaseline: (google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.Baseline|keyof typeof google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.Baseline);
+
+                        /**
+                         * Creates a new ImportFeaturesAnalysis instance using the specified properties.
+                         * @param [properties] Properties to set
+                         * @returns ImportFeaturesAnalysis instance
+                         */
+                        public static create(properties?: google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.IImportFeaturesAnalysis): google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis;
+
+                        /**
+                         * Encodes the specified ImportFeaturesAnalysis message. Does not implicitly {@link google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.verify|verify} messages.
+                         * @param message ImportFeaturesAnalysis message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encode(message: google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.IImportFeaturesAnalysis, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Encodes the specified ImportFeaturesAnalysis message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.verify|verify} messages.
+                         * @param message ImportFeaturesAnalysis message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encodeDelimited(message: google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.IImportFeaturesAnalysis, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Decodes an ImportFeaturesAnalysis message from the specified reader or buffer.
+                         * @param reader Reader or buffer to decode from
+                         * @param [length] Message length if known beforehand
+                         * @returns ImportFeaturesAnalysis
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis;
+
+                        /**
+                         * Decodes an ImportFeaturesAnalysis message from the specified reader or buffer, length delimited.
+                         * @param reader Reader or buffer to decode from
+                         * @returns ImportFeaturesAnalysis
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis;
+
+                        /**
+                         * Verifies an ImportFeaturesAnalysis message.
+                         * @param message Plain object to verify
+                         * @returns `null` if valid, otherwise the reason why it is not
+                         */
+                        public static verify(message: { [k: string]: any }): (string|null);
+
+                        /**
+                         * Creates an ImportFeaturesAnalysis message from a plain object. Also converts values to their respective internal types.
+                         * @param object Plain object
+                         * @returns ImportFeaturesAnalysis
+                         */
+                        public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis;
+
+                        /**
+                         * Creates a plain object from an ImportFeaturesAnalysis message. Also converts values to other types if specified.
+                         * @param message ImportFeaturesAnalysis
+                         * @param [options] Conversion options
+                         * @returns Plain object
+                         */
+                        public static toObject(message: google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                        /**
+                         * Converts this ImportFeaturesAnalysis to JSON.
+                         * @returns JSON object
+                         */
+                        public toJSON(): { [k: string]: any };
+                    }
+
+                    namespace ImportFeaturesAnalysis {
+
+                        /** State enum. */
+                        enum State {
+                            STATE_UNSPECIFIED = 0,
+                            DEFAULT = 1,
+                            ENABLED = 2,
+                            DISABLED = 3
+                        }
+
+                        /** Baseline enum. */
+                        enum Baseline {
+                            BASELINE_UNSPECIFIED = 0,
+                            LATEST_STATS = 1,
+                            MOST_RECENT_SNAPSHOT_STATS = 2,
+                            PREVIOUS_IMPORT_FEATURES_STATS = 3
+                        }
+                    }
+
+                    /** Properties of a ThresholdConfig. */
+                    interface IThresholdConfig {
+
+                        /** ThresholdConfig value */
+                        value?: (number|null);
+                    }
+
+                    /** Represents a ThresholdConfig. */
+                    class ThresholdConfig implements IThresholdConfig {
+
+                        /**
+                         * Constructs a new ThresholdConfig.
+                         * @param [properties] Properties to set
+                         */
+                        constructor(properties?: google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.IThresholdConfig);
+
+                        /** ThresholdConfig value. */
+                        public value?: (number|null);
+
+                        /** ThresholdConfig threshold. */
+                        public threshold?: "value";
+
+                        /**
+                         * Creates a new ThresholdConfig instance using the specified properties.
+                         * @param [properties] Properties to set
+                         * @returns ThresholdConfig instance
+                         */
+                        public static create(properties?: google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.IThresholdConfig): google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ThresholdConfig;
+
+                        /**
+                         * Encodes the specified ThresholdConfig message. Does not implicitly {@link google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ThresholdConfig.verify|verify} messages.
+                         * @param message ThresholdConfig message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encode(message: google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.IThresholdConfig, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Encodes the specified ThresholdConfig message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ThresholdConfig.verify|verify} messages.
+                         * @param message ThresholdConfig message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encodeDelimited(message: google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.IThresholdConfig, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Decodes a ThresholdConfig message from the specified reader or buffer.
+                         * @param reader Reader or buffer to decode from
+                         * @param [length] Message length if known beforehand
+                         * @returns ThresholdConfig
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ThresholdConfig;
+
+                        /**
+                         * Decodes a ThresholdConfig message from the specified reader or buffer, length delimited.
+                         * @param reader Reader or buffer to decode from
+                         * @returns ThresholdConfig
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ThresholdConfig;
+
+                        /**
+                         * Verifies a ThresholdConfig message.
+                         * @param message Plain object to verify
+                         * @returns `null` if valid, otherwise the reason why it is not
+                         */
+                        public static verify(message: { [k: string]: any }): (string|null);
+
+                        /**
+                         * Creates a ThresholdConfig message from a plain object. Also converts values to their respective internal types.
+                         * @param object Plain object
+                         * @returns ThresholdConfig
+                         */
+                        public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ThresholdConfig;
+
+                        /**
+                         * Creates a plain object from a ThresholdConfig message. Also converts values to other types if specified.
+                         * @param message ThresholdConfig
+                         * @param [options] Conversion options
+                         * @returns Plain object
+                         */
+                        public static toObject(message: google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ThresholdConfig, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                        /**
+                         * Converts this ThresholdConfig to JSON.
+                         * @returns JSON object
+                         */
+                        public toJSON(): { [k: string]: any };
+                    }
                 }
 
                 /** Properties of an Event. */
@@ -12452,6 +12879,12 @@ export namespace google {
 
                     /** Feature etag */
                     etag?: (string|null);
+
+                    /** Feature disableMonitoring */
+                    disableMonitoring?: (boolean|null);
+
+                    /** Feature monitoringStatsAnomalies */
+                    monitoringStatsAnomalies?: (google.cloud.aiplatform.v1.Feature.IMonitoringStatsAnomaly[]|null);
                 }
 
                 /** Represents a Feature. */
@@ -12483,6 +12916,12 @@ export namespace google {
 
                     /** Feature etag. */
                     public etag: string;
+
+                    /** Feature disableMonitoring. */
+                    public disableMonitoring: boolean;
+
+                    /** Feature monitoringStatsAnomalies. */
+                    public monitoringStatsAnomalies: google.cloud.aiplatform.v1.Feature.IMonitoringStatsAnomaly[];
 
                     /**
                      * Creates a new Feature instance using the specified properties.
@@ -12556,6 +12995,112 @@ export namespace google {
                 }
 
                 namespace Feature {
+
+                    /** Properties of a MonitoringStatsAnomaly. */
+                    interface IMonitoringStatsAnomaly {
+
+                        /** MonitoringStatsAnomaly objective */
+                        objective?: (google.cloud.aiplatform.v1.Feature.MonitoringStatsAnomaly.Objective|keyof typeof google.cloud.aiplatform.v1.Feature.MonitoringStatsAnomaly.Objective|null);
+
+                        /** MonitoringStatsAnomaly featureStatsAnomaly */
+                        featureStatsAnomaly?: (google.cloud.aiplatform.v1.IFeatureStatsAnomaly|null);
+                    }
+
+                    /** Represents a MonitoringStatsAnomaly. */
+                    class MonitoringStatsAnomaly implements IMonitoringStatsAnomaly {
+
+                        /**
+                         * Constructs a new MonitoringStatsAnomaly.
+                         * @param [properties] Properties to set
+                         */
+                        constructor(properties?: google.cloud.aiplatform.v1.Feature.IMonitoringStatsAnomaly);
+
+                        /** MonitoringStatsAnomaly objective. */
+                        public objective: (google.cloud.aiplatform.v1.Feature.MonitoringStatsAnomaly.Objective|keyof typeof google.cloud.aiplatform.v1.Feature.MonitoringStatsAnomaly.Objective);
+
+                        /** MonitoringStatsAnomaly featureStatsAnomaly. */
+                        public featureStatsAnomaly?: (google.cloud.aiplatform.v1.IFeatureStatsAnomaly|null);
+
+                        /**
+                         * Creates a new MonitoringStatsAnomaly instance using the specified properties.
+                         * @param [properties] Properties to set
+                         * @returns MonitoringStatsAnomaly instance
+                         */
+                        public static create(properties?: google.cloud.aiplatform.v1.Feature.IMonitoringStatsAnomaly): google.cloud.aiplatform.v1.Feature.MonitoringStatsAnomaly;
+
+                        /**
+                         * Encodes the specified MonitoringStatsAnomaly message. Does not implicitly {@link google.cloud.aiplatform.v1.Feature.MonitoringStatsAnomaly.verify|verify} messages.
+                         * @param message MonitoringStatsAnomaly message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encode(message: google.cloud.aiplatform.v1.Feature.IMonitoringStatsAnomaly, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Encodes the specified MonitoringStatsAnomaly message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.Feature.MonitoringStatsAnomaly.verify|verify} messages.
+                         * @param message MonitoringStatsAnomaly message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encodeDelimited(message: google.cloud.aiplatform.v1.Feature.IMonitoringStatsAnomaly, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Decodes a MonitoringStatsAnomaly message from the specified reader or buffer.
+                         * @param reader Reader or buffer to decode from
+                         * @param [length] Message length if known beforehand
+                         * @returns MonitoringStatsAnomaly
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.Feature.MonitoringStatsAnomaly;
+
+                        /**
+                         * Decodes a MonitoringStatsAnomaly message from the specified reader or buffer, length delimited.
+                         * @param reader Reader or buffer to decode from
+                         * @returns MonitoringStatsAnomaly
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.Feature.MonitoringStatsAnomaly;
+
+                        /**
+                         * Verifies a MonitoringStatsAnomaly message.
+                         * @param message Plain object to verify
+                         * @returns `null` if valid, otherwise the reason why it is not
+                         */
+                        public static verify(message: { [k: string]: any }): (string|null);
+
+                        /**
+                         * Creates a MonitoringStatsAnomaly message from a plain object. Also converts values to their respective internal types.
+                         * @param object Plain object
+                         * @returns MonitoringStatsAnomaly
+                         */
+                        public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.Feature.MonitoringStatsAnomaly;
+
+                        /**
+                         * Creates a plain object from a MonitoringStatsAnomaly message. Also converts values to other types if specified.
+                         * @param message MonitoringStatsAnomaly
+                         * @param [options] Conversion options
+                         * @returns Plain object
+                         */
+                        public static toObject(message: google.cloud.aiplatform.v1.Feature.MonitoringStatsAnomaly, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                        /**
+                         * Converts this MonitoringStatsAnomaly to JSON.
+                         * @returns JSON object
+                         */
+                        public toJSON(): { [k: string]: any };
+                    }
+
+                    namespace MonitoringStatsAnomaly {
+
+                        /** Objective enum. */
+                        enum Objective {
+                            OBJECTIVE_UNSPECIFIED = 0,
+                            IMPORT_FEATURE_ANALYSIS = 1,
+                            SNAPSHOT_ANALYSIS = 2
+                        }
+                    }
 
                     /** ValueType enum. */
                     enum ValueType {
@@ -15629,6 +16174,9 @@ export namespace google {
 
                     /** ImportFeatureValuesRequest workerCount */
                     workerCount?: (number|null);
+
+                    /** ImportFeatureValuesRequest disableIngestionAnalysis */
+                    disableIngestionAnalysis?: (boolean|null);
                 }
 
                 /** Represents an ImportFeatureValuesRequest. */
@@ -15669,6 +16217,9 @@ export namespace google {
 
                     /** ImportFeatureValuesRequest workerCount. */
                     public workerCount: number;
+
+                    /** ImportFeatureValuesRequest disableIngestionAnalysis. */
+                    public disableIngestionAnalysis: boolean;
 
                     /** ImportFeatureValuesRequest source. */
                     public source?: ("avroSource"|"bigquerySource"|"csvSource");
@@ -75796,8 +76347,14 @@ export namespace google {
                     /** Feature monitoringConfig */
                     monitoringConfig?: (google.cloud.aiplatform.v1beta1.IFeaturestoreMonitoringConfig|null);
 
+                    /** Feature disableMonitoring */
+                    disableMonitoring?: (boolean|null);
+
                     /** Feature monitoringStats */
                     monitoringStats?: (google.cloud.aiplatform.v1beta1.IFeatureStatsAnomaly[]|null);
+
+                    /** Feature monitoringStatsAnomalies */
+                    monitoringStatsAnomalies?: (google.cloud.aiplatform.v1beta1.Feature.IMonitoringStatsAnomaly[]|null);
                 }
 
                 /** Represents a Feature. */
@@ -75833,8 +76390,14 @@ export namespace google {
                     /** Feature monitoringConfig. */
                     public monitoringConfig?: (google.cloud.aiplatform.v1beta1.IFeaturestoreMonitoringConfig|null);
 
+                    /** Feature disableMonitoring. */
+                    public disableMonitoring: boolean;
+
                     /** Feature monitoringStats. */
                     public monitoringStats: google.cloud.aiplatform.v1beta1.IFeatureStatsAnomaly[];
+
+                    /** Feature monitoringStatsAnomalies. */
+                    public monitoringStatsAnomalies: google.cloud.aiplatform.v1beta1.Feature.IMonitoringStatsAnomaly[];
 
                     /**
                      * Creates a new Feature instance using the specified properties.
@@ -75909,6 +76472,112 @@ export namespace google {
 
                 namespace Feature {
 
+                    /** Properties of a MonitoringStatsAnomaly. */
+                    interface IMonitoringStatsAnomaly {
+
+                        /** MonitoringStatsAnomaly objective */
+                        objective?: (google.cloud.aiplatform.v1beta1.Feature.MonitoringStatsAnomaly.Objective|keyof typeof google.cloud.aiplatform.v1beta1.Feature.MonitoringStatsAnomaly.Objective|null);
+
+                        /** MonitoringStatsAnomaly featureStatsAnomaly */
+                        featureStatsAnomaly?: (google.cloud.aiplatform.v1beta1.IFeatureStatsAnomaly|null);
+                    }
+
+                    /** Represents a MonitoringStatsAnomaly. */
+                    class MonitoringStatsAnomaly implements IMonitoringStatsAnomaly {
+
+                        /**
+                         * Constructs a new MonitoringStatsAnomaly.
+                         * @param [properties] Properties to set
+                         */
+                        constructor(properties?: google.cloud.aiplatform.v1beta1.Feature.IMonitoringStatsAnomaly);
+
+                        /** MonitoringStatsAnomaly objective. */
+                        public objective: (google.cloud.aiplatform.v1beta1.Feature.MonitoringStatsAnomaly.Objective|keyof typeof google.cloud.aiplatform.v1beta1.Feature.MonitoringStatsAnomaly.Objective);
+
+                        /** MonitoringStatsAnomaly featureStatsAnomaly. */
+                        public featureStatsAnomaly?: (google.cloud.aiplatform.v1beta1.IFeatureStatsAnomaly|null);
+
+                        /**
+                         * Creates a new MonitoringStatsAnomaly instance using the specified properties.
+                         * @param [properties] Properties to set
+                         * @returns MonitoringStatsAnomaly instance
+                         */
+                        public static create(properties?: google.cloud.aiplatform.v1beta1.Feature.IMonitoringStatsAnomaly): google.cloud.aiplatform.v1beta1.Feature.MonitoringStatsAnomaly;
+
+                        /**
+                         * Encodes the specified MonitoringStatsAnomaly message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.Feature.MonitoringStatsAnomaly.verify|verify} messages.
+                         * @param message MonitoringStatsAnomaly message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encode(message: google.cloud.aiplatform.v1beta1.Feature.IMonitoringStatsAnomaly, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Encodes the specified MonitoringStatsAnomaly message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.Feature.MonitoringStatsAnomaly.verify|verify} messages.
+                         * @param message MonitoringStatsAnomaly message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encodeDelimited(message: google.cloud.aiplatform.v1beta1.Feature.IMonitoringStatsAnomaly, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Decodes a MonitoringStatsAnomaly message from the specified reader or buffer.
+                         * @param reader Reader or buffer to decode from
+                         * @param [length] Message length if known beforehand
+                         * @returns MonitoringStatsAnomaly
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1beta1.Feature.MonitoringStatsAnomaly;
+
+                        /**
+                         * Decodes a MonitoringStatsAnomaly message from the specified reader or buffer, length delimited.
+                         * @param reader Reader or buffer to decode from
+                         * @returns MonitoringStatsAnomaly
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1beta1.Feature.MonitoringStatsAnomaly;
+
+                        /**
+                         * Verifies a MonitoringStatsAnomaly message.
+                         * @param message Plain object to verify
+                         * @returns `null` if valid, otherwise the reason why it is not
+                         */
+                        public static verify(message: { [k: string]: any }): (string|null);
+
+                        /**
+                         * Creates a MonitoringStatsAnomaly message from a plain object. Also converts values to their respective internal types.
+                         * @param object Plain object
+                         * @returns MonitoringStatsAnomaly
+                         */
+                        public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1beta1.Feature.MonitoringStatsAnomaly;
+
+                        /**
+                         * Creates a plain object from a MonitoringStatsAnomaly message. Also converts values to other types if specified.
+                         * @param message MonitoringStatsAnomaly
+                         * @param [options] Conversion options
+                         * @returns Plain object
+                         */
+                        public static toObject(message: google.cloud.aiplatform.v1beta1.Feature.MonitoringStatsAnomaly, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                        /**
+                         * Converts this MonitoringStatsAnomaly to JSON.
+                         * @returns JSON object
+                         */
+                        public toJSON(): { [k: string]: any };
+                    }
+
+                    namespace MonitoringStatsAnomaly {
+
+                        /** Objective enum. */
+                        enum Objective {
+                            OBJECTIVE_UNSPECIFIED = 0,
+                            IMPORT_FEATURE_ANALYSIS = 1,
+                            SNAPSHOT_ANALYSIS = 2
+                        }
+                    }
+
                     /** ValueType enum. */
                     enum ValueType {
                         VALUE_TYPE_UNSPECIFIED = 0,
@@ -75929,6 +76598,15 @@ export namespace google {
 
                     /** FeaturestoreMonitoringConfig snapshotAnalysis */
                     snapshotAnalysis?: (google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ISnapshotAnalysis|null);
+
+                    /** FeaturestoreMonitoringConfig importFeaturesAnalysis */
+                    importFeaturesAnalysis?: (google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.IImportFeaturesAnalysis|null);
+
+                    /** FeaturestoreMonitoringConfig numericalThresholdConfig */
+                    numericalThresholdConfig?: (google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.IThresholdConfig|null);
+
+                    /** FeaturestoreMonitoringConfig categoricalThresholdConfig */
+                    categoricalThresholdConfig?: (google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.IThresholdConfig|null);
                 }
 
                 /** Represents a FeaturestoreMonitoringConfig. */
@@ -75942,6 +76620,15 @@ export namespace google {
 
                     /** FeaturestoreMonitoringConfig snapshotAnalysis. */
                     public snapshotAnalysis?: (google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ISnapshotAnalysis|null);
+
+                    /** FeaturestoreMonitoringConfig importFeaturesAnalysis. */
+                    public importFeaturesAnalysis?: (google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.IImportFeaturesAnalysis|null);
+
+                    /** FeaturestoreMonitoringConfig numericalThresholdConfig. */
+                    public numericalThresholdConfig?: (google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.IThresholdConfig|null);
+
+                    /** FeaturestoreMonitoringConfig categoricalThresholdConfig. */
+                    public categoricalThresholdConfig?: (google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.IThresholdConfig|null);
 
                     /**
                      * Creates a new FeaturestoreMonitoringConfig instance using the specified properties.
@@ -76027,6 +76714,9 @@ export namespace google {
 
                         /** SnapshotAnalysis monitoringIntervalDays */
                         monitoringIntervalDays?: (number|null);
+
+                        /** SnapshotAnalysis stalenessDays */
+                        stalenessDays?: (number|null);
                     }
 
                     /** Represents a SnapshotAnalysis. */
@@ -76046,6 +76736,9 @@ export namespace google {
 
                         /** SnapshotAnalysis monitoringIntervalDays. */
                         public monitoringIntervalDays: number;
+
+                        /** SnapshotAnalysis stalenessDays. */
+                        public stalenessDays: number;
 
                         /**
                          * Creates a new SnapshotAnalysis instance using the specified properties.
@@ -76113,6 +76806,214 @@ export namespace google {
 
                         /**
                          * Converts this SnapshotAnalysis to JSON.
+                         * @returns JSON object
+                         */
+                        public toJSON(): { [k: string]: any };
+                    }
+
+                    /** Properties of an ImportFeaturesAnalysis. */
+                    interface IImportFeaturesAnalysis {
+
+                        /** ImportFeaturesAnalysis state */
+                        state?: (google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.State|keyof typeof google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.State|null);
+
+                        /** ImportFeaturesAnalysis anomalyDetectionBaseline */
+                        anomalyDetectionBaseline?: (google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.Baseline|keyof typeof google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.Baseline|null);
+                    }
+
+                    /** Represents an ImportFeaturesAnalysis. */
+                    class ImportFeaturesAnalysis implements IImportFeaturesAnalysis {
+
+                        /**
+                         * Constructs a new ImportFeaturesAnalysis.
+                         * @param [properties] Properties to set
+                         */
+                        constructor(properties?: google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.IImportFeaturesAnalysis);
+
+                        /** ImportFeaturesAnalysis state. */
+                        public state: (google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.State|keyof typeof google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.State);
+
+                        /** ImportFeaturesAnalysis anomalyDetectionBaseline. */
+                        public anomalyDetectionBaseline: (google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.Baseline|keyof typeof google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.Baseline);
+
+                        /**
+                         * Creates a new ImportFeaturesAnalysis instance using the specified properties.
+                         * @param [properties] Properties to set
+                         * @returns ImportFeaturesAnalysis instance
+                         */
+                        public static create(properties?: google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.IImportFeaturesAnalysis): google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis;
+
+                        /**
+                         * Encodes the specified ImportFeaturesAnalysis message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.verify|verify} messages.
+                         * @param message ImportFeaturesAnalysis message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encode(message: google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.IImportFeaturesAnalysis, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Encodes the specified ImportFeaturesAnalysis message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.verify|verify} messages.
+                         * @param message ImportFeaturesAnalysis message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encodeDelimited(message: google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.IImportFeaturesAnalysis, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Decodes an ImportFeaturesAnalysis message from the specified reader or buffer.
+                         * @param reader Reader or buffer to decode from
+                         * @param [length] Message length if known beforehand
+                         * @returns ImportFeaturesAnalysis
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis;
+
+                        /**
+                         * Decodes an ImportFeaturesAnalysis message from the specified reader or buffer, length delimited.
+                         * @param reader Reader or buffer to decode from
+                         * @returns ImportFeaturesAnalysis
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis;
+
+                        /**
+                         * Verifies an ImportFeaturesAnalysis message.
+                         * @param message Plain object to verify
+                         * @returns `null` if valid, otherwise the reason why it is not
+                         */
+                        public static verify(message: { [k: string]: any }): (string|null);
+
+                        /**
+                         * Creates an ImportFeaturesAnalysis message from a plain object. Also converts values to their respective internal types.
+                         * @param object Plain object
+                         * @returns ImportFeaturesAnalysis
+                         */
+                        public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis;
+
+                        /**
+                         * Creates a plain object from an ImportFeaturesAnalysis message. Also converts values to other types if specified.
+                         * @param message ImportFeaturesAnalysis
+                         * @param [options] Conversion options
+                         * @returns Plain object
+                         */
+                        public static toObject(message: google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                        /**
+                         * Converts this ImportFeaturesAnalysis to JSON.
+                         * @returns JSON object
+                         */
+                        public toJSON(): { [k: string]: any };
+                    }
+
+                    namespace ImportFeaturesAnalysis {
+
+                        /** State enum. */
+                        enum State {
+                            STATE_UNSPECIFIED = 0,
+                            DEFAULT = 1,
+                            ENABLED = 2,
+                            DISABLED = 3
+                        }
+
+                        /** Baseline enum. */
+                        enum Baseline {
+                            BASELINE_UNSPECIFIED = 0,
+                            LATEST_STATS = 1,
+                            MOST_RECENT_SNAPSHOT_STATS = 2,
+                            PREVIOUS_IMPORT_FEATURES_STATS = 3
+                        }
+                    }
+
+                    /** Properties of a ThresholdConfig. */
+                    interface IThresholdConfig {
+
+                        /** ThresholdConfig value */
+                        value?: (number|null);
+                    }
+
+                    /** Represents a ThresholdConfig. */
+                    class ThresholdConfig implements IThresholdConfig {
+
+                        /**
+                         * Constructs a new ThresholdConfig.
+                         * @param [properties] Properties to set
+                         */
+                        constructor(properties?: google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.IThresholdConfig);
+
+                        /** ThresholdConfig value. */
+                        public value?: (number|null);
+
+                        /** ThresholdConfig threshold. */
+                        public threshold?: "value";
+
+                        /**
+                         * Creates a new ThresholdConfig instance using the specified properties.
+                         * @param [properties] Properties to set
+                         * @returns ThresholdConfig instance
+                         */
+                        public static create(properties?: google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.IThresholdConfig): google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ThresholdConfig;
+
+                        /**
+                         * Encodes the specified ThresholdConfig message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ThresholdConfig.verify|verify} messages.
+                         * @param message ThresholdConfig message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encode(message: google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.IThresholdConfig, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Encodes the specified ThresholdConfig message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ThresholdConfig.verify|verify} messages.
+                         * @param message ThresholdConfig message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encodeDelimited(message: google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.IThresholdConfig, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Decodes a ThresholdConfig message from the specified reader or buffer.
+                         * @param reader Reader or buffer to decode from
+                         * @param [length] Message length if known beforehand
+                         * @returns ThresholdConfig
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ThresholdConfig;
+
+                        /**
+                         * Decodes a ThresholdConfig message from the specified reader or buffer, length delimited.
+                         * @param reader Reader or buffer to decode from
+                         * @returns ThresholdConfig
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ThresholdConfig;
+
+                        /**
+                         * Verifies a ThresholdConfig message.
+                         * @param message Plain object to verify
+                         * @returns `null` if valid, otherwise the reason why it is not
+                         */
+                        public static verify(message: { [k: string]: any }): (string|null);
+
+                        /**
+                         * Creates a ThresholdConfig message from a plain object. Also converts values to their respective internal types.
+                         * @param object Plain object
+                         * @returns ThresholdConfig
+                         */
+                        public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ThresholdConfig;
+
+                        /**
+                         * Creates a plain object from a ThresholdConfig message. Also converts values to other types if specified.
+                         * @param message ThresholdConfig
+                         * @param [options] Conversion options
+                         * @returns Plain object
+                         */
+                        public static toObject(message: google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ThresholdConfig, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                        /**
+                         * Converts this ThresholdConfig to JSON.
                          * @returns JSON object
                          */
                         public toJSON(): { [k: string]: any };
@@ -79443,6 +80344,9 @@ export namespace google {
 
                     /** ImportFeatureValuesRequest workerCount */
                     workerCount?: (number|null);
+
+                    /** ImportFeatureValuesRequest disableIngestionAnalysis */
+                    disableIngestionAnalysis?: (boolean|null);
                 }
 
                 /** Represents an ImportFeatureValuesRequest. */
@@ -79483,6 +80387,9 @@ export namespace google {
 
                     /** ImportFeatureValuesRequest workerCount. */
                     public workerCount: number;
+
+                    /** ImportFeatureValuesRequest disableIngestionAnalysis. */
+                    public disableIngestionAnalysis: boolean;
 
                     /** ImportFeatureValuesRequest source. */
                     public source?: ("avroSource"|"bigquerySource"|"csvSource");
