@@ -147280,6 +147280,7 @@
                          * @property {google.protobuf.IValue|null} [modelParameters] BatchPredictionJob modelParameters
                          * @property {google.cloud.aiplatform.v1beta1.BatchPredictionJob.IOutputConfig|null} [outputConfig] BatchPredictionJob outputConfig
                          * @property {google.cloud.aiplatform.v1beta1.IBatchDedicatedResources|null} [dedicatedResources] BatchPredictionJob dedicatedResources
+                         * @property {string|null} [serviceAccount] BatchPredictionJob serviceAccount
                          * @property {google.cloud.aiplatform.v1beta1.IManualBatchTuningParameters|null} [manualBatchTuningParameters] BatchPredictionJob manualBatchTuningParameters
                          * @property {boolean|null} [generateExplanation] BatchPredictionJob generateExplanation
                          * @property {google.cloud.aiplatform.v1beta1.IExplanationSpec|null} [explanationSpec] BatchPredictionJob explanationSpec
@@ -147377,6 +147378,14 @@
                          * @instance
                          */
                         BatchPredictionJob.prototype.dedicatedResources = null;
+    
+                        /**
+                         * BatchPredictionJob serviceAccount.
+                         * @member {string} serviceAccount
+                         * @memberof google.cloud.aiplatform.v1beta1.BatchPredictionJob
+                         * @instance
+                         */
+                        BatchPredictionJob.prototype.serviceAccount = "";
     
                         /**
                          * BatchPredictionJob manualBatchTuningParameters.
@@ -147570,6 +147579,8 @@
                                 $root.google.cloud.aiplatform.v1beta1.ExplanationSpec.encode(message.explanationSpec, writer.uint32(/* id 25, wireType 2 =*/202).fork()).ldelim();
                             if (message.unmanagedContainerModel != null && Object.hasOwnProperty.call(message, "unmanagedContainerModel"))
                                 $root.google.cloud.aiplatform.v1beta1.UnmanagedContainerModel.encode(message.unmanagedContainerModel, writer.uint32(/* id 28, wireType 2 =*/226).fork()).ldelim();
+                            if (message.serviceAccount != null && Object.hasOwnProperty.call(message, "serviceAccount"))
+                                writer.uint32(/* id 29, wireType 2 =*/234).string(message.serviceAccount);
                             return writer;
                         };
     
@@ -147627,6 +147638,9 @@
                                     break;
                                 case 7:
                                     message.dedicatedResources = $root.google.cloud.aiplatform.v1beta1.BatchDedicatedResources.decode(reader, reader.uint32());
+                                    break;
+                                case 29:
+                                    message.serviceAccount = reader.string();
                                     break;
                                 case 8:
                                     message.manualBatchTuningParameters = $root.google.cloud.aiplatform.v1beta1.ManualBatchTuningParameters.decode(reader, reader.uint32());
@@ -147763,6 +147777,9 @@
                                 if (error)
                                     return "dedicatedResources." + error;
                             }
+                            if (message.serviceAccount != null && message.hasOwnProperty("serviceAccount"))
+                                if (!$util.isString(message.serviceAccount))
+                                    return "serviceAccount: string expected";
                             if (message.manualBatchTuningParameters != null && message.hasOwnProperty("manualBatchTuningParameters")) {
                                 var error = $root.google.cloud.aiplatform.v1beta1.ManualBatchTuningParameters.verify(message.manualBatchTuningParameters);
                                 if (error)
@@ -147900,6 +147917,8 @@
                                     throw TypeError(".google.cloud.aiplatform.v1beta1.BatchPredictionJob.dedicatedResources: object expected");
                                 message.dedicatedResources = $root.google.cloud.aiplatform.v1beta1.BatchDedicatedResources.fromObject(object.dedicatedResources);
                             }
+                            if (object.serviceAccount != null)
+                                message.serviceAccount = String(object.serviceAccount);
                             if (object.manualBatchTuningParameters != null) {
                                 if (typeof object.manualBatchTuningParameters !== "object")
                                     throw TypeError(".google.cloud.aiplatform.v1beta1.BatchPredictionJob.manualBatchTuningParameters: object expected");
@@ -148058,6 +148077,7 @@
                                 object.encryptionSpec = null;
                                 object.explanationSpec = null;
                                 object.unmanagedContainerModel = null;
+                                object.serviceAccount = "";
                             }
                             if (message.name != null && message.hasOwnProperty("name"))
                                 object.name = message.name;
@@ -148112,6 +148132,8 @@
                                 object.explanationSpec = $root.google.cloud.aiplatform.v1beta1.ExplanationSpec.toObject(message.explanationSpec, options);
                             if (message.unmanagedContainerModel != null && message.hasOwnProperty("unmanagedContainerModel"))
                                 object.unmanagedContainerModel = $root.google.cloud.aiplatform.v1beta1.UnmanagedContainerModel.toObject(message.unmanagedContainerModel, options);
+                            if (message.serviceAccount != null && message.hasOwnProperty("serviceAccount"))
+                                object.serviceAccount = message.serviceAccount;
                             return object;
                         };
     

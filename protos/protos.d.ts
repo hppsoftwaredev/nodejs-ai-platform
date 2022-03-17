@@ -61819,6 +61819,9 @@ export namespace google {
                     /** BatchPredictionJob dedicatedResources */
                     dedicatedResources?: (google.cloud.aiplatform.v1beta1.IBatchDedicatedResources|null);
 
+                    /** BatchPredictionJob serviceAccount */
+                    serviceAccount?: (string|null);
+
                     /** BatchPredictionJob manualBatchTuningParameters */
                     manualBatchTuningParameters?: (google.cloud.aiplatform.v1beta1.IManualBatchTuningParameters|null);
 
@@ -61897,6 +61900,9 @@ export namespace google {
 
                     /** BatchPredictionJob dedicatedResources. */
                     public dedicatedResources?: (google.cloud.aiplatform.v1beta1.IBatchDedicatedResources|null);
+
+                    /** BatchPredictionJob serviceAccount. */
+                    public serviceAccount: string;
 
                     /** BatchPredictionJob manualBatchTuningParameters. */
                     public manualBatchTuningParameters?: (google.cloud.aiplatform.v1beta1.IManualBatchTuningParameters|null);
