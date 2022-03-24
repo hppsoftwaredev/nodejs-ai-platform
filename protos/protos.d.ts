@@ -39285,8 +39285,17 @@ export namespace google {
                     /** ModelEvaluation sliceDimensions */
                     sliceDimensions?: (string[]|null);
 
+                    /** ModelEvaluation dataItemSchemaUri */
+                    dataItemSchemaUri?: (string|null);
+
+                    /** ModelEvaluation annotationSchemaUri */
+                    annotationSchemaUri?: (string|null);
+
                     /** ModelEvaluation modelExplanation */
                     modelExplanation?: (google.cloud.aiplatform.v1.IModelExplanation|null);
+
+                    /** ModelEvaluation explanationSpecs */
+                    explanationSpecs?: (google.cloud.aiplatform.v1.ModelEvaluation.IModelEvaluationExplanationSpec[]|null);
                 }
 
                 /** Represents a ModelEvaluation. */
@@ -39313,8 +39322,17 @@ export namespace google {
                     /** ModelEvaluation sliceDimensions. */
                     public sliceDimensions: string[];
 
+                    /** ModelEvaluation dataItemSchemaUri. */
+                    public dataItemSchemaUri: string;
+
+                    /** ModelEvaluation annotationSchemaUri. */
+                    public annotationSchemaUri: string;
+
                     /** ModelEvaluation modelExplanation. */
                     public modelExplanation?: (google.cloud.aiplatform.v1.IModelExplanation|null);
+
+                    /** ModelEvaluation explanationSpecs. */
+                    public explanationSpecs: google.cloud.aiplatform.v1.ModelEvaluation.IModelEvaluationExplanationSpec[];
 
                     /**
                      * Creates a new ModelEvaluation instance using the specified properties.
@@ -39385,6 +39403,105 @@ export namespace google {
                      * @returns JSON object
                      */
                     public toJSON(): { [k: string]: any };
+                }
+
+                namespace ModelEvaluation {
+
+                    /** Properties of a ModelEvaluationExplanationSpec. */
+                    interface IModelEvaluationExplanationSpec {
+
+                        /** ModelEvaluationExplanationSpec explanationType */
+                        explanationType?: (string|null);
+
+                        /** ModelEvaluationExplanationSpec explanationSpec */
+                        explanationSpec?: (google.cloud.aiplatform.v1.IExplanationSpec|null);
+                    }
+
+                    /** Represents a ModelEvaluationExplanationSpec. */
+                    class ModelEvaluationExplanationSpec implements IModelEvaluationExplanationSpec {
+
+                        /**
+                         * Constructs a new ModelEvaluationExplanationSpec.
+                         * @param [properties] Properties to set
+                         */
+                        constructor(properties?: google.cloud.aiplatform.v1.ModelEvaluation.IModelEvaluationExplanationSpec);
+
+                        /** ModelEvaluationExplanationSpec explanationType. */
+                        public explanationType: string;
+
+                        /** ModelEvaluationExplanationSpec explanationSpec. */
+                        public explanationSpec?: (google.cloud.aiplatform.v1.IExplanationSpec|null);
+
+                        /**
+                         * Creates a new ModelEvaluationExplanationSpec instance using the specified properties.
+                         * @param [properties] Properties to set
+                         * @returns ModelEvaluationExplanationSpec instance
+                         */
+                        public static create(properties?: google.cloud.aiplatform.v1.ModelEvaluation.IModelEvaluationExplanationSpec): google.cloud.aiplatform.v1.ModelEvaluation.ModelEvaluationExplanationSpec;
+
+                        /**
+                         * Encodes the specified ModelEvaluationExplanationSpec message. Does not implicitly {@link google.cloud.aiplatform.v1.ModelEvaluation.ModelEvaluationExplanationSpec.verify|verify} messages.
+                         * @param message ModelEvaluationExplanationSpec message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encode(message: google.cloud.aiplatform.v1.ModelEvaluation.IModelEvaluationExplanationSpec, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Encodes the specified ModelEvaluationExplanationSpec message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.ModelEvaluation.ModelEvaluationExplanationSpec.verify|verify} messages.
+                         * @param message ModelEvaluationExplanationSpec message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encodeDelimited(message: google.cloud.aiplatform.v1.ModelEvaluation.IModelEvaluationExplanationSpec, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Decodes a ModelEvaluationExplanationSpec message from the specified reader or buffer.
+                         * @param reader Reader or buffer to decode from
+                         * @param [length] Message length if known beforehand
+                         * @returns ModelEvaluationExplanationSpec
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.ModelEvaluation.ModelEvaluationExplanationSpec;
+
+                        /**
+                         * Decodes a ModelEvaluationExplanationSpec message from the specified reader or buffer, length delimited.
+                         * @param reader Reader or buffer to decode from
+                         * @returns ModelEvaluationExplanationSpec
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.ModelEvaluation.ModelEvaluationExplanationSpec;
+
+                        /**
+                         * Verifies a ModelEvaluationExplanationSpec message.
+                         * @param message Plain object to verify
+                         * @returns `null` if valid, otherwise the reason why it is not
+                         */
+                        public static verify(message: { [k: string]: any }): (string|null);
+
+                        /**
+                         * Creates a ModelEvaluationExplanationSpec message from a plain object. Also converts values to their respective internal types.
+                         * @param object Plain object
+                         * @returns ModelEvaluationExplanationSpec
+                         */
+                        public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.ModelEvaluation.ModelEvaluationExplanationSpec;
+
+                        /**
+                         * Creates a plain object from a ModelEvaluationExplanationSpec message. Also converts values to other types if specified.
+                         * @param message ModelEvaluationExplanationSpec
+                         * @param [options] Conversion options
+                         * @returns Plain object
+                         */
+                        public static toObject(message: google.cloud.aiplatform.v1.ModelEvaluation.ModelEvaluationExplanationSpec, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                        /**
+                         * Converts this ModelEvaluationExplanationSpec to JSON.
+                         * @returns JSON object
+                         */
+                        public toJSON(): { [k: string]: any };
+                    }
                 }
 
                 /** Properties of a ModelEvaluationSlice. */
@@ -39705,6 +39822,20 @@ export namespace google {
                     public exportModel(request: google.cloud.aiplatform.v1.IExportModelRequest): Promise<google.longrunning.Operation>;
 
                     /**
+                     * Calls ImportModelEvaluation.
+                     * @param request ImportModelEvaluationRequest message or plain object
+                     * @param callback Node-style callback called with the error, if any, and ModelEvaluation
+                     */
+                    public importModelEvaluation(request: google.cloud.aiplatform.v1.IImportModelEvaluationRequest, callback: google.cloud.aiplatform.v1.ModelService.ImportModelEvaluationCallback): void;
+
+                    /**
+                     * Calls ImportModelEvaluation.
+                     * @param request ImportModelEvaluationRequest message or plain object
+                     * @returns Promise
+                     */
+                    public importModelEvaluation(request: google.cloud.aiplatform.v1.IImportModelEvaluationRequest): Promise<google.cloud.aiplatform.v1.ModelEvaluation>;
+
+                    /**
                      * Calls GetModelEvaluation.
                      * @param request GetModelEvaluationRequest message or plain object
                      * @param callback Node-style callback called with the error, if any, and ModelEvaluation
@@ -39804,6 +39935,13 @@ export namespace google {
                      * @param [response] Operation
                      */
                     type ExportModelCallback = (error: (Error|null), response?: google.longrunning.Operation) => void;
+
+                    /**
+                     * Callback as used by {@link google.cloud.aiplatform.v1.ModelService#importModelEvaluation}.
+                     * @param error Error, if any
+                     * @param [response] ModelEvaluation
+                     */
+                    type ImportModelEvaluationCallback = (error: (Error|null), response?: google.cloud.aiplatform.v1.ModelEvaluation) => void;
 
                     /**
                      * Callback as used by {@link google.cloud.aiplatform.v1.ModelService#getModelEvaluation}.
@@ -41077,6 +41215,102 @@ export namespace google {
 
                     /**
                      * Converts this ExportModelResponse to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of an ImportModelEvaluationRequest. */
+                interface IImportModelEvaluationRequest {
+
+                    /** ImportModelEvaluationRequest parent */
+                    parent?: (string|null);
+
+                    /** ImportModelEvaluationRequest modelEvaluation */
+                    modelEvaluation?: (google.cloud.aiplatform.v1.IModelEvaluation|null);
+                }
+
+                /** Represents an ImportModelEvaluationRequest. */
+                class ImportModelEvaluationRequest implements IImportModelEvaluationRequest {
+
+                    /**
+                     * Constructs a new ImportModelEvaluationRequest.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IImportModelEvaluationRequest);
+
+                    /** ImportModelEvaluationRequest parent. */
+                    public parent: string;
+
+                    /** ImportModelEvaluationRequest modelEvaluation. */
+                    public modelEvaluation?: (google.cloud.aiplatform.v1.IModelEvaluation|null);
+
+                    /**
+                     * Creates a new ImportModelEvaluationRequest instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns ImportModelEvaluationRequest instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IImportModelEvaluationRequest): google.cloud.aiplatform.v1.ImportModelEvaluationRequest;
+
+                    /**
+                     * Encodes the specified ImportModelEvaluationRequest message. Does not implicitly {@link google.cloud.aiplatform.v1.ImportModelEvaluationRequest.verify|verify} messages.
+                     * @param message ImportModelEvaluationRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IImportModelEvaluationRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified ImportModelEvaluationRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.ImportModelEvaluationRequest.verify|verify} messages.
+                     * @param message ImportModelEvaluationRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IImportModelEvaluationRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes an ImportModelEvaluationRequest message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns ImportModelEvaluationRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.ImportModelEvaluationRequest;
+
+                    /**
+                     * Decodes an ImportModelEvaluationRequest message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns ImportModelEvaluationRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.ImportModelEvaluationRequest;
+
+                    /**
+                     * Verifies an ImportModelEvaluationRequest message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates an ImportModelEvaluationRequest message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns ImportModelEvaluationRequest
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.ImportModelEvaluationRequest;
+
+                    /**
+                     * Creates a plain object from an ImportModelEvaluationRequest message. Also converts values to other types if specified.
+                     * @param message ImportModelEvaluationRequest
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.ImportModelEvaluationRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this ImportModelEvaluationRequest to JSON.
                      * @returns JSON object
                      */
                     public toJSON(): { [k: string]: any };
@@ -102238,6 +102472,20 @@ export namespace google {
                     public exportModel(request: google.cloud.aiplatform.v1beta1.IExportModelRequest): Promise<google.longrunning.Operation>;
 
                     /**
+                     * Calls ImportModelEvaluation.
+                     * @param request ImportModelEvaluationRequest message or plain object
+                     * @param callback Node-style callback called with the error, if any, and ModelEvaluation
+                     */
+                    public importModelEvaluation(request: google.cloud.aiplatform.v1beta1.IImportModelEvaluationRequest, callback: google.cloud.aiplatform.v1beta1.ModelService.ImportModelEvaluationCallback): void;
+
+                    /**
+                     * Calls ImportModelEvaluation.
+                     * @param request ImportModelEvaluationRequest message or plain object
+                     * @returns Promise
+                     */
+                    public importModelEvaluation(request: google.cloud.aiplatform.v1beta1.IImportModelEvaluationRequest): Promise<google.cloud.aiplatform.v1beta1.ModelEvaluation>;
+
+                    /**
                      * Calls GetModelEvaluation.
                      * @param request GetModelEvaluationRequest message or plain object
                      * @param callback Node-style callback called with the error, if any, and ModelEvaluation
@@ -102337,6 +102585,13 @@ export namespace google {
                      * @param [response] Operation
                      */
                     type ExportModelCallback = (error: (Error|null), response?: google.longrunning.Operation) => void;
+
+                    /**
+                     * Callback as used by {@link google.cloud.aiplatform.v1beta1.ModelService#importModelEvaluation}.
+                     * @param error Error, if any
+                     * @param [response] ModelEvaluation
+                     */
+                    type ImportModelEvaluationCallback = (error: (Error|null), response?: google.cloud.aiplatform.v1beta1.ModelEvaluation) => void;
 
                     /**
                      * Callback as used by {@link google.cloud.aiplatform.v1beta1.ModelService#getModelEvaluation}.
@@ -103604,6 +103859,102 @@ export namespace google {
 
                     /**
                      * Converts this ExportModelResponse to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of an ImportModelEvaluationRequest. */
+                interface IImportModelEvaluationRequest {
+
+                    /** ImportModelEvaluationRequest parent */
+                    parent?: (string|null);
+
+                    /** ImportModelEvaluationRequest modelEvaluation */
+                    modelEvaluation?: (google.cloud.aiplatform.v1beta1.IModelEvaluation|null);
+                }
+
+                /** Represents an ImportModelEvaluationRequest. */
+                class ImportModelEvaluationRequest implements IImportModelEvaluationRequest {
+
+                    /**
+                     * Constructs a new ImportModelEvaluationRequest.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1beta1.IImportModelEvaluationRequest);
+
+                    /** ImportModelEvaluationRequest parent. */
+                    public parent: string;
+
+                    /** ImportModelEvaluationRequest modelEvaluation. */
+                    public modelEvaluation?: (google.cloud.aiplatform.v1beta1.IModelEvaluation|null);
+
+                    /**
+                     * Creates a new ImportModelEvaluationRequest instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns ImportModelEvaluationRequest instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1beta1.IImportModelEvaluationRequest): google.cloud.aiplatform.v1beta1.ImportModelEvaluationRequest;
+
+                    /**
+                     * Encodes the specified ImportModelEvaluationRequest message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.ImportModelEvaluationRequest.verify|verify} messages.
+                     * @param message ImportModelEvaluationRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1beta1.IImportModelEvaluationRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified ImportModelEvaluationRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.ImportModelEvaluationRequest.verify|verify} messages.
+                     * @param message ImportModelEvaluationRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1beta1.IImportModelEvaluationRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes an ImportModelEvaluationRequest message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns ImportModelEvaluationRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1beta1.ImportModelEvaluationRequest;
+
+                    /**
+                     * Decodes an ImportModelEvaluationRequest message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns ImportModelEvaluationRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1beta1.ImportModelEvaluationRequest;
+
+                    /**
+                     * Verifies an ImportModelEvaluationRequest message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates an ImportModelEvaluationRequest message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns ImportModelEvaluationRequest
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1beta1.ImportModelEvaluationRequest;
+
+                    /**
+                     * Creates a plain object from an ImportModelEvaluationRequest message. Also converts values to other types if specified.
+                     * @param message ImportModelEvaluationRequest
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1beta1.ImportModelEvaluationRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this ImportModelEvaluationRequest to JSON.
                      * @returns JSON object
                      */
                     public toJSON(): { [k: string]: any };

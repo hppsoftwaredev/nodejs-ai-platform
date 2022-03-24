@@ -94387,7 +94387,10 @@
                          * @property {google.protobuf.IValue|null} [metrics] ModelEvaluation metrics
                          * @property {google.protobuf.ITimestamp|null} [createTime] ModelEvaluation createTime
                          * @property {Array.<string>|null} [sliceDimensions] ModelEvaluation sliceDimensions
+                         * @property {string|null} [dataItemSchemaUri] ModelEvaluation dataItemSchemaUri
+                         * @property {string|null} [annotationSchemaUri] ModelEvaluation annotationSchemaUri
                          * @property {google.cloud.aiplatform.v1.IModelExplanation|null} [modelExplanation] ModelEvaluation modelExplanation
+                         * @property {Array.<google.cloud.aiplatform.v1.ModelEvaluation.IModelEvaluationExplanationSpec>|null} [explanationSpecs] ModelEvaluation explanationSpecs
                          */
     
                         /**
@@ -94400,6 +94403,7 @@
                          */
                         function ModelEvaluation(properties) {
                             this.sliceDimensions = [];
+                            this.explanationSpecs = [];
                             if (properties)
                                 for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
                                     if (properties[keys[i]] != null)
@@ -94447,12 +94451,36 @@
                         ModelEvaluation.prototype.sliceDimensions = $util.emptyArray;
     
                         /**
+                         * ModelEvaluation dataItemSchemaUri.
+                         * @member {string} dataItemSchemaUri
+                         * @memberof google.cloud.aiplatform.v1.ModelEvaluation
+                         * @instance
+                         */
+                        ModelEvaluation.prototype.dataItemSchemaUri = "";
+    
+                        /**
+                         * ModelEvaluation annotationSchemaUri.
+                         * @member {string} annotationSchemaUri
+                         * @memberof google.cloud.aiplatform.v1.ModelEvaluation
+                         * @instance
+                         */
+                        ModelEvaluation.prototype.annotationSchemaUri = "";
+    
+                        /**
                          * ModelEvaluation modelExplanation.
                          * @member {google.cloud.aiplatform.v1.IModelExplanation|null|undefined} modelExplanation
                          * @memberof google.cloud.aiplatform.v1.ModelEvaluation
                          * @instance
                          */
                         ModelEvaluation.prototype.modelExplanation = null;
+    
+                        /**
+                         * ModelEvaluation explanationSpecs.
+                         * @member {Array.<google.cloud.aiplatform.v1.ModelEvaluation.IModelEvaluationExplanationSpec>} explanationSpecs
+                         * @memberof google.cloud.aiplatform.v1.ModelEvaluation
+                         * @instance
+                         */
+                        ModelEvaluation.prototype.explanationSpecs = $util.emptyArray;
     
                         /**
                          * Creates a new ModelEvaluation instance using the specified properties.
@@ -94489,8 +94517,15 @@
                             if (message.sliceDimensions != null && message.sliceDimensions.length)
                                 for (var i = 0; i < message.sliceDimensions.length; ++i)
                                     writer.uint32(/* id 5, wireType 2 =*/42).string(message.sliceDimensions[i]);
+                            if (message.dataItemSchemaUri != null && Object.hasOwnProperty.call(message, "dataItemSchemaUri"))
+                                writer.uint32(/* id 6, wireType 2 =*/50).string(message.dataItemSchemaUri);
+                            if (message.annotationSchemaUri != null && Object.hasOwnProperty.call(message, "annotationSchemaUri"))
+                                writer.uint32(/* id 7, wireType 2 =*/58).string(message.annotationSchemaUri);
                             if (message.modelExplanation != null && Object.hasOwnProperty.call(message, "modelExplanation"))
                                 $root.google.cloud.aiplatform.v1.ModelExplanation.encode(message.modelExplanation, writer.uint32(/* id 8, wireType 2 =*/66).fork()).ldelim();
+                            if (message.explanationSpecs != null && message.explanationSpecs.length)
+                                for (var i = 0; i < message.explanationSpecs.length; ++i)
+                                    $root.google.cloud.aiplatform.v1.ModelEvaluation.ModelEvaluationExplanationSpec.encode(message.explanationSpecs[i], writer.uint32(/* id 9, wireType 2 =*/74).fork()).ldelim();
                             return writer;
                         };
     
@@ -94542,8 +94577,19 @@
                                         message.sliceDimensions = [];
                                     message.sliceDimensions.push(reader.string());
                                     break;
+                                case 6:
+                                    message.dataItemSchemaUri = reader.string();
+                                    break;
+                                case 7:
+                                    message.annotationSchemaUri = reader.string();
+                                    break;
                                 case 8:
                                     message.modelExplanation = $root.google.cloud.aiplatform.v1.ModelExplanation.decode(reader, reader.uint32());
+                                    break;
+                                case 9:
+                                    if (!(message.explanationSpecs && message.explanationSpecs.length))
+                                        message.explanationSpecs = [];
+                                    message.explanationSpecs.push($root.google.cloud.aiplatform.v1.ModelEvaluation.ModelEvaluationExplanationSpec.decode(reader, reader.uint32()));
                                     break;
                                 default:
                                     reader.skipType(tag & 7);
@@ -94603,10 +94649,25 @@
                                     if (!$util.isString(message.sliceDimensions[i]))
                                         return "sliceDimensions: string[] expected";
                             }
+                            if (message.dataItemSchemaUri != null && message.hasOwnProperty("dataItemSchemaUri"))
+                                if (!$util.isString(message.dataItemSchemaUri))
+                                    return "dataItemSchemaUri: string expected";
+                            if (message.annotationSchemaUri != null && message.hasOwnProperty("annotationSchemaUri"))
+                                if (!$util.isString(message.annotationSchemaUri))
+                                    return "annotationSchemaUri: string expected";
                             if (message.modelExplanation != null && message.hasOwnProperty("modelExplanation")) {
                                 var error = $root.google.cloud.aiplatform.v1.ModelExplanation.verify(message.modelExplanation);
                                 if (error)
                                     return "modelExplanation." + error;
+                            }
+                            if (message.explanationSpecs != null && message.hasOwnProperty("explanationSpecs")) {
+                                if (!Array.isArray(message.explanationSpecs))
+                                    return "explanationSpecs: array expected";
+                                for (var i = 0; i < message.explanationSpecs.length; ++i) {
+                                    var error = $root.google.cloud.aiplatform.v1.ModelEvaluation.ModelEvaluationExplanationSpec.verify(message.explanationSpecs[i]);
+                                    if (error)
+                                        return "explanationSpecs." + error;
+                                }
                             }
                             return null;
                         };
@@ -94644,10 +94705,24 @@
                                 for (var i = 0; i < object.sliceDimensions.length; ++i)
                                     message.sliceDimensions[i] = String(object.sliceDimensions[i]);
                             }
+                            if (object.dataItemSchemaUri != null)
+                                message.dataItemSchemaUri = String(object.dataItemSchemaUri);
+                            if (object.annotationSchemaUri != null)
+                                message.annotationSchemaUri = String(object.annotationSchemaUri);
                             if (object.modelExplanation != null) {
                                 if (typeof object.modelExplanation !== "object")
                                     throw TypeError(".google.cloud.aiplatform.v1.ModelEvaluation.modelExplanation: object expected");
                                 message.modelExplanation = $root.google.cloud.aiplatform.v1.ModelExplanation.fromObject(object.modelExplanation);
+                            }
+                            if (object.explanationSpecs) {
+                                if (!Array.isArray(object.explanationSpecs))
+                                    throw TypeError(".google.cloud.aiplatform.v1.ModelEvaluation.explanationSpecs: array expected");
+                                message.explanationSpecs = [];
+                                for (var i = 0; i < object.explanationSpecs.length; ++i) {
+                                    if (typeof object.explanationSpecs[i] !== "object")
+                                        throw TypeError(".google.cloud.aiplatform.v1.ModelEvaluation.explanationSpecs: object expected");
+                                    message.explanationSpecs[i] = $root.google.cloud.aiplatform.v1.ModelEvaluation.ModelEvaluationExplanationSpec.fromObject(object.explanationSpecs[i]);
+                                }
                             }
                             return message;
                         };
@@ -94665,13 +94740,17 @@
                             if (!options)
                                 options = {};
                             var object = {};
-                            if (options.arrays || options.defaults)
+                            if (options.arrays || options.defaults) {
                                 object.sliceDimensions = [];
+                                object.explanationSpecs = [];
+                            }
                             if (options.defaults) {
                                 object.name = "";
                                 object.metricsSchemaUri = "";
                                 object.metrics = null;
                                 object.createTime = null;
+                                object.dataItemSchemaUri = "";
+                                object.annotationSchemaUri = "";
                                 object.modelExplanation = null;
                             }
                             if (message.name != null && message.hasOwnProperty("name"))
@@ -94687,8 +94766,17 @@
                                 for (var j = 0; j < message.sliceDimensions.length; ++j)
                                     object.sliceDimensions[j] = message.sliceDimensions[j];
                             }
+                            if (message.dataItemSchemaUri != null && message.hasOwnProperty("dataItemSchemaUri"))
+                                object.dataItemSchemaUri = message.dataItemSchemaUri;
+                            if (message.annotationSchemaUri != null && message.hasOwnProperty("annotationSchemaUri"))
+                                object.annotationSchemaUri = message.annotationSchemaUri;
                             if (message.modelExplanation != null && message.hasOwnProperty("modelExplanation"))
                                 object.modelExplanation = $root.google.cloud.aiplatform.v1.ModelExplanation.toObject(message.modelExplanation, options);
+                            if (message.explanationSpecs && message.explanationSpecs.length) {
+                                object.explanationSpecs = [];
+                                for (var j = 0; j < message.explanationSpecs.length; ++j)
+                                    object.explanationSpecs[j] = $root.google.cloud.aiplatform.v1.ModelEvaluation.ModelEvaluationExplanationSpec.toObject(message.explanationSpecs[j], options);
+                            }
                             return object;
                         };
     
@@ -94702,6 +94790,221 @@
                         ModelEvaluation.prototype.toJSON = function toJSON() {
                             return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
                         };
+    
+                        ModelEvaluation.ModelEvaluationExplanationSpec = (function() {
+    
+                            /**
+                             * Properties of a ModelEvaluationExplanationSpec.
+                             * @memberof google.cloud.aiplatform.v1.ModelEvaluation
+                             * @interface IModelEvaluationExplanationSpec
+                             * @property {string|null} [explanationType] ModelEvaluationExplanationSpec explanationType
+                             * @property {google.cloud.aiplatform.v1.IExplanationSpec|null} [explanationSpec] ModelEvaluationExplanationSpec explanationSpec
+                             */
+    
+                            /**
+                             * Constructs a new ModelEvaluationExplanationSpec.
+                             * @memberof google.cloud.aiplatform.v1.ModelEvaluation
+                             * @classdesc Represents a ModelEvaluationExplanationSpec.
+                             * @implements IModelEvaluationExplanationSpec
+                             * @constructor
+                             * @param {google.cloud.aiplatform.v1.ModelEvaluation.IModelEvaluationExplanationSpec=} [properties] Properties to set
+                             */
+                            function ModelEvaluationExplanationSpec(properties) {
+                                if (properties)
+                                    for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                        if (properties[keys[i]] != null)
+                                            this[keys[i]] = properties[keys[i]];
+                            }
+    
+                            /**
+                             * ModelEvaluationExplanationSpec explanationType.
+                             * @member {string} explanationType
+                             * @memberof google.cloud.aiplatform.v1.ModelEvaluation.ModelEvaluationExplanationSpec
+                             * @instance
+                             */
+                            ModelEvaluationExplanationSpec.prototype.explanationType = "";
+    
+                            /**
+                             * ModelEvaluationExplanationSpec explanationSpec.
+                             * @member {google.cloud.aiplatform.v1.IExplanationSpec|null|undefined} explanationSpec
+                             * @memberof google.cloud.aiplatform.v1.ModelEvaluation.ModelEvaluationExplanationSpec
+                             * @instance
+                             */
+                            ModelEvaluationExplanationSpec.prototype.explanationSpec = null;
+    
+                            /**
+                             * Creates a new ModelEvaluationExplanationSpec instance using the specified properties.
+                             * @function create
+                             * @memberof google.cloud.aiplatform.v1.ModelEvaluation.ModelEvaluationExplanationSpec
+                             * @static
+                             * @param {google.cloud.aiplatform.v1.ModelEvaluation.IModelEvaluationExplanationSpec=} [properties] Properties to set
+                             * @returns {google.cloud.aiplatform.v1.ModelEvaluation.ModelEvaluationExplanationSpec} ModelEvaluationExplanationSpec instance
+                             */
+                            ModelEvaluationExplanationSpec.create = function create(properties) {
+                                return new ModelEvaluationExplanationSpec(properties);
+                            };
+    
+                            /**
+                             * Encodes the specified ModelEvaluationExplanationSpec message. Does not implicitly {@link google.cloud.aiplatform.v1.ModelEvaluation.ModelEvaluationExplanationSpec.verify|verify} messages.
+                             * @function encode
+                             * @memberof google.cloud.aiplatform.v1.ModelEvaluation.ModelEvaluationExplanationSpec
+                             * @static
+                             * @param {google.cloud.aiplatform.v1.ModelEvaluation.IModelEvaluationExplanationSpec} message ModelEvaluationExplanationSpec message or plain object to encode
+                             * @param {$protobuf.Writer} [writer] Writer to encode to
+                             * @returns {$protobuf.Writer} Writer
+                             */
+                            ModelEvaluationExplanationSpec.encode = function encode(message, writer) {
+                                if (!writer)
+                                    writer = $Writer.create();
+                                if (message.explanationType != null && Object.hasOwnProperty.call(message, "explanationType"))
+                                    writer.uint32(/* id 1, wireType 2 =*/10).string(message.explanationType);
+                                if (message.explanationSpec != null && Object.hasOwnProperty.call(message, "explanationSpec"))
+                                    $root.google.cloud.aiplatform.v1.ExplanationSpec.encode(message.explanationSpec, writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim();
+                                return writer;
+                            };
+    
+                            /**
+                             * Encodes the specified ModelEvaluationExplanationSpec message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.ModelEvaluation.ModelEvaluationExplanationSpec.verify|verify} messages.
+                             * @function encodeDelimited
+                             * @memberof google.cloud.aiplatform.v1.ModelEvaluation.ModelEvaluationExplanationSpec
+                             * @static
+                             * @param {google.cloud.aiplatform.v1.ModelEvaluation.IModelEvaluationExplanationSpec} message ModelEvaluationExplanationSpec message or plain object to encode
+                             * @param {$protobuf.Writer} [writer] Writer to encode to
+                             * @returns {$protobuf.Writer} Writer
+                             */
+                            ModelEvaluationExplanationSpec.encodeDelimited = function encodeDelimited(message, writer) {
+                                return this.encode(message, writer).ldelim();
+                            };
+    
+                            /**
+                             * Decodes a ModelEvaluationExplanationSpec message from the specified reader or buffer.
+                             * @function decode
+                             * @memberof google.cloud.aiplatform.v1.ModelEvaluation.ModelEvaluationExplanationSpec
+                             * @static
+                             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                             * @param {number} [length] Message length if known beforehand
+                             * @returns {google.cloud.aiplatform.v1.ModelEvaluation.ModelEvaluationExplanationSpec} ModelEvaluationExplanationSpec
+                             * @throws {Error} If the payload is not a reader or valid buffer
+                             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                             */
+                            ModelEvaluationExplanationSpec.decode = function decode(reader, length) {
+                                if (!(reader instanceof $Reader))
+                                    reader = $Reader.create(reader);
+                                var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.ModelEvaluation.ModelEvaluationExplanationSpec();
+                                while (reader.pos < end) {
+                                    var tag = reader.uint32();
+                                    switch (tag >>> 3) {
+                                    case 1:
+                                        message.explanationType = reader.string();
+                                        break;
+                                    case 2:
+                                        message.explanationSpec = $root.google.cloud.aiplatform.v1.ExplanationSpec.decode(reader, reader.uint32());
+                                        break;
+                                    default:
+                                        reader.skipType(tag & 7);
+                                        break;
+                                    }
+                                }
+                                return message;
+                            };
+    
+                            /**
+                             * Decodes a ModelEvaluationExplanationSpec message from the specified reader or buffer, length delimited.
+                             * @function decodeDelimited
+                             * @memberof google.cloud.aiplatform.v1.ModelEvaluation.ModelEvaluationExplanationSpec
+                             * @static
+                             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                             * @returns {google.cloud.aiplatform.v1.ModelEvaluation.ModelEvaluationExplanationSpec} ModelEvaluationExplanationSpec
+                             * @throws {Error} If the payload is not a reader or valid buffer
+                             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                             */
+                            ModelEvaluationExplanationSpec.decodeDelimited = function decodeDelimited(reader) {
+                                if (!(reader instanceof $Reader))
+                                    reader = new $Reader(reader);
+                                return this.decode(reader, reader.uint32());
+                            };
+    
+                            /**
+                             * Verifies a ModelEvaluationExplanationSpec message.
+                             * @function verify
+                             * @memberof google.cloud.aiplatform.v1.ModelEvaluation.ModelEvaluationExplanationSpec
+                             * @static
+                             * @param {Object.<string,*>} message Plain object to verify
+                             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                             */
+                            ModelEvaluationExplanationSpec.verify = function verify(message) {
+                                if (typeof message !== "object" || message === null)
+                                    return "object expected";
+                                if (message.explanationType != null && message.hasOwnProperty("explanationType"))
+                                    if (!$util.isString(message.explanationType))
+                                        return "explanationType: string expected";
+                                if (message.explanationSpec != null && message.hasOwnProperty("explanationSpec")) {
+                                    var error = $root.google.cloud.aiplatform.v1.ExplanationSpec.verify(message.explanationSpec);
+                                    if (error)
+                                        return "explanationSpec." + error;
+                                }
+                                return null;
+                            };
+    
+                            /**
+                             * Creates a ModelEvaluationExplanationSpec message from a plain object. Also converts values to their respective internal types.
+                             * @function fromObject
+                             * @memberof google.cloud.aiplatform.v1.ModelEvaluation.ModelEvaluationExplanationSpec
+                             * @static
+                             * @param {Object.<string,*>} object Plain object
+                             * @returns {google.cloud.aiplatform.v1.ModelEvaluation.ModelEvaluationExplanationSpec} ModelEvaluationExplanationSpec
+                             */
+                            ModelEvaluationExplanationSpec.fromObject = function fromObject(object) {
+                                if (object instanceof $root.google.cloud.aiplatform.v1.ModelEvaluation.ModelEvaluationExplanationSpec)
+                                    return object;
+                                var message = new $root.google.cloud.aiplatform.v1.ModelEvaluation.ModelEvaluationExplanationSpec();
+                                if (object.explanationType != null)
+                                    message.explanationType = String(object.explanationType);
+                                if (object.explanationSpec != null) {
+                                    if (typeof object.explanationSpec !== "object")
+                                        throw TypeError(".google.cloud.aiplatform.v1.ModelEvaluation.ModelEvaluationExplanationSpec.explanationSpec: object expected");
+                                    message.explanationSpec = $root.google.cloud.aiplatform.v1.ExplanationSpec.fromObject(object.explanationSpec);
+                                }
+                                return message;
+                            };
+    
+                            /**
+                             * Creates a plain object from a ModelEvaluationExplanationSpec message. Also converts values to other types if specified.
+                             * @function toObject
+                             * @memberof google.cloud.aiplatform.v1.ModelEvaluation.ModelEvaluationExplanationSpec
+                             * @static
+                             * @param {google.cloud.aiplatform.v1.ModelEvaluation.ModelEvaluationExplanationSpec} message ModelEvaluationExplanationSpec
+                             * @param {$protobuf.IConversionOptions} [options] Conversion options
+                             * @returns {Object.<string,*>} Plain object
+                             */
+                            ModelEvaluationExplanationSpec.toObject = function toObject(message, options) {
+                                if (!options)
+                                    options = {};
+                                var object = {};
+                                if (options.defaults) {
+                                    object.explanationType = "";
+                                    object.explanationSpec = null;
+                                }
+                                if (message.explanationType != null && message.hasOwnProperty("explanationType"))
+                                    object.explanationType = message.explanationType;
+                                if (message.explanationSpec != null && message.hasOwnProperty("explanationSpec"))
+                                    object.explanationSpec = $root.google.cloud.aiplatform.v1.ExplanationSpec.toObject(message.explanationSpec, options);
+                                return object;
+                            };
+    
+                            /**
+                             * Converts this ModelEvaluationExplanationSpec to JSON.
+                             * @function toJSON
+                             * @memberof google.cloud.aiplatform.v1.ModelEvaluation.ModelEvaluationExplanationSpec
+                             * @instance
+                             * @returns {Object.<string,*>} JSON object
+                             */
+                            ModelEvaluationExplanationSpec.prototype.toJSON = function toJSON() {
+                                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                            };
+    
+                            return ModelEvaluationExplanationSpec;
+                        })();
     
                         return ModelEvaluation;
                     })();
@@ -95434,6 +95737,39 @@
                          * @instance
                          * @param {google.cloud.aiplatform.v1.IExportModelRequest} request ExportModelRequest message or plain object
                          * @returns {Promise<google.longrunning.Operation>} Promise
+                         * @variation 2
+                         */
+    
+                        /**
+                         * Callback as used by {@link google.cloud.aiplatform.v1.ModelService#importModelEvaluation}.
+                         * @memberof google.cloud.aiplatform.v1.ModelService
+                         * @typedef ImportModelEvaluationCallback
+                         * @type {function}
+                         * @param {Error|null} error Error, if any
+                         * @param {google.cloud.aiplatform.v1.ModelEvaluation} [response] ModelEvaluation
+                         */
+    
+                        /**
+                         * Calls ImportModelEvaluation.
+                         * @function importModelEvaluation
+                         * @memberof google.cloud.aiplatform.v1.ModelService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1.IImportModelEvaluationRequest} request ImportModelEvaluationRequest message or plain object
+                         * @param {google.cloud.aiplatform.v1.ModelService.ImportModelEvaluationCallback} callback Node-style callback called with the error, if any, and ModelEvaluation
+                         * @returns {undefined}
+                         * @variation 1
+                         */
+                        Object.defineProperty(ModelService.prototype.importModelEvaluation = function importModelEvaluation(request, callback) {
+                            return this.rpcCall(importModelEvaluation, $root.google.cloud.aiplatform.v1.ImportModelEvaluationRequest, $root.google.cloud.aiplatform.v1.ModelEvaluation, request, callback);
+                        }, "name", { value: "ImportModelEvaluation" });
+    
+                        /**
+                         * Calls ImportModelEvaluation.
+                         * @function importModelEvaluation
+                         * @memberof google.cloud.aiplatform.v1.ModelService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1.IImportModelEvaluationRequest} request ImportModelEvaluationRequest message or plain object
+                         * @returns {Promise<google.cloud.aiplatform.v1.ModelEvaluation>} Promise
                          * @variation 2
                          */
     
@@ -98339,6 +98675,221 @@
                         };
     
                         return ExportModelResponse;
+                    })();
+    
+                    v1.ImportModelEvaluationRequest = (function() {
+    
+                        /**
+                         * Properties of an ImportModelEvaluationRequest.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface IImportModelEvaluationRequest
+                         * @property {string|null} [parent] ImportModelEvaluationRequest parent
+                         * @property {google.cloud.aiplatform.v1.IModelEvaluation|null} [modelEvaluation] ImportModelEvaluationRequest modelEvaluation
+                         */
+    
+                        /**
+                         * Constructs a new ImportModelEvaluationRequest.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents an ImportModelEvaluationRequest.
+                         * @implements IImportModelEvaluationRequest
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.IImportModelEvaluationRequest=} [properties] Properties to set
+                         */
+                        function ImportModelEvaluationRequest(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * ImportModelEvaluationRequest parent.
+                         * @member {string} parent
+                         * @memberof google.cloud.aiplatform.v1.ImportModelEvaluationRequest
+                         * @instance
+                         */
+                        ImportModelEvaluationRequest.prototype.parent = "";
+    
+                        /**
+                         * ImportModelEvaluationRequest modelEvaluation.
+                         * @member {google.cloud.aiplatform.v1.IModelEvaluation|null|undefined} modelEvaluation
+                         * @memberof google.cloud.aiplatform.v1.ImportModelEvaluationRequest
+                         * @instance
+                         */
+                        ImportModelEvaluationRequest.prototype.modelEvaluation = null;
+    
+                        /**
+                         * Creates a new ImportModelEvaluationRequest instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.ImportModelEvaluationRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IImportModelEvaluationRequest=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.ImportModelEvaluationRequest} ImportModelEvaluationRequest instance
+                         */
+                        ImportModelEvaluationRequest.create = function create(properties) {
+                            return new ImportModelEvaluationRequest(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified ImportModelEvaluationRequest message. Does not implicitly {@link google.cloud.aiplatform.v1.ImportModelEvaluationRequest.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.ImportModelEvaluationRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IImportModelEvaluationRequest} message ImportModelEvaluationRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        ImportModelEvaluationRequest.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.parent != null && Object.hasOwnProperty.call(message, "parent"))
+                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.parent);
+                            if (message.modelEvaluation != null && Object.hasOwnProperty.call(message, "modelEvaluation"))
+                                $root.google.cloud.aiplatform.v1.ModelEvaluation.encode(message.modelEvaluation, writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim();
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified ImportModelEvaluationRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.ImportModelEvaluationRequest.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.ImportModelEvaluationRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IImportModelEvaluationRequest} message ImportModelEvaluationRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        ImportModelEvaluationRequest.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes an ImportModelEvaluationRequest message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.ImportModelEvaluationRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.ImportModelEvaluationRequest} ImportModelEvaluationRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        ImportModelEvaluationRequest.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.ImportModelEvaluationRequest();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.parent = reader.string();
+                                    break;
+                                case 2:
+                                    message.modelEvaluation = $root.google.cloud.aiplatform.v1.ModelEvaluation.decode(reader, reader.uint32());
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes an ImportModelEvaluationRequest message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.ImportModelEvaluationRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.ImportModelEvaluationRequest} ImportModelEvaluationRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        ImportModelEvaluationRequest.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies an ImportModelEvaluationRequest message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.ImportModelEvaluationRequest
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        ImportModelEvaluationRequest.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.parent != null && message.hasOwnProperty("parent"))
+                                if (!$util.isString(message.parent))
+                                    return "parent: string expected";
+                            if (message.modelEvaluation != null && message.hasOwnProperty("modelEvaluation")) {
+                                var error = $root.google.cloud.aiplatform.v1.ModelEvaluation.verify(message.modelEvaluation);
+                                if (error)
+                                    return "modelEvaluation." + error;
+                            }
+                            return null;
+                        };
+    
+                        /**
+                         * Creates an ImportModelEvaluationRequest message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.ImportModelEvaluationRequest
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.ImportModelEvaluationRequest} ImportModelEvaluationRequest
+                         */
+                        ImportModelEvaluationRequest.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.ImportModelEvaluationRequest)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.ImportModelEvaluationRequest();
+                            if (object.parent != null)
+                                message.parent = String(object.parent);
+                            if (object.modelEvaluation != null) {
+                                if (typeof object.modelEvaluation !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.ImportModelEvaluationRequest.modelEvaluation: object expected");
+                                message.modelEvaluation = $root.google.cloud.aiplatform.v1.ModelEvaluation.fromObject(object.modelEvaluation);
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from an ImportModelEvaluationRequest message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.ImportModelEvaluationRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.ImportModelEvaluationRequest} message ImportModelEvaluationRequest
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        ImportModelEvaluationRequest.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults) {
+                                object.parent = "";
+                                object.modelEvaluation = null;
+                            }
+                            if (message.parent != null && message.hasOwnProperty("parent"))
+                                object.parent = message.parent;
+                            if (message.modelEvaluation != null && message.hasOwnProperty("modelEvaluation"))
+                                object.modelEvaluation = $root.google.cloud.aiplatform.v1.ModelEvaluation.toObject(message.modelEvaluation, options);
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this ImportModelEvaluationRequest to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.ImportModelEvaluationRequest
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        ImportModelEvaluationRequest.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return ImportModelEvaluationRequest;
                     })();
     
                     v1.GetModelEvaluationRequest = (function() {
@@ -244663,6 +245214,39 @@
                          */
     
                         /**
+                         * Callback as used by {@link google.cloud.aiplatform.v1beta1.ModelService#importModelEvaluation}.
+                         * @memberof google.cloud.aiplatform.v1beta1.ModelService
+                         * @typedef ImportModelEvaluationCallback
+                         * @type {function}
+                         * @param {Error|null} error Error, if any
+                         * @param {google.cloud.aiplatform.v1beta1.ModelEvaluation} [response] ModelEvaluation
+                         */
+    
+                        /**
+                         * Calls ImportModelEvaluation.
+                         * @function importModelEvaluation
+                         * @memberof google.cloud.aiplatform.v1beta1.ModelService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1beta1.IImportModelEvaluationRequest} request ImportModelEvaluationRequest message or plain object
+                         * @param {google.cloud.aiplatform.v1beta1.ModelService.ImportModelEvaluationCallback} callback Node-style callback called with the error, if any, and ModelEvaluation
+                         * @returns {undefined}
+                         * @variation 1
+                         */
+                        Object.defineProperty(ModelService.prototype.importModelEvaluation = function importModelEvaluation(request, callback) {
+                            return this.rpcCall(importModelEvaluation, $root.google.cloud.aiplatform.v1beta1.ImportModelEvaluationRequest, $root.google.cloud.aiplatform.v1beta1.ModelEvaluation, request, callback);
+                        }, "name", { value: "ImportModelEvaluation" });
+    
+                        /**
+                         * Calls ImportModelEvaluation.
+                         * @function importModelEvaluation
+                         * @memberof google.cloud.aiplatform.v1beta1.ModelService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1beta1.IImportModelEvaluationRequest} request ImportModelEvaluationRequest message or plain object
+                         * @returns {Promise<google.cloud.aiplatform.v1beta1.ModelEvaluation>} Promise
+                         * @variation 2
+                         */
+    
+                        /**
                          * Callback as used by {@link google.cloud.aiplatform.v1beta1.ModelService#getModelEvaluation}.
                          * @memberof google.cloud.aiplatform.v1beta1.ModelService
                          * @typedef GetModelEvaluationCallback
@@ -247542,6 +248126,221 @@
                         };
     
                         return ExportModelResponse;
+                    })();
+    
+                    v1beta1.ImportModelEvaluationRequest = (function() {
+    
+                        /**
+                         * Properties of an ImportModelEvaluationRequest.
+                         * @memberof google.cloud.aiplatform.v1beta1
+                         * @interface IImportModelEvaluationRequest
+                         * @property {string|null} [parent] ImportModelEvaluationRequest parent
+                         * @property {google.cloud.aiplatform.v1beta1.IModelEvaluation|null} [modelEvaluation] ImportModelEvaluationRequest modelEvaluation
+                         */
+    
+                        /**
+                         * Constructs a new ImportModelEvaluationRequest.
+                         * @memberof google.cloud.aiplatform.v1beta1
+                         * @classdesc Represents an ImportModelEvaluationRequest.
+                         * @implements IImportModelEvaluationRequest
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1beta1.IImportModelEvaluationRequest=} [properties] Properties to set
+                         */
+                        function ImportModelEvaluationRequest(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * ImportModelEvaluationRequest parent.
+                         * @member {string} parent
+                         * @memberof google.cloud.aiplatform.v1beta1.ImportModelEvaluationRequest
+                         * @instance
+                         */
+                        ImportModelEvaluationRequest.prototype.parent = "";
+    
+                        /**
+                         * ImportModelEvaluationRequest modelEvaluation.
+                         * @member {google.cloud.aiplatform.v1beta1.IModelEvaluation|null|undefined} modelEvaluation
+                         * @memberof google.cloud.aiplatform.v1beta1.ImportModelEvaluationRequest
+                         * @instance
+                         */
+                        ImportModelEvaluationRequest.prototype.modelEvaluation = null;
+    
+                        /**
+                         * Creates a new ImportModelEvaluationRequest instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1beta1.ImportModelEvaluationRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.IImportModelEvaluationRequest=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1beta1.ImportModelEvaluationRequest} ImportModelEvaluationRequest instance
+                         */
+                        ImportModelEvaluationRequest.create = function create(properties) {
+                            return new ImportModelEvaluationRequest(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified ImportModelEvaluationRequest message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.ImportModelEvaluationRequest.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1beta1.ImportModelEvaluationRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.IImportModelEvaluationRequest} message ImportModelEvaluationRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        ImportModelEvaluationRequest.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.parent != null && Object.hasOwnProperty.call(message, "parent"))
+                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.parent);
+                            if (message.modelEvaluation != null && Object.hasOwnProperty.call(message, "modelEvaluation"))
+                                $root.google.cloud.aiplatform.v1beta1.ModelEvaluation.encode(message.modelEvaluation, writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim();
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified ImportModelEvaluationRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.ImportModelEvaluationRequest.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1beta1.ImportModelEvaluationRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.IImportModelEvaluationRequest} message ImportModelEvaluationRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        ImportModelEvaluationRequest.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes an ImportModelEvaluationRequest message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1beta1.ImportModelEvaluationRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1beta1.ImportModelEvaluationRequest} ImportModelEvaluationRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        ImportModelEvaluationRequest.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1beta1.ImportModelEvaluationRequest();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1:
+                                    message.parent = reader.string();
+                                    break;
+                                case 2:
+                                    message.modelEvaluation = $root.google.cloud.aiplatform.v1beta1.ModelEvaluation.decode(reader, reader.uint32());
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes an ImportModelEvaluationRequest message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1beta1.ImportModelEvaluationRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1beta1.ImportModelEvaluationRequest} ImportModelEvaluationRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        ImportModelEvaluationRequest.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies an ImportModelEvaluationRequest message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1beta1.ImportModelEvaluationRequest
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        ImportModelEvaluationRequest.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.parent != null && message.hasOwnProperty("parent"))
+                                if (!$util.isString(message.parent))
+                                    return "parent: string expected";
+                            if (message.modelEvaluation != null && message.hasOwnProperty("modelEvaluation")) {
+                                var error = $root.google.cloud.aiplatform.v1beta1.ModelEvaluation.verify(message.modelEvaluation);
+                                if (error)
+                                    return "modelEvaluation." + error;
+                            }
+                            return null;
+                        };
+    
+                        /**
+                         * Creates an ImportModelEvaluationRequest message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1beta1.ImportModelEvaluationRequest
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1beta1.ImportModelEvaluationRequest} ImportModelEvaluationRequest
+                         */
+                        ImportModelEvaluationRequest.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1beta1.ImportModelEvaluationRequest)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1beta1.ImportModelEvaluationRequest();
+                            if (object.parent != null)
+                                message.parent = String(object.parent);
+                            if (object.modelEvaluation != null) {
+                                if (typeof object.modelEvaluation !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1beta1.ImportModelEvaluationRequest.modelEvaluation: object expected");
+                                message.modelEvaluation = $root.google.cloud.aiplatform.v1beta1.ModelEvaluation.fromObject(object.modelEvaluation);
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from an ImportModelEvaluationRequest message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1beta1.ImportModelEvaluationRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.ImportModelEvaluationRequest} message ImportModelEvaluationRequest
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        ImportModelEvaluationRequest.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults) {
+                                object.parent = "";
+                                object.modelEvaluation = null;
+                            }
+                            if (message.parent != null && message.hasOwnProperty("parent"))
+                                object.parent = message.parent;
+                            if (message.modelEvaluation != null && message.hasOwnProperty("modelEvaluation"))
+                                object.modelEvaluation = $root.google.cloud.aiplatform.v1beta1.ModelEvaluation.toObject(message.modelEvaluation, options);
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this ImportModelEvaluationRequest to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1beta1.ImportModelEvaluationRequest
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        ImportModelEvaluationRequest.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return ImportModelEvaluationRequest;
                     })();
     
                     v1beta1.GetModelEvaluationRequest = (function() {
