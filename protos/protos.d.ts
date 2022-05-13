@@ -39610,6 +39610,9 @@ export namespace google {
                     /** ModelEvaluation name */
                     name?: (string|null);
 
+                    /** ModelEvaluation displayName */
+                    displayName?: (string|null);
+
                     /** ModelEvaluation metricsSchemaUri */
                     metricsSchemaUri?: (string|null);
 
@@ -39633,6 +39636,9 @@ export namespace google {
 
                     /** ModelEvaluation explanationSpecs */
                     explanationSpecs?: (google.cloud.aiplatform.v1.ModelEvaluation.IModelEvaluationExplanationSpec[]|null);
+
+                    /** ModelEvaluation metadata */
+                    metadata?: (google.protobuf.IValue|null);
                 }
 
                 /** Represents a ModelEvaluation. */
@@ -39646,6 +39652,9 @@ export namespace google {
 
                     /** ModelEvaluation name. */
                     public name: string;
+
+                    /** ModelEvaluation displayName. */
+                    public displayName: string;
 
                     /** ModelEvaluation metricsSchemaUri. */
                     public metricsSchemaUri: string;
@@ -39670,6 +39679,9 @@ export namespace google {
 
                     /** ModelEvaluation explanationSpecs. */
                     public explanationSpecs: google.cloud.aiplatform.v1.ModelEvaluation.IModelEvaluationExplanationSpec[];
+
+                    /** ModelEvaluation metadata. */
+                    public metadata?: (google.protobuf.IValue|null);
 
                     /**
                      * Creates a new ModelEvaluation instance using the specified properties.
@@ -101693,6 +101705,9 @@ export namespace google {
                     /** ModelEvaluation name */
                     name?: (string|null);
 
+                    /** ModelEvaluation displayName */
+                    displayName?: (string|null);
+
                     /** ModelEvaluation metricsSchemaUri */
                     metricsSchemaUri?: (string|null);
 
@@ -101710,6 +101725,9 @@ export namespace google {
 
                     /** ModelEvaluation explanationSpecs */
                     explanationSpecs?: (google.cloud.aiplatform.v1beta1.ModelEvaluation.IModelEvaluationExplanationSpec[]|null);
+
+                    /** ModelEvaluation metadata */
+                    metadata?: (google.protobuf.IValue|null);
                 }
 
                 /** Represents a ModelEvaluation. */
@@ -101723,6 +101741,9 @@ export namespace google {
 
                     /** ModelEvaluation name. */
                     public name: string;
+
+                    /** ModelEvaluation displayName. */
+                    public displayName: string;
 
                     /** ModelEvaluation metricsSchemaUri. */
                     public metricsSchemaUri: string;
@@ -101741,6 +101762,9 @@ export namespace google {
 
                     /** ModelEvaluation explanationSpecs. */
                     public explanationSpecs: google.cloud.aiplatform.v1beta1.ModelEvaluation.IModelEvaluationExplanationSpec[];
+
+                    /** ModelEvaluation metadata. */
+                    public metadata?: (google.protobuf.IValue|null);
 
                     /**
                      * Creates a new ModelEvaluation instance using the specified properties.
@@ -104842,6 +104866,12 @@ export namespace google {
 
                     /** PipelineJob network */
                     network?: (string|null);
+
+                    /** PipelineJob templateUri */
+                    templateUri?: (string|null);
+
+                    /** PipelineJob templateMetadata */
+                    templateMetadata?: (google.cloud.aiplatform.v1beta1.IPipelineTemplateMetadata|null);
                 }
 
                 /** Represents a PipelineJob. */
@@ -104897,6 +104927,12 @@ export namespace google {
 
                     /** PipelineJob network. */
                     public network: string;
+
+                    /** PipelineJob templateUri. */
+                    public templateUri: string;
+
+                    /** PipelineJob templateMetadata. */
+                    public templateMetadata?: (google.cloud.aiplatform.v1beta1.IPipelineTemplateMetadata|null);
 
                     /**
                      * Creates a new PipelineJob instance using the specified properties.
@@ -105072,6 +105108,96 @@ export namespace google {
                          */
                         public toJSON(): { [k: string]: any };
                     }
+                }
+
+                /** Properties of a PipelineTemplateMetadata. */
+                interface IPipelineTemplateMetadata {
+
+                    /** PipelineTemplateMetadata version */
+                    version?: (string|null);
+                }
+
+                /** Represents a PipelineTemplateMetadata. */
+                class PipelineTemplateMetadata implements IPipelineTemplateMetadata {
+
+                    /**
+                     * Constructs a new PipelineTemplateMetadata.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1beta1.IPipelineTemplateMetadata);
+
+                    /** PipelineTemplateMetadata version. */
+                    public version: string;
+
+                    /**
+                     * Creates a new PipelineTemplateMetadata instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns PipelineTemplateMetadata instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1beta1.IPipelineTemplateMetadata): google.cloud.aiplatform.v1beta1.PipelineTemplateMetadata;
+
+                    /**
+                     * Encodes the specified PipelineTemplateMetadata message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.PipelineTemplateMetadata.verify|verify} messages.
+                     * @param message PipelineTemplateMetadata message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1beta1.IPipelineTemplateMetadata, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified PipelineTemplateMetadata message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.PipelineTemplateMetadata.verify|verify} messages.
+                     * @param message PipelineTemplateMetadata message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1beta1.IPipelineTemplateMetadata, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a PipelineTemplateMetadata message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns PipelineTemplateMetadata
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1beta1.PipelineTemplateMetadata;
+
+                    /**
+                     * Decodes a PipelineTemplateMetadata message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns PipelineTemplateMetadata
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1beta1.PipelineTemplateMetadata;
+
+                    /**
+                     * Verifies a PipelineTemplateMetadata message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a PipelineTemplateMetadata message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns PipelineTemplateMetadata
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1beta1.PipelineTemplateMetadata;
+
+                    /**
+                     * Creates a plain object from a PipelineTemplateMetadata message. Also converts values to other types if specified.
+                     * @param message PipelineTemplateMetadata
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1beta1.PipelineTemplateMetadata, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this PipelineTemplateMetadata to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
                 }
 
                 /** Properties of a PipelineJobDetail. */

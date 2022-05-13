@@ -95324,6 +95324,7 @@
                          * @memberof google.cloud.aiplatform.v1
                          * @interface IModelEvaluation
                          * @property {string|null} [name] ModelEvaluation name
+                         * @property {string|null} [displayName] ModelEvaluation displayName
                          * @property {string|null} [metricsSchemaUri] ModelEvaluation metricsSchemaUri
                          * @property {google.protobuf.IValue|null} [metrics] ModelEvaluation metrics
                          * @property {google.protobuf.ITimestamp|null} [createTime] ModelEvaluation createTime
@@ -95332,6 +95333,7 @@
                          * @property {string|null} [annotationSchemaUri] ModelEvaluation annotationSchemaUri
                          * @property {google.cloud.aiplatform.v1.IModelExplanation|null} [modelExplanation] ModelEvaluation modelExplanation
                          * @property {Array.<google.cloud.aiplatform.v1.ModelEvaluation.IModelEvaluationExplanationSpec>|null} [explanationSpecs] ModelEvaluation explanationSpecs
+                         * @property {google.protobuf.IValue|null} [metadata] ModelEvaluation metadata
                          */
     
                         /**
@@ -95358,6 +95360,14 @@
                          * @instance
                          */
                         ModelEvaluation.prototype.name = "";
+    
+                        /**
+                         * ModelEvaluation displayName.
+                         * @member {string} displayName
+                         * @memberof google.cloud.aiplatform.v1.ModelEvaluation
+                         * @instance
+                         */
+                        ModelEvaluation.prototype.displayName = "";
     
                         /**
                          * ModelEvaluation metricsSchemaUri.
@@ -95424,6 +95434,14 @@
                         ModelEvaluation.prototype.explanationSpecs = $util.emptyArray;
     
                         /**
+                         * ModelEvaluation metadata.
+                         * @member {google.protobuf.IValue|null|undefined} metadata
+                         * @memberof google.cloud.aiplatform.v1.ModelEvaluation
+                         * @instance
+                         */
+                        ModelEvaluation.prototype.metadata = null;
+    
+                        /**
                          * Creates a new ModelEvaluation instance using the specified properties.
                          * @function create
                          * @memberof google.cloud.aiplatform.v1.ModelEvaluation
@@ -95467,6 +95485,10 @@
                             if (message.explanationSpecs != null && message.explanationSpecs.length)
                                 for (var i = 0; i < message.explanationSpecs.length; ++i)
                                     $root.google.cloud.aiplatform.v1.ModelEvaluation.ModelEvaluationExplanationSpec.encode(message.explanationSpecs[i], writer.uint32(/* id 9, wireType 2 =*/74).fork()).ldelim();
+                            if (message.displayName != null && Object.hasOwnProperty.call(message, "displayName"))
+                                writer.uint32(/* id 10, wireType 2 =*/82).string(message.displayName);
+                            if (message.metadata != null && Object.hasOwnProperty.call(message, "metadata"))
+                                $root.google.protobuf.Value.encode(message.metadata, writer.uint32(/* id 11, wireType 2 =*/90).fork()).ldelim();
                             return writer;
                         };
     
@@ -95504,6 +95526,9 @@
                                 case 1:
                                     message.name = reader.string();
                                     break;
+                                case 10:
+                                    message.displayName = reader.string();
+                                    break;
                                 case 2:
                                     message.metricsSchemaUri = reader.string();
                                     break;
@@ -95531,6 +95556,9 @@
                                     if (!(message.explanationSpecs && message.explanationSpecs.length))
                                         message.explanationSpecs = [];
                                     message.explanationSpecs.push($root.google.cloud.aiplatform.v1.ModelEvaluation.ModelEvaluationExplanationSpec.decode(reader, reader.uint32()));
+                                    break;
+                                case 11:
+                                    message.metadata = $root.google.protobuf.Value.decode(reader, reader.uint32());
                                     break;
                                 default:
                                     reader.skipType(tag & 7);
@@ -95570,6 +95598,9 @@
                             if (message.name != null && message.hasOwnProperty("name"))
                                 if (!$util.isString(message.name))
                                     return "name: string expected";
+                            if (message.displayName != null && message.hasOwnProperty("displayName"))
+                                if (!$util.isString(message.displayName))
+                                    return "displayName: string expected";
                             if (message.metricsSchemaUri != null && message.hasOwnProperty("metricsSchemaUri"))
                                 if (!$util.isString(message.metricsSchemaUri))
                                     return "metricsSchemaUri: string expected";
@@ -95610,6 +95641,11 @@
                                         return "explanationSpecs." + error;
                                 }
                             }
+                            if (message.metadata != null && message.hasOwnProperty("metadata")) {
+                                var error = $root.google.protobuf.Value.verify(message.metadata);
+                                if (error)
+                                    return "metadata." + error;
+                            }
                             return null;
                         };
     
@@ -95627,6 +95663,8 @@
                             var message = new $root.google.cloud.aiplatform.v1.ModelEvaluation();
                             if (object.name != null)
                                 message.name = String(object.name);
+                            if (object.displayName != null)
+                                message.displayName = String(object.displayName);
                             if (object.metricsSchemaUri != null)
                                 message.metricsSchemaUri = String(object.metricsSchemaUri);
                             if (object.metrics != null) {
@@ -95665,6 +95703,11 @@
                                     message.explanationSpecs[i] = $root.google.cloud.aiplatform.v1.ModelEvaluation.ModelEvaluationExplanationSpec.fromObject(object.explanationSpecs[i]);
                                 }
                             }
+                            if (object.metadata != null) {
+                                if (typeof object.metadata !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.ModelEvaluation.metadata: object expected");
+                                message.metadata = $root.google.protobuf.Value.fromObject(object.metadata);
+                            }
                             return message;
                         };
     
@@ -95693,6 +95736,8 @@
                                 object.dataItemSchemaUri = "";
                                 object.annotationSchemaUri = "";
                                 object.modelExplanation = null;
+                                object.displayName = "";
+                                object.metadata = null;
                             }
                             if (message.name != null && message.hasOwnProperty("name"))
                                 object.name = message.name;
@@ -95718,6 +95763,10 @@
                                 for (var j = 0; j < message.explanationSpecs.length; ++j)
                                     object.explanationSpecs[j] = $root.google.cloud.aiplatform.v1.ModelEvaluation.ModelEvaluationExplanationSpec.toObject(message.explanationSpecs[j], options);
                             }
+                            if (message.displayName != null && message.hasOwnProperty("displayName"))
+                                object.displayName = message.displayName;
+                            if (message.metadata != null && message.hasOwnProperty("metadata"))
+                                object.metadata = $root.google.protobuf.Value.toObject(message.metadata, options);
                             return object;
                         };
     
@@ -243320,12 +243369,14 @@
                          * @memberof google.cloud.aiplatform.v1beta1
                          * @interface IModelEvaluation
                          * @property {string|null} [name] ModelEvaluation name
+                         * @property {string|null} [displayName] ModelEvaluation displayName
                          * @property {string|null} [metricsSchemaUri] ModelEvaluation metricsSchemaUri
                          * @property {google.protobuf.IValue|null} [metrics] ModelEvaluation metrics
                          * @property {google.protobuf.ITimestamp|null} [createTime] ModelEvaluation createTime
                          * @property {Array.<string>|null} [sliceDimensions] ModelEvaluation sliceDimensions
                          * @property {google.cloud.aiplatform.v1beta1.IModelExplanation|null} [modelExplanation] ModelEvaluation modelExplanation
                          * @property {Array.<google.cloud.aiplatform.v1beta1.ModelEvaluation.IModelEvaluationExplanationSpec>|null} [explanationSpecs] ModelEvaluation explanationSpecs
+                         * @property {google.protobuf.IValue|null} [metadata] ModelEvaluation metadata
                          */
     
                         /**
@@ -243352,6 +243403,14 @@
                          * @instance
                          */
                         ModelEvaluation.prototype.name = "";
+    
+                        /**
+                         * ModelEvaluation displayName.
+                         * @member {string} displayName
+                         * @memberof google.cloud.aiplatform.v1beta1.ModelEvaluation
+                         * @instance
+                         */
+                        ModelEvaluation.prototype.displayName = "";
     
                         /**
                          * ModelEvaluation metricsSchemaUri.
@@ -243402,6 +243461,14 @@
                         ModelEvaluation.prototype.explanationSpecs = $util.emptyArray;
     
                         /**
+                         * ModelEvaluation metadata.
+                         * @member {google.protobuf.IValue|null|undefined} metadata
+                         * @memberof google.cloud.aiplatform.v1beta1.ModelEvaluation
+                         * @instance
+                         */
+                        ModelEvaluation.prototype.metadata = null;
+    
+                        /**
                          * Creates a new ModelEvaluation instance using the specified properties.
                          * @function create
                          * @memberof google.cloud.aiplatform.v1beta1.ModelEvaluation
@@ -243441,6 +243508,10 @@
                             if (message.explanationSpecs != null && message.explanationSpecs.length)
                                 for (var i = 0; i < message.explanationSpecs.length; ++i)
                                     $root.google.cloud.aiplatform.v1beta1.ModelEvaluation.ModelEvaluationExplanationSpec.encode(message.explanationSpecs[i], writer.uint32(/* id 9, wireType 2 =*/74).fork()).ldelim();
+                            if (message.displayName != null && Object.hasOwnProperty.call(message, "displayName"))
+                                writer.uint32(/* id 10, wireType 2 =*/82).string(message.displayName);
+                            if (message.metadata != null && Object.hasOwnProperty.call(message, "metadata"))
+                                $root.google.protobuf.Value.encode(message.metadata, writer.uint32(/* id 11, wireType 2 =*/90).fork()).ldelim();
                             return writer;
                         };
     
@@ -243478,6 +243549,9 @@
                                 case 1:
                                     message.name = reader.string();
                                     break;
+                                case 10:
+                                    message.displayName = reader.string();
+                                    break;
                                 case 2:
                                     message.metricsSchemaUri = reader.string();
                                     break;
@@ -243499,6 +243573,9 @@
                                     if (!(message.explanationSpecs && message.explanationSpecs.length))
                                         message.explanationSpecs = [];
                                     message.explanationSpecs.push($root.google.cloud.aiplatform.v1beta1.ModelEvaluation.ModelEvaluationExplanationSpec.decode(reader, reader.uint32()));
+                                    break;
+                                case 11:
+                                    message.metadata = $root.google.protobuf.Value.decode(reader, reader.uint32());
                                     break;
                                 default:
                                     reader.skipType(tag & 7);
@@ -243538,6 +243615,9 @@
                             if (message.name != null && message.hasOwnProperty("name"))
                                 if (!$util.isString(message.name))
                                     return "name: string expected";
+                            if (message.displayName != null && message.hasOwnProperty("displayName"))
+                                if (!$util.isString(message.displayName))
+                                    return "displayName: string expected";
                             if (message.metricsSchemaUri != null && message.hasOwnProperty("metricsSchemaUri"))
                                 if (!$util.isString(message.metricsSchemaUri))
                                     return "metricsSchemaUri: string expected";
@@ -243572,6 +243652,11 @@
                                         return "explanationSpecs." + error;
                                 }
                             }
+                            if (message.metadata != null && message.hasOwnProperty("metadata")) {
+                                var error = $root.google.protobuf.Value.verify(message.metadata);
+                                if (error)
+                                    return "metadata." + error;
+                            }
                             return null;
                         };
     
@@ -243589,6 +243674,8 @@
                             var message = new $root.google.cloud.aiplatform.v1beta1.ModelEvaluation();
                             if (object.name != null)
                                 message.name = String(object.name);
+                            if (object.displayName != null)
+                                message.displayName = String(object.displayName);
                             if (object.metricsSchemaUri != null)
                                 message.metricsSchemaUri = String(object.metricsSchemaUri);
                             if (object.metrics != null) {
@@ -243623,6 +243710,11 @@
                                     message.explanationSpecs[i] = $root.google.cloud.aiplatform.v1beta1.ModelEvaluation.ModelEvaluationExplanationSpec.fromObject(object.explanationSpecs[i]);
                                 }
                             }
+                            if (object.metadata != null) {
+                                if (typeof object.metadata !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1beta1.ModelEvaluation.metadata: object expected");
+                                message.metadata = $root.google.protobuf.Value.fromObject(object.metadata);
+                            }
                             return message;
                         };
     
@@ -243649,6 +243741,8 @@
                                 object.metrics = null;
                                 object.createTime = null;
                                 object.modelExplanation = null;
+                                object.displayName = "";
+                                object.metadata = null;
                             }
                             if (message.name != null && message.hasOwnProperty("name"))
                                 object.name = message.name;
@@ -243670,6 +243764,10 @@
                                 for (var j = 0; j < message.explanationSpecs.length; ++j)
                                     object.explanationSpecs[j] = $root.google.cloud.aiplatform.v1beta1.ModelEvaluation.ModelEvaluationExplanationSpec.toObject(message.explanationSpecs[j], options);
                             }
+                            if (message.displayName != null && message.hasOwnProperty("displayName"))
+                                object.displayName = message.displayName;
+                            if (message.metadata != null && message.hasOwnProperty("metadata"))
+                                object.metadata = $root.google.protobuf.Value.toObject(message.metadata, options);
                             return object;
                         };
     
@@ -250273,6 +250371,8 @@
                          * @property {google.cloud.aiplatform.v1beta1.IEncryptionSpec|null} [encryptionSpec] PipelineJob encryptionSpec
                          * @property {string|null} [serviceAccount] PipelineJob serviceAccount
                          * @property {string|null} [network] PipelineJob network
+                         * @property {string|null} [templateUri] PipelineJob templateUri
+                         * @property {google.cloud.aiplatform.v1beta1.IPipelineTemplateMetadata|null} [templateMetadata] PipelineJob templateMetadata
                          */
     
                         /**
@@ -250412,6 +250512,22 @@
                         PipelineJob.prototype.network = "";
     
                         /**
+                         * PipelineJob templateUri.
+                         * @member {string} templateUri
+                         * @memberof google.cloud.aiplatform.v1beta1.PipelineJob
+                         * @instance
+                         */
+                        PipelineJob.prototype.templateUri = "";
+    
+                        /**
+                         * PipelineJob templateMetadata.
+                         * @member {google.cloud.aiplatform.v1beta1.IPipelineTemplateMetadata|null|undefined} templateMetadata
+                         * @memberof google.cloud.aiplatform.v1beta1.PipelineJob
+                         * @instance
+                         */
+                        PipelineJob.prototype.templateMetadata = null;
+    
+                        /**
                          * Creates a new PipelineJob instance using the specified properties.
                          * @function create
                          * @memberof google.cloud.aiplatform.v1beta1.PipelineJob
@@ -250466,6 +250582,10 @@
                                 writer.uint32(/* id 17, wireType 2 =*/138).string(message.serviceAccount);
                             if (message.network != null && Object.hasOwnProperty.call(message, "network"))
                                 writer.uint32(/* id 18, wireType 2 =*/146).string(message.network);
+                            if (message.templateUri != null && Object.hasOwnProperty.call(message, "templateUri"))
+                                writer.uint32(/* id 19, wireType 2 =*/154).string(message.templateUri);
+                            if (message.templateMetadata != null && Object.hasOwnProperty.call(message, "templateMetadata"))
+                                $root.google.cloud.aiplatform.v1beta1.PipelineTemplateMetadata.encode(message.templateMetadata, writer.uint32(/* id 20, wireType 2 =*/162).fork()).ldelim();
                             return writer;
                         };
     
@@ -250563,6 +250683,12 @@
                                     break;
                                 case 18:
                                     message.network = reader.string();
+                                    break;
+                                case 19:
+                                    message.templateUri = reader.string();
+                                    break;
+                                case 20:
+                                    message.templateMetadata = $root.google.cloud.aiplatform.v1beta1.PipelineTemplateMetadata.decode(reader, reader.uint32());
                                     break;
                                 default:
                                     reader.skipType(tag & 7);
@@ -250679,6 +250805,14 @@
                             if (message.network != null && message.hasOwnProperty("network"))
                                 if (!$util.isString(message.network))
                                     return "network: string expected";
+                            if (message.templateUri != null && message.hasOwnProperty("templateUri"))
+                                if (!$util.isString(message.templateUri))
+                                    return "templateUri: string expected";
+                            if (message.templateMetadata != null && message.hasOwnProperty("templateMetadata")) {
+                                var error = $root.google.cloud.aiplatform.v1beta1.PipelineTemplateMetadata.verify(message.templateMetadata);
+                                if (error)
+                                    return "templateMetadata." + error;
+                            }
                             return null;
                         };
     
@@ -250792,6 +250926,13 @@
                                 message.serviceAccount = String(object.serviceAccount);
                             if (object.network != null)
                                 message.network = String(object.network);
+                            if (object.templateUri != null)
+                                message.templateUri = String(object.templateUri);
+                            if (object.templateMetadata != null) {
+                                if (typeof object.templateMetadata !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1beta1.PipelineJob.templateMetadata: object expected");
+                                message.templateMetadata = $root.google.cloud.aiplatform.v1beta1.PipelineTemplateMetadata.fromObject(object.templateMetadata);
+                            }
                             return message;
                         };
     
@@ -250825,6 +250966,8 @@
                                 object.encryptionSpec = null;
                                 object.serviceAccount = "";
                                 object.network = "";
+                                object.templateUri = "";
+                                object.templateMetadata = null;
                             }
                             if (message.name != null && message.hasOwnProperty("name"))
                                 object.name = message.name;
@@ -250860,6 +251003,10 @@
                                 object.serviceAccount = message.serviceAccount;
                             if (message.network != null && message.hasOwnProperty("network"))
                                 object.network = message.network;
+                            if (message.templateUri != null && message.hasOwnProperty("templateUri"))
+                                object.templateUri = message.templateUri;
+                            if (message.templateMetadata != null && message.hasOwnProperty("templateMetadata"))
+                                object.templateMetadata = $root.google.cloud.aiplatform.v1beta1.PipelineTemplateMetadata.toObject(message.templateMetadata, options);
                             return object;
                         };
     
@@ -251191,6 +251338,193 @@
                         })();
     
                         return PipelineJob;
+                    })();
+    
+                    v1beta1.PipelineTemplateMetadata = (function() {
+    
+                        /**
+                         * Properties of a PipelineTemplateMetadata.
+                         * @memberof google.cloud.aiplatform.v1beta1
+                         * @interface IPipelineTemplateMetadata
+                         * @property {string|null} [version] PipelineTemplateMetadata version
+                         */
+    
+                        /**
+                         * Constructs a new PipelineTemplateMetadata.
+                         * @memberof google.cloud.aiplatform.v1beta1
+                         * @classdesc Represents a PipelineTemplateMetadata.
+                         * @implements IPipelineTemplateMetadata
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1beta1.IPipelineTemplateMetadata=} [properties] Properties to set
+                         */
+                        function PipelineTemplateMetadata(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * PipelineTemplateMetadata version.
+                         * @member {string} version
+                         * @memberof google.cloud.aiplatform.v1beta1.PipelineTemplateMetadata
+                         * @instance
+                         */
+                        PipelineTemplateMetadata.prototype.version = "";
+    
+                        /**
+                         * Creates a new PipelineTemplateMetadata instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1beta1.PipelineTemplateMetadata
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.IPipelineTemplateMetadata=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1beta1.PipelineTemplateMetadata} PipelineTemplateMetadata instance
+                         */
+                        PipelineTemplateMetadata.create = function create(properties) {
+                            return new PipelineTemplateMetadata(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified PipelineTemplateMetadata message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.PipelineTemplateMetadata.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1beta1.PipelineTemplateMetadata
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.IPipelineTemplateMetadata} message PipelineTemplateMetadata message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        PipelineTemplateMetadata.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.version != null && Object.hasOwnProperty.call(message, "version"))
+                                writer.uint32(/* id 3, wireType 2 =*/26).string(message.version);
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified PipelineTemplateMetadata message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.PipelineTemplateMetadata.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1beta1.PipelineTemplateMetadata
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.IPipelineTemplateMetadata} message PipelineTemplateMetadata message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        PipelineTemplateMetadata.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a PipelineTemplateMetadata message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1beta1.PipelineTemplateMetadata
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1beta1.PipelineTemplateMetadata} PipelineTemplateMetadata
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        PipelineTemplateMetadata.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1beta1.PipelineTemplateMetadata();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 3:
+                                    message.version = reader.string();
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a PipelineTemplateMetadata message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1beta1.PipelineTemplateMetadata
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1beta1.PipelineTemplateMetadata} PipelineTemplateMetadata
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        PipelineTemplateMetadata.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a PipelineTemplateMetadata message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1beta1.PipelineTemplateMetadata
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        PipelineTemplateMetadata.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.version != null && message.hasOwnProperty("version"))
+                                if (!$util.isString(message.version))
+                                    return "version: string expected";
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a PipelineTemplateMetadata message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1beta1.PipelineTemplateMetadata
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1beta1.PipelineTemplateMetadata} PipelineTemplateMetadata
+                         */
+                        PipelineTemplateMetadata.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1beta1.PipelineTemplateMetadata)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1beta1.PipelineTemplateMetadata();
+                            if (object.version != null)
+                                message.version = String(object.version);
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a PipelineTemplateMetadata message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1beta1.PipelineTemplateMetadata
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.PipelineTemplateMetadata} message PipelineTemplateMetadata
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        PipelineTemplateMetadata.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults)
+                                object.version = "";
+                            if (message.version != null && message.hasOwnProperty("version"))
+                                object.version = message.version;
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this PipelineTemplateMetadata to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1beta1.PipelineTemplateMetadata
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        PipelineTemplateMetadata.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return PipelineTemplateMetadata;
                     })();
     
                     v1beta1.PipelineJobDetail = (function() {
