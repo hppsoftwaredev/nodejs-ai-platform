@@ -63019,6 +63019,9 @@ export namespace google {
 
                     /** Explanation attributions */
                     attributions?: (google.cloud.aiplatform.v1beta1.IAttribution[]|null);
+
+                    /** Explanation neighbors */
+                    neighbors?: (google.cloud.aiplatform.v1beta1.INeighbor[]|null);
                 }
 
                 /** Represents an Explanation. */
@@ -63032,6 +63035,9 @@ export namespace google {
 
                     /** Explanation attributions. */
                     public attributions: google.cloud.aiplatform.v1beta1.IAttribution[];
+
+                    /** Explanation neighbors. */
+                    public neighbors: google.cloud.aiplatform.v1beta1.INeighbor[];
 
                     /**
                      * Creates a new Explanation instance using the specified properties.
@@ -63315,6 +63321,102 @@ export namespace google {
 
                     /**
                      * Converts this Attribution to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of a Neighbor. */
+                interface INeighbor {
+
+                    /** Neighbor neighborId */
+                    neighborId?: (string|null);
+
+                    /** Neighbor neighborDistance */
+                    neighborDistance?: (number|null);
+                }
+
+                /** Represents a Neighbor. */
+                class Neighbor implements INeighbor {
+
+                    /**
+                     * Constructs a new Neighbor.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1beta1.INeighbor);
+
+                    /** Neighbor neighborId. */
+                    public neighborId: string;
+
+                    /** Neighbor neighborDistance. */
+                    public neighborDistance: number;
+
+                    /**
+                     * Creates a new Neighbor instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns Neighbor instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1beta1.INeighbor): google.cloud.aiplatform.v1beta1.Neighbor;
+
+                    /**
+                     * Encodes the specified Neighbor message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.Neighbor.verify|verify} messages.
+                     * @param message Neighbor message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1beta1.INeighbor, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified Neighbor message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.Neighbor.verify|verify} messages.
+                     * @param message Neighbor message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1beta1.INeighbor, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a Neighbor message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns Neighbor
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1beta1.Neighbor;
+
+                    /**
+                     * Decodes a Neighbor message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns Neighbor
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1beta1.Neighbor;
+
+                    /**
+                     * Verifies a Neighbor message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a Neighbor message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns Neighbor
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1beta1.Neighbor;
+
+                    /**
+                     * Creates a plain object from a Neighbor message. Also converts values to other types if specified.
+                     * @param message Neighbor
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1beta1.Neighbor, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this Neighbor to JSON.
                      * @returns JSON object
                      */
                     public toJSON(): { [k: string]: any };
@@ -64220,11 +64322,14 @@ export namespace google {
                 /** Properties of an Examples. */
                 interface IExamples {
 
-                    /** Examples gcsSource */
-                    gcsSource?: (google.cloud.aiplatform.v1beta1.IGcsSource|null);
-
                     /** Examples nearestNeighborSearchConfig */
                     nearestNeighborSearchConfig?: (google.protobuf.IValue|null);
+
+                    /** Examples preset */
+                    preset?: (google.cloud.aiplatform.v1beta1.IPreset|null);
+
+                    /** Examples gcsSource */
+                    gcsSource?: (google.cloud.aiplatform.v1beta1.IGcsSource|null);
 
                     /** Examples neighborCount */
                     neighborCount?: (number|null);
@@ -64239,14 +64344,20 @@ export namespace google {
                      */
                     constructor(properties?: google.cloud.aiplatform.v1beta1.IExamples);
 
-                    /** Examples gcsSource. */
-                    public gcsSource?: (google.cloud.aiplatform.v1beta1.IGcsSource|null);
-
                     /** Examples nearestNeighborSearchConfig. */
                     public nearestNeighborSearchConfig?: (google.protobuf.IValue|null);
 
+                    /** Examples preset. */
+                    public preset?: (google.cloud.aiplatform.v1beta1.IPreset|null);
+
+                    /** Examples gcsSource. */
+                    public gcsSource?: (google.cloud.aiplatform.v1beta1.IGcsSource|null);
+
                     /** Examples neighborCount. */
                     public neighborCount: number;
+
+                    /** Examples config. */
+                    public config?: ("nearestNeighborSearchConfig"|"preset");
 
                     /**
                      * Creates a new Examples instance using the specified properties.
@@ -64319,6 +64430,122 @@ export namespace google {
                     public toJSON(): { [k: string]: any };
                 }
 
+                /** Properties of a Preset. */
+                interface IPreset {
+
+                    /** Preset query */
+                    query?: (google.cloud.aiplatform.v1beta1.Preset.Query|keyof typeof google.cloud.aiplatform.v1beta1.Preset.Query|null);
+
+                    /** Preset modality */
+                    modality?: (google.cloud.aiplatform.v1beta1.Preset.Modality|keyof typeof google.cloud.aiplatform.v1beta1.Preset.Modality|null);
+                }
+
+                /** Represents a Preset. */
+                class Preset implements IPreset {
+
+                    /**
+                     * Constructs a new Preset.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1beta1.IPreset);
+
+                    /** Preset query. */
+                    public query?: (google.cloud.aiplatform.v1beta1.Preset.Query|keyof typeof google.cloud.aiplatform.v1beta1.Preset.Query|null);
+
+                    /** Preset modality. */
+                    public modality: (google.cloud.aiplatform.v1beta1.Preset.Modality|keyof typeof google.cloud.aiplatform.v1beta1.Preset.Modality);
+
+                    /** Preset _query. */
+                    public _query?: "query";
+
+                    /**
+                     * Creates a new Preset instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns Preset instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1beta1.IPreset): google.cloud.aiplatform.v1beta1.Preset;
+
+                    /**
+                     * Encodes the specified Preset message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.Preset.verify|verify} messages.
+                     * @param message Preset message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1beta1.IPreset, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified Preset message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.Preset.verify|verify} messages.
+                     * @param message Preset message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1beta1.IPreset, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a Preset message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns Preset
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1beta1.Preset;
+
+                    /**
+                     * Decodes a Preset message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns Preset
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1beta1.Preset;
+
+                    /**
+                     * Verifies a Preset message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a Preset message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns Preset
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1beta1.Preset;
+
+                    /**
+                     * Creates a plain object from a Preset message. Also converts values to other types if specified.
+                     * @param message Preset
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1beta1.Preset, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this Preset to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                namespace Preset {
+
+                    /** Query enum. */
+                    enum Query {
+                        PRECISE = 0,
+                        FAST = 1
+                    }
+
+                    /** Modality enum. */
+                    enum Modality {
+                        MODALITY_UNSPECIFIED = 0,
+                        IMAGE = 1,
+                        TEXT = 2,
+                        TABULAR = 3
+                    }
+                }
+
                 /** Properties of an ExplanationSpecOverride. */
                 interface IExplanationSpecOverride {
 
@@ -64327,6 +64554,9 @@ export namespace google {
 
                     /** ExplanationSpecOverride metadata */
                     metadata?: (google.cloud.aiplatform.v1beta1.IExplanationMetadataOverride|null);
+
+                    /** ExplanationSpecOverride examplesOverride */
+                    examplesOverride?: (google.cloud.aiplatform.v1beta1.IExamplesOverride|null);
                 }
 
                 /** Represents an ExplanationSpecOverride. */
@@ -64343,6 +64573,9 @@ export namespace google {
 
                     /** ExplanationSpecOverride metadata. */
                     public metadata?: (google.cloud.aiplatform.v1beta1.IExplanationMetadataOverride|null);
+
+                    /** ExplanationSpecOverride examplesOverride. */
+                    public examplesOverride?: (google.cloud.aiplatform.v1beta1.IExamplesOverride|null);
 
                     /**
                      * Creates a new ExplanationSpecOverride instance using the specified properties.
@@ -64598,6 +64831,232 @@ export namespace google {
                     }
                 }
 
+                /** Properties of an ExamplesOverride. */
+                interface IExamplesOverride {
+
+                    /** ExamplesOverride neighborCount */
+                    neighborCount?: (number|null);
+
+                    /** ExamplesOverride crowdingCount */
+                    crowdingCount?: (number|null);
+
+                    /** ExamplesOverride restrictions */
+                    restrictions?: (google.cloud.aiplatform.v1beta1.IExamplesRestrictionsNamespace[]|null);
+
+                    /** ExamplesOverride returnEmbeddings */
+                    returnEmbeddings?: (boolean|null);
+
+                    /** ExamplesOverride dataFormat */
+                    dataFormat?: (google.cloud.aiplatform.v1beta1.ExamplesOverride.DataFormat|keyof typeof google.cloud.aiplatform.v1beta1.ExamplesOverride.DataFormat|null);
+                }
+
+                /** Represents an ExamplesOverride. */
+                class ExamplesOverride implements IExamplesOverride {
+
+                    /**
+                     * Constructs a new ExamplesOverride.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1beta1.IExamplesOverride);
+
+                    /** ExamplesOverride neighborCount. */
+                    public neighborCount: number;
+
+                    /** ExamplesOverride crowdingCount. */
+                    public crowdingCount: number;
+
+                    /** ExamplesOverride restrictions. */
+                    public restrictions: google.cloud.aiplatform.v1beta1.IExamplesRestrictionsNamespace[];
+
+                    /** ExamplesOverride returnEmbeddings. */
+                    public returnEmbeddings: boolean;
+
+                    /** ExamplesOverride dataFormat. */
+                    public dataFormat: (google.cloud.aiplatform.v1beta1.ExamplesOverride.DataFormat|keyof typeof google.cloud.aiplatform.v1beta1.ExamplesOverride.DataFormat);
+
+                    /**
+                     * Creates a new ExamplesOverride instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns ExamplesOverride instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1beta1.IExamplesOverride): google.cloud.aiplatform.v1beta1.ExamplesOverride;
+
+                    /**
+                     * Encodes the specified ExamplesOverride message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.ExamplesOverride.verify|verify} messages.
+                     * @param message ExamplesOverride message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1beta1.IExamplesOverride, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified ExamplesOverride message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.ExamplesOverride.verify|verify} messages.
+                     * @param message ExamplesOverride message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1beta1.IExamplesOverride, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes an ExamplesOverride message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns ExamplesOverride
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1beta1.ExamplesOverride;
+
+                    /**
+                     * Decodes an ExamplesOverride message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns ExamplesOverride
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1beta1.ExamplesOverride;
+
+                    /**
+                     * Verifies an ExamplesOverride message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates an ExamplesOverride message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns ExamplesOverride
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1beta1.ExamplesOverride;
+
+                    /**
+                     * Creates a plain object from an ExamplesOverride message. Also converts values to other types if specified.
+                     * @param message ExamplesOverride
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1beta1.ExamplesOverride, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this ExamplesOverride to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                namespace ExamplesOverride {
+
+                    /** DataFormat enum. */
+                    enum DataFormat {
+                        DATA_FORMAT_UNSPECIFIED = 0,
+                        INSTANCES = 1,
+                        EMBEDDINGS = 2
+                    }
+                }
+
+                /** Properties of an ExamplesRestrictionsNamespace. */
+                interface IExamplesRestrictionsNamespace {
+
+                    /** ExamplesRestrictionsNamespace namespaceName */
+                    namespaceName?: (string|null);
+
+                    /** ExamplesRestrictionsNamespace allow */
+                    allow?: (string[]|null);
+
+                    /** ExamplesRestrictionsNamespace deny */
+                    deny?: (string[]|null);
+                }
+
+                /** Represents an ExamplesRestrictionsNamespace. */
+                class ExamplesRestrictionsNamespace implements IExamplesRestrictionsNamespace {
+
+                    /**
+                     * Constructs a new ExamplesRestrictionsNamespace.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1beta1.IExamplesRestrictionsNamespace);
+
+                    /** ExamplesRestrictionsNamespace namespaceName. */
+                    public namespaceName: string;
+
+                    /** ExamplesRestrictionsNamespace allow. */
+                    public allow: string[];
+
+                    /** ExamplesRestrictionsNamespace deny. */
+                    public deny: string[];
+
+                    /**
+                     * Creates a new ExamplesRestrictionsNamespace instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns ExamplesRestrictionsNamespace instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1beta1.IExamplesRestrictionsNamespace): google.cloud.aiplatform.v1beta1.ExamplesRestrictionsNamespace;
+
+                    /**
+                     * Encodes the specified ExamplesRestrictionsNamespace message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.ExamplesRestrictionsNamespace.verify|verify} messages.
+                     * @param message ExamplesRestrictionsNamespace message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1beta1.IExamplesRestrictionsNamespace, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified ExamplesRestrictionsNamespace message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.ExamplesRestrictionsNamespace.verify|verify} messages.
+                     * @param message ExamplesRestrictionsNamespace message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1beta1.IExamplesRestrictionsNamespace, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes an ExamplesRestrictionsNamespace message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns ExamplesRestrictionsNamespace
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1beta1.ExamplesRestrictionsNamespace;
+
+                    /**
+                     * Decodes an ExamplesRestrictionsNamespace message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns ExamplesRestrictionsNamespace
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1beta1.ExamplesRestrictionsNamespace;
+
+                    /**
+                     * Verifies an ExamplesRestrictionsNamespace message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates an ExamplesRestrictionsNamespace message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns ExamplesRestrictionsNamespace
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1beta1.ExamplesRestrictionsNamespace;
+
+                    /**
+                     * Creates a plain object from an ExamplesRestrictionsNamespace message. Also converts values to other types if specified.
+                     * @param message ExamplesRestrictionsNamespace
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1beta1.ExamplesRestrictionsNamespace, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this ExamplesRestrictionsNamespace to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
                 /** Properties of an ExplanationMetadata. */
                 interface IExplanationMetadata {
 
@@ -64609,6 +65068,9 @@ export namespace google {
 
                     /** ExplanationMetadata featureAttributionsSchemaUri */
                     featureAttributionsSchemaUri?: (string|null);
+
+                    /** ExplanationMetadata latentSpaceSource */
+                    latentSpaceSource?: (string|null);
                 }
 
                 /** Represents an ExplanationMetadata. */
@@ -64628,6 +65090,9 @@ export namespace google {
 
                     /** ExplanationMetadata featureAttributionsSchemaUri. */
                     public featureAttributionsSchemaUri: string;
+
+                    /** ExplanationMetadata latentSpaceSource. */
+                    public latentSpaceSource: string;
 
                     /**
                      * Creates a new ExplanationMetadata instance using the specified properties.
@@ -102240,6 +102705,20 @@ export namespace google {
                     public updateModel(request: google.cloud.aiplatform.v1beta1.IUpdateModelRequest): Promise<google.cloud.aiplatform.v1beta1.Model>;
 
                     /**
+                     * Calls UpdateExplanationDataset.
+                     * @param request UpdateExplanationDatasetRequest message or plain object
+                     * @param callback Node-style callback called with the error, if any, and Operation
+                     */
+                    public updateExplanationDataset(request: google.cloud.aiplatform.v1beta1.IUpdateExplanationDatasetRequest, callback: google.cloud.aiplatform.v1beta1.ModelService.UpdateExplanationDatasetCallback): void;
+
+                    /**
+                     * Calls UpdateExplanationDataset.
+                     * @param request UpdateExplanationDatasetRequest message or plain object
+                     * @returns Promise
+                     */
+                    public updateExplanationDataset(request: google.cloud.aiplatform.v1beta1.IUpdateExplanationDatasetRequest): Promise<google.longrunning.Operation>;
+
+                    /**
                      * Calls DeleteModel.
                      * @param request DeleteModelRequest message or plain object
                      * @param callback Node-style callback called with the error, if any, and Operation
@@ -102402,6 +102881,13 @@ export namespace google {
                      * @param [response] Model
                      */
                     type UpdateModelCallback = (error: (Error|null), response?: google.cloud.aiplatform.v1beta1.Model) => void;
+
+                    /**
+                     * Callback as used by {@link google.cloud.aiplatform.v1beta1.ModelService#updateExplanationDataset}.
+                     * @param error Error, if any
+                     * @param [response] Operation
+                     */
+                    type UpdateExplanationDatasetCallback = (error: (Error|null), response?: google.longrunning.Operation) => void;
 
                     /**
                      * Callback as used by {@link google.cloud.aiplatform.v1beta1.ModelService#deleteModel}.
@@ -103367,6 +103853,192 @@ export namespace google {
                     public toJSON(): { [k: string]: any };
                 }
 
+                /** Properties of an UpdateExplanationDatasetRequest. */
+                interface IUpdateExplanationDatasetRequest {
+
+                    /** UpdateExplanationDatasetRequest model */
+                    model?: (string|null);
+
+                    /** UpdateExplanationDatasetRequest examples */
+                    examples?: (google.cloud.aiplatform.v1beta1.IExamples|null);
+                }
+
+                /** Represents an UpdateExplanationDatasetRequest. */
+                class UpdateExplanationDatasetRequest implements IUpdateExplanationDatasetRequest {
+
+                    /**
+                     * Constructs a new UpdateExplanationDatasetRequest.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1beta1.IUpdateExplanationDatasetRequest);
+
+                    /** UpdateExplanationDatasetRequest model. */
+                    public model: string;
+
+                    /** UpdateExplanationDatasetRequest examples. */
+                    public examples?: (google.cloud.aiplatform.v1beta1.IExamples|null);
+
+                    /**
+                     * Creates a new UpdateExplanationDatasetRequest instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns UpdateExplanationDatasetRequest instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1beta1.IUpdateExplanationDatasetRequest): google.cloud.aiplatform.v1beta1.UpdateExplanationDatasetRequest;
+
+                    /**
+                     * Encodes the specified UpdateExplanationDatasetRequest message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.UpdateExplanationDatasetRequest.verify|verify} messages.
+                     * @param message UpdateExplanationDatasetRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1beta1.IUpdateExplanationDatasetRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified UpdateExplanationDatasetRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.UpdateExplanationDatasetRequest.verify|verify} messages.
+                     * @param message UpdateExplanationDatasetRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1beta1.IUpdateExplanationDatasetRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes an UpdateExplanationDatasetRequest message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns UpdateExplanationDatasetRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1beta1.UpdateExplanationDatasetRequest;
+
+                    /**
+                     * Decodes an UpdateExplanationDatasetRequest message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns UpdateExplanationDatasetRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1beta1.UpdateExplanationDatasetRequest;
+
+                    /**
+                     * Verifies an UpdateExplanationDatasetRequest message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates an UpdateExplanationDatasetRequest message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns UpdateExplanationDatasetRequest
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1beta1.UpdateExplanationDatasetRequest;
+
+                    /**
+                     * Creates a plain object from an UpdateExplanationDatasetRequest message. Also converts values to other types if specified.
+                     * @param message UpdateExplanationDatasetRequest
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1beta1.UpdateExplanationDatasetRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this UpdateExplanationDatasetRequest to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of an UpdateExplanationDatasetOperationMetadata. */
+                interface IUpdateExplanationDatasetOperationMetadata {
+
+                    /** UpdateExplanationDatasetOperationMetadata genericMetadata */
+                    genericMetadata?: (google.cloud.aiplatform.v1beta1.IGenericOperationMetadata|null);
+                }
+
+                /** Represents an UpdateExplanationDatasetOperationMetadata. */
+                class UpdateExplanationDatasetOperationMetadata implements IUpdateExplanationDatasetOperationMetadata {
+
+                    /**
+                     * Constructs a new UpdateExplanationDatasetOperationMetadata.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1beta1.IUpdateExplanationDatasetOperationMetadata);
+
+                    /** UpdateExplanationDatasetOperationMetadata genericMetadata. */
+                    public genericMetadata?: (google.cloud.aiplatform.v1beta1.IGenericOperationMetadata|null);
+
+                    /**
+                     * Creates a new UpdateExplanationDatasetOperationMetadata instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns UpdateExplanationDatasetOperationMetadata instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1beta1.IUpdateExplanationDatasetOperationMetadata): google.cloud.aiplatform.v1beta1.UpdateExplanationDatasetOperationMetadata;
+
+                    /**
+                     * Encodes the specified UpdateExplanationDatasetOperationMetadata message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.UpdateExplanationDatasetOperationMetadata.verify|verify} messages.
+                     * @param message UpdateExplanationDatasetOperationMetadata message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1beta1.IUpdateExplanationDatasetOperationMetadata, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified UpdateExplanationDatasetOperationMetadata message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.UpdateExplanationDatasetOperationMetadata.verify|verify} messages.
+                     * @param message UpdateExplanationDatasetOperationMetadata message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1beta1.IUpdateExplanationDatasetOperationMetadata, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes an UpdateExplanationDatasetOperationMetadata message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns UpdateExplanationDatasetOperationMetadata
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1beta1.UpdateExplanationDatasetOperationMetadata;
+
+                    /**
+                     * Decodes an UpdateExplanationDatasetOperationMetadata message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns UpdateExplanationDatasetOperationMetadata
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1beta1.UpdateExplanationDatasetOperationMetadata;
+
+                    /**
+                     * Verifies an UpdateExplanationDatasetOperationMetadata message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates an UpdateExplanationDatasetOperationMetadata message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns UpdateExplanationDatasetOperationMetadata
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1beta1.UpdateExplanationDatasetOperationMetadata;
+
+                    /**
+                     * Creates a plain object from an UpdateExplanationDatasetOperationMetadata message. Also converts values to other types if specified.
+                     * @param message UpdateExplanationDatasetOperationMetadata
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1beta1.UpdateExplanationDatasetOperationMetadata, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this UpdateExplanationDatasetOperationMetadata to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
                 /** Properties of a DeleteModelRequest. */
                 interface IDeleteModelRequest {
 
@@ -104037,6 +104709,90 @@ export namespace google {
                          */
                         public toJSON(): { [k: string]: any };
                     }
+                }
+
+                /** Properties of an UpdateExplanationDatasetResponse. */
+                interface IUpdateExplanationDatasetResponse {
+                }
+
+                /** Represents an UpdateExplanationDatasetResponse. */
+                class UpdateExplanationDatasetResponse implements IUpdateExplanationDatasetResponse {
+
+                    /**
+                     * Constructs a new UpdateExplanationDatasetResponse.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1beta1.IUpdateExplanationDatasetResponse);
+
+                    /**
+                     * Creates a new UpdateExplanationDatasetResponse instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns UpdateExplanationDatasetResponse instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1beta1.IUpdateExplanationDatasetResponse): google.cloud.aiplatform.v1beta1.UpdateExplanationDatasetResponse;
+
+                    /**
+                     * Encodes the specified UpdateExplanationDatasetResponse message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.UpdateExplanationDatasetResponse.verify|verify} messages.
+                     * @param message UpdateExplanationDatasetResponse message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1beta1.IUpdateExplanationDatasetResponse, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified UpdateExplanationDatasetResponse message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.UpdateExplanationDatasetResponse.verify|verify} messages.
+                     * @param message UpdateExplanationDatasetResponse message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1beta1.IUpdateExplanationDatasetResponse, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes an UpdateExplanationDatasetResponse message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns UpdateExplanationDatasetResponse
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1beta1.UpdateExplanationDatasetResponse;
+
+                    /**
+                     * Decodes an UpdateExplanationDatasetResponse message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns UpdateExplanationDatasetResponse
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1beta1.UpdateExplanationDatasetResponse;
+
+                    /**
+                     * Verifies an UpdateExplanationDatasetResponse message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates an UpdateExplanationDatasetResponse message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns UpdateExplanationDatasetResponse
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1beta1.UpdateExplanationDatasetResponse;
+
+                    /**
+                     * Creates a plain object from an UpdateExplanationDatasetResponse message. Also converts values to other types if specified.
+                     * @param message UpdateExplanationDatasetResponse
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1beta1.UpdateExplanationDatasetResponse, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this UpdateExplanationDatasetResponse to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
                 }
 
                 /** Properties of an ExportModelResponse. */
