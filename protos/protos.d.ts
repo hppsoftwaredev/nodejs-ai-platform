@@ -2775,6 +2775,9 @@ export namespace google {
 
                     /** ExplanationMetadata featureAttributionsSchemaUri */
                     featureAttributionsSchemaUri?: (string|null);
+
+                    /** ExplanationMetadata latentSpaceSource */
+                    latentSpaceSource?: (string|null);
                 }
 
                 /** Represents an ExplanationMetadata. */
@@ -2794,6 +2797,9 @@ export namespace google {
 
                     /** ExplanationMetadata featureAttributionsSchemaUri. */
                     public featureAttributionsSchemaUri: string;
+
+                    /** ExplanationMetadata latentSpaceSource. */
+                    public latentSpaceSource: string;
 
                     /**
                      * Creates a new ExplanationMetadata instance using the specified properties.
@@ -13677,6 +13683,9 @@ export namespace google {
 
                         /** OnlineServingConfig fixedNodeCount */
                         fixedNodeCount?: (number|null);
+
+                        /** OnlineServingConfig scaling */
+                        scaling?: (google.cloud.aiplatform.v1.Featurestore.OnlineServingConfig.IScaling|null);
                     }
 
                     /** Represents an OnlineServingConfig. */
@@ -13690,6 +13699,9 @@ export namespace google {
 
                         /** OnlineServingConfig fixedNodeCount. */
                         public fixedNodeCount: number;
+
+                        /** OnlineServingConfig scaling. */
+                        public scaling?: (google.cloud.aiplatform.v1.Featurestore.OnlineServingConfig.IScaling|null);
 
                         /**
                          * Creates a new OnlineServingConfig instance using the specified properties.
@@ -13760,6 +13772,105 @@ export namespace google {
                          * @returns JSON object
                          */
                         public toJSON(): { [k: string]: any };
+                    }
+
+                    namespace OnlineServingConfig {
+
+                        /** Properties of a Scaling. */
+                        interface IScaling {
+
+                            /** Scaling minNodeCount */
+                            minNodeCount?: (number|null);
+
+                            /** Scaling maxNodeCount */
+                            maxNodeCount?: (number|null);
+                        }
+
+                        /** Represents a Scaling. */
+                        class Scaling implements IScaling {
+
+                            /**
+                             * Constructs a new Scaling.
+                             * @param [properties] Properties to set
+                             */
+                            constructor(properties?: google.cloud.aiplatform.v1.Featurestore.OnlineServingConfig.IScaling);
+
+                            /** Scaling minNodeCount. */
+                            public minNodeCount: number;
+
+                            /** Scaling maxNodeCount. */
+                            public maxNodeCount: number;
+
+                            /**
+                             * Creates a new Scaling instance using the specified properties.
+                             * @param [properties] Properties to set
+                             * @returns Scaling instance
+                             */
+                            public static create(properties?: google.cloud.aiplatform.v1.Featurestore.OnlineServingConfig.IScaling): google.cloud.aiplatform.v1.Featurestore.OnlineServingConfig.Scaling;
+
+                            /**
+                             * Encodes the specified Scaling message. Does not implicitly {@link google.cloud.aiplatform.v1.Featurestore.OnlineServingConfig.Scaling.verify|verify} messages.
+                             * @param message Scaling message or plain object to encode
+                             * @param [writer] Writer to encode to
+                             * @returns Writer
+                             */
+                            public static encode(message: google.cloud.aiplatform.v1.Featurestore.OnlineServingConfig.IScaling, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                            /**
+                             * Encodes the specified Scaling message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.Featurestore.OnlineServingConfig.Scaling.verify|verify} messages.
+                             * @param message Scaling message or plain object to encode
+                             * @param [writer] Writer to encode to
+                             * @returns Writer
+                             */
+                            public static encodeDelimited(message: google.cloud.aiplatform.v1.Featurestore.OnlineServingConfig.IScaling, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                            /**
+                             * Decodes a Scaling message from the specified reader or buffer.
+                             * @param reader Reader or buffer to decode from
+                             * @param [length] Message length if known beforehand
+                             * @returns Scaling
+                             * @throws {Error} If the payload is not a reader or valid buffer
+                             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                             */
+                            public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.Featurestore.OnlineServingConfig.Scaling;
+
+                            /**
+                             * Decodes a Scaling message from the specified reader or buffer, length delimited.
+                             * @param reader Reader or buffer to decode from
+                             * @returns Scaling
+                             * @throws {Error} If the payload is not a reader or valid buffer
+                             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                             */
+                            public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.Featurestore.OnlineServingConfig.Scaling;
+
+                            /**
+                             * Verifies a Scaling message.
+                             * @param message Plain object to verify
+                             * @returns `null` if valid, otherwise the reason why it is not
+                             */
+                            public static verify(message: { [k: string]: any }): (string|null);
+
+                            /**
+                             * Creates a Scaling message from a plain object. Also converts values to their respective internal types.
+                             * @param object Plain object
+                             * @returns Scaling
+                             */
+                            public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.Featurestore.OnlineServingConfig.Scaling;
+
+                            /**
+                             * Creates a plain object from a Scaling message. Also converts values to other types if specified.
+                             * @param message Scaling
+                             * @param [options] Conversion options
+                             * @returns Plain object
+                             */
+                            public static toObject(message: google.cloud.aiplatform.v1.Featurestore.OnlineServingConfig.Scaling, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                            /**
+                             * Converts this Scaling to JSON.
+                             * @returns JSON object
+                             */
+                            public toJSON(): { [k: string]: any };
+                        }
                     }
 
                     /** State enum. */
@@ -42265,6 +42376,13 @@ export namespace google {
                     public toJSON(): { [k: string]: any };
                 }
 
+                /** PipelineFailurePolicy enum. */
+                enum PipelineFailurePolicy {
+                    PIPELINE_FAILURE_POLICY_UNSPECIFIED = 0,
+                    PIPELINE_FAILURE_POLICY_FAIL_SLOW = 1,
+                    PIPELINE_FAILURE_POLICY_FAIL_FAST = 2
+                }
+
                 /** Properties of a PipelineJob. */
                 interface IPipelineJob {
 
@@ -42312,6 +42430,12 @@ export namespace google {
 
                     /** PipelineJob network */
                     network?: (string|null);
+
+                    /** PipelineJob templateUri */
+                    templateUri?: (string|null);
+
+                    /** PipelineJob templateMetadata */
+                    templateMetadata?: (google.cloud.aiplatform.v1.IPipelineTemplateMetadata|null);
                 }
 
                 /** Represents a PipelineJob. */
@@ -42367,6 +42491,12 @@ export namespace google {
 
                     /** PipelineJob network. */
                     public network: string;
+
+                    /** PipelineJob templateUri. */
+                    public templateUri: string;
+
+                    /** PipelineJob templateMetadata. */
+                    public templateMetadata?: (google.cloud.aiplatform.v1.IPipelineTemplateMetadata|null);
 
                     /**
                      * Creates a new PipelineJob instance using the specified properties.
@@ -42452,6 +42582,9 @@ export namespace google {
 
                         /** RuntimeConfig parameterValues */
                         parameterValues?: ({ [k: string]: google.protobuf.IValue }|null);
+
+                        /** RuntimeConfig failurePolicy */
+                        failurePolicy?: (google.cloud.aiplatform.v1.PipelineFailurePolicy|keyof typeof google.cloud.aiplatform.v1.PipelineFailurePolicy|null);
                     }
 
                     /** Represents a RuntimeConfig. */
@@ -42471,6 +42604,9 @@ export namespace google {
 
                         /** RuntimeConfig parameterValues. */
                         public parameterValues: { [k: string]: google.protobuf.IValue };
+
+                        /** RuntimeConfig failurePolicy. */
+                        public failurePolicy: (google.cloud.aiplatform.v1.PipelineFailurePolicy|keyof typeof google.cloud.aiplatform.v1.PipelineFailurePolicy);
 
                         /**
                          * Creates a new RuntimeConfig instance using the specified properties.
@@ -42542,6 +42678,96 @@ export namespace google {
                          */
                         public toJSON(): { [k: string]: any };
                     }
+                }
+
+                /** Properties of a PipelineTemplateMetadata. */
+                interface IPipelineTemplateMetadata {
+
+                    /** PipelineTemplateMetadata version */
+                    version?: (string|null);
+                }
+
+                /** Represents a PipelineTemplateMetadata. */
+                class PipelineTemplateMetadata implements IPipelineTemplateMetadata {
+
+                    /**
+                     * Constructs a new PipelineTemplateMetadata.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IPipelineTemplateMetadata);
+
+                    /** PipelineTemplateMetadata version. */
+                    public version: string;
+
+                    /**
+                     * Creates a new PipelineTemplateMetadata instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns PipelineTemplateMetadata instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IPipelineTemplateMetadata): google.cloud.aiplatform.v1.PipelineTemplateMetadata;
+
+                    /**
+                     * Encodes the specified PipelineTemplateMetadata message. Does not implicitly {@link google.cloud.aiplatform.v1.PipelineTemplateMetadata.verify|verify} messages.
+                     * @param message PipelineTemplateMetadata message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IPipelineTemplateMetadata, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified PipelineTemplateMetadata message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.PipelineTemplateMetadata.verify|verify} messages.
+                     * @param message PipelineTemplateMetadata message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IPipelineTemplateMetadata, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a PipelineTemplateMetadata message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns PipelineTemplateMetadata
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.PipelineTemplateMetadata;
+
+                    /**
+                     * Decodes a PipelineTemplateMetadata message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns PipelineTemplateMetadata
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.PipelineTemplateMetadata;
+
+                    /**
+                     * Verifies a PipelineTemplateMetadata message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a PipelineTemplateMetadata message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns PipelineTemplateMetadata
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.PipelineTemplateMetadata;
+
+                    /**
+                     * Creates a plain object from a PipelineTemplateMetadata message. Also converts values to other types if specified.
+                     * @param message PipelineTemplateMetadata
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.PipelineTemplateMetadata, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this PipelineTemplateMetadata to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
                 }
 
                 /** Properties of a PipelineJobDetail. */
@@ -62833,6 +63059,9 @@ export namespace google {
 
                     /** CompletionStats incompleteCount */
                     incompleteCount?: (number|Long|string|null);
+
+                    /** CompletionStats successfulForecastPointCount */
+                    successfulForecastPointCount?: (number|Long|string|null);
                 }
 
                 /** Represents a CompletionStats. */
@@ -62852,6 +63081,9 @@ export namespace google {
 
                     /** CompletionStats incompleteCount. */
                     public incompleteCount: (number|Long|string);
+
+                    /** CompletionStats successfulForecastPointCount. */
+                    public successfulForecastPointCount: (number|Long|string);
 
                     /**
                      * Creates a new CompletionStats instance using the specified properties.
@@ -64325,8 +64557,8 @@ export namespace google {
                     /** Examples nearestNeighborSearchConfig */
                     nearestNeighborSearchConfig?: (google.protobuf.IValue|null);
 
-                    /** Examples preset */
-                    preset?: (google.cloud.aiplatform.v1beta1.IPreset|null);
+                    /** Examples presets */
+                    presets?: (google.cloud.aiplatform.v1beta1.IPresets|null);
 
                     /** Examples gcsSource */
                     gcsSource?: (google.cloud.aiplatform.v1beta1.IGcsSource|null);
@@ -64347,8 +64579,8 @@ export namespace google {
                     /** Examples nearestNeighborSearchConfig. */
                     public nearestNeighborSearchConfig?: (google.protobuf.IValue|null);
 
-                    /** Examples preset. */
-                    public preset?: (google.cloud.aiplatform.v1beta1.IPreset|null);
+                    /** Examples presets. */
+                    public presets?: (google.cloud.aiplatform.v1beta1.IPresets|null);
 
                     /** Examples gcsSource. */
                     public gcsSource?: (google.cloud.aiplatform.v1beta1.IGcsSource|null);
@@ -64357,7 +64589,7 @@ export namespace google {
                     public neighborCount: number;
 
                     /** Examples config. */
-                    public config?: ("nearestNeighborSearchConfig"|"preset");
+                    public config?: ("nearestNeighborSearchConfig"|"presets");
 
                     /**
                      * Creates a new Examples instance using the specified properties.
@@ -64430,106 +64662,106 @@ export namespace google {
                     public toJSON(): { [k: string]: any };
                 }
 
-                /** Properties of a Preset. */
-                interface IPreset {
+                /** Properties of a Presets. */
+                interface IPresets {
 
-                    /** Preset query */
-                    query?: (google.cloud.aiplatform.v1beta1.Preset.Query|keyof typeof google.cloud.aiplatform.v1beta1.Preset.Query|null);
+                    /** Presets query */
+                    query?: (google.cloud.aiplatform.v1beta1.Presets.Query|keyof typeof google.cloud.aiplatform.v1beta1.Presets.Query|null);
 
-                    /** Preset modality */
-                    modality?: (google.cloud.aiplatform.v1beta1.Preset.Modality|keyof typeof google.cloud.aiplatform.v1beta1.Preset.Modality|null);
+                    /** Presets modality */
+                    modality?: (google.cloud.aiplatform.v1beta1.Presets.Modality|keyof typeof google.cloud.aiplatform.v1beta1.Presets.Modality|null);
                 }
 
-                /** Represents a Preset. */
-                class Preset implements IPreset {
+                /** Represents a Presets. */
+                class Presets implements IPresets {
 
                     /**
-                     * Constructs a new Preset.
+                     * Constructs a new Presets.
                      * @param [properties] Properties to set
                      */
-                    constructor(properties?: google.cloud.aiplatform.v1beta1.IPreset);
+                    constructor(properties?: google.cloud.aiplatform.v1beta1.IPresets);
 
-                    /** Preset query. */
-                    public query?: (google.cloud.aiplatform.v1beta1.Preset.Query|keyof typeof google.cloud.aiplatform.v1beta1.Preset.Query|null);
+                    /** Presets query. */
+                    public query?: (google.cloud.aiplatform.v1beta1.Presets.Query|keyof typeof google.cloud.aiplatform.v1beta1.Presets.Query|null);
 
-                    /** Preset modality. */
-                    public modality: (google.cloud.aiplatform.v1beta1.Preset.Modality|keyof typeof google.cloud.aiplatform.v1beta1.Preset.Modality);
+                    /** Presets modality. */
+                    public modality: (google.cloud.aiplatform.v1beta1.Presets.Modality|keyof typeof google.cloud.aiplatform.v1beta1.Presets.Modality);
 
-                    /** Preset _query. */
+                    /** Presets _query. */
                     public _query?: "query";
 
                     /**
-                     * Creates a new Preset instance using the specified properties.
+                     * Creates a new Presets instance using the specified properties.
                      * @param [properties] Properties to set
-                     * @returns Preset instance
+                     * @returns Presets instance
                      */
-                    public static create(properties?: google.cloud.aiplatform.v1beta1.IPreset): google.cloud.aiplatform.v1beta1.Preset;
+                    public static create(properties?: google.cloud.aiplatform.v1beta1.IPresets): google.cloud.aiplatform.v1beta1.Presets;
 
                     /**
-                     * Encodes the specified Preset message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.Preset.verify|verify} messages.
-                     * @param message Preset message or plain object to encode
+                     * Encodes the specified Presets message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.Presets.verify|verify} messages.
+                     * @param message Presets message or plain object to encode
                      * @param [writer] Writer to encode to
                      * @returns Writer
                      */
-                    public static encode(message: google.cloud.aiplatform.v1beta1.IPreset, writer?: $protobuf.Writer): $protobuf.Writer;
+                    public static encode(message: google.cloud.aiplatform.v1beta1.IPresets, writer?: $protobuf.Writer): $protobuf.Writer;
 
                     /**
-                     * Encodes the specified Preset message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.Preset.verify|verify} messages.
-                     * @param message Preset message or plain object to encode
+                     * Encodes the specified Presets message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.Presets.verify|verify} messages.
+                     * @param message Presets message or plain object to encode
                      * @param [writer] Writer to encode to
                      * @returns Writer
                      */
-                    public static encodeDelimited(message: google.cloud.aiplatform.v1beta1.IPreset, writer?: $protobuf.Writer): $protobuf.Writer;
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1beta1.IPresets, writer?: $protobuf.Writer): $protobuf.Writer;
 
                     /**
-                     * Decodes a Preset message from the specified reader or buffer.
+                     * Decodes a Presets message from the specified reader or buffer.
                      * @param reader Reader or buffer to decode from
                      * @param [length] Message length if known beforehand
-                     * @returns Preset
+                     * @returns Presets
                      * @throws {Error} If the payload is not a reader or valid buffer
                      * @throws {$protobuf.util.ProtocolError} If required fields are missing
                      */
-                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1beta1.Preset;
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1beta1.Presets;
 
                     /**
-                     * Decodes a Preset message from the specified reader or buffer, length delimited.
+                     * Decodes a Presets message from the specified reader or buffer, length delimited.
                      * @param reader Reader or buffer to decode from
-                     * @returns Preset
+                     * @returns Presets
                      * @throws {Error} If the payload is not a reader or valid buffer
                      * @throws {$protobuf.util.ProtocolError} If required fields are missing
                      */
-                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1beta1.Preset;
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1beta1.Presets;
 
                     /**
-                     * Verifies a Preset message.
+                     * Verifies a Presets message.
                      * @param message Plain object to verify
                      * @returns `null` if valid, otherwise the reason why it is not
                      */
                     public static verify(message: { [k: string]: any }): (string|null);
 
                     /**
-                     * Creates a Preset message from a plain object. Also converts values to their respective internal types.
+                     * Creates a Presets message from a plain object. Also converts values to their respective internal types.
                      * @param object Plain object
-                     * @returns Preset
+                     * @returns Presets
                      */
-                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1beta1.Preset;
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1beta1.Presets;
 
                     /**
-                     * Creates a plain object from a Preset message. Also converts values to other types if specified.
-                     * @param message Preset
+                     * Creates a plain object from a Presets message. Also converts values to other types if specified.
+                     * @param message Presets
                      * @param [options] Conversion options
                      * @returns Plain object
                      */
-                    public static toObject(message: google.cloud.aiplatform.v1beta1.Preset, options?: $protobuf.IConversionOptions): { [k: string]: any };
+                    public static toObject(message: google.cloud.aiplatform.v1beta1.Presets, options?: $protobuf.IConversionOptions): { [k: string]: any };
 
                     /**
-                     * Converts this Preset to JSON.
+                     * Converts this Presets to JSON.
                      * @returns JSON object
                      */
                     public toJSON(): { [k: string]: any };
                 }
 
-                namespace Preset {
+                namespace Presets {
 
                     /** Query enum. */
                     enum Query {
@@ -105575,6 +105807,13 @@ export namespace google {
                     public toJSON(): { [k: string]: any };
                 }
 
+                /** PipelineFailurePolicy enum. */
+                enum PipelineFailurePolicy {
+                    PIPELINE_FAILURE_POLICY_UNSPECIFIED = 0,
+                    PIPELINE_FAILURE_POLICY_FAIL_SLOW = 1,
+                    PIPELINE_FAILURE_POLICY_FAIL_FAST = 2
+                }
+
                 /** Properties of a PipelineJob. */
                 interface IPipelineJob {
 
@@ -105774,6 +106013,9 @@ export namespace google {
 
                         /** RuntimeConfig parameterValues */
                         parameterValues?: ({ [k: string]: google.protobuf.IValue }|null);
+
+                        /** RuntimeConfig failurePolicy */
+                        failurePolicy?: (google.cloud.aiplatform.v1beta1.PipelineFailurePolicy|keyof typeof google.cloud.aiplatform.v1beta1.PipelineFailurePolicy|null);
                     }
 
                     /** Represents a RuntimeConfig. */
@@ -105793,6 +106035,9 @@ export namespace google {
 
                         /** RuntimeConfig parameterValues. */
                         public parameterValues: { [k: string]: google.protobuf.IValue };
+
+                        /** RuntimeConfig failurePolicy. */
+                        public failurePolicy: (google.cloud.aiplatform.v1beta1.PipelineFailurePolicy|keyof typeof google.cloud.aiplatform.v1beta1.PipelineFailurePolicy);
 
                         /**
                          * Creates a new RuntimeConfig instance using the specified properties.

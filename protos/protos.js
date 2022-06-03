@@ -7190,6 +7190,7 @@
                          * @property {Object.<string,google.cloud.aiplatform.v1.ExplanationMetadata.IInputMetadata>|null} [inputs] ExplanationMetadata inputs
                          * @property {Object.<string,google.cloud.aiplatform.v1.ExplanationMetadata.IOutputMetadata>|null} [outputs] ExplanationMetadata outputs
                          * @property {string|null} [featureAttributionsSchemaUri] ExplanationMetadata featureAttributionsSchemaUri
+                         * @property {string|null} [latentSpaceSource] ExplanationMetadata latentSpaceSource
                          */
     
                         /**
@@ -7234,6 +7235,14 @@
                         ExplanationMetadata.prototype.featureAttributionsSchemaUri = "";
     
                         /**
+                         * ExplanationMetadata latentSpaceSource.
+                         * @member {string} latentSpaceSource
+                         * @memberof google.cloud.aiplatform.v1.ExplanationMetadata
+                         * @instance
+                         */
+                        ExplanationMetadata.prototype.latentSpaceSource = "";
+    
+                        /**
                          * Creates a new ExplanationMetadata instance using the specified properties.
                          * @function create
                          * @memberof google.cloud.aiplatform.v1.ExplanationMetadata
@@ -7269,6 +7278,8 @@
                                 }
                             if (message.featureAttributionsSchemaUri != null && Object.hasOwnProperty.call(message, "featureAttributionsSchemaUri"))
                                 writer.uint32(/* id 3, wireType 2 =*/26).string(message.featureAttributionsSchemaUri);
+                            if (message.latentSpaceSource != null && Object.hasOwnProperty.call(message, "latentSpaceSource"))
+                                writer.uint32(/* id 5, wireType 2 =*/42).string(message.latentSpaceSource);
                             return writer;
                         };
     
@@ -7350,6 +7361,9 @@
                                 case 3:
                                     message.featureAttributionsSchemaUri = reader.string();
                                     break;
+                                case 5:
+                                    message.latentSpaceSource = reader.string();
+                                    break;
                                 default:
                                     reader.skipType(tag & 7);
                                     break;
@@ -7408,6 +7422,9 @@
                             if (message.featureAttributionsSchemaUri != null && message.hasOwnProperty("featureAttributionsSchemaUri"))
                                 if (!$util.isString(message.featureAttributionsSchemaUri))
                                     return "featureAttributionsSchemaUri: string expected";
+                            if (message.latentSpaceSource != null && message.hasOwnProperty("latentSpaceSource"))
+                                if (!$util.isString(message.latentSpaceSource))
+                                    return "latentSpaceSource: string expected";
                             return null;
                         };
     
@@ -7445,6 +7462,8 @@
                             }
                             if (object.featureAttributionsSchemaUri != null)
                                 message.featureAttributionsSchemaUri = String(object.featureAttributionsSchemaUri);
+                            if (object.latentSpaceSource != null)
+                                message.latentSpaceSource = String(object.latentSpaceSource);
                             return message;
                         };
     
@@ -7465,8 +7484,10 @@
                                 object.inputs = {};
                                 object.outputs = {};
                             }
-                            if (options.defaults)
+                            if (options.defaults) {
                                 object.featureAttributionsSchemaUri = "";
+                                object.latentSpaceSource = "";
+                            }
                             var keys2;
                             if (message.inputs && (keys2 = Object.keys(message.inputs)).length) {
                                 object.inputs = {};
@@ -7480,6 +7501,8 @@
                             }
                             if (message.featureAttributionsSchemaUri != null && message.hasOwnProperty("featureAttributionsSchemaUri"))
                                 object.featureAttributionsSchemaUri = message.featureAttributionsSchemaUri;
+                            if (message.latentSpaceSource != null && message.hasOwnProperty("latentSpaceSource"))
+                                object.latentSpaceSource = message.latentSpaceSource;
                             return object;
                         };
     
@@ -34854,6 +34877,7 @@
                              * @memberof google.cloud.aiplatform.v1.Featurestore
                              * @interface IOnlineServingConfig
                              * @property {number|null} [fixedNodeCount] OnlineServingConfig fixedNodeCount
+                             * @property {google.cloud.aiplatform.v1.Featurestore.OnlineServingConfig.IScaling|null} [scaling] OnlineServingConfig scaling
                              */
     
                             /**
@@ -34878,6 +34902,14 @@
                              * @instance
                              */
                             OnlineServingConfig.prototype.fixedNodeCount = 0;
+    
+                            /**
+                             * OnlineServingConfig scaling.
+                             * @member {google.cloud.aiplatform.v1.Featurestore.OnlineServingConfig.IScaling|null|undefined} scaling
+                             * @memberof google.cloud.aiplatform.v1.Featurestore.OnlineServingConfig
+                             * @instance
+                             */
+                            OnlineServingConfig.prototype.scaling = null;
     
                             /**
                              * Creates a new OnlineServingConfig instance using the specified properties.
@@ -34905,6 +34937,8 @@
                                     writer = $Writer.create();
                                 if (message.fixedNodeCount != null && Object.hasOwnProperty.call(message, "fixedNodeCount"))
                                     writer.uint32(/* id 2, wireType 0 =*/16).int32(message.fixedNodeCount);
+                                if (message.scaling != null && Object.hasOwnProperty.call(message, "scaling"))
+                                    $root.google.cloud.aiplatform.v1.Featurestore.OnlineServingConfig.Scaling.encode(message.scaling, writer.uint32(/* id 4, wireType 2 =*/34).fork()).ldelim();
                                 return writer;
                             };
     
@@ -34941,6 +34975,9 @@
                                     switch (tag >>> 3) {
                                     case 2:
                                         message.fixedNodeCount = reader.int32();
+                                        break;
+                                    case 4:
+                                        message.scaling = $root.google.cloud.aiplatform.v1.Featurestore.OnlineServingConfig.Scaling.decode(reader, reader.uint32());
                                         break;
                                     default:
                                         reader.skipType(tag & 7);
@@ -34980,6 +35017,11 @@
                                 if (message.fixedNodeCount != null && message.hasOwnProperty("fixedNodeCount"))
                                     if (!$util.isInteger(message.fixedNodeCount))
                                         return "fixedNodeCount: integer expected";
+                                if (message.scaling != null && message.hasOwnProperty("scaling")) {
+                                    var error = $root.google.cloud.aiplatform.v1.Featurestore.OnlineServingConfig.Scaling.verify(message.scaling);
+                                    if (error)
+                                        return "scaling." + error;
+                                }
                                 return null;
                             };
     
@@ -34997,6 +35039,11 @@
                                 var message = new $root.google.cloud.aiplatform.v1.Featurestore.OnlineServingConfig();
                                 if (object.fixedNodeCount != null)
                                     message.fixedNodeCount = object.fixedNodeCount | 0;
+                                if (object.scaling != null) {
+                                    if (typeof object.scaling !== "object")
+                                        throw TypeError(".google.cloud.aiplatform.v1.Featurestore.OnlineServingConfig.scaling: object expected");
+                                    message.scaling = $root.google.cloud.aiplatform.v1.Featurestore.OnlineServingConfig.Scaling.fromObject(object.scaling);
+                                }
                                 return message;
                             };
     
@@ -35013,10 +35060,14 @@
                                 if (!options)
                                     options = {};
                                 var object = {};
-                                if (options.defaults)
+                                if (options.defaults) {
                                     object.fixedNodeCount = 0;
+                                    object.scaling = null;
+                                }
                                 if (message.fixedNodeCount != null && message.hasOwnProperty("fixedNodeCount"))
                                     object.fixedNodeCount = message.fixedNodeCount;
+                                if (message.scaling != null && message.hasOwnProperty("scaling"))
+                                    object.scaling = $root.google.cloud.aiplatform.v1.Featurestore.OnlineServingConfig.Scaling.toObject(message.scaling, options);
                                 return object;
                             };
     
@@ -35030,6 +35081,216 @@
                             OnlineServingConfig.prototype.toJSON = function toJSON() {
                                 return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
                             };
+    
+                            OnlineServingConfig.Scaling = (function() {
+    
+                                /**
+                                 * Properties of a Scaling.
+                                 * @memberof google.cloud.aiplatform.v1.Featurestore.OnlineServingConfig
+                                 * @interface IScaling
+                                 * @property {number|null} [minNodeCount] Scaling minNodeCount
+                                 * @property {number|null} [maxNodeCount] Scaling maxNodeCount
+                                 */
+    
+                                /**
+                                 * Constructs a new Scaling.
+                                 * @memberof google.cloud.aiplatform.v1.Featurestore.OnlineServingConfig
+                                 * @classdesc Represents a Scaling.
+                                 * @implements IScaling
+                                 * @constructor
+                                 * @param {google.cloud.aiplatform.v1.Featurestore.OnlineServingConfig.IScaling=} [properties] Properties to set
+                                 */
+                                function Scaling(properties) {
+                                    if (properties)
+                                        for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                            if (properties[keys[i]] != null)
+                                                this[keys[i]] = properties[keys[i]];
+                                }
+    
+                                /**
+                                 * Scaling minNodeCount.
+                                 * @member {number} minNodeCount
+                                 * @memberof google.cloud.aiplatform.v1.Featurestore.OnlineServingConfig.Scaling
+                                 * @instance
+                                 */
+                                Scaling.prototype.minNodeCount = 0;
+    
+                                /**
+                                 * Scaling maxNodeCount.
+                                 * @member {number} maxNodeCount
+                                 * @memberof google.cloud.aiplatform.v1.Featurestore.OnlineServingConfig.Scaling
+                                 * @instance
+                                 */
+                                Scaling.prototype.maxNodeCount = 0;
+    
+                                /**
+                                 * Creates a new Scaling instance using the specified properties.
+                                 * @function create
+                                 * @memberof google.cloud.aiplatform.v1.Featurestore.OnlineServingConfig.Scaling
+                                 * @static
+                                 * @param {google.cloud.aiplatform.v1.Featurestore.OnlineServingConfig.IScaling=} [properties] Properties to set
+                                 * @returns {google.cloud.aiplatform.v1.Featurestore.OnlineServingConfig.Scaling} Scaling instance
+                                 */
+                                Scaling.create = function create(properties) {
+                                    return new Scaling(properties);
+                                };
+    
+                                /**
+                                 * Encodes the specified Scaling message. Does not implicitly {@link google.cloud.aiplatform.v1.Featurestore.OnlineServingConfig.Scaling.verify|verify} messages.
+                                 * @function encode
+                                 * @memberof google.cloud.aiplatform.v1.Featurestore.OnlineServingConfig.Scaling
+                                 * @static
+                                 * @param {google.cloud.aiplatform.v1.Featurestore.OnlineServingConfig.IScaling} message Scaling message or plain object to encode
+                                 * @param {$protobuf.Writer} [writer] Writer to encode to
+                                 * @returns {$protobuf.Writer} Writer
+                                 */
+                                Scaling.encode = function encode(message, writer) {
+                                    if (!writer)
+                                        writer = $Writer.create();
+                                    if (message.minNodeCount != null && Object.hasOwnProperty.call(message, "minNodeCount"))
+                                        writer.uint32(/* id 1, wireType 0 =*/8).int32(message.minNodeCount);
+                                    if (message.maxNodeCount != null && Object.hasOwnProperty.call(message, "maxNodeCount"))
+                                        writer.uint32(/* id 2, wireType 0 =*/16).int32(message.maxNodeCount);
+                                    return writer;
+                                };
+    
+                                /**
+                                 * Encodes the specified Scaling message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.Featurestore.OnlineServingConfig.Scaling.verify|verify} messages.
+                                 * @function encodeDelimited
+                                 * @memberof google.cloud.aiplatform.v1.Featurestore.OnlineServingConfig.Scaling
+                                 * @static
+                                 * @param {google.cloud.aiplatform.v1.Featurestore.OnlineServingConfig.IScaling} message Scaling message or plain object to encode
+                                 * @param {$protobuf.Writer} [writer] Writer to encode to
+                                 * @returns {$protobuf.Writer} Writer
+                                 */
+                                Scaling.encodeDelimited = function encodeDelimited(message, writer) {
+                                    return this.encode(message, writer).ldelim();
+                                };
+    
+                                /**
+                                 * Decodes a Scaling message from the specified reader or buffer.
+                                 * @function decode
+                                 * @memberof google.cloud.aiplatform.v1.Featurestore.OnlineServingConfig.Scaling
+                                 * @static
+                                 * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                                 * @param {number} [length] Message length if known beforehand
+                                 * @returns {google.cloud.aiplatform.v1.Featurestore.OnlineServingConfig.Scaling} Scaling
+                                 * @throws {Error} If the payload is not a reader or valid buffer
+                                 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                                 */
+                                Scaling.decode = function decode(reader, length) {
+                                    if (!(reader instanceof $Reader))
+                                        reader = $Reader.create(reader);
+                                    var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.Featurestore.OnlineServingConfig.Scaling();
+                                    while (reader.pos < end) {
+                                        var tag = reader.uint32();
+                                        switch (tag >>> 3) {
+                                        case 1:
+                                            message.minNodeCount = reader.int32();
+                                            break;
+                                        case 2:
+                                            message.maxNodeCount = reader.int32();
+                                            break;
+                                        default:
+                                            reader.skipType(tag & 7);
+                                            break;
+                                        }
+                                    }
+                                    return message;
+                                };
+    
+                                /**
+                                 * Decodes a Scaling message from the specified reader or buffer, length delimited.
+                                 * @function decodeDelimited
+                                 * @memberof google.cloud.aiplatform.v1.Featurestore.OnlineServingConfig.Scaling
+                                 * @static
+                                 * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                                 * @returns {google.cloud.aiplatform.v1.Featurestore.OnlineServingConfig.Scaling} Scaling
+                                 * @throws {Error} If the payload is not a reader or valid buffer
+                                 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                                 */
+                                Scaling.decodeDelimited = function decodeDelimited(reader) {
+                                    if (!(reader instanceof $Reader))
+                                        reader = new $Reader(reader);
+                                    return this.decode(reader, reader.uint32());
+                                };
+    
+                                /**
+                                 * Verifies a Scaling message.
+                                 * @function verify
+                                 * @memberof google.cloud.aiplatform.v1.Featurestore.OnlineServingConfig.Scaling
+                                 * @static
+                                 * @param {Object.<string,*>} message Plain object to verify
+                                 * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                                 */
+                                Scaling.verify = function verify(message) {
+                                    if (typeof message !== "object" || message === null)
+                                        return "object expected";
+                                    if (message.minNodeCount != null && message.hasOwnProperty("minNodeCount"))
+                                        if (!$util.isInteger(message.minNodeCount))
+                                            return "minNodeCount: integer expected";
+                                    if (message.maxNodeCount != null && message.hasOwnProperty("maxNodeCount"))
+                                        if (!$util.isInteger(message.maxNodeCount))
+                                            return "maxNodeCount: integer expected";
+                                    return null;
+                                };
+    
+                                /**
+                                 * Creates a Scaling message from a plain object. Also converts values to their respective internal types.
+                                 * @function fromObject
+                                 * @memberof google.cloud.aiplatform.v1.Featurestore.OnlineServingConfig.Scaling
+                                 * @static
+                                 * @param {Object.<string,*>} object Plain object
+                                 * @returns {google.cloud.aiplatform.v1.Featurestore.OnlineServingConfig.Scaling} Scaling
+                                 */
+                                Scaling.fromObject = function fromObject(object) {
+                                    if (object instanceof $root.google.cloud.aiplatform.v1.Featurestore.OnlineServingConfig.Scaling)
+                                        return object;
+                                    var message = new $root.google.cloud.aiplatform.v1.Featurestore.OnlineServingConfig.Scaling();
+                                    if (object.minNodeCount != null)
+                                        message.minNodeCount = object.minNodeCount | 0;
+                                    if (object.maxNodeCount != null)
+                                        message.maxNodeCount = object.maxNodeCount | 0;
+                                    return message;
+                                };
+    
+                                /**
+                                 * Creates a plain object from a Scaling message. Also converts values to other types if specified.
+                                 * @function toObject
+                                 * @memberof google.cloud.aiplatform.v1.Featurestore.OnlineServingConfig.Scaling
+                                 * @static
+                                 * @param {google.cloud.aiplatform.v1.Featurestore.OnlineServingConfig.Scaling} message Scaling
+                                 * @param {$protobuf.IConversionOptions} [options] Conversion options
+                                 * @returns {Object.<string,*>} Plain object
+                                 */
+                                Scaling.toObject = function toObject(message, options) {
+                                    if (!options)
+                                        options = {};
+                                    var object = {};
+                                    if (options.defaults) {
+                                        object.minNodeCount = 0;
+                                        object.maxNodeCount = 0;
+                                    }
+                                    if (message.minNodeCount != null && message.hasOwnProperty("minNodeCount"))
+                                        object.minNodeCount = message.minNodeCount;
+                                    if (message.maxNodeCount != null && message.hasOwnProperty("maxNodeCount"))
+                                        object.maxNodeCount = message.maxNodeCount;
+                                    return object;
+                                };
+    
+                                /**
+                                 * Converts this Scaling to JSON.
+                                 * @function toJSON
+                                 * @memberof google.cloud.aiplatform.v1.Featurestore.OnlineServingConfig.Scaling
+                                 * @instance
+                                 * @returns {Object.<string,*>} JSON object
+                                 */
+                                Scaling.prototype.toJSON = function toJSON() {
+                                    return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                                };
+    
+                                return Scaling;
+                            })();
     
                             return OnlineServingConfig;
                         })();
@@ -101280,6 +101541,22 @@
                         return ListModelEvaluationSlicesResponse;
                     })();
     
+                    /**
+                     * PipelineFailurePolicy enum.
+                     * @name google.cloud.aiplatform.v1.PipelineFailurePolicy
+                     * @enum {number}
+                     * @property {number} PIPELINE_FAILURE_POLICY_UNSPECIFIED=0 PIPELINE_FAILURE_POLICY_UNSPECIFIED value
+                     * @property {number} PIPELINE_FAILURE_POLICY_FAIL_SLOW=1 PIPELINE_FAILURE_POLICY_FAIL_SLOW value
+                     * @property {number} PIPELINE_FAILURE_POLICY_FAIL_FAST=2 PIPELINE_FAILURE_POLICY_FAIL_FAST value
+                     */
+                    v1.PipelineFailurePolicy = (function() {
+                        var valuesById = {}, values = Object.create(valuesById);
+                        values[valuesById[0] = "PIPELINE_FAILURE_POLICY_UNSPECIFIED"] = 0;
+                        values[valuesById[1] = "PIPELINE_FAILURE_POLICY_FAIL_SLOW"] = 1;
+                        values[valuesById[2] = "PIPELINE_FAILURE_POLICY_FAIL_FAST"] = 2;
+                        return values;
+                    })();
+    
                     v1.PipelineJob = (function() {
     
                         /**
@@ -101301,6 +101578,8 @@
                          * @property {google.cloud.aiplatform.v1.IEncryptionSpec|null} [encryptionSpec] PipelineJob encryptionSpec
                          * @property {string|null} [serviceAccount] PipelineJob serviceAccount
                          * @property {string|null} [network] PipelineJob network
+                         * @property {string|null} [templateUri] PipelineJob templateUri
+                         * @property {google.cloud.aiplatform.v1.IPipelineTemplateMetadata|null} [templateMetadata] PipelineJob templateMetadata
                          */
     
                         /**
@@ -101440,6 +101719,22 @@
                         PipelineJob.prototype.network = "";
     
                         /**
+                         * PipelineJob templateUri.
+                         * @member {string} templateUri
+                         * @memberof google.cloud.aiplatform.v1.PipelineJob
+                         * @instance
+                         */
+                        PipelineJob.prototype.templateUri = "";
+    
+                        /**
+                         * PipelineJob templateMetadata.
+                         * @member {google.cloud.aiplatform.v1.IPipelineTemplateMetadata|null|undefined} templateMetadata
+                         * @memberof google.cloud.aiplatform.v1.PipelineJob
+                         * @instance
+                         */
+                        PipelineJob.prototype.templateMetadata = null;
+    
+                        /**
                          * Creates a new PipelineJob instance using the specified properties.
                          * @function create
                          * @memberof google.cloud.aiplatform.v1.PipelineJob
@@ -101494,6 +101789,10 @@
                                 writer.uint32(/* id 17, wireType 2 =*/138).string(message.serviceAccount);
                             if (message.network != null && Object.hasOwnProperty.call(message, "network"))
                                 writer.uint32(/* id 18, wireType 2 =*/146).string(message.network);
+                            if (message.templateUri != null && Object.hasOwnProperty.call(message, "templateUri"))
+                                writer.uint32(/* id 19, wireType 2 =*/154).string(message.templateUri);
+                            if (message.templateMetadata != null && Object.hasOwnProperty.call(message, "templateMetadata"))
+                                $root.google.cloud.aiplatform.v1.PipelineTemplateMetadata.encode(message.templateMetadata, writer.uint32(/* id 20, wireType 2 =*/162).fork()).ldelim();
                             return writer;
                         };
     
@@ -101591,6 +101890,12 @@
                                     break;
                                 case 18:
                                     message.network = reader.string();
+                                    break;
+                                case 19:
+                                    message.templateUri = reader.string();
+                                    break;
+                                case 20:
+                                    message.templateMetadata = $root.google.cloud.aiplatform.v1.PipelineTemplateMetadata.decode(reader, reader.uint32());
                                     break;
                                 default:
                                     reader.skipType(tag & 7);
@@ -101707,6 +102012,14 @@
                             if (message.network != null && message.hasOwnProperty("network"))
                                 if (!$util.isString(message.network))
                                     return "network: string expected";
+                            if (message.templateUri != null && message.hasOwnProperty("templateUri"))
+                                if (!$util.isString(message.templateUri))
+                                    return "templateUri: string expected";
+                            if (message.templateMetadata != null && message.hasOwnProperty("templateMetadata")) {
+                                var error = $root.google.cloud.aiplatform.v1.PipelineTemplateMetadata.verify(message.templateMetadata);
+                                if (error)
+                                    return "templateMetadata." + error;
+                            }
                             return null;
                         };
     
@@ -101820,6 +102133,13 @@
                                 message.serviceAccount = String(object.serviceAccount);
                             if (object.network != null)
                                 message.network = String(object.network);
+                            if (object.templateUri != null)
+                                message.templateUri = String(object.templateUri);
+                            if (object.templateMetadata != null) {
+                                if (typeof object.templateMetadata !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.PipelineJob.templateMetadata: object expected");
+                                message.templateMetadata = $root.google.cloud.aiplatform.v1.PipelineTemplateMetadata.fromObject(object.templateMetadata);
+                            }
                             return message;
                         };
     
@@ -101853,6 +102173,8 @@
                                 object.encryptionSpec = null;
                                 object.serviceAccount = "";
                                 object.network = "";
+                                object.templateUri = "";
+                                object.templateMetadata = null;
                             }
                             if (message.name != null && message.hasOwnProperty("name"))
                                 object.name = message.name;
@@ -101888,6 +102210,10 @@
                                 object.serviceAccount = message.serviceAccount;
                             if (message.network != null && message.hasOwnProperty("network"))
                                 object.network = message.network;
+                            if (message.templateUri != null && message.hasOwnProperty("templateUri"))
+                                object.templateUri = message.templateUri;
+                            if (message.templateMetadata != null && message.hasOwnProperty("templateMetadata"))
+                                object.templateMetadata = $root.google.cloud.aiplatform.v1.PipelineTemplateMetadata.toObject(message.templateMetadata, options);
                             return object;
                         };
     
@@ -101911,6 +102237,7 @@
                              * @property {Object.<string,google.cloud.aiplatform.v1.IValue>|null} [parameters] RuntimeConfig parameters
                              * @property {string|null} [gcsOutputDirectory] RuntimeConfig gcsOutputDirectory
                              * @property {Object.<string,google.protobuf.IValue>|null} [parameterValues] RuntimeConfig parameterValues
+                             * @property {google.cloud.aiplatform.v1.PipelineFailurePolicy|null} [failurePolicy] RuntimeConfig failurePolicy
                              */
     
                             /**
@@ -101955,6 +102282,14 @@
                             RuntimeConfig.prototype.parameterValues = $util.emptyObject;
     
                             /**
+                             * RuntimeConfig failurePolicy.
+                             * @member {google.cloud.aiplatform.v1.PipelineFailurePolicy} failurePolicy
+                             * @memberof google.cloud.aiplatform.v1.PipelineJob.RuntimeConfig
+                             * @instance
+                             */
+                            RuntimeConfig.prototype.failurePolicy = 0;
+    
+                            /**
                              * Creates a new RuntimeConfig instance using the specified properties.
                              * @function create
                              * @memberof google.cloud.aiplatform.v1.PipelineJob.RuntimeConfig
@@ -101990,6 +102325,8 @@
                                         writer.uint32(/* id 3, wireType 2 =*/26).fork().uint32(/* id 1, wireType 2 =*/10).string(keys[i]);
                                         $root.google.protobuf.Value.encode(message.parameterValues[keys[i]], writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim().ldelim();
                                     }
+                                if (message.failurePolicy != null && Object.hasOwnProperty.call(message, "failurePolicy"))
+                                    writer.uint32(/* id 4, wireType 0 =*/32).int32(message.failurePolicy);
                                 return writer;
                             };
     
@@ -102071,6 +102408,9 @@
                                         }
                                         message.parameterValues[key] = value;
                                         break;
+                                    case 4:
+                                        message.failurePolicy = reader.int32();
+                                        break;
                                     default:
                                         reader.skipType(tag & 7);
                                         break;
@@ -102129,6 +102469,15 @@
                                             return "parameterValues." + error;
                                     }
                                 }
+                                if (message.failurePolicy != null && message.hasOwnProperty("failurePolicy"))
+                                    switch (message.failurePolicy) {
+                                    default:
+                                        return "failurePolicy: enum value expected";
+                                    case 0:
+                                    case 1:
+                                    case 2:
+                                        break;
+                                    }
                                 return null;
                             };
     
@@ -102166,6 +102515,20 @@
                                         message.parameterValues[keys[i]] = $root.google.protobuf.Value.fromObject(object.parameterValues[keys[i]]);
                                     }
                                 }
+                                switch (object.failurePolicy) {
+                                case "PIPELINE_FAILURE_POLICY_UNSPECIFIED":
+                                case 0:
+                                    message.failurePolicy = 0;
+                                    break;
+                                case "PIPELINE_FAILURE_POLICY_FAIL_SLOW":
+                                case 1:
+                                    message.failurePolicy = 1;
+                                    break;
+                                case "PIPELINE_FAILURE_POLICY_FAIL_FAST":
+                                case 2:
+                                    message.failurePolicy = 2;
+                                    break;
+                                }
                                 return message;
                             };
     
@@ -102186,8 +102549,10 @@
                                     object.parameters = {};
                                     object.parameterValues = {};
                                 }
-                                if (options.defaults)
+                                if (options.defaults) {
                                     object.gcsOutputDirectory = "";
+                                    object.failurePolicy = options.enums === String ? "PIPELINE_FAILURE_POLICY_UNSPECIFIED" : 0;
+                                }
                                 var keys2;
                                 if (message.parameters && (keys2 = Object.keys(message.parameters)).length) {
                                     object.parameters = {};
@@ -102201,6 +102566,8 @@
                                     for (var j = 0; j < keys2.length; ++j)
                                         object.parameterValues[keys2[j]] = $root.google.protobuf.Value.toObject(message.parameterValues[keys2[j]], options);
                                 }
+                                if (message.failurePolicy != null && message.hasOwnProperty("failurePolicy"))
+                                    object.failurePolicy = options.enums === String ? $root.google.cloud.aiplatform.v1.PipelineFailurePolicy[message.failurePolicy] : message.failurePolicy;
                                 return object;
                             };
     
@@ -102219,6 +102586,193 @@
                         })();
     
                         return PipelineJob;
+                    })();
+    
+                    v1.PipelineTemplateMetadata = (function() {
+    
+                        /**
+                         * Properties of a PipelineTemplateMetadata.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface IPipelineTemplateMetadata
+                         * @property {string|null} [version] PipelineTemplateMetadata version
+                         */
+    
+                        /**
+                         * Constructs a new PipelineTemplateMetadata.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents a PipelineTemplateMetadata.
+                         * @implements IPipelineTemplateMetadata
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.IPipelineTemplateMetadata=} [properties] Properties to set
+                         */
+                        function PipelineTemplateMetadata(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * PipelineTemplateMetadata version.
+                         * @member {string} version
+                         * @memberof google.cloud.aiplatform.v1.PipelineTemplateMetadata
+                         * @instance
+                         */
+                        PipelineTemplateMetadata.prototype.version = "";
+    
+                        /**
+                         * Creates a new PipelineTemplateMetadata instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.PipelineTemplateMetadata
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IPipelineTemplateMetadata=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.PipelineTemplateMetadata} PipelineTemplateMetadata instance
+                         */
+                        PipelineTemplateMetadata.create = function create(properties) {
+                            return new PipelineTemplateMetadata(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified PipelineTemplateMetadata message. Does not implicitly {@link google.cloud.aiplatform.v1.PipelineTemplateMetadata.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.PipelineTemplateMetadata
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IPipelineTemplateMetadata} message PipelineTemplateMetadata message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        PipelineTemplateMetadata.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.version != null && Object.hasOwnProperty.call(message, "version"))
+                                writer.uint32(/* id 3, wireType 2 =*/26).string(message.version);
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified PipelineTemplateMetadata message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.PipelineTemplateMetadata.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.PipelineTemplateMetadata
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IPipelineTemplateMetadata} message PipelineTemplateMetadata message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        PipelineTemplateMetadata.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a PipelineTemplateMetadata message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.PipelineTemplateMetadata
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.PipelineTemplateMetadata} PipelineTemplateMetadata
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        PipelineTemplateMetadata.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.PipelineTemplateMetadata();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 3:
+                                    message.version = reader.string();
+                                    break;
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a PipelineTemplateMetadata message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.PipelineTemplateMetadata
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.PipelineTemplateMetadata} PipelineTemplateMetadata
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        PipelineTemplateMetadata.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a PipelineTemplateMetadata message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.PipelineTemplateMetadata
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        PipelineTemplateMetadata.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.version != null && message.hasOwnProperty("version"))
+                                if (!$util.isString(message.version))
+                                    return "version: string expected";
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a PipelineTemplateMetadata message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.PipelineTemplateMetadata
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.PipelineTemplateMetadata} PipelineTemplateMetadata
+                         */
+                        PipelineTemplateMetadata.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.PipelineTemplateMetadata)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.PipelineTemplateMetadata();
+                            if (object.version != null)
+                                message.version = String(object.version);
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a PipelineTemplateMetadata message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.PipelineTemplateMetadata
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.PipelineTemplateMetadata} message PipelineTemplateMetadata
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        PipelineTemplateMetadata.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults)
+                                object.version = "";
+                            if (message.version != null && message.hasOwnProperty("version"))
+                                object.version = message.version;
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this PipelineTemplateMetadata to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.PipelineTemplateMetadata
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        PipelineTemplateMetadata.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        return PipelineTemplateMetadata;
                     })();
     
                     v1.PipelineJobDetail = (function() {
@@ -150249,6 +150803,7 @@
                          * @property {number|Long|null} [successfulCount] CompletionStats successfulCount
                          * @property {number|Long|null} [failedCount] CompletionStats failedCount
                          * @property {number|Long|null} [incompleteCount] CompletionStats incompleteCount
+                         * @property {number|Long|null} [successfulForecastPointCount] CompletionStats successfulForecastPointCount
                          */
     
                         /**
@@ -150291,6 +150846,14 @@
                         CompletionStats.prototype.incompleteCount = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
     
                         /**
+                         * CompletionStats successfulForecastPointCount.
+                         * @member {number|Long} successfulForecastPointCount
+                         * @memberof google.cloud.aiplatform.v1beta1.CompletionStats
+                         * @instance
+                         */
+                        CompletionStats.prototype.successfulForecastPointCount = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+    
+                        /**
                          * Creates a new CompletionStats instance using the specified properties.
                          * @function create
                          * @memberof google.cloud.aiplatform.v1beta1.CompletionStats
@@ -150320,6 +150883,8 @@
                                 writer.uint32(/* id 2, wireType 0 =*/16).int64(message.failedCount);
                             if (message.incompleteCount != null && Object.hasOwnProperty.call(message, "incompleteCount"))
                                 writer.uint32(/* id 3, wireType 0 =*/24).int64(message.incompleteCount);
+                            if (message.successfulForecastPointCount != null && Object.hasOwnProperty.call(message, "successfulForecastPointCount"))
+                                writer.uint32(/* id 5, wireType 0 =*/40).int64(message.successfulForecastPointCount);
                             return writer;
                         };
     
@@ -150362,6 +150927,9 @@
                                     break;
                                 case 3:
                                     message.incompleteCount = reader.int64();
+                                    break;
+                                case 5:
+                                    message.successfulForecastPointCount = reader.int64();
                                     break;
                                 default:
                                     reader.skipType(tag & 7);
@@ -150407,6 +150975,9 @@
                             if (message.incompleteCount != null && message.hasOwnProperty("incompleteCount"))
                                 if (!$util.isInteger(message.incompleteCount) && !(message.incompleteCount && $util.isInteger(message.incompleteCount.low) && $util.isInteger(message.incompleteCount.high)))
                                     return "incompleteCount: integer|Long expected";
+                            if (message.successfulForecastPointCount != null && message.hasOwnProperty("successfulForecastPointCount"))
+                                if (!$util.isInteger(message.successfulForecastPointCount) && !(message.successfulForecastPointCount && $util.isInteger(message.successfulForecastPointCount.low) && $util.isInteger(message.successfulForecastPointCount.high)))
+                                    return "successfulForecastPointCount: integer|Long expected";
                             return null;
                         };
     
@@ -150449,6 +151020,15 @@
                                     message.incompleteCount = object.incompleteCount;
                                 else if (typeof object.incompleteCount === "object")
                                     message.incompleteCount = new $util.LongBits(object.incompleteCount.low >>> 0, object.incompleteCount.high >>> 0).toNumber();
+                            if (object.successfulForecastPointCount != null)
+                                if ($util.Long)
+                                    (message.successfulForecastPointCount = $util.Long.fromValue(object.successfulForecastPointCount)).unsigned = false;
+                                else if (typeof object.successfulForecastPointCount === "string")
+                                    message.successfulForecastPointCount = parseInt(object.successfulForecastPointCount, 10);
+                                else if (typeof object.successfulForecastPointCount === "number")
+                                    message.successfulForecastPointCount = object.successfulForecastPointCount;
+                                else if (typeof object.successfulForecastPointCount === "object")
+                                    message.successfulForecastPointCount = new $util.LongBits(object.successfulForecastPointCount.low >>> 0, object.successfulForecastPointCount.high >>> 0).toNumber();
                             return message;
                         };
     
@@ -150481,6 +151061,11 @@
                                     object.incompleteCount = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
                                 } else
                                     object.incompleteCount = options.longs === String ? "0" : 0;
+                                if ($util.Long) {
+                                    var long = new $util.Long(0, 0, false);
+                                    object.successfulForecastPointCount = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : long;
+                                } else
+                                    object.successfulForecastPointCount = options.longs === String ? "0" : 0;
                             }
                             if (message.successfulCount != null && message.hasOwnProperty("successfulCount"))
                                 if (typeof message.successfulCount === "number")
@@ -150497,6 +151082,11 @@
                                     object.incompleteCount = options.longs === String ? String(message.incompleteCount) : message.incompleteCount;
                                 else
                                     object.incompleteCount = options.longs === String ? $util.Long.prototype.toString.call(message.incompleteCount) : options.longs === Number ? new $util.LongBits(message.incompleteCount.low >>> 0, message.incompleteCount.high >>> 0).toNumber() : message.incompleteCount;
+                            if (message.successfulForecastPointCount != null && message.hasOwnProperty("successfulForecastPointCount"))
+                                if (typeof message.successfulForecastPointCount === "number")
+                                    object.successfulForecastPointCount = options.longs === String ? String(message.successfulForecastPointCount) : message.successfulForecastPointCount;
+                                else
+                                    object.successfulForecastPointCount = options.longs === String ? $util.Long.prototype.toString.call(message.successfulForecastPointCount) : options.longs === Number ? new $util.LongBits(message.successfulForecastPointCount.low >>> 0, message.successfulForecastPointCount.high >>> 0).toNumber() : message.successfulForecastPointCount;
                             return object;
                         };
     
@@ -153850,7 +154440,7 @@
                          * @memberof google.cloud.aiplatform.v1beta1
                          * @interface IExamples
                          * @property {google.protobuf.IValue|null} [nearestNeighborSearchConfig] Examples nearestNeighborSearchConfig
-                         * @property {google.cloud.aiplatform.v1beta1.IPreset|null} [preset] Examples preset
+                         * @property {google.cloud.aiplatform.v1beta1.IPresets|null} [presets] Examples presets
                          * @property {google.cloud.aiplatform.v1beta1.IGcsSource|null} [gcsSource] Examples gcsSource
                          * @property {number|null} [neighborCount] Examples neighborCount
                          */
@@ -153879,12 +154469,12 @@
                         Examples.prototype.nearestNeighborSearchConfig = null;
     
                         /**
-                         * Examples preset.
-                         * @member {google.cloud.aiplatform.v1beta1.IPreset|null|undefined} preset
+                         * Examples presets.
+                         * @member {google.cloud.aiplatform.v1beta1.IPresets|null|undefined} presets
                          * @memberof google.cloud.aiplatform.v1beta1.Examples
                          * @instance
                          */
-                        Examples.prototype.preset = null;
+                        Examples.prototype.presets = null;
     
                         /**
                          * Examples gcsSource.
@@ -153907,12 +154497,12 @@
     
                         /**
                          * Examples config.
-                         * @member {"nearestNeighborSearchConfig"|"preset"|undefined} config
+                         * @member {"nearestNeighborSearchConfig"|"presets"|undefined} config
                          * @memberof google.cloud.aiplatform.v1beta1.Examples
                          * @instance
                          */
                         Object.defineProperty(Examples.prototype, "config", {
-                            get: $util.oneOfGetter($oneOfFields = ["nearestNeighborSearchConfig", "preset"]),
+                            get: $util.oneOfGetter($oneOfFields = ["nearestNeighborSearchConfig", "presets"]),
                             set: $util.oneOfSetter($oneOfFields)
                         });
     
@@ -153946,8 +154536,8 @@
                                 $root.google.protobuf.Value.encode(message.nearestNeighborSearchConfig, writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim();
                             if (message.neighborCount != null && Object.hasOwnProperty.call(message, "neighborCount"))
                                 writer.uint32(/* id 3, wireType 0 =*/24).int32(message.neighborCount);
-                            if (message.preset != null && Object.hasOwnProperty.call(message, "preset"))
-                                $root.google.cloud.aiplatform.v1beta1.Preset.encode(message.preset, writer.uint32(/* id 4, wireType 2 =*/34).fork()).ldelim();
+                            if (message.presets != null && Object.hasOwnProperty.call(message, "presets"))
+                                $root.google.cloud.aiplatform.v1beta1.Presets.encode(message.presets, writer.uint32(/* id 4, wireType 2 =*/34).fork()).ldelim();
                             return writer;
                         };
     
@@ -153986,7 +154576,7 @@
                                     message.nearestNeighborSearchConfig = $root.google.protobuf.Value.decode(reader, reader.uint32());
                                     break;
                                 case 4:
-                                    message.preset = $root.google.cloud.aiplatform.v1beta1.Preset.decode(reader, reader.uint32());
+                                    message.presets = $root.google.cloud.aiplatform.v1beta1.Presets.decode(reader, reader.uint32());
                                     break;
                                 case 1:
                                     message.gcsSource = $root.google.cloud.aiplatform.v1beta1.GcsSource.decode(reader, reader.uint32());
@@ -154038,14 +154628,14 @@
                                         return "nearestNeighborSearchConfig." + error;
                                 }
                             }
-                            if (message.preset != null && message.hasOwnProperty("preset")) {
+                            if (message.presets != null && message.hasOwnProperty("presets")) {
                                 if (properties.config === 1)
                                     return "config: multiple values";
                                 properties.config = 1;
                                 {
-                                    var error = $root.google.cloud.aiplatform.v1beta1.Preset.verify(message.preset);
+                                    var error = $root.google.cloud.aiplatform.v1beta1.Presets.verify(message.presets);
                                     if (error)
-                                        return "preset." + error;
+                                        return "presets." + error;
                                 }
                             }
                             if (message.gcsSource != null && message.hasOwnProperty("gcsSource")) {
@@ -154076,10 +154666,10 @@
                                     throw TypeError(".google.cloud.aiplatform.v1beta1.Examples.nearestNeighborSearchConfig: object expected");
                                 message.nearestNeighborSearchConfig = $root.google.protobuf.Value.fromObject(object.nearestNeighborSearchConfig);
                             }
-                            if (object.preset != null) {
-                                if (typeof object.preset !== "object")
-                                    throw TypeError(".google.cloud.aiplatform.v1beta1.Examples.preset: object expected");
-                                message.preset = $root.google.cloud.aiplatform.v1beta1.Preset.fromObject(object.preset);
+                            if (object.presets != null) {
+                                if (typeof object.presets !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1beta1.Examples.presets: object expected");
+                                message.presets = $root.google.cloud.aiplatform.v1beta1.Presets.fromObject(object.presets);
                             }
                             if (object.gcsSource != null) {
                                 if (typeof object.gcsSource !== "object")
@@ -154117,10 +154707,10 @@
                             }
                             if (message.neighborCount != null && message.hasOwnProperty("neighborCount"))
                                 object.neighborCount = message.neighborCount;
-                            if (message.preset != null && message.hasOwnProperty("preset")) {
-                                object.preset = $root.google.cloud.aiplatform.v1beta1.Preset.toObject(message.preset, options);
+                            if (message.presets != null && message.hasOwnProperty("presets")) {
+                                object.presets = $root.google.cloud.aiplatform.v1beta1.Presets.toObject(message.presets, options);
                                 if (options.oneofs)
-                                    object.config = "preset";
+                                    object.config = "presets";
                             }
                             return object;
                         };
@@ -154139,25 +154729,25 @@
                         return Examples;
                     })();
     
-                    v1beta1.Preset = (function() {
+                    v1beta1.Presets = (function() {
     
                         /**
-                         * Properties of a Preset.
+                         * Properties of a Presets.
                          * @memberof google.cloud.aiplatform.v1beta1
-                         * @interface IPreset
-                         * @property {google.cloud.aiplatform.v1beta1.Preset.Query|null} [query] Preset query
-                         * @property {google.cloud.aiplatform.v1beta1.Preset.Modality|null} [modality] Preset modality
+                         * @interface IPresets
+                         * @property {google.cloud.aiplatform.v1beta1.Presets.Query|null} [query] Presets query
+                         * @property {google.cloud.aiplatform.v1beta1.Presets.Modality|null} [modality] Presets modality
                          */
     
                         /**
-                         * Constructs a new Preset.
+                         * Constructs a new Presets.
                          * @memberof google.cloud.aiplatform.v1beta1
-                         * @classdesc Represents a Preset.
-                         * @implements IPreset
+                         * @classdesc Represents a Presets.
+                         * @implements IPresets
                          * @constructor
-                         * @param {google.cloud.aiplatform.v1beta1.IPreset=} [properties] Properties to set
+                         * @param {google.cloud.aiplatform.v1beta1.IPresets=} [properties] Properties to set
                          */
-                        function Preset(properties) {
+                        function Presets(properties) {
                             if (properties)
                                 for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
                                     if (properties[keys[i]] != null)
@@ -154165,57 +154755,57 @@
                         }
     
                         /**
-                         * Preset query.
-                         * @member {google.cloud.aiplatform.v1beta1.Preset.Query|null|undefined} query
-                         * @memberof google.cloud.aiplatform.v1beta1.Preset
+                         * Presets query.
+                         * @member {google.cloud.aiplatform.v1beta1.Presets.Query|null|undefined} query
+                         * @memberof google.cloud.aiplatform.v1beta1.Presets
                          * @instance
                          */
-                        Preset.prototype.query = null;
+                        Presets.prototype.query = null;
     
                         /**
-                         * Preset modality.
-                         * @member {google.cloud.aiplatform.v1beta1.Preset.Modality} modality
-                         * @memberof google.cloud.aiplatform.v1beta1.Preset
+                         * Presets modality.
+                         * @member {google.cloud.aiplatform.v1beta1.Presets.Modality} modality
+                         * @memberof google.cloud.aiplatform.v1beta1.Presets
                          * @instance
                          */
-                        Preset.prototype.modality = 0;
+                        Presets.prototype.modality = 0;
     
                         // OneOf field names bound to virtual getters and setters
                         var $oneOfFields;
     
                         /**
-                         * Preset _query.
+                         * Presets _query.
                          * @member {"query"|undefined} _query
-                         * @memberof google.cloud.aiplatform.v1beta1.Preset
+                         * @memberof google.cloud.aiplatform.v1beta1.Presets
                          * @instance
                          */
-                        Object.defineProperty(Preset.prototype, "_query", {
+                        Object.defineProperty(Presets.prototype, "_query", {
                             get: $util.oneOfGetter($oneOfFields = ["query"]),
                             set: $util.oneOfSetter($oneOfFields)
                         });
     
                         /**
-                         * Creates a new Preset instance using the specified properties.
+                         * Creates a new Presets instance using the specified properties.
                          * @function create
-                         * @memberof google.cloud.aiplatform.v1beta1.Preset
+                         * @memberof google.cloud.aiplatform.v1beta1.Presets
                          * @static
-                         * @param {google.cloud.aiplatform.v1beta1.IPreset=} [properties] Properties to set
-                         * @returns {google.cloud.aiplatform.v1beta1.Preset} Preset instance
+                         * @param {google.cloud.aiplatform.v1beta1.IPresets=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1beta1.Presets} Presets instance
                          */
-                        Preset.create = function create(properties) {
-                            return new Preset(properties);
+                        Presets.create = function create(properties) {
+                            return new Presets(properties);
                         };
     
                         /**
-                         * Encodes the specified Preset message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.Preset.verify|verify} messages.
+                         * Encodes the specified Presets message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.Presets.verify|verify} messages.
                          * @function encode
-                         * @memberof google.cloud.aiplatform.v1beta1.Preset
+                         * @memberof google.cloud.aiplatform.v1beta1.Presets
                          * @static
-                         * @param {google.cloud.aiplatform.v1beta1.IPreset} message Preset message or plain object to encode
+                         * @param {google.cloud.aiplatform.v1beta1.IPresets} message Presets message or plain object to encode
                          * @param {$protobuf.Writer} [writer] Writer to encode to
                          * @returns {$protobuf.Writer} Writer
                          */
-                        Preset.encode = function encode(message, writer) {
+                        Presets.encode = function encode(message, writer) {
                             if (!writer)
                                 writer = $Writer.create();
                             if (message.query != null && Object.hasOwnProperty.call(message, "query"))
@@ -154226,33 +154816,33 @@
                         };
     
                         /**
-                         * Encodes the specified Preset message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.Preset.verify|verify} messages.
+                         * Encodes the specified Presets message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.Presets.verify|verify} messages.
                          * @function encodeDelimited
-                         * @memberof google.cloud.aiplatform.v1beta1.Preset
+                         * @memberof google.cloud.aiplatform.v1beta1.Presets
                          * @static
-                         * @param {google.cloud.aiplatform.v1beta1.IPreset} message Preset message or plain object to encode
+                         * @param {google.cloud.aiplatform.v1beta1.IPresets} message Presets message or plain object to encode
                          * @param {$protobuf.Writer} [writer] Writer to encode to
                          * @returns {$protobuf.Writer} Writer
                          */
-                        Preset.encodeDelimited = function encodeDelimited(message, writer) {
+                        Presets.encodeDelimited = function encodeDelimited(message, writer) {
                             return this.encode(message, writer).ldelim();
                         };
     
                         /**
-                         * Decodes a Preset message from the specified reader or buffer.
+                         * Decodes a Presets message from the specified reader or buffer.
                          * @function decode
-                         * @memberof google.cloud.aiplatform.v1beta1.Preset
+                         * @memberof google.cloud.aiplatform.v1beta1.Presets
                          * @static
                          * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
                          * @param {number} [length] Message length if known beforehand
-                         * @returns {google.cloud.aiplatform.v1beta1.Preset} Preset
+                         * @returns {google.cloud.aiplatform.v1beta1.Presets} Presets
                          * @throws {Error} If the payload is not a reader or valid buffer
                          * @throws {$protobuf.util.ProtocolError} If required fields are missing
                          */
-                        Preset.decode = function decode(reader, length) {
+                        Presets.decode = function decode(reader, length) {
                             if (!(reader instanceof $Reader))
                                 reader = $Reader.create(reader);
-                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1beta1.Preset();
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1beta1.Presets();
                             while (reader.pos < end) {
                                 var tag = reader.uint32();
                                 switch (tag >>> 3) {
@@ -154271,30 +154861,30 @@
                         };
     
                         /**
-                         * Decodes a Preset message from the specified reader or buffer, length delimited.
+                         * Decodes a Presets message from the specified reader or buffer, length delimited.
                          * @function decodeDelimited
-                         * @memberof google.cloud.aiplatform.v1beta1.Preset
+                         * @memberof google.cloud.aiplatform.v1beta1.Presets
                          * @static
                          * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
-                         * @returns {google.cloud.aiplatform.v1beta1.Preset} Preset
+                         * @returns {google.cloud.aiplatform.v1beta1.Presets} Presets
                          * @throws {Error} If the payload is not a reader or valid buffer
                          * @throws {$protobuf.util.ProtocolError} If required fields are missing
                          */
-                        Preset.decodeDelimited = function decodeDelimited(reader) {
+                        Presets.decodeDelimited = function decodeDelimited(reader) {
                             if (!(reader instanceof $Reader))
                                 reader = new $Reader(reader);
                             return this.decode(reader, reader.uint32());
                         };
     
                         /**
-                         * Verifies a Preset message.
+                         * Verifies a Presets message.
                          * @function verify
-                         * @memberof google.cloud.aiplatform.v1beta1.Preset
+                         * @memberof google.cloud.aiplatform.v1beta1.Presets
                          * @static
                          * @param {Object.<string,*>} message Plain object to verify
                          * @returns {string|null} `null` if valid, otherwise the reason why it is not
                          */
-                        Preset.verify = function verify(message) {
+                        Presets.verify = function verify(message) {
                             if (typeof message !== "object" || message === null)
                                 return "object expected";
                             var properties = {};
@@ -154322,17 +154912,17 @@
                         };
     
                         /**
-                         * Creates a Preset message from a plain object. Also converts values to their respective internal types.
+                         * Creates a Presets message from a plain object. Also converts values to their respective internal types.
                          * @function fromObject
-                         * @memberof google.cloud.aiplatform.v1beta1.Preset
+                         * @memberof google.cloud.aiplatform.v1beta1.Presets
                          * @static
                          * @param {Object.<string,*>} object Plain object
-                         * @returns {google.cloud.aiplatform.v1beta1.Preset} Preset
+                         * @returns {google.cloud.aiplatform.v1beta1.Presets} Presets
                          */
-                        Preset.fromObject = function fromObject(object) {
-                            if (object instanceof $root.google.cloud.aiplatform.v1beta1.Preset)
+                        Presets.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1beta1.Presets)
                                 return object;
-                            var message = new $root.google.cloud.aiplatform.v1beta1.Preset();
+                            var message = new $root.google.cloud.aiplatform.v1beta1.Presets();
                             switch (object.query) {
                             case "PRECISE":
                             case 0:
@@ -154365,49 +154955,49 @@
                         };
     
                         /**
-                         * Creates a plain object from a Preset message. Also converts values to other types if specified.
+                         * Creates a plain object from a Presets message. Also converts values to other types if specified.
                          * @function toObject
-                         * @memberof google.cloud.aiplatform.v1beta1.Preset
+                         * @memberof google.cloud.aiplatform.v1beta1.Presets
                          * @static
-                         * @param {google.cloud.aiplatform.v1beta1.Preset} message Preset
+                         * @param {google.cloud.aiplatform.v1beta1.Presets} message Presets
                          * @param {$protobuf.IConversionOptions} [options] Conversion options
                          * @returns {Object.<string,*>} Plain object
                          */
-                        Preset.toObject = function toObject(message, options) {
+                        Presets.toObject = function toObject(message, options) {
                             if (!options)
                                 options = {};
                             var object = {};
                             if (options.defaults)
                                 object.modality = options.enums === String ? "MODALITY_UNSPECIFIED" : 0;
                             if (message.query != null && message.hasOwnProperty("query")) {
-                                object.query = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.Preset.Query[message.query] : message.query;
+                                object.query = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.Presets.Query[message.query] : message.query;
                                 if (options.oneofs)
                                     object._query = "query";
                             }
                             if (message.modality != null && message.hasOwnProperty("modality"))
-                                object.modality = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.Preset.Modality[message.modality] : message.modality;
+                                object.modality = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.Presets.Modality[message.modality] : message.modality;
                             return object;
                         };
     
                         /**
-                         * Converts this Preset to JSON.
+                         * Converts this Presets to JSON.
                          * @function toJSON
-                         * @memberof google.cloud.aiplatform.v1beta1.Preset
+                         * @memberof google.cloud.aiplatform.v1beta1.Presets
                          * @instance
                          * @returns {Object.<string,*>} JSON object
                          */
-                        Preset.prototype.toJSON = function toJSON() {
+                        Presets.prototype.toJSON = function toJSON() {
                             return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
                         };
     
                         /**
                          * Query enum.
-                         * @name google.cloud.aiplatform.v1beta1.Preset.Query
+                         * @name google.cloud.aiplatform.v1beta1.Presets.Query
                          * @enum {number}
                          * @property {number} PRECISE=0 PRECISE value
                          * @property {number} FAST=1 FAST value
                          */
-                        Preset.Query = (function() {
+                        Presets.Query = (function() {
                             var valuesById = {}, values = Object.create(valuesById);
                             values[valuesById[0] = "PRECISE"] = 0;
                             values[valuesById[1] = "FAST"] = 1;
@@ -154416,14 +155006,14 @@
     
                         /**
                          * Modality enum.
-                         * @name google.cloud.aiplatform.v1beta1.Preset.Modality
+                         * @name google.cloud.aiplatform.v1beta1.Presets.Modality
                          * @enum {number}
                          * @property {number} MODALITY_UNSPECIFIED=0 MODALITY_UNSPECIFIED value
                          * @property {number} IMAGE=1 IMAGE value
                          * @property {number} TEXT=2 TEXT value
                          * @property {number} TABULAR=3 TABULAR value
                          */
-                        Preset.Modality = (function() {
+                        Presets.Modality = (function() {
                             var valuesById = {}, values = Object.create(valuesById);
                             values[valuesById[0] = "MODALITY_UNSPECIFIED"] = 0;
                             values[valuesById[1] = "IMAGE"] = 1;
@@ -154432,7 +155022,7 @@
                             return values;
                         })();
     
-                        return Preset;
+                        return Presets;
                     })();
     
                     v1beta1.ExplanationSpecOverride = (function() {
@@ -252201,6 +252791,22 @@
                         return ListModelEvaluationSlicesResponse;
                     })();
     
+                    /**
+                     * PipelineFailurePolicy enum.
+                     * @name google.cloud.aiplatform.v1beta1.PipelineFailurePolicy
+                     * @enum {number}
+                     * @property {number} PIPELINE_FAILURE_POLICY_UNSPECIFIED=0 PIPELINE_FAILURE_POLICY_UNSPECIFIED value
+                     * @property {number} PIPELINE_FAILURE_POLICY_FAIL_SLOW=1 PIPELINE_FAILURE_POLICY_FAIL_SLOW value
+                     * @property {number} PIPELINE_FAILURE_POLICY_FAIL_FAST=2 PIPELINE_FAILURE_POLICY_FAIL_FAST value
+                     */
+                    v1beta1.PipelineFailurePolicy = (function() {
+                        var valuesById = {}, values = Object.create(valuesById);
+                        values[valuesById[0] = "PIPELINE_FAILURE_POLICY_UNSPECIFIED"] = 0;
+                        values[valuesById[1] = "PIPELINE_FAILURE_POLICY_FAIL_SLOW"] = 1;
+                        values[valuesById[2] = "PIPELINE_FAILURE_POLICY_FAIL_FAST"] = 2;
+                        return values;
+                    })();
+    
                     v1beta1.PipelineJob = (function() {
     
                         /**
@@ -252881,6 +253487,7 @@
                              * @property {Object.<string,google.cloud.aiplatform.v1beta1.IValue>|null} [parameters] RuntimeConfig parameters
                              * @property {string|null} [gcsOutputDirectory] RuntimeConfig gcsOutputDirectory
                              * @property {Object.<string,google.protobuf.IValue>|null} [parameterValues] RuntimeConfig parameterValues
+                             * @property {google.cloud.aiplatform.v1beta1.PipelineFailurePolicy|null} [failurePolicy] RuntimeConfig failurePolicy
                              */
     
                             /**
@@ -252925,6 +253532,14 @@
                             RuntimeConfig.prototype.parameterValues = $util.emptyObject;
     
                             /**
+                             * RuntimeConfig failurePolicy.
+                             * @member {google.cloud.aiplatform.v1beta1.PipelineFailurePolicy} failurePolicy
+                             * @memberof google.cloud.aiplatform.v1beta1.PipelineJob.RuntimeConfig
+                             * @instance
+                             */
+                            RuntimeConfig.prototype.failurePolicy = 0;
+    
+                            /**
                              * Creates a new RuntimeConfig instance using the specified properties.
                              * @function create
                              * @memberof google.cloud.aiplatform.v1beta1.PipelineJob.RuntimeConfig
@@ -252960,6 +253575,8 @@
                                         writer.uint32(/* id 3, wireType 2 =*/26).fork().uint32(/* id 1, wireType 2 =*/10).string(keys[i]);
                                         $root.google.protobuf.Value.encode(message.parameterValues[keys[i]], writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim().ldelim();
                                     }
+                                if (message.failurePolicy != null && Object.hasOwnProperty.call(message, "failurePolicy"))
+                                    writer.uint32(/* id 4, wireType 0 =*/32).int32(message.failurePolicy);
                                 return writer;
                             };
     
@@ -253041,6 +253658,9 @@
                                         }
                                         message.parameterValues[key] = value;
                                         break;
+                                    case 4:
+                                        message.failurePolicy = reader.int32();
+                                        break;
                                     default:
                                         reader.skipType(tag & 7);
                                         break;
@@ -253099,6 +253719,15 @@
                                             return "parameterValues." + error;
                                     }
                                 }
+                                if (message.failurePolicy != null && message.hasOwnProperty("failurePolicy"))
+                                    switch (message.failurePolicy) {
+                                    default:
+                                        return "failurePolicy: enum value expected";
+                                    case 0:
+                                    case 1:
+                                    case 2:
+                                        break;
+                                    }
                                 return null;
                             };
     
@@ -253136,6 +253765,20 @@
                                         message.parameterValues[keys[i]] = $root.google.protobuf.Value.fromObject(object.parameterValues[keys[i]]);
                                     }
                                 }
+                                switch (object.failurePolicy) {
+                                case "PIPELINE_FAILURE_POLICY_UNSPECIFIED":
+                                case 0:
+                                    message.failurePolicy = 0;
+                                    break;
+                                case "PIPELINE_FAILURE_POLICY_FAIL_SLOW":
+                                case 1:
+                                    message.failurePolicy = 1;
+                                    break;
+                                case "PIPELINE_FAILURE_POLICY_FAIL_FAST":
+                                case 2:
+                                    message.failurePolicy = 2;
+                                    break;
+                                }
                                 return message;
                             };
     
@@ -253156,8 +253799,10 @@
                                     object.parameters = {};
                                     object.parameterValues = {};
                                 }
-                                if (options.defaults)
+                                if (options.defaults) {
                                     object.gcsOutputDirectory = "";
+                                    object.failurePolicy = options.enums === String ? "PIPELINE_FAILURE_POLICY_UNSPECIFIED" : 0;
+                                }
                                 var keys2;
                                 if (message.parameters && (keys2 = Object.keys(message.parameters)).length) {
                                     object.parameters = {};
@@ -253171,6 +253816,8 @@
                                     for (var j = 0; j < keys2.length; ++j)
                                         object.parameterValues[keys2[j]] = $root.google.protobuf.Value.toObject(message.parameterValues[keys2[j]], options);
                                 }
+                                if (message.failurePolicy != null && message.hasOwnProperty("failurePolicy"))
+                                    object.failurePolicy = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.PipelineFailurePolicy[message.failurePolicy] : message.failurePolicy;
                                 return object;
                             };
     
