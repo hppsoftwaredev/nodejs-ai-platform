@@ -5917,7 +5917,8 @@ export namespace google {
                     enum DeploymentResourcesType {
                         DEPLOYMENT_RESOURCES_TYPE_UNSPECIFIED = 0,
                         DEDICATED_RESOURCES = 1,
-                        AUTOMATIC_RESOURCES = 2
+                        AUTOMATIC_RESOURCES = 2,
+                        SHARED_RESOURCES = 3
                     }
                 }
 
@@ -70813,7 +70814,8 @@ export namespace google {
                     enum DeploymentResourcesType {
                         DEPLOYMENT_RESOURCES_TYPE_UNSPECIFIED = 0,
                         DEDICATED_RESOURCES = 1,
-                        AUTOMATIC_RESOURCES = 2
+                        AUTOMATIC_RESOURCES = 2,
+                        SHARED_RESOURCES = 3
                     }
                 }
 
@@ -75851,6 +75853,1101 @@ export namespace google {
                     public toJSON(): { [k: string]: any };
                 }
 
+                /** Properties of a DeploymentResourcePool. */
+                interface IDeploymentResourcePool {
+
+                    /** DeploymentResourcePool name */
+                    name?: (string|null);
+
+                    /** DeploymentResourcePool dedicatedResources */
+                    dedicatedResources?: (google.cloud.aiplatform.v1beta1.IDedicatedResources|null);
+
+                    /** DeploymentResourcePool createTime */
+                    createTime?: (google.protobuf.ITimestamp|null);
+                }
+
+                /** Represents a DeploymentResourcePool. */
+                class DeploymentResourcePool implements IDeploymentResourcePool {
+
+                    /**
+                     * Constructs a new DeploymentResourcePool.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1beta1.IDeploymentResourcePool);
+
+                    /** DeploymentResourcePool name. */
+                    public name: string;
+
+                    /** DeploymentResourcePool dedicatedResources. */
+                    public dedicatedResources?: (google.cloud.aiplatform.v1beta1.IDedicatedResources|null);
+
+                    /** DeploymentResourcePool createTime. */
+                    public createTime?: (google.protobuf.ITimestamp|null);
+
+                    /**
+                     * Creates a new DeploymentResourcePool instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns DeploymentResourcePool instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1beta1.IDeploymentResourcePool): google.cloud.aiplatform.v1beta1.DeploymentResourcePool;
+
+                    /**
+                     * Encodes the specified DeploymentResourcePool message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.DeploymentResourcePool.verify|verify} messages.
+                     * @param message DeploymentResourcePool message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1beta1.IDeploymentResourcePool, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified DeploymentResourcePool message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.DeploymentResourcePool.verify|verify} messages.
+                     * @param message DeploymentResourcePool message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1beta1.IDeploymentResourcePool, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a DeploymentResourcePool message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns DeploymentResourcePool
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1beta1.DeploymentResourcePool;
+
+                    /**
+                     * Decodes a DeploymentResourcePool message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns DeploymentResourcePool
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1beta1.DeploymentResourcePool;
+
+                    /**
+                     * Verifies a DeploymentResourcePool message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a DeploymentResourcePool message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns DeploymentResourcePool
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1beta1.DeploymentResourcePool;
+
+                    /**
+                     * Creates a plain object from a DeploymentResourcePool message. Also converts values to other types if specified.
+                     * @param message DeploymentResourcePool
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1beta1.DeploymentResourcePool, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this DeploymentResourcePool to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Represents a DeploymentResourcePoolService */
+                class DeploymentResourcePoolService extends $protobuf.rpc.Service {
+
+                    /**
+                     * Constructs a new DeploymentResourcePoolService service.
+                     * @param rpcImpl RPC implementation
+                     * @param [requestDelimited=false] Whether requests are length-delimited
+                     * @param [responseDelimited=false] Whether responses are length-delimited
+                     */
+                    constructor(rpcImpl: $protobuf.RPCImpl, requestDelimited?: boolean, responseDelimited?: boolean);
+
+                    /**
+                     * Creates new DeploymentResourcePoolService service using the specified rpc implementation.
+                     * @param rpcImpl RPC implementation
+                     * @param [requestDelimited=false] Whether requests are length-delimited
+                     * @param [responseDelimited=false] Whether responses are length-delimited
+                     * @returns RPC service. Useful where requests and/or responses are streamed.
+                     */
+                    public static create(rpcImpl: $protobuf.RPCImpl, requestDelimited?: boolean, responseDelimited?: boolean): DeploymentResourcePoolService;
+
+                    /**
+                     * Calls CreateDeploymentResourcePool.
+                     * @param request CreateDeploymentResourcePoolRequest message or plain object
+                     * @param callback Node-style callback called with the error, if any, and Operation
+                     */
+                    public createDeploymentResourcePool(request: google.cloud.aiplatform.v1beta1.ICreateDeploymentResourcePoolRequest, callback: google.cloud.aiplatform.v1beta1.DeploymentResourcePoolService.CreateDeploymentResourcePoolCallback): void;
+
+                    /**
+                     * Calls CreateDeploymentResourcePool.
+                     * @param request CreateDeploymentResourcePoolRequest message or plain object
+                     * @returns Promise
+                     */
+                    public createDeploymentResourcePool(request: google.cloud.aiplatform.v1beta1.ICreateDeploymentResourcePoolRequest): Promise<google.longrunning.Operation>;
+
+                    /**
+                     * Calls GetDeploymentResourcePool.
+                     * @param request GetDeploymentResourcePoolRequest message or plain object
+                     * @param callback Node-style callback called with the error, if any, and DeploymentResourcePool
+                     */
+                    public getDeploymentResourcePool(request: google.cloud.aiplatform.v1beta1.IGetDeploymentResourcePoolRequest, callback: google.cloud.aiplatform.v1beta1.DeploymentResourcePoolService.GetDeploymentResourcePoolCallback): void;
+
+                    /**
+                     * Calls GetDeploymentResourcePool.
+                     * @param request GetDeploymentResourcePoolRequest message or plain object
+                     * @returns Promise
+                     */
+                    public getDeploymentResourcePool(request: google.cloud.aiplatform.v1beta1.IGetDeploymentResourcePoolRequest): Promise<google.cloud.aiplatform.v1beta1.DeploymentResourcePool>;
+
+                    /**
+                     * Calls ListDeploymentResourcePools.
+                     * @param request ListDeploymentResourcePoolsRequest message or plain object
+                     * @param callback Node-style callback called with the error, if any, and ListDeploymentResourcePoolsResponse
+                     */
+                    public listDeploymentResourcePools(request: google.cloud.aiplatform.v1beta1.IListDeploymentResourcePoolsRequest, callback: google.cloud.aiplatform.v1beta1.DeploymentResourcePoolService.ListDeploymentResourcePoolsCallback): void;
+
+                    /**
+                     * Calls ListDeploymentResourcePools.
+                     * @param request ListDeploymentResourcePoolsRequest message or plain object
+                     * @returns Promise
+                     */
+                    public listDeploymentResourcePools(request: google.cloud.aiplatform.v1beta1.IListDeploymentResourcePoolsRequest): Promise<google.cloud.aiplatform.v1beta1.ListDeploymentResourcePoolsResponse>;
+
+                    /**
+                     * Calls DeleteDeploymentResourcePool.
+                     * @param request DeleteDeploymentResourcePoolRequest message or plain object
+                     * @param callback Node-style callback called with the error, if any, and Operation
+                     */
+                    public deleteDeploymentResourcePool(request: google.cloud.aiplatform.v1beta1.IDeleteDeploymentResourcePoolRequest, callback: google.cloud.aiplatform.v1beta1.DeploymentResourcePoolService.DeleteDeploymentResourcePoolCallback): void;
+
+                    /**
+                     * Calls DeleteDeploymentResourcePool.
+                     * @param request DeleteDeploymentResourcePoolRequest message or plain object
+                     * @returns Promise
+                     */
+                    public deleteDeploymentResourcePool(request: google.cloud.aiplatform.v1beta1.IDeleteDeploymentResourcePoolRequest): Promise<google.longrunning.Operation>;
+
+                    /**
+                     * Calls QueryDeployedModels.
+                     * @param request QueryDeployedModelsRequest message or plain object
+                     * @param callback Node-style callback called with the error, if any, and QueryDeployedModelsResponse
+                     */
+                    public queryDeployedModels(request: google.cloud.aiplatform.v1beta1.IQueryDeployedModelsRequest, callback: google.cloud.aiplatform.v1beta1.DeploymentResourcePoolService.QueryDeployedModelsCallback): void;
+
+                    /**
+                     * Calls QueryDeployedModels.
+                     * @param request QueryDeployedModelsRequest message or plain object
+                     * @returns Promise
+                     */
+                    public queryDeployedModels(request: google.cloud.aiplatform.v1beta1.IQueryDeployedModelsRequest): Promise<google.cloud.aiplatform.v1beta1.QueryDeployedModelsResponse>;
+                }
+
+                namespace DeploymentResourcePoolService {
+
+                    /**
+                     * Callback as used by {@link google.cloud.aiplatform.v1beta1.DeploymentResourcePoolService#createDeploymentResourcePool}.
+                     * @param error Error, if any
+                     * @param [response] Operation
+                     */
+                    type CreateDeploymentResourcePoolCallback = (error: (Error|null), response?: google.longrunning.Operation) => void;
+
+                    /**
+                     * Callback as used by {@link google.cloud.aiplatform.v1beta1.DeploymentResourcePoolService#getDeploymentResourcePool}.
+                     * @param error Error, if any
+                     * @param [response] DeploymentResourcePool
+                     */
+                    type GetDeploymentResourcePoolCallback = (error: (Error|null), response?: google.cloud.aiplatform.v1beta1.DeploymentResourcePool) => void;
+
+                    /**
+                     * Callback as used by {@link google.cloud.aiplatform.v1beta1.DeploymentResourcePoolService#listDeploymentResourcePools}.
+                     * @param error Error, if any
+                     * @param [response] ListDeploymentResourcePoolsResponse
+                     */
+                    type ListDeploymentResourcePoolsCallback = (error: (Error|null), response?: google.cloud.aiplatform.v1beta1.ListDeploymentResourcePoolsResponse) => void;
+
+                    /**
+                     * Callback as used by {@link google.cloud.aiplatform.v1beta1.DeploymentResourcePoolService#deleteDeploymentResourcePool}.
+                     * @param error Error, if any
+                     * @param [response] Operation
+                     */
+                    type DeleteDeploymentResourcePoolCallback = (error: (Error|null), response?: google.longrunning.Operation) => void;
+
+                    /**
+                     * Callback as used by {@link google.cloud.aiplatform.v1beta1.DeploymentResourcePoolService#queryDeployedModels}.
+                     * @param error Error, if any
+                     * @param [response] QueryDeployedModelsResponse
+                     */
+                    type QueryDeployedModelsCallback = (error: (Error|null), response?: google.cloud.aiplatform.v1beta1.QueryDeployedModelsResponse) => void;
+                }
+
+                /** Properties of a CreateDeploymentResourcePoolRequest. */
+                interface ICreateDeploymentResourcePoolRequest {
+
+                    /** CreateDeploymentResourcePoolRequest parent */
+                    parent?: (string|null);
+
+                    /** CreateDeploymentResourcePoolRequest deploymentResourcePool */
+                    deploymentResourcePool?: (google.cloud.aiplatform.v1beta1.IDeploymentResourcePool|null);
+
+                    /** CreateDeploymentResourcePoolRequest deploymentResourcePoolId */
+                    deploymentResourcePoolId?: (string|null);
+                }
+
+                /** Represents a CreateDeploymentResourcePoolRequest. */
+                class CreateDeploymentResourcePoolRequest implements ICreateDeploymentResourcePoolRequest {
+
+                    /**
+                     * Constructs a new CreateDeploymentResourcePoolRequest.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1beta1.ICreateDeploymentResourcePoolRequest);
+
+                    /** CreateDeploymentResourcePoolRequest parent. */
+                    public parent: string;
+
+                    /** CreateDeploymentResourcePoolRequest deploymentResourcePool. */
+                    public deploymentResourcePool?: (google.cloud.aiplatform.v1beta1.IDeploymentResourcePool|null);
+
+                    /** CreateDeploymentResourcePoolRequest deploymentResourcePoolId. */
+                    public deploymentResourcePoolId: string;
+
+                    /**
+                     * Creates a new CreateDeploymentResourcePoolRequest instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns CreateDeploymentResourcePoolRequest instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1beta1.ICreateDeploymentResourcePoolRequest): google.cloud.aiplatform.v1beta1.CreateDeploymentResourcePoolRequest;
+
+                    /**
+                     * Encodes the specified CreateDeploymentResourcePoolRequest message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.CreateDeploymentResourcePoolRequest.verify|verify} messages.
+                     * @param message CreateDeploymentResourcePoolRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1beta1.ICreateDeploymentResourcePoolRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified CreateDeploymentResourcePoolRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.CreateDeploymentResourcePoolRequest.verify|verify} messages.
+                     * @param message CreateDeploymentResourcePoolRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1beta1.ICreateDeploymentResourcePoolRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a CreateDeploymentResourcePoolRequest message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns CreateDeploymentResourcePoolRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1beta1.CreateDeploymentResourcePoolRequest;
+
+                    /**
+                     * Decodes a CreateDeploymentResourcePoolRequest message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns CreateDeploymentResourcePoolRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1beta1.CreateDeploymentResourcePoolRequest;
+
+                    /**
+                     * Verifies a CreateDeploymentResourcePoolRequest message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a CreateDeploymentResourcePoolRequest message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns CreateDeploymentResourcePoolRequest
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1beta1.CreateDeploymentResourcePoolRequest;
+
+                    /**
+                     * Creates a plain object from a CreateDeploymentResourcePoolRequest message. Also converts values to other types if specified.
+                     * @param message CreateDeploymentResourcePoolRequest
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1beta1.CreateDeploymentResourcePoolRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this CreateDeploymentResourcePoolRequest to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of a CreateDeploymentResourcePoolOperationMetadata. */
+                interface ICreateDeploymentResourcePoolOperationMetadata {
+
+                    /** CreateDeploymentResourcePoolOperationMetadata genericMetadata */
+                    genericMetadata?: (google.cloud.aiplatform.v1beta1.IGenericOperationMetadata|null);
+                }
+
+                /** Represents a CreateDeploymentResourcePoolOperationMetadata. */
+                class CreateDeploymentResourcePoolOperationMetadata implements ICreateDeploymentResourcePoolOperationMetadata {
+
+                    /**
+                     * Constructs a new CreateDeploymentResourcePoolOperationMetadata.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1beta1.ICreateDeploymentResourcePoolOperationMetadata);
+
+                    /** CreateDeploymentResourcePoolOperationMetadata genericMetadata. */
+                    public genericMetadata?: (google.cloud.aiplatform.v1beta1.IGenericOperationMetadata|null);
+
+                    /**
+                     * Creates a new CreateDeploymentResourcePoolOperationMetadata instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns CreateDeploymentResourcePoolOperationMetadata instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1beta1.ICreateDeploymentResourcePoolOperationMetadata): google.cloud.aiplatform.v1beta1.CreateDeploymentResourcePoolOperationMetadata;
+
+                    /**
+                     * Encodes the specified CreateDeploymentResourcePoolOperationMetadata message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.CreateDeploymentResourcePoolOperationMetadata.verify|verify} messages.
+                     * @param message CreateDeploymentResourcePoolOperationMetadata message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1beta1.ICreateDeploymentResourcePoolOperationMetadata, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified CreateDeploymentResourcePoolOperationMetadata message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.CreateDeploymentResourcePoolOperationMetadata.verify|verify} messages.
+                     * @param message CreateDeploymentResourcePoolOperationMetadata message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1beta1.ICreateDeploymentResourcePoolOperationMetadata, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a CreateDeploymentResourcePoolOperationMetadata message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns CreateDeploymentResourcePoolOperationMetadata
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1beta1.CreateDeploymentResourcePoolOperationMetadata;
+
+                    /**
+                     * Decodes a CreateDeploymentResourcePoolOperationMetadata message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns CreateDeploymentResourcePoolOperationMetadata
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1beta1.CreateDeploymentResourcePoolOperationMetadata;
+
+                    /**
+                     * Verifies a CreateDeploymentResourcePoolOperationMetadata message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a CreateDeploymentResourcePoolOperationMetadata message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns CreateDeploymentResourcePoolOperationMetadata
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1beta1.CreateDeploymentResourcePoolOperationMetadata;
+
+                    /**
+                     * Creates a plain object from a CreateDeploymentResourcePoolOperationMetadata message. Also converts values to other types if specified.
+                     * @param message CreateDeploymentResourcePoolOperationMetadata
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1beta1.CreateDeploymentResourcePoolOperationMetadata, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this CreateDeploymentResourcePoolOperationMetadata to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of a GetDeploymentResourcePoolRequest. */
+                interface IGetDeploymentResourcePoolRequest {
+
+                    /** GetDeploymentResourcePoolRequest name */
+                    name?: (string|null);
+                }
+
+                /** Represents a GetDeploymentResourcePoolRequest. */
+                class GetDeploymentResourcePoolRequest implements IGetDeploymentResourcePoolRequest {
+
+                    /**
+                     * Constructs a new GetDeploymentResourcePoolRequest.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1beta1.IGetDeploymentResourcePoolRequest);
+
+                    /** GetDeploymentResourcePoolRequest name. */
+                    public name: string;
+
+                    /**
+                     * Creates a new GetDeploymentResourcePoolRequest instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns GetDeploymentResourcePoolRequest instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1beta1.IGetDeploymentResourcePoolRequest): google.cloud.aiplatform.v1beta1.GetDeploymentResourcePoolRequest;
+
+                    /**
+                     * Encodes the specified GetDeploymentResourcePoolRequest message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.GetDeploymentResourcePoolRequest.verify|verify} messages.
+                     * @param message GetDeploymentResourcePoolRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1beta1.IGetDeploymentResourcePoolRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified GetDeploymentResourcePoolRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.GetDeploymentResourcePoolRequest.verify|verify} messages.
+                     * @param message GetDeploymentResourcePoolRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1beta1.IGetDeploymentResourcePoolRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a GetDeploymentResourcePoolRequest message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns GetDeploymentResourcePoolRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1beta1.GetDeploymentResourcePoolRequest;
+
+                    /**
+                     * Decodes a GetDeploymentResourcePoolRequest message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns GetDeploymentResourcePoolRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1beta1.GetDeploymentResourcePoolRequest;
+
+                    /**
+                     * Verifies a GetDeploymentResourcePoolRequest message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a GetDeploymentResourcePoolRequest message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns GetDeploymentResourcePoolRequest
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1beta1.GetDeploymentResourcePoolRequest;
+
+                    /**
+                     * Creates a plain object from a GetDeploymentResourcePoolRequest message. Also converts values to other types if specified.
+                     * @param message GetDeploymentResourcePoolRequest
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1beta1.GetDeploymentResourcePoolRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this GetDeploymentResourcePoolRequest to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of a ListDeploymentResourcePoolsRequest. */
+                interface IListDeploymentResourcePoolsRequest {
+
+                    /** ListDeploymentResourcePoolsRequest parent */
+                    parent?: (string|null);
+
+                    /** ListDeploymentResourcePoolsRequest pageSize */
+                    pageSize?: (number|null);
+
+                    /** ListDeploymentResourcePoolsRequest pageToken */
+                    pageToken?: (string|null);
+                }
+
+                /** Represents a ListDeploymentResourcePoolsRequest. */
+                class ListDeploymentResourcePoolsRequest implements IListDeploymentResourcePoolsRequest {
+
+                    /**
+                     * Constructs a new ListDeploymentResourcePoolsRequest.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1beta1.IListDeploymentResourcePoolsRequest);
+
+                    /** ListDeploymentResourcePoolsRequest parent. */
+                    public parent: string;
+
+                    /** ListDeploymentResourcePoolsRequest pageSize. */
+                    public pageSize: number;
+
+                    /** ListDeploymentResourcePoolsRequest pageToken. */
+                    public pageToken: string;
+
+                    /**
+                     * Creates a new ListDeploymentResourcePoolsRequest instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns ListDeploymentResourcePoolsRequest instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1beta1.IListDeploymentResourcePoolsRequest): google.cloud.aiplatform.v1beta1.ListDeploymentResourcePoolsRequest;
+
+                    /**
+                     * Encodes the specified ListDeploymentResourcePoolsRequest message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.ListDeploymentResourcePoolsRequest.verify|verify} messages.
+                     * @param message ListDeploymentResourcePoolsRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1beta1.IListDeploymentResourcePoolsRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified ListDeploymentResourcePoolsRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.ListDeploymentResourcePoolsRequest.verify|verify} messages.
+                     * @param message ListDeploymentResourcePoolsRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1beta1.IListDeploymentResourcePoolsRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a ListDeploymentResourcePoolsRequest message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns ListDeploymentResourcePoolsRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1beta1.ListDeploymentResourcePoolsRequest;
+
+                    /**
+                     * Decodes a ListDeploymentResourcePoolsRequest message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns ListDeploymentResourcePoolsRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1beta1.ListDeploymentResourcePoolsRequest;
+
+                    /**
+                     * Verifies a ListDeploymentResourcePoolsRequest message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a ListDeploymentResourcePoolsRequest message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns ListDeploymentResourcePoolsRequest
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1beta1.ListDeploymentResourcePoolsRequest;
+
+                    /**
+                     * Creates a plain object from a ListDeploymentResourcePoolsRequest message. Also converts values to other types if specified.
+                     * @param message ListDeploymentResourcePoolsRequest
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1beta1.ListDeploymentResourcePoolsRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this ListDeploymentResourcePoolsRequest to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of a ListDeploymentResourcePoolsResponse. */
+                interface IListDeploymentResourcePoolsResponse {
+
+                    /** ListDeploymentResourcePoolsResponse deploymentResourcePools */
+                    deploymentResourcePools?: (google.cloud.aiplatform.v1beta1.IDeploymentResourcePool[]|null);
+
+                    /** ListDeploymentResourcePoolsResponse nextPageToken */
+                    nextPageToken?: (string|null);
+                }
+
+                /** Represents a ListDeploymentResourcePoolsResponse. */
+                class ListDeploymentResourcePoolsResponse implements IListDeploymentResourcePoolsResponse {
+
+                    /**
+                     * Constructs a new ListDeploymentResourcePoolsResponse.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1beta1.IListDeploymentResourcePoolsResponse);
+
+                    /** ListDeploymentResourcePoolsResponse deploymentResourcePools. */
+                    public deploymentResourcePools: google.cloud.aiplatform.v1beta1.IDeploymentResourcePool[];
+
+                    /** ListDeploymentResourcePoolsResponse nextPageToken. */
+                    public nextPageToken: string;
+
+                    /**
+                     * Creates a new ListDeploymentResourcePoolsResponse instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns ListDeploymentResourcePoolsResponse instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1beta1.IListDeploymentResourcePoolsResponse): google.cloud.aiplatform.v1beta1.ListDeploymentResourcePoolsResponse;
+
+                    /**
+                     * Encodes the specified ListDeploymentResourcePoolsResponse message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.ListDeploymentResourcePoolsResponse.verify|verify} messages.
+                     * @param message ListDeploymentResourcePoolsResponse message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1beta1.IListDeploymentResourcePoolsResponse, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified ListDeploymentResourcePoolsResponse message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.ListDeploymentResourcePoolsResponse.verify|verify} messages.
+                     * @param message ListDeploymentResourcePoolsResponse message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1beta1.IListDeploymentResourcePoolsResponse, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a ListDeploymentResourcePoolsResponse message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns ListDeploymentResourcePoolsResponse
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1beta1.ListDeploymentResourcePoolsResponse;
+
+                    /**
+                     * Decodes a ListDeploymentResourcePoolsResponse message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns ListDeploymentResourcePoolsResponse
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1beta1.ListDeploymentResourcePoolsResponse;
+
+                    /**
+                     * Verifies a ListDeploymentResourcePoolsResponse message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a ListDeploymentResourcePoolsResponse message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns ListDeploymentResourcePoolsResponse
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1beta1.ListDeploymentResourcePoolsResponse;
+
+                    /**
+                     * Creates a plain object from a ListDeploymentResourcePoolsResponse message. Also converts values to other types if specified.
+                     * @param message ListDeploymentResourcePoolsResponse
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1beta1.ListDeploymentResourcePoolsResponse, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this ListDeploymentResourcePoolsResponse to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of an UpdateDeploymentResourcePoolOperationMetadata. */
+                interface IUpdateDeploymentResourcePoolOperationMetadata {
+
+                    /** UpdateDeploymentResourcePoolOperationMetadata genericMetadata */
+                    genericMetadata?: (google.cloud.aiplatform.v1beta1.IGenericOperationMetadata|null);
+                }
+
+                /** Represents an UpdateDeploymentResourcePoolOperationMetadata. */
+                class UpdateDeploymentResourcePoolOperationMetadata implements IUpdateDeploymentResourcePoolOperationMetadata {
+
+                    /**
+                     * Constructs a new UpdateDeploymentResourcePoolOperationMetadata.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1beta1.IUpdateDeploymentResourcePoolOperationMetadata);
+
+                    /** UpdateDeploymentResourcePoolOperationMetadata genericMetadata. */
+                    public genericMetadata?: (google.cloud.aiplatform.v1beta1.IGenericOperationMetadata|null);
+
+                    /**
+                     * Creates a new UpdateDeploymentResourcePoolOperationMetadata instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns UpdateDeploymentResourcePoolOperationMetadata instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1beta1.IUpdateDeploymentResourcePoolOperationMetadata): google.cloud.aiplatform.v1beta1.UpdateDeploymentResourcePoolOperationMetadata;
+
+                    /**
+                     * Encodes the specified UpdateDeploymentResourcePoolOperationMetadata message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.UpdateDeploymentResourcePoolOperationMetadata.verify|verify} messages.
+                     * @param message UpdateDeploymentResourcePoolOperationMetadata message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1beta1.IUpdateDeploymentResourcePoolOperationMetadata, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified UpdateDeploymentResourcePoolOperationMetadata message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.UpdateDeploymentResourcePoolOperationMetadata.verify|verify} messages.
+                     * @param message UpdateDeploymentResourcePoolOperationMetadata message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1beta1.IUpdateDeploymentResourcePoolOperationMetadata, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes an UpdateDeploymentResourcePoolOperationMetadata message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns UpdateDeploymentResourcePoolOperationMetadata
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1beta1.UpdateDeploymentResourcePoolOperationMetadata;
+
+                    /**
+                     * Decodes an UpdateDeploymentResourcePoolOperationMetadata message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns UpdateDeploymentResourcePoolOperationMetadata
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1beta1.UpdateDeploymentResourcePoolOperationMetadata;
+
+                    /**
+                     * Verifies an UpdateDeploymentResourcePoolOperationMetadata message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates an UpdateDeploymentResourcePoolOperationMetadata message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns UpdateDeploymentResourcePoolOperationMetadata
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1beta1.UpdateDeploymentResourcePoolOperationMetadata;
+
+                    /**
+                     * Creates a plain object from an UpdateDeploymentResourcePoolOperationMetadata message. Also converts values to other types if specified.
+                     * @param message UpdateDeploymentResourcePoolOperationMetadata
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1beta1.UpdateDeploymentResourcePoolOperationMetadata, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this UpdateDeploymentResourcePoolOperationMetadata to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of a DeleteDeploymentResourcePoolRequest. */
+                interface IDeleteDeploymentResourcePoolRequest {
+
+                    /** DeleteDeploymentResourcePoolRequest name */
+                    name?: (string|null);
+                }
+
+                /** Represents a DeleteDeploymentResourcePoolRequest. */
+                class DeleteDeploymentResourcePoolRequest implements IDeleteDeploymentResourcePoolRequest {
+
+                    /**
+                     * Constructs a new DeleteDeploymentResourcePoolRequest.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1beta1.IDeleteDeploymentResourcePoolRequest);
+
+                    /** DeleteDeploymentResourcePoolRequest name. */
+                    public name: string;
+
+                    /**
+                     * Creates a new DeleteDeploymentResourcePoolRequest instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns DeleteDeploymentResourcePoolRequest instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1beta1.IDeleteDeploymentResourcePoolRequest): google.cloud.aiplatform.v1beta1.DeleteDeploymentResourcePoolRequest;
+
+                    /**
+                     * Encodes the specified DeleteDeploymentResourcePoolRequest message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.DeleteDeploymentResourcePoolRequest.verify|verify} messages.
+                     * @param message DeleteDeploymentResourcePoolRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1beta1.IDeleteDeploymentResourcePoolRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified DeleteDeploymentResourcePoolRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.DeleteDeploymentResourcePoolRequest.verify|verify} messages.
+                     * @param message DeleteDeploymentResourcePoolRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1beta1.IDeleteDeploymentResourcePoolRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a DeleteDeploymentResourcePoolRequest message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns DeleteDeploymentResourcePoolRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1beta1.DeleteDeploymentResourcePoolRequest;
+
+                    /**
+                     * Decodes a DeleteDeploymentResourcePoolRequest message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns DeleteDeploymentResourcePoolRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1beta1.DeleteDeploymentResourcePoolRequest;
+
+                    /**
+                     * Verifies a DeleteDeploymentResourcePoolRequest message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a DeleteDeploymentResourcePoolRequest message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns DeleteDeploymentResourcePoolRequest
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1beta1.DeleteDeploymentResourcePoolRequest;
+
+                    /**
+                     * Creates a plain object from a DeleteDeploymentResourcePoolRequest message. Also converts values to other types if specified.
+                     * @param message DeleteDeploymentResourcePoolRequest
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1beta1.DeleteDeploymentResourcePoolRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this DeleteDeploymentResourcePoolRequest to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of a QueryDeployedModelsRequest. */
+                interface IQueryDeployedModelsRequest {
+
+                    /** QueryDeployedModelsRequest deploymentResourcePool */
+                    deploymentResourcePool?: (string|null);
+
+                    /** QueryDeployedModelsRequest pageSize */
+                    pageSize?: (number|null);
+
+                    /** QueryDeployedModelsRequest pageToken */
+                    pageToken?: (string|null);
+                }
+
+                /** Represents a QueryDeployedModelsRequest. */
+                class QueryDeployedModelsRequest implements IQueryDeployedModelsRequest {
+
+                    /**
+                     * Constructs a new QueryDeployedModelsRequest.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1beta1.IQueryDeployedModelsRequest);
+
+                    /** QueryDeployedModelsRequest deploymentResourcePool. */
+                    public deploymentResourcePool: string;
+
+                    /** QueryDeployedModelsRequest pageSize. */
+                    public pageSize: number;
+
+                    /** QueryDeployedModelsRequest pageToken. */
+                    public pageToken: string;
+
+                    /**
+                     * Creates a new QueryDeployedModelsRequest instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns QueryDeployedModelsRequest instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1beta1.IQueryDeployedModelsRequest): google.cloud.aiplatform.v1beta1.QueryDeployedModelsRequest;
+
+                    /**
+                     * Encodes the specified QueryDeployedModelsRequest message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.QueryDeployedModelsRequest.verify|verify} messages.
+                     * @param message QueryDeployedModelsRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1beta1.IQueryDeployedModelsRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified QueryDeployedModelsRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.QueryDeployedModelsRequest.verify|verify} messages.
+                     * @param message QueryDeployedModelsRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1beta1.IQueryDeployedModelsRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a QueryDeployedModelsRequest message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns QueryDeployedModelsRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1beta1.QueryDeployedModelsRequest;
+
+                    /**
+                     * Decodes a QueryDeployedModelsRequest message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns QueryDeployedModelsRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1beta1.QueryDeployedModelsRequest;
+
+                    /**
+                     * Verifies a QueryDeployedModelsRequest message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a QueryDeployedModelsRequest message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns QueryDeployedModelsRequest
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1beta1.QueryDeployedModelsRequest;
+
+                    /**
+                     * Creates a plain object from a QueryDeployedModelsRequest message. Also converts values to other types if specified.
+                     * @param message QueryDeployedModelsRequest
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1beta1.QueryDeployedModelsRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this QueryDeployedModelsRequest to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of a QueryDeployedModelsResponse. */
+                interface IQueryDeployedModelsResponse {
+
+                    /** QueryDeployedModelsResponse deployedModels */
+                    deployedModels?: (google.cloud.aiplatform.v1beta1.IDeployedModel[]|null);
+
+                    /** QueryDeployedModelsResponse nextPageToken */
+                    nextPageToken?: (string|null);
+
+                    /** QueryDeployedModelsResponse deployedModelRefs */
+                    deployedModelRefs?: (google.cloud.aiplatform.v1beta1.IDeployedModelRef[]|null);
+                }
+
+                /** Represents a QueryDeployedModelsResponse. */
+                class QueryDeployedModelsResponse implements IQueryDeployedModelsResponse {
+
+                    /**
+                     * Constructs a new QueryDeployedModelsResponse.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1beta1.IQueryDeployedModelsResponse);
+
+                    /** QueryDeployedModelsResponse deployedModels. */
+                    public deployedModels: google.cloud.aiplatform.v1beta1.IDeployedModel[];
+
+                    /** QueryDeployedModelsResponse nextPageToken. */
+                    public nextPageToken: string;
+
+                    /** QueryDeployedModelsResponse deployedModelRefs. */
+                    public deployedModelRefs: google.cloud.aiplatform.v1beta1.IDeployedModelRef[];
+
+                    /**
+                     * Creates a new QueryDeployedModelsResponse instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns QueryDeployedModelsResponse instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1beta1.IQueryDeployedModelsResponse): google.cloud.aiplatform.v1beta1.QueryDeployedModelsResponse;
+
+                    /**
+                     * Encodes the specified QueryDeployedModelsResponse message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.QueryDeployedModelsResponse.verify|verify} messages.
+                     * @param message QueryDeployedModelsResponse message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1beta1.IQueryDeployedModelsResponse, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified QueryDeployedModelsResponse message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.QueryDeployedModelsResponse.verify|verify} messages.
+                     * @param message QueryDeployedModelsResponse message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1beta1.IQueryDeployedModelsResponse, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a QueryDeployedModelsResponse message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns QueryDeployedModelsResponse
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1beta1.QueryDeployedModelsResponse;
+
+                    /**
+                     * Decodes a QueryDeployedModelsResponse message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns QueryDeployedModelsResponse
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1beta1.QueryDeployedModelsResponse;
+
+                    /**
+                     * Verifies a QueryDeployedModelsResponse message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a QueryDeployedModelsResponse message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns QueryDeployedModelsResponse
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1beta1.QueryDeployedModelsResponse;
+
+                    /**
+                     * Creates a plain object from a QueryDeployedModelsResponse message. Also converts values to other types if specified.
+                     * @param message QueryDeployedModelsResponse
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1beta1.QueryDeployedModelsResponse, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this QueryDeployedModelsResponse to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
                 /** Properties of an Endpoint. */
                 interface IEndpoint {
 
@@ -76028,6 +77125,9 @@ export namespace google {
                     /** DeployedModel automaticResources */
                     automaticResources?: (google.cloud.aiplatform.v1beta1.IAutomaticResources|null);
 
+                    /** DeployedModel sharedResources */
+                    sharedResources?: (string|null);
+
                     /** DeployedModel id */
                     id?: (string|null);
 
@@ -76074,6 +77174,9 @@ export namespace google {
                     /** DeployedModel automaticResources. */
                     public automaticResources?: (google.cloud.aiplatform.v1beta1.IAutomaticResources|null);
 
+                    /** DeployedModel sharedResources. */
+                    public sharedResources?: (string|null);
+
                     /** DeployedModel id. */
                     public id: string;
 
@@ -76105,7 +77208,7 @@ export namespace google {
                     public privateEndpoints?: (google.cloud.aiplatform.v1beta1.IPrivateEndpoints|null);
 
                     /** DeployedModel predictionResources. */
-                    public predictionResources?: ("dedicatedResources"|"automaticResources");
+                    public predictionResources?: ("dedicatedResources"|"automaticResources"|"sharedResources");
 
                     /**
                      * Creates a new DeployedModel instance using the specified properties.
@@ -79599,6 +80702,20 @@ export namespace google {
                      * @returns Promise
                      */
                     public streamingReadFeatureValues(request: google.cloud.aiplatform.v1beta1.IStreamingReadFeatureValuesRequest): Promise<google.cloud.aiplatform.v1beta1.ReadFeatureValuesResponse>;
+
+                    /**
+                     * Calls WriteFeatureValues.
+                     * @param request WriteFeatureValuesRequest message or plain object
+                     * @param callback Node-style callback called with the error, if any, and WriteFeatureValuesResponse
+                     */
+                    public writeFeatureValues(request: google.cloud.aiplatform.v1beta1.IWriteFeatureValuesRequest, callback: google.cloud.aiplatform.v1beta1.FeaturestoreOnlineServingService.WriteFeatureValuesCallback): void;
+
+                    /**
+                     * Calls WriteFeatureValues.
+                     * @param request WriteFeatureValuesRequest message or plain object
+                     * @returns Promise
+                     */
+                    public writeFeatureValues(request: google.cloud.aiplatform.v1beta1.IWriteFeatureValuesRequest): Promise<google.cloud.aiplatform.v1beta1.WriteFeatureValuesResponse>;
                 }
 
                 namespace FeaturestoreOnlineServingService {
@@ -79616,6 +80733,289 @@ export namespace google {
                      * @param [response] ReadFeatureValuesResponse
                      */
                     type StreamingReadFeatureValuesCallback = (error: (Error|null), response?: google.cloud.aiplatform.v1beta1.ReadFeatureValuesResponse) => void;
+
+                    /**
+                     * Callback as used by {@link google.cloud.aiplatform.v1beta1.FeaturestoreOnlineServingService#writeFeatureValues}.
+                     * @param error Error, if any
+                     * @param [response] WriteFeatureValuesResponse
+                     */
+                    type WriteFeatureValuesCallback = (error: (Error|null), response?: google.cloud.aiplatform.v1beta1.WriteFeatureValuesResponse) => void;
+                }
+
+                /** Properties of a WriteFeatureValuesRequest. */
+                interface IWriteFeatureValuesRequest {
+
+                    /** WriteFeatureValuesRequest entityType */
+                    entityType?: (string|null);
+
+                    /** WriteFeatureValuesRequest payloads */
+                    payloads?: (google.cloud.aiplatform.v1beta1.IWriteFeatureValuesPayload[]|null);
+                }
+
+                /** Represents a WriteFeatureValuesRequest. */
+                class WriteFeatureValuesRequest implements IWriteFeatureValuesRequest {
+
+                    /**
+                     * Constructs a new WriteFeatureValuesRequest.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1beta1.IWriteFeatureValuesRequest);
+
+                    /** WriteFeatureValuesRequest entityType. */
+                    public entityType: string;
+
+                    /** WriteFeatureValuesRequest payloads. */
+                    public payloads: google.cloud.aiplatform.v1beta1.IWriteFeatureValuesPayload[];
+
+                    /**
+                     * Creates a new WriteFeatureValuesRequest instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns WriteFeatureValuesRequest instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1beta1.IWriteFeatureValuesRequest): google.cloud.aiplatform.v1beta1.WriteFeatureValuesRequest;
+
+                    /**
+                     * Encodes the specified WriteFeatureValuesRequest message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.WriteFeatureValuesRequest.verify|verify} messages.
+                     * @param message WriteFeatureValuesRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1beta1.IWriteFeatureValuesRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified WriteFeatureValuesRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.WriteFeatureValuesRequest.verify|verify} messages.
+                     * @param message WriteFeatureValuesRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1beta1.IWriteFeatureValuesRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a WriteFeatureValuesRequest message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns WriteFeatureValuesRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1beta1.WriteFeatureValuesRequest;
+
+                    /**
+                     * Decodes a WriteFeatureValuesRequest message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns WriteFeatureValuesRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1beta1.WriteFeatureValuesRequest;
+
+                    /**
+                     * Verifies a WriteFeatureValuesRequest message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a WriteFeatureValuesRequest message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns WriteFeatureValuesRequest
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1beta1.WriteFeatureValuesRequest;
+
+                    /**
+                     * Creates a plain object from a WriteFeatureValuesRequest message. Also converts values to other types if specified.
+                     * @param message WriteFeatureValuesRequest
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1beta1.WriteFeatureValuesRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this WriteFeatureValuesRequest to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of a WriteFeatureValuesPayload. */
+                interface IWriteFeatureValuesPayload {
+
+                    /** WriteFeatureValuesPayload entityId */
+                    entityId?: (string|null);
+
+                    /** WriteFeatureValuesPayload featureValues */
+                    featureValues?: ({ [k: string]: google.cloud.aiplatform.v1beta1.IFeatureValue }|null);
+                }
+
+                /** Represents a WriteFeatureValuesPayload. */
+                class WriteFeatureValuesPayload implements IWriteFeatureValuesPayload {
+
+                    /**
+                     * Constructs a new WriteFeatureValuesPayload.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1beta1.IWriteFeatureValuesPayload);
+
+                    /** WriteFeatureValuesPayload entityId. */
+                    public entityId: string;
+
+                    /** WriteFeatureValuesPayload featureValues. */
+                    public featureValues: { [k: string]: google.cloud.aiplatform.v1beta1.IFeatureValue };
+
+                    /**
+                     * Creates a new WriteFeatureValuesPayload instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns WriteFeatureValuesPayload instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1beta1.IWriteFeatureValuesPayload): google.cloud.aiplatform.v1beta1.WriteFeatureValuesPayload;
+
+                    /**
+                     * Encodes the specified WriteFeatureValuesPayload message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.WriteFeatureValuesPayload.verify|verify} messages.
+                     * @param message WriteFeatureValuesPayload message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1beta1.IWriteFeatureValuesPayload, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified WriteFeatureValuesPayload message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.WriteFeatureValuesPayload.verify|verify} messages.
+                     * @param message WriteFeatureValuesPayload message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1beta1.IWriteFeatureValuesPayload, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a WriteFeatureValuesPayload message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns WriteFeatureValuesPayload
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1beta1.WriteFeatureValuesPayload;
+
+                    /**
+                     * Decodes a WriteFeatureValuesPayload message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns WriteFeatureValuesPayload
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1beta1.WriteFeatureValuesPayload;
+
+                    /**
+                     * Verifies a WriteFeatureValuesPayload message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a WriteFeatureValuesPayload message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns WriteFeatureValuesPayload
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1beta1.WriteFeatureValuesPayload;
+
+                    /**
+                     * Creates a plain object from a WriteFeatureValuesPayload message. Also converts values to other types if specified.
+                     * @param message WriteFeatureValuesPayload
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1beta1.WriteFeatureValuesPayload, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this WriteFeatureValuesPayload to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+                }
+
+                /** Properties of a WriteFeatureValuesResponse. */
+                interface IWriteFeatureValuesResponse {
+                }
+
+                /** Represents a WriteFeatureValuesResponse. */
+                class WriteFeatureValuesResponse implements IWriteFeatureValuesResponse {
+
+                    /**
+                     * Constructs a new WriteFeatureValuesResponse.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1beta1.IWriteFeatureValuesResponse);
+
+                    /**
+                     * Creates a new WriteFeatureValuesResponse instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns WriteFeatureValuesResponse instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1beta1.IWriteFeatureValuesResponse): google.cloud.aiplatform.v1beta1.WriteFeatureValuesResponse;
+
+                    /**
+                     * Encodes the specified WriteFeatureValuesResponse message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.WriteFeatureValuesResponse.verify|verify} messages.
+                     * @param message WriteFeatureValuesResponse message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1beta1.IWriteFeatureValuesResponse, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified WriteFeatureValuesResponse message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.WriteFeatureValuesResponse.verify|verify} messages.
+                     * @param message WriteFeatureValuesResponse message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1beta1.IWriteFeatureValuesResponse, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a WriteFeatureValuesResponse message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns WriteFeatureValuesResponse
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1beta1.WriteFeatureValuesResponse;
+
+                    /**
+                     * Decodes a WriteFeatureValuesResponse message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns WriteFeatureValuesResponse
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1beta1.WriteFeatureValuesResponse;
+
+                    /**
+                     * Verifies a WriteFeatureValuesResponse message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a WriteFeatureValuesResponse message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns WriteFeatureValuesResponse
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1beta1.WriteFeatureValuesResponse;
+
+                    /**
+                     * Creates a plain object from a WriteFeatureValuesResponse message. Also converts values to other types if specified.
+                     * @param message WriteFeatureValuesResponse
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1beta1.WriteFeatureValuesResponse, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this WriteFeatureValuesResponse to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
                 }
 
                 /** Properties of a ReadFeatureValuesRequest. */
