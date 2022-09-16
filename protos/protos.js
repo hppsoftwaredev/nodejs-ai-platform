@@ -218282,6 +218282,39 @@
                          */
     
                         /**
+                         * Callback as used by {@link google.cloud.aiplatform.v1beta1.FeaturestoreService|deleteFeatureValues}.
+                         * @memberof google.cloud.aiplatform.v1beta1.FeaturestoreService
+                         * @typedef DeleteFeatureValuesCallback
+                         * @type {function}
+                         * @param {Error|null} error Error, if any
+                         * @param {google.longrunning.Operation} [response] Operation
+                         */
+    
+                        /**
+                         * Calls DeleteFeatureValues.
+                         * @function deleteFeatureValues
+                         * @memberof google.cloud.aiplatform.v1beta1.FeaturestoreService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1beta1.IDeleteFeatureValuesRequest} request DeleteFeatureValuesRequest message or plain object
+                         * @param {google.cloud.aiplatform.v1beta1.FeaturestoreService.DeleteFeatureValuesCallback} callback Node-style callback called with the error, if any, and Operation
+                         * @returns {undefined}
+                         * @variation 1
+                         */
+                        Object.defineProperty(FeaturestoreService.prototype.deleteFeatureValues = function deleteFeatureValues(request, callback) {
+                            return this.rpcCall(deleteFeatureValues, $root.google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest, $root.google.longrunning.Operation, request, callback);
+                        }, "name", { value: "DeleteFeatureValues" });
+    
+                        /**
+                         * Calls DeleteFeatureValues.
+                         * @function deleteFeatureValues
+                         * @memberof google.cloud.aiplatform.v1beta1.FeaturestoreService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1beta1.IDeleteFeatureValuesRequest} request DeleteFeatureValuesRequest message or plain object
+                         * @returns {Promise<google.longrunning.Operation>} Promise
+                         * @variation 2
+                         */
+    
+                        /**
                          * Callback as used by {@link google.cloud.aiplatform.v1beta1.FeaturestoreService|searchFeatures}.
                          * @memberof google.cloud.aiplatform.v1beta1.FeaturestoreService
                          * @typedef SearchFeaturesCallback
@@ -228615,6 +228648,214 @@
                         return BatchReadFeatureValuesOperationMetadata;
                     })();
     
+                    v1beta1.DeleteFeatureValuesOperationMetadata = (function() {
+    
+                        /**
+                         * Properties of a DeleteFeatureValuesOperationMetadata.
+                         * @memberof google.cloud.aiplatform.v1beta1
+                         * @interface IDeleteFeatureValuesOperationMetadata
+                         * @property {google.cloud.aiplatform.v1beta1.IGenericOperationMetadata|null} [genericMetadata] DeleteFeatureValuesOperationMetadata genericMetadata
+                         */
+    
+                        /**
+                         * Constructs a new DeleteFeatureValuesOperationMetadata.
+                         * @memberof google.cloud.aiplatform.v1beta1
+                         * @classdesc Represents a DeleteFeatureValuesOperationMetadata.
+                         * @implements IDeleteFeatureValuesOperationMetadata
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1beta1.IDeleteFeatureValuesOperationMetadata=} [properties] Properties to set
+                         */
+                        function DeleteFeatureValuesOperationMetadata(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * DeleteFeatureValuesOperationMetadata genericMetadata.
+                         * @member {google.cloud.aiplatform.v1beta1.IGenericOperationMetadata|null|undefined} genericMetadata
+                         * @memberof google.cloud.aiplatform.v1beta1.DeleteFeatureValuesOperationMetadata
+                         * @instance
+                         */
+                        DeleteFeatureValuesOperationMetadata.prototype.genericMetadata = null;
+    
+                        /**
+                         * Creates a new DeleteFeatureValuesOperationMetadata instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1beta1.DeleteFeatureValuesOperationMetadata
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.IDeleteFeatureValuesOperationMetadata=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1beta1.DeleteFeatureValuesOperationMetadata} DeleteFeatureValuesOperationMetadata instance
+                         */
+                        DeleteFeatureValuesOperationMetadata.create = function create(properties) {
+                            return new DeleteFeatureValuesOperationMetadata(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified DeleteFeatureValuesOperationMetadata message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.DeleteFeatureValuesOperationMetadata.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1beta1.DeleteFeatureValuesOperationMetadata
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.IDeleteFeatureValuesOperationMetadata} message DeleteFeatureValuesOperationMetadata message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        DeleteFeatureValuesOperationMetadata.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.genericMetadata != null && Object.hasOwnProperty.call(message, "genericMetadata"))
+                                $root.google.cloud.aiplatform.v1beta1.GenericOperationMetadata.encode(message.genericMetadata, writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified DeleteFeatureValuesOperationMetadata message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.DeleteFeatureValuesOperationMetadata.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1beta1.DeleteFeatureValuesOperationMetadata
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.IDeleteFeatureValuesOperationMetadata} message DeleteFeatureValuesOperationMetadata message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        DeleteFeatureValuesOperationMetadata.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a DeleteFeatureValuesOperationMetadata message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1beta1.DeleteFeatureValuesOperationMetadata
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1beta1.DeleteFeatureValuesOperationMetadata} DeleteFeatureValuesOperationMetadata
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        DeleteFeatureValuesOperationMetadata.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1beta1.DeleteFeatureValuesOperationMetadata();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 1: {
+                                        message.genericMetadata = $root.google.cloud.aiplatform.v1beta1.GenericOperationMetadata.decode(reader, reader.uint32());
+                                        break;
+                                    }
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a DeleteFeatureValuesOperationMetadata message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1beta1.DeleteFeatureValuesOperationMetadata
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1beta1.DeleteFeatureValuesOperationMetadata} DeleteFeatureValuesOperationMetadata
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        DeleteFeatureValuesOperationMetadata.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a DeleteFeatureValuesOperationMetadata message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1beta1.DeleteFeatureValuesOperationMetadata
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        DeleteFeatureValuesOperationMetadata.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.genericMetadata != null && message.hasOwnProperty("genericMetadata")) {
+                                var error = $root.google.cloud.aiplatform.v1beta1.GenericOperationMetadata.verify(message.genericMetadata);
+                                if (error)
+                                    return "genericMetadata." + error;
+                            }
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a DeleteFeatureValuesOperationMetadata message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1beta1.DeleteFeatureValuesOperationMetadata
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1beta1.DeleteFeatureValuesOperationMetadata} DeleteFeatureValuesOperationMetadata
+                         */
+                        DeleteFeatureValuesOperationMetadata.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1beta1.DeleteFeatureValuesOperationMetadata)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1beta1.DeleteFeatureValuesOperationMetadata();
+                            if (object.genericMetadata != null) {
+                                if (typeof object.genericMetadata !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1beta1.DeleteFeatureValuesOperationMetadata.genericMetadata: object expected");
+                                message.genericMetadata = $root.google.cloud.aiplatform.v1beta1.GenericOperationMetadata.fromObject(object.genericMetadata);
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a DeleteFeatureValuesOperationMetadata message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1beta1.DeleteFeatureValuesOperationMetadata
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.DeleteFeatureValuesOperationMetadata} message DeleteFeatureValuesOperationMetadata
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        DeleteFeatureValuesOperationMetadata.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults)
+                                object.genericMetadata = null;
+                            if (message.genericMetadata != null && message.hasOwnProperty("genericMetadata"))
+                                object.genericMetadata = $root.google.cloud.aiplatform.v1beta1.GenericOperationMetadata.toObject(message.genericMetadata, options);
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this DeleteFeatureValuesOperationMetadata to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1beta1.DeleteFeatureValuesOperationMetadata
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        DeleteFeatureValuesOperationMetadata.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        /**
+                         * Gets the default type url for DeleteFeatureValuesOperationMetadata
+                         * @function getTypeUrl
+                         * @memberof google.cloud.aiplatform.v1beta1.DeleteFeatureValuesOperationMetadata
+                         * @static
+                         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+                         * @returns {string} The default type url
+                         */
+                        DeleteFeatureValuesOperationMetadata.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                            if (typeUrlPrefix === undefined) {
+                                typeUrlPrefix = "type.googleapis.com";
+                            }
+                            return typeUrlPrefix + "/google.cloud.aiplatform.v1beta1.DeleteFeatureValuesOperationMetadata";
+                        };
+    
+                        return DeleteFeatureValuesOperationMetadata;
+                    })();
+    
                     v1beta1.CreateEntityTypeOperationMetadata = (function() {
     
                         /**
@@ -229237,6 +229478,891 @@
                         };
     
                         return BatchCreateFeaturesOperationMetadata;
+                    })();
+    
+                    v1beta1.DeleteFeatureValuesRequest = (function() {
+    
+                        /**
+                         * Properties of a DeleteFeatureValuesRequest.
+                         * @memberof google.cloud.aiplatform.v1beta1
+                         * @interface IDeleteFeatureValuesRequest
+                         * @property {google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest.ISelectEntity|null} [selectEntity] DeleteFeatureValuesRequest selectEntity
+                         * @property {string|null} [entityType] DeleteFeatureValuesRequest entityType
+                         */
+    
+                        /**
+                         * Constructs a new DeleteFeatureValuesRequest.
+                         * @memberof google.cloud.aiplatform.v1beta1
+                         * @classdesc Represents a DeleteFeatureValuesRequest.
+                         * @implements IDeleteFeatureValuesRequest
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1beta1.IDeleteFeatureValuesRequest=} [properties] Properties to set
+                         */
+                        function DeleteFeatureValuesRequest(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * DeleteFeatureValuesRequest selectEntity.
+                         * @member {google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest.ISelectEntity|null|undefined} selectEntity
+                         * @memberof google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest
+                         * @instance
+                         */
+                        DeleteFeatureValuesRequest.prototype.selectEntity = null;
+    
+                        /**
+                         * DeleteFeatureValuesRequest entityType.
+                         * @member {string} entityType
+                         * @memberof google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest
+                         * @instance
+                         */
+                        DeleteFeatureValuesRequest.prototype.entityType = "";
+    
+                        // OneOf field names bound to virtual getters and setters
+                        var $oneOfFields;
+    
+                        /**
+                         * DeleteFeatureValuesRequest DeleteOption.
+                         * @member {"selectEntity"|undefined} DeleteOption
+                         * @memberof google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest
+                         * @instance
+                         */
+                        Object.defineProperty(DeleteFeatureValuesRequest.prototype, "DeleteOption", {
+                            get: $util.oneOfGetter($oneOfFields = ["selectEntity"]),
+                            set: $util.oneOfSetter($oneOfFields)
+                        });
+    
+                        /**
+                         * Creates a new DeleteFeatureValuesRequest instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.IDeleteFeatureValuesRequest=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest} DeleteFeatureValuesRequest instance
+                         */
+                        DeleteFeatureValuesRequest.create = function create(properties) {
+                            return new DeleteFeatureValuesRequest(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified DeleteFeatureValuesRequest message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.IDeleteFeatureValuesRequest} message DeleteFeatureValuesRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        DeleteFeatureValuesRequest.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.entityType != null && Object.hasOwnProperty.call(message, "entityType"))
+                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.entityType);
+                            if (message.selectEntity != null && Object.hasOwnProperty.call(message, "selectEntity"))
+                                $root.google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest.SelectEntity.encode(message.selectEntity, writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim();
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified DeleteFeatureValuesRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.IDeleteFeatureValuesRequest} message DeleteFeatureValuesRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        DeleteFeatureValuesRequest.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a DeleteFeatureValuesRequest message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest} DeleteFeatureValuesRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        DeleteFeatureValuesRequest.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 2: {
+                                        message.selectEntity = $root.google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest.SelectEntity.decode(reader, reader.uint32());
+                                        break;
+                                    }
+                                case 1: {
+                                        message.entityType = reader.string();
+                                        break;
+                                    }
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a DeleteFeatureValuesRequest message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest} DeleteFeatureValuesRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        DeleteFeatureValuesRequest.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a DeleteFeatureValuesRequest message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        DeleteFeatureValuesRequest.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            var properties = {};
+                            if (message.selectEntity != null && message.hasOwnProperty("selectEntity")) {
+                                properties.DeleteOption = 1;
+                                {
+                                    var error = $root.google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest.SelectEntity.verify(message.selectEntity);
+                                    if (error)
+                                        return "selectEntity." + error;
+                                }
+                            }
+                            if (message.entityType != null && message.hasOwnProperty("entityType"))
+                                if (!$util.isString(message.entityType))
+                                    return "entityType: string expected";
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a DeleteFeatureValuesRequest message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest} DeleteFeatureValuesRequest
+                         */
+                        DeleteFeatureValuesRequest.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest();
+                            if (object.selectEntity != null) {
+                                if (typeof object.selectEntity !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest.selectEntity: object expected");
+                                message.selectEntity = $root.google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest.SelectEntity.fromObject(object.selectEntity);
+                            }
+                            if (object.entityType != null)
+                                message.entityType = String(object.entityType);
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from a DeleteFeatureValuesRequest message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest} message DeleteFeatureValuesRequest
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        DeleteFeatureValuesRequest.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults)
+                                object.entityType = "";
+                            if (message.entityType != null && message.hasOwnProperty("entityType"))
+                                object.entityType = message.entityType;
+                            if (message.selectEntity != null && message.hasOwnProperty("selectEntity")) {
+                                object.selectEntity = $root.google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest.SelectEntity.toObject(message.selectEntity, options);
+                                if (options.oneofs)
+                                    object.DeleteOption = "selectEntity";
+                            }
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this DeleteFeatureValuesRequest to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        DeleteFeatureValuesRequest.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        /**
+                         * Gets the default type url for DeleteFeatureValuesRequest
+                         * @function getTypeUrl
+                         * @memberof google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest
+                         * @static
+                         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+                         * @returns {string} The default type url
+                         */
+                        DeleteFeatureValuesRequest.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                            if (typeUrlPrefix === undefined) {
+                                typeUrlPrefix = "type.googleapis.com";
+                            }
+                            return typeUrlPrefix + "/google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest";
+                        };
+    
+                        DeleteFeatureValuesRequest.SelectEntity = (function() {
+    
+                            /**
+                             * Properties of a SelectEntity.
+                             * @memberof google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest
+                             * @interface ISelectEntity
+                             * @property {google.cloud.aiplatform.v1beta1.IEntityIdSelector|null} [entityIdSelector] SelectEntity entityIdSelector
+                             */
+    
+                            /**
+                             * Constructs a new SelectEntity.
+                             * @memberof google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest
+                             * @classdesc Represents a SelectEntity.
+                             * @implements ISelectEntity
+                             * @constructor
+                             * @param {google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest.ISelectEntity=} [properties] Properties to set
+                             */
+                            function SelectEntity(properties) {
+                                if (properties)
+                                    for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                        if (properties[keys[i]] != null)
+                                            this[keys[i]] = properties[keys[i]];
+                            }
+    
+                            /**
+                             * SelectEntity entityIdSelector.
+                             * @member {google.cloud.aiplatform.v1beta1.IEntityIdSelector|null|undefined} entityIdSelector
+                             * @memberof google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest.SelectEntity
+                             * @instance
+                             */
+                            SelectEntity.prototype.entityIdSelector = null;
+    
+                            /**
+                             * Creates a new SelectEntity instance using the specified properties.
+                             * @function create
+                             * @memberof google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest.SelectEntity
+                             * @static
+                             * @param {google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest.ISelectEntity=} [properties] Properties to set
+                             * @returns {google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest.SelectEntity} SelectEntity instance
+                             */
+                            SelectEntity.create = function create(properties) {
+                                return new SelectEntity(properties);
+                            };
+    
+                            /**
+                             * Encodes the specified SelectEntity message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest.SelectEntity.verify|verify} messages.
+                             * @function encode
+                             * @memberof google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest.SelectEntity
+                             * @static
+                             * @param {google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest.ISelectEntity} message SelectEntity message or plain object to encode
+                             * @param {$protobuf.Writer} [writer] Writer to encode to
+                             * @returns {$protobuf.Writer} Writer
+                             */
+                            SelectEntity.encode = function encode(message, writer) {
+                                if (!writer)
+                                    writer = $Writer.create();
+                                if (message.entityIdSelector != null && Object.hasOwnProperty.call(message, "entityIdSelector"))
+                                    $root.google.cloud.aiplatform.v1beta1.EntityIdSelector.encode(message.entityIdSelector, writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+                                return writer;
+                            };
+    
+                            /**
+                             * Encodes the specified SelectEntity message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest.SelectEntity.verify|verify} messages.
+                             * @function encodeDelimited
+                             * @memberof google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest.SelectEntity
+                             * @static
+                             * @param {google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest.ISelectEntity} message SelectEntity message or plain object to encode
+                             * @param {$protobuf.Writer} [writer] Writer to encode to
+                             * @returns {$protobuf.Writer} Writer
+                             */
+                            SelectEntity.encodeDelimited = function encodeDelimited(message, writer) {
+                                return this.encode(message, writer).ldelim();
+                            };
+    
+                            /**
+                             * Decodes a SelectEntity message from the specified reader or buffer.
+                             * @function decode
+                             * @memberof google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest.SelectEntity
+                             * @static
+                             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                             * @param {number} [length] Message length if known beforehand
+                             * @returns {google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest.SelectEntity} SelectEntity
+                             * @throws {Error} If the payload is not a reader or valid buffer
+                             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                             */
+                            SelectEntity.decode = function decode(reader, length) {
+                                if (!(reader instanceof $Reader))
+                                    reader = $Reader.create(reader);
+                                var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest.SelectEntity();
+                                while (reader.pos < end) {
+                                    var tag = reader.uint32();
+                                    switch (tag >>> 3) {
+                                    case 1: {
+                                            message.entityIdSelector = $root.google.cloud.aiplatform.v1beta1.EntityIdSelector.decode(reader, reader.uint32());
+                                            break;
+                                        }
+                                    default:
+                                        reader.skipType(tag & 7);
+                                        break;
+                                    }
+                                }
+                                return message;
+                            };
+    
+                            /**
+                             * Decodes a SelectEntity message from the specified reader or buffer, length delimited.
+                             * @function decodeDelimited
+                             * @memberof google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest.SelectEntity
+                             * @static
+                             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                             * @returns {google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest.SelectEntity} SelectEntity
+                             * @throws {Error} If the payload is not a reader or valid buffer
+                             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                             */
+                            SelectEntity.decodeDelimited = function decodeDelimited(reader) {
+                                if (!(reader instanceof $Reader))
+                                    reader = new $Reader(reader);
+                                return this.decode(reader, reader.uint32());
+                            };
+    
+                            /**
+                             * Verifies a SelectEntity message.
+                             * @function verify
+                             * @memberof google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest.SelectEntity
+                             * @static
+                             * @param {Object.<string,*>} message Plain object to verify
+                             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                             */
+                            SelectEntity.verify = function verify(message) {
+                                if (typeof message !== "object" || message === null)
+                                    return "object expected";
+                                if (message.entityIdSelector != null && message.hasOwnProperty("entityIdSelector")) {
+                                    var error = $root.google.cloud.aiplatform.v1beta1.EntityIdSelector.verify(message.entityIdSelector);
+                                    if (error)
+                                        return "entityIdSelector." + error;
+                                }
+                                return null;
+                            };
+    
+                            /**
+                             * Creates a SelectEntity message from a plain object. Also converts values to their respective internal types.
+                             * @function fromObject
+                             * @memberof google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest.SelectEntity
+                             * @static
+                             * @param {Object.<string,*>} object Plain object
+                             * @returns {google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest.SelectEntity} SelectEntity
+                             */
+                            SelectEntity.fromObject = function fromObject(object) {
+                                if (object instanceof $root.google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest.SelectEntity)
+                                    return object;
+                                var message = new $root.google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest.SelectEntity();
+                                if (object.entityIdSelector != null) {
+                                    if (typeof object.entityIdSelector !== "object")
+                                        throw TypeError(".google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest.SelectEntity.entityIdSelector: object expected");
+                                    message.entityIdSelector = $root.google.cloud.aiplatform.v1beta1.EntityIdSelector.fromObject(object.entityIdSelector);
+                                }
+                                return message;
+                            };
+    
+                            /**
+                             * Creates a plain object from a SelectEntity message. Also converts values to other types if specified.
+                             * @function toObject
+                             * @memberof google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest.SelectEntity
+                             * @static
+                             * @param {google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest.SelectEntity} message SelectEntity
+                             * @param {$protobuf.IConversionOptions} [options] Conversion options
+                             * @returns {Object.<string,*>} Plain object
+                             */
+                            SelectEntity.toObject = function toObject(message, options) {
+                                if (!options)
+                                    options = {};
+                                var object = {};
+                                if (options.defaults)
+                                    object.entityIdSelector = null;
+                                if (message.entityIdSelector != null && message.hasOwnProperty("entityIdSelector"))
+                                    object.entityIdSelector = $root.google.cloud.aiplatform.v1beta1.EntityIdSelector.toObject(message.entityIdSelector, options);
+                                return object;
+                            };
+    
+                            /**
+                             * Converts this SelectEntity to JSON.
+                             * @function toJSON
+                             * @memberof google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest.SelectEntity
+                             * @instance
+                             * @returns {Object.<string,*>} JSON object
+                             */
+                            SelectEntity.prototype.toJSON = function toJSON() {
+                                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                            };
+    
+                            /**
+                             * Gets the default type url for SelectEntity
+                             * @function getTypeUrl
+                             * @memberof google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest.SelectEntity
+                             * @static
+                             * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+                             * @returns {string} The default type url
+                             */
+                            SelectEntity.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                                if (typeUrlPrefix === undefined) {
+                                    typeUrlPrefix = "type.googleapis.com";
+                                }
+                                return typeUrlPrefix + "/google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest.SelectEntity";
+                            };
+    
+                            return SelectEntity;
+                        })();
+    
+                        return DeleteFeatureValuesRequest;
+                    })();
+    
+                    v1beta1.DeleteFeatureValuesResponse = (function() {
+    
+                        /**
+                         * Properties of a DeleteFeatureValuesResponse.
+                         * @memberof google.cloud.aiplatform.v1beta1
+                         * @interface IDeleteFeatureValuesResponse
+                         */
+    
+                        /**
+                         * Constructs a new DeleteFeatureValuesResponse.
+                         * @memberof google.cloud.aiplatform.v1beta1
+                         * @classdesc Represents a DeleteFeatureValuesResponse.
+                         * @implements IDeleteFeatureValuesResponse
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1beta1.IDeleteFeatureValuesResponse=} [properties] Properties to set
+                         */
+                        function DeleteFeatureValuesResponse(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * Creates a new DeleteFeatureValuesResponse instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1beta1.DeleteFeatureValuesResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.IDeleteFeatureValuesResponse=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1beta1.DeleteFeatureValuesResponse} DeleteFeatureValuesResponse instance
+                         */
+                        DeleteFeatureValuesResponse.create = function create(properties) {
+                            return new DeleteFeatureValuesResponse(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified DeleteFeatureValuesResponse message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.DeleteFeatureValuesResponse.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1beta1.DeleteFeatureValuesResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.IDeleteFeatureValuesResponse} message DeleteFeatureValuesResponse message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        DeleteFeatureValuesResponse.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified DeleteFeatureValuesResponse message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.DeleteFeatureValuesResponse.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1beta1.DeleteFeatureValuesResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.IDeleteFeatureValuesResponse} message DeleteFeatureValuesResponse message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        DeleteFeatureValuesResponse.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes a DeleteFeatureValuesResponse message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1beta1.DeleteFeatureValuesResponse
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1beta1.DeleteFeatureValuesResponse} DeleteFeatureValuesResponse
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        DeleteFeatureValuesResponse.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1beta1.DeleteFeatureValuesResponse();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes a DeleteFeatureValuesResponse message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1beta1.DeleteFeatureValuesResponse
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1beta1.DeleteFeatureValuesResponse} DeleteFeatureValuesResponse
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        DeleteFeatureValuesResponse.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies a DeleteFeatureValuesResponse message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1beta1.DeleteFeatureValuesResponse
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        DeleteFeatureValuesResponse.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            return null;
+                        };
+    
+                        /**
+                         * Creates a DeleteFeatureValuesResponse message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1beta1.DeleteFeatureValuesResponse
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1beta1.DeleteFeatureValuesResponse} DeleteFeatureValuesResponse
+                         */
+                        DeleteFeatureValuesResponse.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1beta1.DeleteFeatureValuesResponse)
+                                return object;
+                            return new $root.google.cloud.aiplatform.v1beta1.DeleteFeatureValuesResponse();
+                        };
+    
+                        /**
+                         * Creates a plain object from a DeleteFeatureValuesResponse message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1beta1.DeleteFeatureValuesResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.DeleteFeatureValuesResponse} message DeleteFeatureValuesResponse
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        DeleteFeatureValuesResponse.toObject = function toObject() {
+                            return {};
+                        };
+    
+                        /**
+                         * Converts this DeleteFeatureValuesResponse to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1beta1.DeleteFeatureValuesResponse
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        DeleteFeatureValuesResponse.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        /**
+                         * Gets the default type url for DeleteFeatureValuesResponse
+                         * @function getTypeUrl
+                         * @memberof google.cloud.aiplatform.v1beta1.DeleteFeatureValuesResponse
+                         * @static
+                         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+                         * @returns {string} The default type url
+                         */
+                        DeleteFeatureValuesResponse.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                            if (typeUrlPrefix === undefined) {
+                                typeUrlPrefix = "type.googleapis.com";
+                            }
+                            return typeUrlPrefix + "/google.cloud.aiplatform.v1beta1.DeleteFeatureValuesResponse";
+                        };
+    
+                        return DeleteFeatureValuesResponse;
+                    })();
+    
+                    v1beta1.EntityIdSelector = (function() {
+    
+                        /**
+                         * Properties of an EntityIdSelector.
+                         * @memberof google.cloud.aiplatform.v1beta1
+                         * @interface IEntityIdSelector
+                         * @property {google.cloud.aiplatform.v1beta1.ICsvSource|null} [csvSource] EntityIdSelector csvSource
+                         * @property {string|null} [entityIdField] EntityIdSelector entityIdField
+                         */
+    
+                        /**
+                         * Constructs a new EntityIdSelector.
+                         * @memberof google.cloud.aiplatform.v1beta1
+                         * @classdesc Represents an EntityIdSelector.
+                         * @implements IEntityIdSelector
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1beta1.IEntityIdSelector=} [properties] Properties to set
+                         */
+                        function EntityIdSelector(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * EntityIdSelector csvSource.
+                         * @member {google.cloud.aiplatform.v1beta1.ICsvSource|null|undefined} csvSource
+                         * @memberof google.cloud.aiplatform.v1beta1.EntityIdSelector
+                         * @instance
+                         */
+                        EntityIdSelector.prototype.csvSource = null;
+    
+                        /**
+                         * EntityIdSelector entityIdField.
+                         * @member {string} entityIdField
+                         * @memberof google.cloud.aiplatform.v1beta1.EntityIdSelector
+                         * @instance
+                         */
+                        EntityIdSelector.prototype.entityIdField = "";
+    
+                        // OneOf field names bound to virtual getters and setters
+                        var $oneOfFields;
+    
+                        /**
+                         * EntityIdSelector EntityIdsSource.
+                         * @member {"csvSource"|undefined} EntityIdsSource
+                         * @memberof google.cloud.aiplatform.v1beta1.EntityIdSelector
+                         * @instance
+                         */
+                        Object.defineProperty(EntityIdSelector.prototype, "EntityIdsSource", {
+                            get: $util.oneOfGetter($oneOfFields = ["csvSource"]),
+                            set: $util.oneOfSetter($oneOfFields)
+                        });
+    
+                        /**
+                         * Creates a new EntityIdSelector instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1beta1.EntityIdSelector
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.IEntityIdSelector=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1beta1.EntityIdSelector} EntityIdSelector instance
+                         */
+                        EntityIdSelector.create = function create(properties) {
+                            return new EntityIdSelector(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified EntityIdSelector message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.EntityIdSelector.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1beta1.EntityIdSelector
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.IEntityIdSelector} message EntityIdSelector message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        EntityIdSelector.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.csvSource != null && Object.hasOwnProperty.call(message, "csvSource"))
+                                $root.google.cloud.aiplatform.v1beta1.CsvSource.encode(message.csvSource, writer.uint32(/* id 3, wireType 2 =*/26).fork()).ldelim();
+                            if (message.entityIdField != null && Object.hasOwnProperty.call(message, "entityIdField"))
+                                writer.uint32(/* id 5, wireType 2 =*/42).string(message.entityIdField);
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified EntityIdSelector message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.EntityIdSelector.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1beta1.EntityIdSelector
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.IEntityIdSelector} message EntityIdSelector message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        EntityIdSelector.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes an EntityIdSelector message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1beta1.EntityIdSelector
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1beta1.EntityIdSelector} EntityIdSelector
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        EntityIdSelector.decode = function decode(reader, length) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1beta1.EntityIdSelector();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                switch (tag >>> 3) {
+                                case 3: {
+                                        message.csvSource = $root.google.cloud.aiplatform.v1beta1.CsvSource.decode(reader, reader.uint32());
+                                        break;
+                                    }
+                                case 5: {
+                                        message.entityIdField = reader.string();
+                                        break;
+                                    }
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes an EntityIdSelector message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1beta1.EntityIdSelector
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1beta1.EntityIdSelector} EntityIdSelector
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        EntityIdSelector.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies an EntityIdSelector message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1beta1.EntityIdSelector
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        EntityIdSelector.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            var properties = {};
+                            if (message.csvSource != null && message.hasOwnProperty("csvSource")) {
+                                properties.EntityIdsSource = 1;
+                                {
+                                    var error = $root.google.cloud.aiplatform.v1beta1.CsvSource.verify(message.csvSource);
+                                    if (error)
+                                        return "csvSource." + error;
+                                }
+                            }
+                            if (message.entityIdField != null && message.hasOwnProperty("entityIdField"))
+                                if (!$util.isString(message.entityIdField))
+                                    return "entityIdField: string expected";
+                            return null;
+                        };
+    
+                        /**
+                         * Creates an EntityIdSelector message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1beta1.EntityIdSelector
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1beta1.EntityIdSelector} EntityIdSelector
+                         */
+                        EntityIdSelector.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1beta1.EntityIdSelector)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1beta1.EntityIdSelector();
+                            if (object.csvSource != null) {
+                                if (typeof object.csvSource !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1beta1.EntityIdSelector.csvSource: object expected");
+                                message.csvSource = $root.google.cloud.aiplatform.v1beta1.CsvSource.fromObject(object.csvSource);
+                            }
+                            if (object.entityIdField != null)
+                                message.entityIdField = String(object.entityIdField);
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from an EntityIdSelector message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1beta1.EntityIdSelector
+                         * @static
+                         * @param {google.cloud.aiplatform.v1beta1.EntityIdSelector} message EntityIdSelector
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        EntityIdSelector.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults)
+                                object.entityIdField = "";
+                            if (message.csvSource != null && message.hasOwnProperty("csvSource")) {
+                                object.csvSource = $root.google.cloud.aiplatform.v1beta1.CsvSource.toObject(message.csvSource, options);
+                                if (options.oneofs)
+                                    object.EntityIdsSource = "csvSource";
+                            }
+                            if (message.entityIdField != null && message.hasOwnProperty("entityIdField"))
+                                object.entityIdField = message.entityIdField;
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this EntityIdSelector to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1beta1.EntityIdSelector
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        EntityIdSelector.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        /**
+                         * Gets the default type url for EntityIdSelector
+                         * @function getTypeUrl
+                         * @memberof google.cloud.aiplatform.v1beta1.EntityIdSelector
+                         * @static
+                         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+                         * @returns {string} The default type url
+                         */
+                        EntityIdSelector.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                            if (typeUrlPrefix === undefined) {
+                                typeUrlPrefix = "type.googleapis.com";
+                            }
+                            return typeUrlPrefix + "/google.cloud.aiplatform.v1beta1.EntityIdSelector";
+                        };
+    
+                        return EntityIdSelector;
                     })();
     
                     v1beta1.HyperparameterTuningJob = (function() {
