@@ -18462,6 +18462,9 @@ export namespace google {
 
                     /** ImportFeatureValuesResponse invalidRowCount */
                     invalidRowCount?: (number|Long|string|null);
+
+                    /** ImportFeatureValuesResponse timestampOutsideRetentionRowsCount */
+                    timestampOutsideRetentionRowsCount?: (number|Long|string|null);
                 }
 
                 /** Represents an ImportFeatureValuesResponse. */
@@ -18481,6 +18484,9 @@ export namespace google {
 
                     /** ImportFeatureValuesResponse invalidRowCount. */
                     public invalidRowCount: (number|Long|string);
+
+                    /** ImportFeatureValuesResponse timestampOutsideRetentionRowsCount. */
+                    public timestampOutsideRetentionRowsCount: (number|Long|string);
 
                     /**
                      * Creates a new ImportFeatureValuesResponse instance using the specified properties.
@@ -21545,6 +21551,9 @@ export namespace google {
 
                     /** ImportFeatureValuesOperationMetadata invalidRowCount */
                     invalidRowCount?: (number|Long|string|null);
+
+                    /** ImportFeatureValuesOperationMetadata timestampOutsideRetentionRowsCount */
+                    timestampOutsideRetentionRowsCount?: (number|Long|string|null);
                 }
 
                 /** Represents an ImportFeatureValuesOperationMetadata. */
@@ -21567,6 +21576,9 @@ export namespace google {
 
                     /** ImportFeatureValuesOperationMetadata invalidRowCount. */
                     public invalidRowCount: (number|Long|string);
+
+                    /** ImportFeatureValuesOperationMetadata timestampOutsideRetentionRowsCount. */
+                    public timestampOutsideRetentionRowsCount: (number|Long|string);
 
                     /**
                      * Creates a new ImportFeatureValuesOperationMetadata instance using the specified properties.
@@ -36302,6 +36314,20 @@ export namespace google {
                     public addContextChildren(request: google.cloud.aiplatform.v1.IAddContextChildrenRequest): Promise<google.cloud.aiplatform.v1.AddContextChildrenResponse>;
 
                     /**
+                     * Calls RemoveContextChildren.
+                     * @param request RemoveContextChildrenRequest message or plain object
+                     * @param callback Node-style callback called with the error, if any, and RemoveContextChildrenResponse
+                     */
+                    public removeContextChildren(request: google.cloud.aiplatform.v1.IRemoveContextChildrenRequest, callback: google.cloud.aiplatform.v1.MetadataService.RemoveContextChildrenCallback): void;
+
+                    /**
+                     * Calls RemoveContextChildren.
+                     * @param request RemoveContextChildrenRequest message or plain object
+                     * @returns Promise
+                     */
+                    public removeContextChildren(request: google.cloud.aiplatform.v1.IRemoveContextChildrenRequest): Promise<google.cloud.aiplatform.v1.RemoveContextChildrenResponse>;
+
+                    /**
                      * Calls QueryContextLineageSubgraph.
                      * @param request QueryContextLineageSubgraphRequest message or plain object
                      * @param callback Node-style callback called with the error, if any, and LineageSubgraph
@@ -36611,6 +36637,13 @@ export namespace google {
                      * @param [response] AddContextChildrenResponse
                      */
                     type AddContextChildrenCallback = (error: (Error|null), response?: google.cloud.aiplatform.v1.AddContextChildrenResponse) => void;
+
+                    /**
+                     * Callback as used by {@link google.cloud.aiplatform.v1.MetadataService|removeContextChildren}.
+                     * @param error Error, if any
+                     * @param [response] RemoveContextChildrenResponse
+                     */
+                    type RemoveContextChildrenCallback = (error: (Error|null), response?: google.cloud.aiplatform.v1.RemoveContextChildrenResponse) => void;
 
                     /**
                      * Callback as used by {@link google.cloud.aiplatform.v1.MetadataService|queryContextLineageSubgraph}.
@@ -37639,6 +37672,9 @@ export namespace google {
 
                     /** ListArtifactsRequest filter */
                     filter?: (string|null);
+
+                    /** ListArtifactsRequest orderBy */
+                    orderBy?: (string|null);
                 }
 
                 /** Represents a ListArtifactsRequest. */
@@ -37661,6 +37697,9 @@ export namespace google {
 
                     /** ListArtifactsRequest filter. */
                     public filter: string;
+
+                    /** ListArtifactsRequest orderBy. */
+                    public orderBy: string;
 
                     /**
                      * Creates a new ListArtifactsRequest instance using the specified properties.
@@ -38584,6 +38623,9 @@ export namespace google {
 
                     /** ListContextsRequest filter */
                     filter?: (string|null);
+
+                    /** ListContextsRequest orderBy */
+                    orderBy?: (string|null);
                 }
 
                 /** Represents a ListContextsRequest. */
@@ -38606,6 +38648,9 @@ export namespace google {
 
                     /** ListContextsRequest filter. */
                     public filter: string;
+
+                    /** ListContextsRequest orderBy. */
+                    public orderBy: string;
 
                     /**
                      * Creates a new ListContextsRequest instance using the specified properties.
@@ -39709,6 +39754,200 @@ export namespace google {
                     public static getTypeUrl(typeUrlPrefix?: string): string;
                 }
 
+                /** Properties of a RemoveContextChildrenRequest. */
+                interface IRemoveContextChildrenRequest {
+
+                    /** RemoveContextChildrenRequest context */
+                    context?: (string|null);
+
+                    /** RemoveContextChildrenRequest childContexts */
+                    childContexts?: (string[]|null);
+                }
+
+                /** Represents a RemoveContextChildrenRequest. */
+                class RemoveContextChildrenRequest implements IRemoveContextChildrenRequest {
+
+                    /**
+                     * Constructs a new RemoveContextChildrenRequest.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IRemoveContextChildrenRequest);
+
+                    /** RemoveContextChildrenRequest context. */
+                    public context: string;
+
+                    /** RemoveContextChildrenRequest childContexts. */
+                    public childContexts: string[];
+
+                    /**
+                     * Creates a new RemoveContextChildrenRequest instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns RemoveContextChildrenRequest instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IRemoveContextChildrenRequest): google.cloud.aiplatform.v1.RemoveContextChildrenRequest;
+
+                    /**
+                     * Encodes the specified RemoveContextChildrenRequest message. Does not implicitly {@link google.cloud.aiplatform.v1.RemoveContextChildrenRequest.verify|verify} messages.
+                     * @param message RemoveContextChildrenRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IRemoveContextChildrenRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified RemoveContextChildrenRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.RemoveContextChildrenRequest.verify|verify} messages.
+                     * @param message RemoveContextChildrenRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IRemoveContextChildrenRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a RemoveContextChildrenRequest message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns RemoveContextChildrenRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.RemoveContextChildrenRequest;
+
+                    /**
+                     * Decodes a RemoveContextChildrenRequest message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns RemoveContextChildrenRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.RemoveContextChildrenRequest;
+
+                    /**
+                     * Verifies a RemoveContextChildrenRequest message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a RemoveContextChildrenRequest message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns RemoveContextChildrenRequest
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.RemoveContextChildrenRequest;
+
+                    /**
+                     * Creates a plain object from a RemoveContextChildrenRequest message. Also converts values to other types if specified.
+                     * @param message RemoveContextChildrenRequest
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.RemoveContextChildrenRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this RemoveContextChildrenRequest to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+
+                    /**
+                     * Gets the default type url for RemoveContextChildrenRequest
+                     * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+                     * @returns The default type url
+                     */
+                    public static getTypeUrl(typeUrlPrefix?: string): string;
+                }
+
+                /** Properties of a RemoveContextChildrenResponse. */
+                interface IRemoveContextChildrenResponse {
+                }
+
+                /** Represents a RemoveContextChildrenResponse. */
+                class RemoveContextChildrenResponse implements IRemoveContextChildrenResponse {
+
+                    /**
+                     * Constructs a new RemoveContextChildrenResponse.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IRemoveContextChildrenResponse);
+
+                    /**
+                     * Creates a new RemoveContextChildrenResponse instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns RemoveContextChildrenResponse instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IRemoveContextChildrenResponse): google.cloud.aiplatform.v1.RemoveContextChildrenResponse;
+
+                    /**
+                     * Encodes the specified RemoveContextChildrenResponse message. Does not implicitly {@link google.cloud.aiplatform.v1.RemoveContextChildrenResponse.verify|verify} messages.
+                     * @param message RemoveContextChildrenResponse message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IRemoveContextChildrenResponse, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified RemoveContextChildrenResponse message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.RemoveContextChildrenResponse.verify|verify} messages.
+                     * @param message RemoveContextChildrenResponse message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IRemoveContextChildrenResponse, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a RemoveContextChildrenResponse message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns RemoveContextChildrenResponse
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.RemoveContextChildrenResponse;
+
+                    /**
+                     * Decodes a RemoveContextChildrenResponse message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns RemoveContextChildrenResponse
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.RemoveContextChildrenResponse;
+
+                    /**
+                     * Verifies a RemoveContextChildrenResponse message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a RemoveContextChildrenResponse message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns RemoveContextChildrenResponse
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.RemoveContextChildrenResponse;
+
+                    /**
+                     * Creates a plain object from a RemoveContextChildrenResponse message. Also converts values to other types if specified.
+                     * @param message RemoveContextChildrenResponse
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.RemoveContextChildrenResponse, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this RemoveContextChildrenResponse to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+
+                    /**
+                     * Gets the default type url for RemoveContextChildrenResponse
+                     * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+                     * @returns The default type url
+                     */
+                    public static getTypeUrl(typeUrlPrefix?: string): string;
+                }
+
                 /** Properties of a QueryContextLineageSubgraphRequest. */
                 interface IQueryContextLineageSubgraphRequest {
 
@@ -40026,6 +40265,9 @@ export namespace google {
 
                     /** ListExecutionsRequest filter */
                     filter?: (string|null);
+
+                    /** ListExecutionsRequest orderBy */
+                    orderBy?: (string|null);
                 }
 
                 /** Represents a ListExecutionsRequest. */
@@ -40048,6 +40290,9 @@ export namespace google {
 
                     /** ListExecutionsRequest filter. */
                     public filter: string;
+
+                    /** ListExecutionsRequest orderBy. */
+                    public orderBy: string;
 
                     /**
                      * Creates a new ListExecutionsRequest instance using the specified properties.
@@ -90919,6 +91164,9 @@ export namespace google {
 
                     /** ImportFeatureValuesResponse invalidRowCount */
                     invalidRowCount?: (number|Long|string|null);
+
+                    /** ImportFeatureValuesResponse timestampOutsideRetentionRowsCount */
+                    timestampOutsideRetentionRowsCount?: (number|Long|string|null);
                 }
 
                 /** Represents an ImportFeatureValuesResponse. */
@@ -90938,6 +91186,9 @@ export namespace google {
 
                     /** ImportFeatureValuesResponse invalidRowCount. */
                     public invalidRowCount: (number|Long|string);
+
+                    /** ImportFeatureValuesResponse timestampOutsideRetentionRowsCount. */
+                    public timestampOutsideRetentionRowsCount: (number|Long|string);
 
                     /**
                      * Creates a new ImportFeatureValuesResponse instance using the specified properties.
@@ -94002,6 +94253,9 @@ export namespace google {
 
                     /** ImportFeatureValuesOperationMetadata invalidRowCount */
                     invalidRowCount?: (number|Long|string|null);
+
+                    /** ImportFeatureValuesOperationMetadata timestampOutsideRetentionRowsCount */
+                    timestampOutsideRetentionRowsCount?: (number|Long|string|null);
                 }
 
                 /** Represents an ImportFeatureValuesOperationMetadata. */
@@ -94024,6 +94278,9 @@ export namespace google {
 
                     /** ImportFeatureValuesOperationMetadata invalidRowCount. */
                     public invalidRowCount: (number|Long|string);
+
+                    /** ImportFeatureValuesOperationMetadata timestampOutsideRetentionRowsCount. */
+                    public timestampOutsideRetentionRowsCount: (number|Long|string);
 
                     /**
                      * Creates a new ImportFeatureValuesOperationMetadata instance using the specified properties.
@@ -94691,6 +94948,9 @@ export namespace google {
                     /** DeleteFeatureValuesRequest selectEntity */
                     selectEntity?: (google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest.ISelectEntity|null);
 
+                    /** DeleteFeatureValuesRequest selectTimeRangeAndFeature */
+                    selectTimeRangeAndFeature?: (google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest.ISelectTimeRangeAndFeature|null);
+
                     /** DeleteFeatureValuesRequest entityType */
                     entityType?: (string|null);
                 }
@@ -94707,11 +94967,14 @@ export namespace google {
                     /** DeleteFeatureValuesRequest selectEntity. */
                     public selectEntity?: (google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest.ISelectEntity|null);
 
+                    /** DeleteFeatureValuesRequest selectTimeRangeAndFeature. */
+                    public selectTimeRangeAndFeature?: (google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest.ISelectTimeRangeAndFeature|null);
+
                     /** DeleteFeatureValuesRequest entityType. */
                     public entityType: string;
 
                     /** DeleteFeatureValuesRequest DeleteOption. */
-                    public DeleteOption?: "selectEntity";
+                    public DeleteOption?: ("selectEntity"|"selectTimeRangeAndFeature");
 
                     /**
                      * Creates a new DeleteFeatureValuesRequest instance using the specified properties.
@@ -94884,6 +95147,115 @@ export namespace google {
 
                         /**
                          * Gets the default type url for SelectEntity
+                         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+                         * @returns The default type url
+                         */
+                        public static getTypeUrl(typeUrlPrefix?: string): string;
+                    }
+
+                    /** Properties of a SelectTimeRangeAndFeature. */
+                    interface ISelectTimeRangeAndFeature {
+
+                        /** SelectTimeRangeAndFeature timeRange */
+                        timeRange?: (google.type.IInterval|null);
+
+                        /** SelectTimeRangeAndFeature featureSelector */
+                        featureSelector?: (google.cloud.aiplatform.v1beta1.IFeatureSelector|null);
+
+                        /** SelectTimeRangeAndFeature skipOnlineStorageDelete */
+                        skipOnlineStorageDelete?: (boolean|null);
+                    }
+
+                    /** Represents a SelectTimeRangeAndFeature. */
+                    class SelectTimeRangeAndFeature implements ISelectTimeRangeAndFeature {
+
+                        /**
+                         * Constructs a new SelectTimeRangeAndFeature.
+                         * @param [properties] Properties to set
+                         */
+                        constructor(properties?: google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest.ISelectTimeRangeAndFeature);
+
+                        /** SelectTimeRangeAndFeature timeRange. */
+                        public timeRange?: (google.type.IInterval|null);
+
+                        /** SelectTimeRangeAndFeature featureSelector. */
+                        public featureSelector?: (google.cloud.aiplatform.v1beta1.IFeatureSelector|null);
+
+                        /** SelectTimeRangeAndFeature skipOnlineStorageDelete. */
+                        public skipOnlineStorageDelete: boolean;
+
+                        /**
+                         * Creates a new SelectTimeRangeAndFeature instance using the specified properties.
+                         * @param [properties] Properties to set
+                         * @returns SelectTimeRangeAndFeature instance
+                         */
+                        public static create(properties?: google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest.ISelectTimeRangeAndFeature): google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest.SelectTimeRangeAndFeature;
+
+                        /**
+                         * Encodes the specified SelectTimeRangeAndFeature message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest.SelectTimeRangeAndFeature.verify|verify} messages.
+                         * @param message SelectTimeRangeAndFeature message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encode(message: google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest.ISelectTimeRangeAndFeature, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Encodes the specified SelectTimeRangeAndFeature message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest.SelectTimeRangeAndFeature.verify|verify} messages.
+                         * @param message SelectTimeRangeAndFeature message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encodeDelimited(message: google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest.ISelectTimeRangeAndFeature, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Decodes a SelectTimeRangeAndFeature message from the specified reader or buffer.
+                         * @param reader Reader or buffer to decode from
+                         * @param [length] Message length if known beforehand
+                         * @returns SelectTimeRangeAndFeature
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest.SelectTimeRangeAndFeature;
+
+                        /**
+                         * Decodes a SelectTimeRangeAndFeature message from the specified reader or buffer, length delimited.
+                         * @param reader Reader or buffer to decode from
+                         * @returns SelectTimeRangeAndFeature
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest.SelectTimeRangeAndFeature;
+
+                        /**
+                         * Verifies a SelectTimeRangeAndFeature message.
+                         * @param message Plain object to verify
+                         * @returns `null` if valid, otherwise the reason why it is not
+                         */
+                        public static verify(message: { [k: string]: any }): (string|null);
+
+                        /**
+                         * Creates a SelectTimeRangeAndFeature message from a plain object. Also converts values to their respective internal types.
+                         * @param object Plain object
+                         * @returns SelectTimeRangeAndFeature
+                         */
+                        public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest.SelectTimeRangeAndFeature;
+
+                        /**
+                         * Creates a plain object from a SelectTimeRangeAndFeature message. Also converts values to other types if specified.
+                         * @param message SelectTimeRangeAndFeature
+                         * @param [options] Conversion options
+                         * @returns Plain object
+                         */
+                        public static toObject(message: google.cloud.aiplatform.v1beta1.DeleteFeatureValuesRequest.SelectTimeRangeAndFeature, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                        /**
+                         * Converts this SelectTimeRangeAndFeature to JSON.
+                         * @returns JSON object
+                         */
+                        public toJSON(): { [k: string]: any };
+
+                        /**
+                         * Gets the default type url for SelectTimeRangeAndFeature
                          * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
                          * @returns The default type url
                          */
@@ -95721,6 +96093,9 @@ export namespace google {
 
                     /** StudySpec measurementSelectionType */
                     measurementSelectionType?: (google.cloud.aiplatform.v1beta1.StudySpec.MeasurementSelectionType|keyof typeof google.cloud.aiplatform.v1beta1.StudySpec.MeasurementSelectionType|null);
+
+                    /** StudySpec transferLearningConfig */
+                    transferLearningConfig?: (google.cloud.aiplatform.v1beta1.StudySpec.ITransferLearningConfig|null);
                 }
 
                 /** Represents a StudySpec. */
@@ -95758,6 +96133,9 @@ export namespace google {
 
                     /** StudySpec measurementSelectionType. */
                     public measurementSelectionType: (google.cloud.aiplatform.v1beta1.StudySpec.MeasurementSelectionType|keyof typeof google.cloud.aiplatform.v1beta1.StudySpec.MeasurementSelectionType);
+
+                    /** StudySpec transferLearningConfig. */
+                    public transferLearningConfig?: (google.cloud.aiplatform.v1beta1.StudySpec.ITransferLearningConfig|null);
 
                     /** StudySpec automatedStoppingSpec. */
                     public automatedStoppingSpec?: ("decayCurveStoppingSpec"|"medianAutomatedStoppingSpec"|"convexStopConfig"|"convexAutomatedStoppingSpec");
@@ -97380,6 +97758,109 @@ export namespace google {
 
                         /**
                          * Gets the default type url for ConvexStopConfig
+                         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+                         * @returns The default type url
+                         */
+                        public static getTypeUrl(typeUrlPrefix?: string): string;
+                    }
+
+                    /** Properties of a TransferLearningConfig. */
+                    interface ITransferLearningConfig {
+
+                        /** TransferLearningConfig disableTransferLearning */
+                        disableTransferLearning?: (boolean|null);
+
+                        /** TransferLearningConfig priorStudyNames */
+                        priorStudyNames?: (string[]|null);
+                    }
+
+                    /** Represents a TransferLearningConfig. */
+                    class TransferLearningConfig implements ITransferLearningConfig {
+
+                        /**
+                         * Constructs a new TransferLearningConfig.
+                         * @param [properties] Properties to set
+                         */
+                        constructor(properties?: google.cloud.aiplatform.v1beta1.StudySpec.ITransferLearningConfig);
+
+                        /** TransferLearningConfig disableTransferLearning. */
+                        public disableTransferLearning: boolean;
+
+                        /** TransferLearningConfig priorStudyNames. */
+                        public priorStudyNames: string[];
+
+                        /**
+                         * Creates a new TransferLearningConfig instance using the specified properties.
+                         * @param [properties] Properties to set
+                         * @returns TransferLearningConfig instance
+                         */
+                        public static create(properties?: google.cloud.aiplatform.v1beta1.StudySpec.ITransferLearningConfig): google.cloud.aiplatform.v1beta1.StudySpec.TransferLearningConfig;
+
+                        /**
+                         * Encodes the specified TransferLearningConfig message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.StudySpec.TransferLearningConfig.verify|verify} messages.
+                         * @param message TransferLearningConfig message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encode(message: google.cloud.aiplatform.v1beta1.StudySpec.ITransferLearningConfig, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Encodes the specified TransferLearningConfig message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.StudySpec.TransferLearningConfig.verify|verify} messages.
+                         * @param message TransferLearningConfig message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encodeDelimited(message: google.cloud.aiplatform.v1beta1.StudySpec.ITransferLearningConfig, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Decodes a TransferLearningConfig message from the specified reader or buffer.
+                         * @param reader Reader or buffer to decode from
+                         * @param [length] Message length if known beforehand
+                         * @returns TransferLearningConfig
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1beta1.StudySpec.TransferLearningConfig;
+
+                        /**
+                         * Decodes a TransferLearningConfig message from the specified reader or buffer, length delimited.
+                         * @param reader Reader or buffer to decode from
+                         * @returns TransferLearningConfig
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1beta1.StudySpec.TransferLearningConfig;
+
+                        /**
+                         * Verifies a TransferLearningConfig message.
+                         * @param message Plain object to verify
+                         * @returns `null` if valid, otherwise the reason why it is not
+                         */
+                        public static verify(message: { [k: string]: any }): (string|null);
+
+                        /**
+                         * Creates a TransferLearningConfig message from a plain object. Also converts values to their respective internal types.
+                         * @param object Plain object
+                         * @returns TransferLearningConfig
+                         */
+                        public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1beta1.StudySpec.TransferLearningConfig;
+
+                        /**
+                         * Creates a plain object from a TransferLearningConfig message. Also converts values to other types if specified.
+                         * @param message TransferLearningConfig
+                         * @param [options] Conversion options
+                         * @returns Plain object
+                         */
+                        public static toObject(message: google.cloud.aiplatform.v1beta1.StudySpec.TransferLearningConfig, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                        /**
+                         * Converts this TransferLearningConfig to JSON.
+                         * @returns JSON object
+                         */
+                        public toJSON(): { [k: string]: any };
+
+                        /**
+                         * Gets the default type url for TransferLearningConfig
                          * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
                          * @returns The default type url
                          */
@@ -107272,6 +107753,20 @@ export namespace google {
                     public addContextChildren(request: google.cloud.aiplatform.v1beta1.IAddContextChildrenRequest): Promise<google.cloud.aiplatform.v1beta1.AddContextChildrenResponse>;
 
                     /**
+                     * Calls RemoveContextChildren.
+                     * @param request RemoveContextChildrenRequest message or plain object
+                     * @param callback Node-style callback called with the error, if any, and RemoveContextChildrenResponse
+                     */
+                    public removeContextChildren(request: google.cloud.aiplatform.v1beta1.IRemoveContextChildrenRequest, callback: google.cloud.aiplatform.v1beta1.MetadataService.RemoveContextChildrenCallback): void;
+
+                    /**
+                     * Calls RemoveContextChildren.
+                     * @param request RemoveContextChildrenRequest message or plain object
+                     * @returns Promise
+                     */
+                    public removeContextChildren(request: google.cloud.aiplatform.v1beta1.IRemoveContextChildrenRequest): Promise<google.cloud.aiplatform.v1beta1.RemoveContextChildrenResponse>;
+
+                    /**
                      * Calls QueryContextLineageSubgraph.
                      * @param request QueryContextLineageSubgraphRequest message or plain object
                      * @param callback Node-style callback called with the error, if any, and LineageSubgraph
@@ -107581,6 +108076,13 @@ export namespace google {
                      * @param [response] AddContextChildrenResponse
                      */
                     type AddContextChildrenCallback = (error: (Error|null), response?: google.cloud.aiplatform.v1beta1.AddContextChildrenResponse) => void;
+
+                    /**
+                     * Callback as used by {@link google.cloud.aiplatform.v1beta1.MetadataService|removeContextChildren}.
+                     * @param error Error, if any
+                     * @param [response] RemoveContextChildrenResponse
+                     */
+                    type RemoveContextChildrenCallback = (error: (Error|null), response?: google.cloud.aiplatform.v1beta1.RemoveContextChildrenResponse) => void;
 
                     /**
                      * Callback as used by {@link google.cloud.aiplatform.v1beta1.MetadataService|queryContextLineageSubgraph}.
@@ -108609,6 +109111,9 @@ export namespace google {
 
                     /** ListArtifactsRequest filter */
                     filter?: (string|null);
+
+                    /** ListArtifactsRequest orderBy */
+                    orderBy?: (string|null);
                 }
 
                 /** Represents a ListArtifactsRequest. */
@@ -108631,6 +109136,9 @@ export namespace google {
 
                     /** ListArtifactsRequest filter. */
                     public filter: string;
+
+                    /** ListArtifactsRequest orderBy. */
+                    public orderBy: string;
 
                     /**
                      * Creates a new ListArtifactsRequest instance using the specified properties.
@@ -109554,6 +110062,9 @@ export namespace google {
 
                     /** ListContextsRequest filter */
                     filter?: (string|null);
+
+                    /** ListContextsRequest orderBy */
+                    orderBy?: (string|null);
                 }
 
                 /** Represents a ListContextsRequest. */
@@ -109576,6 +110087,9 @@ export namespace google {
 
                     /** ListContextsRequest filter. */
                     public filter: string;
+
+                    /** ListContextsRequest orderBy. */
+                    public orderBy: string;
 
                     /**
                      * Creates a new ListContextsRequest instance using the specified properties.
@@ -110679,6 +111193,200 @@ export namespace google {
                     public static getTypeUrl(typeUrlPrefix?: string): string;
                 }
 
+                /** Properties of a RemoveContextChildrenRequest. */
+                interface IRemoveContextChildrenRequest {
+
+                    /** RemoveContextChildrenRequest context */
+                    context?: (string|null);
+
+                    /** RemoveContextChildrenRequest childContexts */
+                    childContexts?: (string[]|null);
+                }
+
+                /** Represents a RemoveContextChildrenRequest. */
+                class RemoveContextChildrenRequest implements IRemoveContextChildrenRequest {
+
+                    /**
+                     * Constructs a new RemoveContextChildrenRequest.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1beta1.IRemoveContextChildrenRequest);
+
+                    /** RemoveContextChildrenRequest context. */
+                    public context: string;
+
+                    /** RemoveContextChildrenRequest childContexts. */
+                    public childContexts: string[];
+
+                    /**
+                     * Creates a new RemoveContextChildrenRequest instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns RemoveContextChildrenRequest instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1beta1.IRemoveContextChildrenRequest): google.cloud.aiplatform.v1beta1.RemoveContextChildrenRequest;
+
+                    /**
+                     * Encodes the specified RemoveContextChildrenRequest message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.RemoveContextChildrenRequest.verify|verify} messages.
+                     * @param message RemoveContextChildrenRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1beta1.IRemoveContextChildrenRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified RemoveContextChildrenRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.RemoveContextChildrenRequest.verify|verify} messages.
+                     * @param message RemoveContextChildrenRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1beta1.IRemoveContextChildrenRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a RemoveContextChildrenRequest message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns RemoveContextChildrenRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1beta1.RemoveContextChildrenRequest;
+
+                    /**
+                     * Decodes a RemoveContextChildrenRequest message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns RemoveContextChildrenRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1beta1.RemoveContextChildrenRequest;
+
+                    /**
+                     * Verifies a RemoveContextChildrenRequest message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a RemoveContextChildrenRequest message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns RemoveContextChildrenRequest
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1beta1.RemoveContextChildrenRequest;
+
+                    /**
+                     * Creates a plain object from a RemoveContextChildrenRequest message. Also converts values to other types if specified.
+                     * @param message RemoveContextChildrenRequest
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1beta1.RemoveContextChildrenRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this RemoveContextChildrenRequest to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+
+                    /**
+                     * Gets the default type url for RemoveContextChildrenRequest
+                     * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+                     * @returns The default type url
+                     */
+                    public static getTypeUrl(typeUrlPrefix?: string): string;
+                }
+
+                /** Properties of a RemoveContextChildrenResponse. */
+                interface IRemoveContextChildrenResponse {
+                }
+
+                /** Represents a RemoveContextChildrenResponse. */
+                class RemoveContextChildrenResponse implements IRemoveContextChildrenResponse {
+
+                    /**
+                     * Constructs a new RemoveContextChildrenResponse.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1beta1.IRemoveContextChildrenResponse);
+
+                    /**
+                     * Creates a new RemoveContextChildrenResponse instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns RemoveContextChildrenResponse instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1beta1.IRemoveContextChildrenResponse): google.cloud.aiplatform.v1beta1.RemoveContextChildrenResponse;
+
+                    /**
+                     * Encodes the specified RemoveContextChildrenResponse message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.RemoveContextChildrenResponse.verify|verify} messages.
+                     * @param message RemoveContextChildrenResponse message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1beta1.IRemoveContextChildrenResponse, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified RemoveContextChildrenResponse message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.RemoveContextChildrenResponse.verify|verify} messages.
+                     * @param message RemoveContextChildrenResponse message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1beta1.IRemoveContextChildrenResponse, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a RemoveContextChildrenResponse message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns RemoveContextChildrenResponse
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1beta1.RemoveContextChildrenResponse;
+
+                    /**
+                     * Decodes a RemoveContextChildrenResponse message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns RemoveContextChildrenResponse
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1beta1.RemoveContextChildrenResponse;
+
+                    /**
+                     * Verifies a RemoveContextChildrenResponse message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a RemoveContextChildrenResponse message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns RemoveContextChildrenResponse
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1beta1.RemoveContextChildrenResponse;
+
+                    /**
+                     * Creates a plain object from a RemoveContextChildrenResponse message. Also converts values to other types if specified.
+                     * @param message RemoveContextChildrenResponse
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1beta1.RemoveContextChildrenResponse, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this RemoveContextChildrenResponse to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+
+                    /**
+                     * Gets the default type url for RemoveContextChildrenResponse
+                     * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+                     * @returns The default type url
+                     */
+                    public static getTypeUrl(typeUrlPrefix?: string): string;
+                }
+
                 /** Properties of a QueryContextLineageSubgraphRequest. */
                 interface IQueryContextLineageSubgraphRequest {
 
@@ -110996,6 +111704,9 @@ export namespace google {
 
                     /** ListExecutionsRequest filter */
                     filter?: (string|null);
+
+                    /** ListExecutionsRequest orderBy */
+                    orderBy?: (string|null);
                 }
 
                 /** Represents a ListExecutionsRequest. */
@@ -111018,6 +111729,9 @@ export namespace google {
 
                     /** ListExecutionsRequest filter. */
                     public filter: string;
+
+                    /** ListExecutionsRequest orderBy. */
+                    public orderBy: string;
 
                     /**
                      * Creates a new ListExecutionsRequest instance using the specified properties.
@@ -118959,6 +119673,9 @@ export namespace google {
 
                         /** RuntimeConfig failurePolicy */
                         failurePolicy?: (google.cloud.aiplatform.v1beta1.PipelineFailurePolicy|keyof typeof google.cloud.aiplatform.v1beta1.PipelineFailurePolicy|null);
+
+                        /** RuntimeConfig inputArtifacts */
+                        inputArtifacts?: ({ [k: string]: google.cloud.aiplatform.v1beta1.PipelineJob.RuntimeConfig.IInputArtifact }|null);
                     }
 
                     /** Represents a RuntimeConfig. */
@@ -118981,6 +119698,9 @@ export namespace google {
 
                         /** RuntimeConfig failurePolicy. */
                         public failurePolicy: (google.cloud.aiplatform.v1beta1.PipelineFailurePolicy|keyof typeof google.cloud.aiplatform.v1beta1.PipelineFailurePolicy);
+
+                        /** RuntimeConfig inputArtifacts. */
+                        public inputArtifacts: { [k: string]: google.cloud.aiplatform.v1beta1.PipelineJob.RuntimeConfig.IInputArtifact };
 
                         /**
                          * Creates a new RuntimeConfig instance using the specified properties.
@@ -119058,6 +119778,109 @@ export namespace google {
                          * @returns The default type url
                          */
                         public static getTypeUrl(typeUrlPrefix?: string): string;
+                    }
+
+                    namespace RuntimeConfig {
+
+                        /** Properties of an InputArtifact. */
+                        interface IInputArtifact {
+
+                            /** InputArtifact artifactId */
+                            artifactId?: (string|null);
+                        }
+
+                        /** Represents an InputArtifact. */
+                        class InputArtifact implements IInputArtifact {
+
+                            /**
+                             * Constructs a new InputArtifact.
+                             * @param [properties] Properties to set
+                             */
+                            constructor(properties?: google.cloud.aiplatform.v1beta1.PipelineJob.RuntimeConfig.IInputArtifact);
+
+                            /** InputArtifact artifactId. */
+                            public artifactId?: (string|null);
+
+                            /** InputArtifact kind. */
+                            public kind?: "artifactId";
+
+                            /**
+                             * Creates a new InputArtifact instance using the specified properties.
+                             * @param [properties] Properties to set
+                             * @returns InputArtifact instance
+                             */
+                            public static create(properties?: google.cloud.aiplatform.v1beta1.PipelineJob.RuntimeConfig.IInputArtifact): google.cloud.aiplatform.v1beta1.PipelineJob.RuntimeConfig.InputArtifact;
+
+                            /**
+                             * Encodes the specified InputArtifact message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.PipelineJob.RuntimeConfig.InputArtifact.verify|verify} messages.
+                             * @param message InputArtifact message or plain object to encode
+                             * @param [writer] Writer to encode to
+                             * @returns Writer
+                             */
+                            public static encode(message: google.cloud.aiplatform.v1beta1.PipelineJob.RuntimeConfig.IInputArtifact, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                            /**
+                             * Encodes the specified InputArtifact message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.PipelineJob.RuntimeConfig.InputArtifact.verify|verify} messages.
+                             * @param message InputArtifact message or plain object to encode
+                             * @param [writer] Writer to encode to
+                             * @returns Writer
+                             */
+                            public static encodeDelimited(message: google.cloud.aiplatform.v1beta1.PipelineJob.RuntimeConfig.IInputArtifact, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                            /**
+                             * Decodes an InputArtifact message from the specified reader or buffer.
+                             * @param reader Reader or buffer to decode from
+                             * @param [length] Message length if known beforehand
+                             * @returns InputArtifact
+                             * @throws {Error} If the payload is not a reader or valid buffer
+                             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                             */
+                            public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1beta1.PipelineJob.RuntimeConfig.InputArtifact;
+
+                            /**
+                             * Decodes an InputArtifact message from the specified reader or buffer, length delimited.
+                             * @param reader Reader or buffer to decode from
+                             * @returns InputArtifact
+                             * @throws {Error} If the payload is not a reader or valid buffer
+                             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                             */
+                            public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1beta1.PipelineJob.RuntimeConfig.InputArtifact;
+
+                            /**
+                             * Verifies an InputArtifact message.
+                             * @param message Plain object to verify
+                             * @returns `null` if valid, otherwise the reason why it is not
+                             */
+                            public static verify(message: { [k: string]: any }): (string|null);
+
+                            /**
+                             * Creates an InputArtifact message from a plain object. Also converts values to their respective internal types.
+                             * @param object Plain object
+                             * @returns InputArtifact
+                             */
+                            public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1beta1.PipelineJob.RuntimeConfig.InputArtifact;
+
+                            /**
+                             * Creates a plain object from an InputArtifact message. Also converts values to other types if specified.
+                             * @param message InputArtifact
+                             * @param [options] Conversion options
+                             * @returns Plain object
+                             */
+                            public static toObject(message: google.cloud.aiplatform.v1beta1.PipelineJob.RuntimeConfig.InputArtifact, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                            /**
+                             * Converts this InputArtifact to JSON.
+                             * @returns JSON object
+                             */
+                            public toJSON(): { [k: string]: any };
+
+                            /**
+                             * Gets the default type url for InputArtifact
+                             * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+                             * @returns The default type url
+                             */
+                            public static getTypeUrl(typeUrlPrefix?: string): string;
+                        }
                     }
                 }
 
@@ -121168,6 +121991,9 @@ export namespace google {
 
                     /** ListPipelineJobsRequest orderBy */
                     orderBy?: (string|null);
+
+                    /** ListPipelineJobsRequest readMask */
+                    readMask?: (google.protobuf.IFieldMask|null);
                 }
 
                 /** Represents a ListPipelineJobsRequest. */
@@ -121193,6 +122019,9 @@ export namespace google {
 
                     /** ListPipelineJobsRequest orderBy. */
                     public orderBy: string;
+
+                    /** ListPipelineJobsRequest readMask. */
+                    public readMask?: (google.protobuf.IFieldMask|null);
 
                     /**
                      * Creates a new ListPipelineJobsRequest instance using the specified properties.
@@ -150026,6 +150855,109 @@ export namespace google {
 
             /**
              * Gets the default type url for Money
+             * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+             * @returns The default type url
+             */
+            public static getTypeUrl(typeUrlPrefix?: string): string;
+        }
+
+        /** Properties of an Interval. */
+        interface IInterval {
+
+            /** Interval startTime */
+            startTime?: (google.protobuf.ITimestamp|null);
+
+            /** Interval endTime */
+            endTime?: (google.protobuf.ITimestamp|null);
+        }
+
+        /** Represents an Interval. */
+        class Interval implements IInterval {
+
+            /**
+             * Constructs a new Interval.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: google.type.IInterval);
+
+            /** Interval startTime. */
+            public startTime?: (google.protobuf.ITimestamp|null);
+
+            /** Interval endTime. */
+            public endTime?: (google.protobuf.ITimestamp|null);
+
+            /**
+             * Creates a new Interval instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns Interval instance
+             */
+            public static create(properties?: google.type.IInterval): google.type.Interval;
+
+            /**
+             * Encodes the specified Interval message. Does not implicitly {@link google.type.Interval.verify|verify} messages.
+             * @param message Interval message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encode(message: google.type.IInterval, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified Interval message, length delimited. Does not implicitly {@link google.type.Interval.verify|verify} messages.
+             * @param message Interval message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encodeDelimited(message: google.type.IInterval, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes an Interval message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns Interval
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.type.Interval;
+
+            /**
+             * Decodes an Interval message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns Interval
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.type.Interval;
+
+            /**
+             * Verifies an Interval message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            public static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates an Interval message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns Interval
+             */
+            public static fromObject(object: { [k: string]: any }): google.type.Interval;
+
+            /**
+             * Creates a plain object from an Interval message. Also converts values to other types if specified.
+             * @param message Interval
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            public static toObject(message: google.type.Interval, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this Interval to JSON.
+             * @returns JSON object
+             */
+            public toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the default type url for Interval
              * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
              * @returns The default type url
              */
