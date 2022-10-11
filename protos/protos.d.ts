@@ -6012,6 +6012,9 @@ export namespace google {
 
                     /** Model encryptionSpec */
                     encryptionSpec?: (google.cloud.aiplatform.v1.IEncryptionSpec|null);
+
+                    /** Model modelSourceInfo */
+                    modelSourceInfo?: (google.cloud.aiplatform.v1.IModelSourceInfo|null);
                 }
 
                 /** Represents a Model. */
@@ -6097,6 +6100,9 @@ export namespace google {
 
                     /** Model encryptionSpec. */
                     public encryptionSpec?: (google.cloud.aiplatform.v1.IEncryptionSpec|null);
+
+                    /** Model modelSourceInfo. */
+                    public modelSourceInfo?: (google.cloud.aiplatform.v1.IModelSourceInfo|null);
 
                     /**
                      * Creates a new Model instance using the specified properties.
@@ -6637,6 +6643,114 @@ export namespace google {
                      * @returns The default type url
                      */
                     public static getTypeUrl(typeUrlPrefix?: string): string;
+                }
+
+                /** Properties of a ModelSourceInfo. */
+                interface IModelSourceInfo {
+
+                    /** ModelSourceInfo sourceType */
+                    sourceType?: (google.cloud.aiplatform.v1.ModelSourceInfo.ModelSourceType|keyof typeof google.cloud.aiplatform.v1.ModelSourceInfo.ModelSourceType|null);
+                }
+
+                /** Represents a ModelSourceInfo. */
+                class ModelSourceInfo implements IModelSourceInfo {
+
+                    /**
+                     * Constructs a new ModelSourceInfo.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1.IModelSourceInfo);
+
+                    /** ModelSourceInfo sourceType. */
+                    public sourceType: (google.cloud.aiplatform.v1.ModelSourceInfo.ModelSourceType|keyof typeof google.cloud.aiplatform.v1.ModelSourceInfo.ModelSourceType);
+
+                    /**
+                     * Creates a new ModelSourceInfo instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns ModelSourceInfo instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1.IModelSourceInfo): google.cloud.aiplatform.v1.ModelSourceInfo;
+
+                    /**
+                     * Encodes the specified ModelSourceInfo message. Does not implicitly {@link google.cloud.aiplatform.v1.ModelSourceInfo.verify|verify} messages.
+                     * @param message ModelSourceInfo message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1.IModelSourceInfo, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified ModelSourceInfo message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.ModelSourceInfo.verify|verify} messages.
+                     * @param message ModelSourceInfo message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1.IModelSourceInfo, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a ModelSourceInfo message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns ModelSourceInfo
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.ModelSourceInfo;
+
+                    /**
+                     * Decodes a ModelSourceInfo message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns ModelSourceInfo
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.ModelSourceInfo;
+
+                    /**
+                     * Verifies a ModelSourceInfo message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a ModelSourceInfo message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns ModelSourceInfo
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.ModelSourceInfo;
+
+                    /**
+                     * Creates a plain object from a ModelSourceInfo message. Also converts values to other types if specified.
+                     * @param message ModelSourceInfo
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1.ModelSourceInfo, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this ModelSourceInfo to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+
+                    /**
+                     * Gets the default type url for ModelSourceInfo
+                     * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+                     * @returns The default type url
+                     */
+                    public static getTypeUrl(typeUrlPrefix?: string): string;
+                }
+
+                namespace ModelSourceInfo {
+
+                    /** ModelSourceType enum. */
+                    enum ModelSourceType {
+                        MODEL_SOURCE_TYPE_UNSPECIFIED = 0,
+                        AUTOML = 1,
+                        CUSTOM = 2,
+                        BQML = 3
+                    }
                 }
 
                 /** Properties of a DeployedModelRef. */
@@ -77325,6 +77439,9 @@ export namespace google {
 
                     /** Model encryptionSpec */
                     encryptionSpec?: (google.cloud.aiplatform.v1beta1.IEncryptionSpec|null);
+
+                    /** Model modelSourceInfo */
+                    modelSourceInfo?: (google.cloud.aiplatform.v1beta1.IModelSourceInfo|null);
                 }
 
                 /** Represents a Model. */
@@ -77410,6 +77527,9 @@ export namespace google {
 
                     /** Model encryptionSpec. */
                     public encryptionSpec?: (google.cloud.aiplatform.v1beta1.IEncryptionSpec|null);
+
+                    /** Model modelSourceInfo. */
+                    public modelSourceInfo?: (google.cloud.aiplatform.v1beta1.IModelSourceInfo|null);
 
                     /**
                      * Creates a new Model instance using the specified properties.
@@ -77950,6 +78070,114 @@ export namespace google {
                      * @returns The default type url
                      */
                     public static getTypeUrl(typeUrlPrefix?: string): string;
+                }
+
+                /** Properties of a ModelSourceInfo. */
+                interface IModelSourceInfo {
+
+                    /** ModelSourceInfo sourceType */
+                    sourceType?: (google.cloud.aiplatform.v1beta1.ModelSourceInfo.ModelSourceType|keyof typeof google.cloud.aiplatform.v1beta1.ModelSourceInfo.ModelSourceType|null);
+                }
+
+                /** Represents a ModelSourceInfo. */
+                class ModelSourceInfo implements IModelSourceInfo {
+
+                    /**
+                     * Constructs a new ModelSourceInfo.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1beta1.IModelSourceInfo);
+
+                    /** ModelSourceInfo sourceType. */
+                    public sourceType: (google.cloud.aiplatform.v1beta1.ModelSourceInfo.ModelSourceType|keyof typeof google.cloud.aiplatform.v1beta1.ModelSourceInfo.ModelSourceType);
+
+                    /**
+                     * Creates a new ModelSourceInfo instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns ModelSourceInfo instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1beta1.IModelSourceInfo): google.cloud.aiplatform.v1beta1.ModelSourceInfo;
+
+                    /**
+                     * Encodes the specified ModelSourceInfo message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.ModelSourceInfo.verify|verify} messages.
+                     * @param message ModelSourceInfo message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1beta1.IModelSourceInfo, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified ModelSourceInfo message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.ModelSourceInfo.verify|verify} messages.
+                     * @param message ModelSourceInfo message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1beta1.IModelSourceInfo, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a ModelSourceInfo message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns ModelSourceInfo
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1beta1.ModelSourceInfo;
+
+                    /**
+                     * Decodes a ModelSourceInfo message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns ModelSourceInfo
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1beta1.ModelSourceInfo;
+
+                    /**
+                     * Verifies a ModelSourceInfo message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a ModelSourceInfo message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns ModelSourceInfo
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1beta1.ModelSourceInfo;
+
+                    /**
+                     * Creates a plain object from a ModelSourceInfo message. Also converts values to other types if specified.
+                     * @param message ModelSourceInfo
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1beta1.ModelSourceInfo, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this ModelSourceInfo to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+
+                    /**
+                     * Gets the default type url for ModelSourceInfo
+                     * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+                     * @returns The default type url
+                     */
+                    public static getTypeUrl(typeUrlPrefix?: string): string;
+                }
+
+                namespace ModelSourceInfo {
+
+                    /** ModelSourceType enum. */
+                    enum ModelSourceType {
+                        MODEL_SOURCE_TYPE_UNSPECIFIED = 0,
+                        AUTOML = 1,
+                        CUSTOM = 2,
+                        BQML = 3
+                    }
                 }
 
                 /** Properties of a DeployedModelRef. */
