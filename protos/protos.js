@@ -1506,6 +1506,12 @@
                                 message.updateTime = $root.google.protobuf.Timestamp.fromObject(object.updateTime);
                             }
                             switch (object.state) {
+                            default:
+                                if (typeof object.state === "number") {
+                                    message.state = object.state;
+                                    break;
+                                }
+                                break;
                             case "STATE_UNSPECIFIED":
                             case 0:
                                 message.state = 0;
@@ -1580,7 +1586,7 @@
                             if (message.updateTime != null && message.hasOwnProperty("updateTime"))
                                 object.updateTime = $root.google.protobuf.Timestamp.toObject(message.updateTime, options);
                             if (message.state != null && message.hasOwnProperty("state"))
-                                object.state = options.enums === String ? $root.google.cloud.aiplatform.v1.Artifact.State[message.state] : message.state;
+                                object.state = options.enums === String ? $root.google.cloud.aiplatform.v1.Artifact.State[message.state] === undefined ? message.state : $root.google.cloud.aiplatform.v1.Artifact.State[message.state] : message.state;
                             if (message.schemaTitle != null && message.hasOwnProperty("schemaTitle"))
                                 object.schemaTitle = message.schemaTitle;
                             if (message.schemaVersion != null && message.hasOwnProperty("schemaVersion"))
@@ -2333,6 +2339,12 @@
                                 message.outputInfo = $root.google.cloud.aiplatform.v1.BatchPredictionJob.OutputInfo.fromObject(object.outputInfo);
                             }
                             switch (object.state) {
+                            default:
+                                if (typeof object.state === "number") {
+                                    message.state = object.state;
+                                    break;
+                                }
+                                break;
                             case "JOB_STATE_UNSPECIFIED":
                             case 0:
                                 message.state = 0;
@@ -2498,7 +2510,7 @@
                             if (message.outputInfo != null && message.hasOwnProperty("outputInfo"))
                                 object.outputInfo = $root.google.cloud.aiplatform.v1.BatchPredictionJob.OutputInfo.toObject(message.outputInfo, options);
                             if (message.state != null && message.hasOwnProperty("state"))
-                                object.state = options.enums === String ? $root.google.cloud.aiplatform.v1.JobState[message.state] : message.state;
+                                object.state = options.enums === String ? $root.google.cloud.aiplatform.v1.JobState[message.state] === undefined ? message.state : $root.google.cloud.aiplatform.v1.JobState[message.state] : message.state;
                             if (message.error != null && message.hasOwnProperty("error"))
                                 object.error = $root.google.rpc.Status.toObject(message.error, options);
                             if (message.partialFailures && message.partialFailures.length) {
@@ -8268,6 +8280,12 @@
                             if (object.returnEmbeddings != null)
                                 message.returnEmbeddings = Boolean(object.returnEmbeddings);
                             switch (object.dataFormat) {
+                            default:
+                                if (typeof object.dataFormat === "number") {
+                                    message.dataFormat = object.dataFormat;
+                                    break;
+                                }
+                                break;
                             case "DATA_FORMAT_UNSPECIFIED":
                             case 0:
                                 message.dataFormat = 0;
@@ -8317,7 +8335,7 @@
                             if (message.returnEmbeddings != null && message.hasOwnProperty("returnEmbeddings"))
                                 object.returnEmbeddings = message.returnEmbeddings;
                             if (message.dataFormat != null && message.hasOwnProperty("dataFormat"))
-                                object.dataFormat = options.enums === String ? $root.google.cloud.aiplatform.v1.ExamplesOverride.DataFormat[message.dataFormat] : message.dataFormat;
+                                object.dataFormat = options.enums === String ? $root.google.cloud.aiplatform.v1.ExamplesOverride.DataFormat[message.dataFormat] === undefined ? message.dataFormat : $root.google.cloud.aiplatform.v1.ExamplesOverride.DataFormat[message.dataFormat] : message.dataFormat;
                             return object;
                         };
     
@@ -9406,6 +9424,12 @@
                                 if (object.inputTensorName != null)
                                     message.inputTensorName = String(object.inputTensorName);
                                 switch (object.encoding) {
+                                default:
+                                    if (typeof object.encoding === "number") {
+                                        message.encoding = object.encoding;
+                                        break;
+                                    }
+                                    break;
                                 case "ENCODING_UNSPECIFIED":
                                 case 0:
                                     message.encoding = 0;
@@ -9512,7 +9536,7 @@
                                 if (message.inputTensorName != null && message.hasOwnProperty("inputTensorName"))
                                     object.inputTensorName = message.inputTensorName;
                                 if (message.encoding != null && message.hasOwnProperty("encoding"))
-                                    object.encoding = options.enums === String ? $root.google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata.Encoding[message.encoding] : message.encoding;
+                                    object.encoding = options.enums === String ? $root.google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata.Encoding[message.encoding] === undefined ? message.encoding : $root.google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata.Encoding[message.encoding] : message.encoding;
                                 if (message.modality != null && message.hasOwnProperty("modality"))
                                     object.modality = message.modality;
                                 if (message.featureValueDomain != null && message.hasOwnProperty("featureValueDomain"))
@@ -10110,6 +10134,12 @@
                                         return object;
                                     var message = new $root.google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata.Visualization();
                                     switch (object.type) {
+                                    default:
+                                        if (typeof object.type === "number") {
+                                            message.type = object.type;
+                                            break;
+                                        }
+                                        break;
                                     case "TYPE_UNSPECIFIED":
                                     case 0:
                                         message.type = 0;
@@ -10124,6 +10154,12 @@
                                         break;
                                     }
                                     switch (object.polarity) {
+                                    default:
+                                        if (typeof object.polarity === "number") {
+                                            message.polarity = object.polarity;
+                                            break;
+                                        }
+                                        break;
                                     case "POLARITY_UNSPECIFIED":
                                     case 0:
                                         message.polarity = 0;
@@ -10142,6 +10178,12 @@
                                         break;
                                     }
                                     switch (object.colorMap) {
+                                    default:
+                                        if (typeof object.colorMap === "number") {
+                                            message.colorMap = object.colorMap;
+                                            break;
+                                        }
+                                        break;
                                     case "COLOR_MAP_UNSPECIFIED":
                                     case 0:
                                         message.colorMap = 0;
@@ -10176,6 +10218,12 @@
                                     if (object.clipPercentLowerbound != null)
                                         message.clipPercentLowerbound = Number(object.clipPercentLowerbound);
                                     switch (object.overlayType) {
+                                    default:
+                                        if (typeof object.overlayType === "number") {
+                                            message.overlayType = object.overlayType;
+                                            break;
+                                        }
+                                        break;
                                     case "OVERLAY_TYPE_UNSPECIFIED":
                                     case 0:
                                         message.overlayType = 0;
@@ -10222,17 +10270,17 @@
                                         object.overlayType = options.enums === String ? "OVERLAY_TYPE_UNSPECIFIED" : 0;
                                     }
                                     if (message.type != null && message.hasOwnProperty("type"))
-                                        object.type = options.enums === String ? $root.google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata.Visualization.Type[message.type] : message.type;
+                                        object.type = options.enums === String ? $root.google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata.Visualization.Type[message.type] === undefined ? message.type : $root.google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata.Visualization.Type[message.type] : message.type;
                                     if (message.polarity != null && message.hasOwnProperty("polarity"))
-                                        object.polarity = options.enums === String ? $root.google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata.Visualization.Polarity[message.polarity] : message.polarity;
+                                        object.polarity = options.enums === String ? $root.google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata.Visualization.Polarity[message.polarity] === undefined ? message.polarity : $root.google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata.Visualization.Polarity[message.polarity] : message.polarity;
                                     if (message.colorMap != null && message.hasOwnProperty("colorMap"))
-                                        object.colorMap = options.enums === String ? $root.google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata.Visualization.ColorMap[message.colorMap] : message.colorMap;
+                                        object.colorMap = options.enums === String ? $root.google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata.Visualization.ColorMap[message.colorMap] === undefined ? message.colorMap : $root.google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata.Visualization.ColorMap[message.colorMap] : message.colorMap;
                                     if (message.clipPercentUpperbound != null && message.hasOwnProperty("clipPercentUpperbound"))
                                         object.clipPercentUpperbound = options.json && !isFinite(message.clipPercentUpperbound) ? String(message.clipPercentUpperbound) : message.clipPercentUpperbound;
                                     if (message.clipPercentLowerbound != null && message.hasOwnProperty("clipPercentLowerbound"))
                                         object.clipPercentLowerbound = options.json && !isFinite(message.clipPercentLowerbound) ? String(message.clipPercentLowerbound) : message.clipPercentLowerbound;
                                     if (message.overlayType != null && message.hasOwnProperty("overlayType"))
-                                        object.overlayType = options.enums === String ? $root.google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata.Visualization.OverlayType[message.overlayType] : message.overlayType;
+                                        object.overlayType = options.enums === String ? $root.google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata.Visualization.OverlayType[message.overlayType] === undefined ? message.overlayType : $root.google.cloud.aiplatform.v1.ExplanationMetadata.InputMetadata.Visualization.OverlayType[message.overlayType] : message.overlayType;
                                     return object;
                                 };
     
@@ -12748,6 +12796,12 @@
                             if (object.machineType != null)
                                 message.machineType = String(object.machineType);
                             switch (object.acceleratorType) {
+                            default:
+                                if (typeof object.acceleratorType === "number") {
+                                    message.acceleratorType = object.acceleratorType;
+                                    break;
+                                }
+                                break;
                             case "ACCELERATOR_TYPE_UNSPECIFIED":
                             case 0:
                                 message.acceleratorType = 0;
@@ -12811,7 +12865,7 @@
                             if (message.machineType != null && message.hasOwnProperty("machineType"))
                                 object.machineType = message.machineType;
                             if (message.acceleratorType != null && message.hasOwnProperty("acceleratorType"))
-                                object.acceleratorType = options.enums === String ? $root.google.cloud.aiplatform.v1.AcceleratorType[message.acceleratorType] : message.acceleratorType;
+                                object.acceleratorType = options.enums === String ? $root.google.cloud.aiplatform.v1.AcceleratorType[message.acceleratorType] === undefined ? message.acceleratorType : $root.google.cloud.aiplatform.v1.AcceleratorType[message.acceleratorType] : message.acceleratorType;
                             if (message.acceleratorCount != null && message.hasOwnProperty("acceleratorCount"))
                                 object.acceleratorCount = message.acceleratorCount;
                             return object;
@@ -15775,6 +15829,10 @@
                                 for (var i = 0; i < object.supportedDeploymentResourcesTypes.length; ++i)
                                     switch (object.supportedDeploymentResourcesTypes[i]) {
                                     default:
+                                        if (typeof object.supportedDeploymentResourcesTypes[i] === "number") {
+                                            message.supportedDeploymentResourcesTypes[i] = object.supportedDeploymentResourcesTypes[i];
+                                            break;
+                                        }
                                     case "DEPLOYMENT_RESOURCES_TYPE_UNSPECIFIED":
                                     case 0:
                                         message.supportedDeploymentResourcesTypes[i] = 0;
@@ -15917,7 +15975,7 @@
                             if (message.supportedDeploymentResourcesTypes && message.supportedDeploymentResourcesTypes.length) {
                                 object.supportedDeploymentResourcesTypes = [];
                                 for (var j = 0; j < message.supportedDeploymentResourcesTypes.length; ++j)
-                                    object.supportedDeploymentResourcesTypes[j] = options.enums === String ? $root.google.cloud.aiplatform.v1.Model.DeploymentResourcesType[message.supportedDeploymentResourcesTypes[j]] : message.supportedDeploymentResourcesTypes[j];
+                                    object.supportedDeploymentResourcesTypes[j] = options.enums === String ? $root.google.cloud.aiplatform.v1.Model.DeploymentResourcesType[message.supportedDeploymentResourcesTypes[j]] === undefined ? message.supportedDeploymentResourcesTypes[j] : $root.google.cloud.aiplatform.v1.Model.DeploymentResourcesType[message.supportedDeploymentResourcesTypes[j]] : message.supportedDeploymentResourcesTypes[j];
                             }
                             if (message.supportedInputStorageFormats && message.supportedInputStorageFormats.length) {
                                 object.supportedInputStorageFormats = [];
@@ -16199,6 +16257,10 @@
                                     for (var i = 0; i < object.exportableContents.length; ++i)
                                         switch (object.exportableContents[i]) {
                                         default:
+                                            if (typeof object.exportableContents[i] === "number") {
+                                                message.exportableContents[i] = object.exportableContents[i];
+                                                break;
+                                            }
                                         case "EXPORTABLE_CONTENT_UNSPECIFIED":
                                         case 0:
                                             message.exportableContents[i] = 0;
@@ -16238,7 +16300,7 @@
                                 if (message.exportableContents && message.exportableContents.length) {
                                     object.exportableContents = [];
                                     for (var j = 0; j < message.exportableContents.length; ++j)
-                                        object.exportableContents[j] = options.enums === String ? $root.google.cloud.aiplatform.v1.Model.ExportFormat.ExportableContent[message.exportableContents[j]] : message.exportableContents[j];
+                                        object.exportableContents[j] = options.enums === String ? $root.google.cloud.aiplatform.v1.Model.ExportFormat.ExportableContent[message.exportableContents[j]] === undefined ? message.exportableContents[j] : $root.google.cloud.aiplatform.v1.Model.ExportFormat.ExportableContent[message.exportableContents[j]] : message.exportableContents[j];
                                 }
                                 return object;
                             };
@@ -17337,6 +17399,12 @@
                                 return object;
                             var message = new $root.google.cloud.aiplatform.v1.ModelSourceInfo();
                             switch (object.sourceType) {
+                            default:
+                                if (typeof object.sourceType === "number") {
+                                    message.sourceType = object.sourceType;
+                                    break;
+                                }
+                                break;
                             case "MODEL_SOURCE_TYPE_UNSPECIFIED":
                             case 0:
                                 message.sourceType = 0;
@@ -17373,7 +17441,7 @@
                             if (options.defaults)
                                 object.sourceType = options.enums === String ? "MODEL_SOURCE_TYPE_UNSPECIFIED" : 0;
                             if (message.sourceType != null && message.hasOwnProperty("sourceType"))
-                                object.sourceType = options.enums === String ? $root.google.cloud.aiplatform.v1.ModelSourceInfo.ModelSourceType[message.sourceType] : message.sourceType;
+                                object.sourceType = options.enums === String ? $root.google.cloud.aiplatform.v1.ModelSourceInfo.ModelSourceType[message.sourceType] === undefined ? message.sourceType : $root.google.cloud.aiplatform.v1.ModelSourceInfo.ModelSourceType[message.sourceType] : message.sourceType;
                             return object;
                         };
     
@@ -18817,6 +18885,12 @@
                                 message.jobSpec = $root.google.cloud.aiplatform.v1.CustomJobSpec.fromObject(object.jobSpec);
                             }
                             switch (object.state) {
+                            default:
+                                if (typeof object.state === "number") {
+                                    message.state = object.state;
+                                    break;
+                                }
+                                break;
                             case "JOB_STATE_UNSPECIFIED":
                             case 0:
                                 message.state = 0;
@@ -18945,7 +19019,7 @@
                             if (message.jobSpec != null && message.hasOwnProperty("jobSpec"))
                                 object.jobSpec = $root.google.cloud.aiplatform.v1.CustomJobSpec.toObject(message.jobSpec, options);
                             if (message.state != null && message.hasOwnProperty("state"))
-                                object.state = options.enums === String ? $root.google.cloud.aiplatform.v1.JobState[message.state] : message.state;
+                                object.state = options.enums === String ? $root.google.cloud.aiplatform.v1.JobState[message.state] === undefined ? message.state : $root.google.cloud.aiplatform.v1.JobState[message.state] : message.state;
                             if (message.createTime != null && message.hasOwnProperty("createTime"))
                                 object.createTime = $root.google.protobuf.Timestamp.toObject(message.createTime, options);
                             if (message.startTime != null && message.hasOwnProperty("startTime"))
@@ -21678,6 +21752,12 @@
                                 message.inputs = $root.google.protobuf.Value.fromObject(object.inputs);
                             }
                             switch (object.state) {
+                            default:
+                                if (typeof object.state === "number") {
+                                    message.state = object.state;
+                                    break;
+                                }
+                                break;
                             case "JOB_STATE_UNSPECIFIED":
                             case 0:
                                 message.state = 0;
@@ -21827,7 +21907,7 @@
                             if (message.inputs != null && message.hasOwnProperty("inputs"))
                                 object.inputs = $root.google.protobuf.Value.toObject(message.inputs, options);
                             if (message.state != null && message.hasOwnProperty("state"))
-                                object.state = options.enums === String ? $root.google.cloud.aiplatform.v1.JobState[message.state] : message.state;
+                                object.state = options.enums === String ? $root.google.cloud.aiplatform.v1.JobState[message.state] === undefined ? message.state : $root.google.cloud.aiplatform.v1.JobState[message.state] : message.state;
                             if (message.createTime != null && message.hasOwnProperty("createTime"))
                                 object.createTime = $root.google.protobuf.Timestamp.toObject(message.createTime, options);
                             if (message.updateTime != null && message.hasOwnProperty("updateTime"))
@@ -22433,6 +22513,12 @@
                             if (object.followingBatchSamplePercentage != null)
                                 message.followingBatchSamplePercentage = object.followingBatchSamplePercentage | 0;
                             switch (object.sampleStrategy) {
+                            default:
+                                if (typeof object.sampleStrategy === "number") {
+                                    message.sampleStrategy = object.sampleStrategy;
+                                    break;
+                                }
+                                break;
                             case "SAMPLE_STRATEGY_UNSPECIFIED":
                             case 0:
                                 message.sampleStrategy = 0;
@@ -22471,7 +22557,7 @@
                                     object.followingBatchSampleSize = "followingBatchSamplePercentage";
                             }
                             if (message.sampleStrategy != null && message.hasOwnProperty("sampleStrategy"))
-                                object.sampleStrategy = options.enums === String ? $root.google.cloud.aiplatform.v1.SampleConfig.SampleStrategy[message.sampleStrategy] : message.sampleStrategy;
+                                object.sampleStrategy = options.enums === String ? $root.google.cloud.aiplatform.v1.SampleConfig.SampleStrategy[message.sampleStrategy] === undefined ? message.sampleStrategy : $root.google.cloud.aiplatform.v1.SampleConfig.SampleStrategy[message.sampleStrategy] : message.sampleStrategy;
                             return object;
                         };
     
@@ -36338,6 +36424,12 @@
                                     return object;
                                 var message = new $root.google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis();
                                 switch (object.state) {
+                                default:
+                                    if (typeof object.state === "number") {
+                                        message.state = object.state;
+                                        break;
+                                    }
+                                    break;
                                 case "STATE_UNSPECIFIED":
                                 case 0:
                                     message.state = 0;
@@ -36356,6 +36448,12 @@
                                     break;
                                 }
                                 switch (object.anomalyDetectionBaseline) {
+                                default:
+                                    if (typeof object.anomalyDetectionBaseline === "number") {
+                                        message.anomalyDetectionBaseline = object.anomalyDetectionBaseline;
+                                        break;
+                                    }
+                                    break;
                                 case "BASELINE_UNSPECIFIED":
                                 case 0:
                                     message.anomalyDetectionBaseline = 0;
@@ -36394,9 +36492,9 @@
                                     object.anomalyDetectionBaseline = options.enums === String ? "BASELINE_UNSPECIFIED" : 0;
                                 }
                                 if (message.state != null && message.hasOwnProperty("state"))
-                                    object.state = options.enums === String ? $root.google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.State[message.state] : message.state;
+                                    object.state = options.enums === String ? $root.google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.State[message.state] === undefined ? message.state : $root.google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.State[message.state] : message.state;
                                 if (message.anomalyDetectionBaseline != null && message.hasOwnProperty("anomalyDetectionBaseline"))
-                                    object.anomalyDetectionBaseline = options.enums === String ? $root.google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.Baseline[message.anomalyDetectionBaseline] : message.anomalyDetectionBaseline;
+                                    object.anomalyDetectionBaseline = options.enums === String ? $root.google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.Baseline[message.anomalyDetectionBaseline] === undefined ? message.anomalyDetectionBaseline : $root.google.cloud.aiplatform.v1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.Baseline[message.anomalyDetectionBaseline] : message.anomalyDetectionBaseline;
                                 return object;
                             };
     
@@ -36954,6 +37052,12 @@
                                 message.eventTime = $root.google.protobuf.Timestamp.fromObject(object.eventTime);
                             }
                             switch (object.type) {
+                            default:
+                                if (typeof object.type === "number") {
+                                    message.type = object.type;
+                                    break;
+                                }
+                                break;
                             case "TYPE_UNSPECIFIED":
                             case 0:
                                 message.type = 0;
@@ -37005,7 +37109,7 @@
                             if (message.eventTime != null && message.hasOwnProperty("eventTime"))
                                 object.eventTime = $root.google.protobuf.Timestamp.toObject(message.eventTime, options);
                             if (message.type != null && message.hasOwnProperty("type"))
-                                object.type = options.enums === String ? $root.google.cloud.aiplatform.v1.Event.Type[message.type] : message.type;
+                                object.type = options.enums === String ? $root.google.cloud.aiplatform.v1.Event.Type[message.type] === undefined ? message.type : $root.google.cloud.aiplatform.v1.Event.Type[message.type] : message.type;
                             var keys2;
                             if (message.labels && (keys2 = Object.keys(message.labels)).length) {
                                 object.labels = {};
@@ -37436,6 +37540,12 @@
                             if (object.displayName != null)
                                 message.displayName = String(object.displayName);
                             switch (object.state) {
+                            default:
+                                if (typeof object.state === "number") {
+                                    message.state = object.state;
+                                    break;
+                                }
+                                break;
                             case "STATE_UNSPECIFIED":
                             case 0:
                                 message.state = 0;
@@ -37530,7 +37640,7 @@
                             if (message.displayName != null && message.hasOwnProperty("displayName"))
                                 object.displayName = message.displayName;
                             if (message.state != null && message.hasOwnProperty("state"))
-                                object.state = options.enums === String ? $root.google.cloud.aiplatform.v1.Execution.State[message.state] : message.state;
+                                object.state = options.enums === String ? $root.google.cloud.aiplatform.v1.Execution.State[message.state] === undefined ? message.state : $root.google.cloud.aiplatform.v1.Execution.State[message.state] : message.state;
                             if (message.etag != null && message.hasOwnProperty("etag"))
                                 object.etag = message.etag;
                             var keys2;
@@ -37958,6 +38068,12 @@
                             if (object.description != null)
                                 message.description = String(object.description);
                             switch (object.valueType) {
+                            default:
+                                if (typeof object.valueType === "number") {
+                                    message.valueType = object.valueType;
+                                    break;
+                                }
+                                break;
                             case "VALUE_TYPE_UNSPECIFIED":
                             case 0:
                                 message.valueType = 0;
@@ -38064,7 +38180,7 @@
                             if (message.description != null && message.hasOwnProperty("description"))
                                 object.description = message.description;
                             if (message.valueType != null && message.hasOwnProperty("valueType"))
-                                object.valueType = options.enums === String ? $root.google.cloud.aiplatform.v1.Feature.ValueType[message.valueType] : message.valueType;
+                                object.valueType = options.enums === String ? $root.google.cloud.aiplatform.v1.Feature.ValueType[message.valueType] === undefined ? message.valueType : $root.google.cloud.aiplatform.v1.Feature.ValueType[message.valueType] : message.valueType;
                             if (message.createTime != null && message.hasOwnProperty("createTime"))
                                 object.createTime = $root.google.protobuf.Timestamp.toObject(message.createTime, options);
                             if (message.updateTime != null && message.hasOwnProperty("updateTime"))
@@ -38289,6 +38405,12 @@
                                     return object;
                                 var message = new $root.google.cloud.aiplatform.v1.Feature.MonitoringStatsAnomaly();
                                 switch (object.objective) {
+                                default:
+                                    if (typeof object.objective === "number") {
+                                        message.objective = object.objective;
+                                        break;
+                                    }
+                                    break;
                                 case "OBJECTIVE_UNSPECIFIED":
                                 case 0:
                                     message.objective = 0;
@@ -38328,7 +38450,7 @@
                                     object.featureStatsAnomaly = null;
                                 }
                                 if (message.objective != null && message.hasOwnProperty("objective"))
-                                    object.objective = options.enums === String ? $root.google.cloud.aiplatform.v1.Feature.MonitoringStatsAnomaly.Objective[message.objective] : message.objective;
+                                    object.objective = options.enums === String ? $root.google.cloud.aiplatform.v1.Feature.MonitoringStatsAnomaly.Objective[message.objective] === undefined ? message.objective : $root.google.cloud.aiplatform.v1.Feature.MonitoringStatsAnomaly.Objective[message.objective] : message.objective;
                                 if (message.featureStatsAnomaly != null && message.hasOwnProperty("featureStatsAnomaly"))
                                     object.featureStatsAnomaly = $root.google.cloud.aiplatform.v1.FeatureStatsAnomaly.toObject(message.featureStatsAnomaly, options);
                                 return object;
@@ -39533,6 +39655,12 @@
                                 message.onlineServingConfig = $root.google.cloud.aiplatform.v1.Featurestore.OnlineServingConfig.fromObject(object.onlineServingConfig);
                             }
                             switch (object.state) {
+                            default:
+                                if (typeof object.state === "number") {
+                                    message.state = object.state;
+                                    break;
+                                }
+                                break;
                             case "STATE_UNSPECIFIED":
                             case 0:
                                 message.state = 0;
@@ -39595,7 +39723,7 @@
                             if (message.onlineServingConfig != null && message.hasOwnProperty("onlineServingConfig"))
                                 object.onlineServingConfig = $root.google.cloud.aiplatform.v1.Featurestore.OnlineServingConfig.toObject(message.onlineServingConfig, options);
                             if (message.state != null && message.hasOwnProperty("state"))
-                                object.state = options.enums === String ? $root.google.cloud.aiplatform.v1.Featurestore.State[message.state] : message.state;
+                                object.state = options.enums === String ? $root.google.cloud.aiplatform.v1.Featurestore.State[message.state] === undefined ? message.state : $root.google.cloud.aiplatform.v1.Featurestore.State[message.state] : message.state;
                             if (message.encryptionSpec != null && message.hasOwnProperty("encryptionSpec"))
                                 object.encryptionSpec = $root.google.cloud.aiplatform.v1.EncryptionSpec.toObject(message.encryptionSpec, options);
                             return object;
@@ -55999,6 +56127,12 @@
                                 }
                             }
                             switch (object.state) {
+                            default:
+                                if (typeof object.state === "number") {
+                                    message.state = object.state;
+                                    break;
+                                }
+                                break;
                             case "JOB_STATE_UNSPECIFIED":
                             case 0:
                                 message.state = 0;
@@ -56137,7 +56271,7 @@
                                     object.trials[j] = $root.google.cloud.aiplatform.v1.Trial.toObject(message.trials[j], options);
                             }
                             if (message.state != null && message.hasOwnProperty("state"))
-                                object.state = options.enums === String ? $root.google.cloud.aiplatform.v1.JobState[message.state] : message.state;
+                                object.state = options.enums === String ? $root.google.cloud.aiplatform.v1.JobState[message.state] === undefined ? message.state : $root.google.cloud.aiplatform.v1.JobState[message.state] : message.state;
                             if (message.createTime != null && message.hasOwnProperty("createTime"))
                                 object.createTime = $root.google.protobuf.Timestamp.toObject(message.createTime, options);
                             if (message.startTime != null && message.hasOwnProperty("startTime"))
@@ -56448,6 +56582,12 @@
                                 message.studySpec = $root.google.cloud.aiplatform.v1.StudySpec.fromObject(object.studySpec);
                             }
                             switch (object.state) {
+                            default:
+                                if (typeof object.state === "number") {
+                                    message.state = object.state;
+                                    break;
+                                }
+                                break;
                             case "STATE_UNSPECIFIED":
                             case 0:
                                 message.state = 0;
@@ -56503,7 +56643,7 @@
                             if (message.studySpec != null && message.hasOwnProperty("studySpec"))
                                 object.studySpec = $root.google.cloud.aiplatform.v1.StudySpec.toObject(message.studySpec, options);
                             if (message.state != null && message.hasOwnProperty("state"))
-                                object.state = options.enums === String ? $root.google.cloud.aiplatform.v1.Study.State[message.state] : message.state;
+                                object.state = options.enums === String ? $root.google.cloud.aiplatform.v1.Study.State[message.state] === undefined ? message.state : $root.google.cloud.aiplatform.v1.Study.State[message.state] : message.state;
                             if (message.createTime != null && message.hasOwnProperty("createTime"))
                                 object.createTime = $root.google.protobuf.Timestamp.toObject(message.createTime, options);
                             if (message.inactiveReason != null && message.hasOwnProperty("inactiveReason"))
@@ -56971,6 +57111,12 @@
                             if (object.id != null)
                                 message.id = String(object.id);
                             switch (object.state) {
+                            default:
+                                if (typeof object.state === "number") {
+                                    message.state = object.state;
+                                    break;
+                                }
+                                break;
                             case "STATE_UNSPECIFIED":
                             case 0:
                                 message.state = 0;
@@ -57082,7 +57228,7 @@
                             if (message.id != null && message.hasOwnProperty("id"))
                                 object.id = message.id;
                             if (message.state != null && message.hasOwnProperty("state"))
-                                object.state = options.enums === String ? $root.google.cloud.aiplatform.v1.Trial.State[message.state] : message.state;
+                                object.state = options.enums === String ? $root.google.cloud.aiplatform.v1.Trial.State[message.state] === undefined ? message.state : $root.google.cloud.aiplatform.v1.Trial.State[message.state] : message.state;
                             if (message.parameters && message.parameters.length) {
                                 object.parameters = [];
                                 for (var j = 0; j < message.parameters.length; ++j)
@@ -57780,6 +57926,12 @@
                                 }
                             }
                             switch (object.algorithm) {
+                            default:
+                                if (typeof object.algorithm === "number") {
+                                    message.algorithm = object.algorithm;
+                                    break;
+                                }
+                                break;
                             case "ALGORITHM_UNSPECIFIED":
                             case 0:
                                 message.algorithm = 0;
@@ -57794,6 +57946,12 @@
                                 break;
                             }
                             switch (object.observationNoise) {
+                            default:
+                                if (typeof object.observationNoise === "number") {
+                                    message.observationNoise = object.observationNoise;
+                                    break;
+                                }
+                                break;
                             case "OBSERVATION_NOISE_UNSPECIFIED":
                             case 0:
                                 message.observationNoise = 0;
@@ -57808,6 +57966,12 @@
                                 break;
                             }
                             switch (object.measurementSelectionType) {
+                            default:
+                                if (typeof object.measurementSelectionType === "number") {
+                                    message.measurementSelectionType = object.measurementSelectionType;
+                                    break;
+                                }
+                                break;
                             case "MEASUREMENT_SELECTION_TYPE_UNSPECIFIED":
                             case 0:
                                 message.measurementSelectionType = 0;
@@ -57857,7 +58021,7 @@
                                     object.parameters[j] = $root.google.cloud.aiplatform.v1.StudySpec.ParameterSpec.toObject(message.parameters[j], options);
                             }
                             if (message.algorithm != null && message.hasOwnProperty("algorithm"))
-                                object.algorithm = options.enums === String ? $root.google.cloud.aiplatform.v1.StudySpec.Algorithm[message.algorithm] : message.algorithm;
+                                object.algorithm = options.enums === String ? $root.google.cloud.aiplatform.v1.StudySpec.Algorithm[message.algorithm] === undefined ? message.algorithm : $root.google.cloud.aiplatform.v1.StudySpec.Algorithm[message.algorithm] : message.algorithm;
                             if (message.decayCurveStoppingSpec != null && message.hasOwnProperty("decayCurveStoppingSpec")) {
                                 object.decayCurveStoppingSpec = $root.google.cloud.aiplatform.v1.StudySpec.DecayCurveAutomatedStoppingSpec.toObject(message.decayCurveStoppingSpec, options);
                                 if (options.oneofs)
@@ -57869,9 +58033,9 @@
                                     object.automatedStoppingSpec = "medianAutomatedStoppingSpec";
                             }
                             if (message.observationNoise != null && message.hasOwnProperty("observationNoise"))
-                                object.observationNoise = options.enums === String ? $root.google.cloud.aiplatform.v1.StudySpec.ObservationNoise[message.observationNoise] : message.observationNoise;
+                                object.observationNoise = options.enums === String ? $root.google.cloud.aiplatform.v1.StudySpec.ObservationNoise[message.observationNoise] === undefined ? message.observationNoise : $root.google.cloud.aiplatform.v1.StudySpec.ObservationNoise[message.observationNoise] : message.observationNoise;
                             if (message.measurementSelectionType != null && message.hasOwnProperty("measurementSelectionType"))
-                                object.measurementSelectionType = options.enums === String ? $root.google.cloud.aiplatform.v1.StudySpec.MeasurementSelectionType[message.measurementSelectionType] : message.measurementSelectionType;
+                                object.measurementSelectionType = options.enums === String ? $root.google.cloud.aiplatform.v1.StudySpec.MeasurementSelectionType[message.measurementSelectionType] === undefined ? message.measurementSelectionType : $root.google.cloud.aiplatform.v1.StudySpec.MeasurementSelectionType[message.measurementSelectionType] : message.measurementSelectionType;
                             if (message.convexAutomatedStoppingSpec != null && message.hasOwnProperty("convexAutomatedStoppingSpec")) {
                                 object.convexAutomatedStoppingSpec = $root.google.cloud.aiplatform.v1.StudySpec.ConvexAutomatedStoppingSpec.toObject(message.convexAutomatedStoppingSpec, options);
                                 if (options.oneofs)
@@ -58082,6 +58246,12 @@
                                 if (object.metricId != null)
                                     message.metricId = String(object.metricId);
                                 switch (object.goal) {
+                                default:
+                                    if (typeof object.goal === "number") {
+                                        message.goal = object.goal;
+                                        break;
+                                    }
+                                    break;
                                 case "GOAL_TYPE_UNSPECIFIED":
                                 case 0:
                                     message.goal = 0;
@@ -58118,7 +58288,7 @@
                                 if (message.metricId != null && message.hasOwnProperty("metricId"))
                                     object.metricId = message.metricId;
                                 if (message.goal != null && message.hasOwnProperty("goal"))
-                                    object.goal = options.enums === String ? $root.google.cloud.aiplatform.v1.StudySpec.MetricSpec.GoalType[message.goal] : message.goal;
+                                    object.goal = options.enums === String ? $root.google.cloud.aiplatform.v1.StudySpec.MetricSpec.GoalType[message.goal] === undefined ? message.goal : $root.google.cloud.aiplatform.v1.StudySpec.MetricSpec.GoalType[message.goal] : message.goal;
                                 return object;
                             };
     
@@ -58505,6 +58675,12 @@
                                 if (object.parameterId != null)
                                     message.parameterId = String(object.parameterId);
                                 switch (object.scaleType) {
+                                default:
+                                    if (typeof object.scaleType === "number") {
+                                        message.scaleType = object.scaleType;
+                                        break;
+                                    }
+                                    break;
                                 case "SCALE_TYPE_UNSPECIFIED":
                                 case 0:
                                     message.scaleType = 0;
@@ -58577,7 +58753,7 @@
                                         object.parameterValueSpec = "discreteValueSpec";
                                 }
                                 if (message.scaleType != null && message.hasOwnProperty("scaleType"))
-                                    object.scaleType = options.enums === String ? $root.google.cloud.aiplatform.v1.StudySpec.ParameterSpec.ScaleType[message.scaleType] : message.scaleType;
+                                    object.scaleType = options.enums === String ? $root.google.cloud.aiplatform.v1.StudySpec.ParameterSpec.ScaleType[message.scaleType] === undefined ? message.scaleType : $root.google.cloud.aiplatform.v1.StudySpec.ParameterSpec.ScaleType[message.scaleType] : message.scaleType;
                                 if (message.conditionalParameterSpecs && message.conditionalParameterSpecs.length) {
                                     object.conditionalParameterSpecs = [];
                                     for (var j = 0; j < message.conditionalParameterSpecs.length; ++j)
@@ -62506,6 +62682,12 @@
                                 message.indexStats = $root.google.cloud.aiplatform.v1.IndexStats.fromObject(object.indexStats);
                             }
                             switch (object.indexUpdateMethod) {
+                            default:
+                                if (typeof object.indexUpdateMethod === "number") {
+                                    message.indexUpdateMethod = object.indexUpdateMethod;
+                                    break;
+                                }
+                                break;
                             case "INDEX_UPDATE_METHOD_UNSPECIFIED":
                             case 0:
                                 message.indexUpdateMethod = 0;
@@ -62581,7 +62763,7 @@
                             if (message.indexStats != null && message.hasOwnProperty("indexStats"))
                                 object.indexStats = $root.google.cloud.aiplatform.v1.IndexStats.toObject(message.indexStats, options);
                             if (message.indexUpdateMethod != null && message.hasOwnProperty("indexUpdateMethod"))
-                                object.indexUpdateMethod = options.enums === String ? $root.google.cloud.aiplatform.v1.Index.IndexUpdateMethod[message.indexUpdateMethod] : message.indexUpdateMethod;
+                                object.indexUpdateMethod = options.enums === String ? $root.google.cloud.aiplatform.v1.Index.IndexUpdateMethod[message.indexUpdateMethod] === undefined ? message.indexUpdateMethod : $root.google.cloud.aiplatform.v1.Index.IndexUpdateMethod[message.indexUpdateMethod] : message.indexUpdateMethod;
                             return object;
                         };
     
@@ -72741,6 +72923,12 @@
                                     return object;
                                 var message = new $root.google.cloud.aiplatform.v1.NearestNeighborSearchOperationMetadata.RecordError();
                                 switch (object.errorType) {
+                                default:
+                                    if (typeof object.errorType === "number") {
+                                        message.errorType = object.errorType;
+                                        break;
+                                    }
+                                    break;
                                 case "ERROR_TYPE_UNSPECIFIED":
                                 case 0:
                                     message.errorType = 0;
@@ -72806,7 +72994,7 @@
                                     object.rawRecord = "";
                                 }
                                 if (message.errorType != null && message.hasOwnProperty("errorType"))
-                                    object.errorType = options.enums === String ? $root.google.cloud.aiplatform.v1.NearestNeighborSearchOperationMetadata.RecordError.RecordErrorType[message.errorType] : message.errorType;
+                                    object.errorType = options.enums === String ? $root.google.cloud.aiplatform.v1.NearestNeighborSearchOperationMetadata.RecordError.RecordErrorType[message.errorType] === undefined ? message.errorType : $root.google.cloud.aiplatform.v1.NearestNeighborSearchOperationMetadata.RecordError.RecordErrorType[message.errorType] : message.errorType;
                                 if (message.errorMessage != null && message.hasOwnProperty("errorMessage"))
                                     object.errorMessage = message.errorMessage;
                                 if (message.sourceGcsUri != null && message.hasOwnProperty("sourceGcsUri"))
@@ -80543,6 +80731,12 @@
                                     return object;
                                 var message = new $root.google.cloud.aiplatform.v1.SearchModelDeploymentMonitoringStatsAnomaliesRequest.StatsAnomaliesObjective();
                                 switch (object.type) {
+                                default:
+                                    if (typeof object.type === "number") {
+                                        message.type = object.type;
+                                        break;
+                                    }
+                                    break;
                                 case "MODEL_DEPLOYMENT_MONITORING_OBJECTIVE_TYPE_UNSPECIFIED":
                                 case 0:
                                     message.type = 0;
@@ -80587,7 +80781,7 @@
                                     object.topFeatureCount = 0;
                                 }
                                 if (message.type != null && message.hasOwnProperty("type"))
-                                    object.type = options.enums === String ? $root.google.cloud.aiplatform.v1.ModelDeploymentMonitoringObjectiveType[message.type] : message.type;
+                                    object.type = options.enums === String ? $root.google.cloud.aiplatform.v1.ModelDeploymentMonitoringObjectiveType[message.type] === undefined ? message.type : $root.google.cloud.aiplatform.v1.ModelDeploymentMonitoringObjectiveType[message.type] : message.type;
                                 if (message.topFeatureCount != null && message.hasOwnProperty("topFeatureCount"))
                                     object.topFeatureCount = message.topFeatureCount;
                                 return object;
@@ -83342,6 +83536,12 @@
                             if (object.endpoint != null)
                                 message.endpoint = String(object.endpoint);
                             switch (object.state) {
+                            default:
+                                if (typeof object.state === "number") {
+                                    message.state = object.state;
+                                    break;
+                                }
+                                break;
                             case "JOB_STATE_UNSPECIFIED":
                             case 0:
                                 message.state = 0;
@@ -83388,6 +83588,12 @@
                                 break;
                             }
                             switch (object.scheduleState) {
+                            default:
+                                if (typeof object.scheduleState === "number") {
+                                    message.scheduleState = object.scheduleState;
+                                    break;
+                                }
+                                break;
                             case "MONITORING_SCHEDULE_STATE_UNSPECIFIED":
                             case 0:
                                 message.scheduleState = 0;
@@ -83549,9 +83755,9 @@
                             if (message.endpoint != null && message.hasOwnProperty("endpoint"))
                                 object.endpoint = message.endpoint;
                             if (message.state != null && message.hasOwnProperty("state"))
-                                object.state = options.enums === String ? $root.google.cloud.aiplatform.v1.JobState[message.state] : message.state;
+                                object.state = options.enums === String ? $root.google.cloud.aiplatform.v1.JobState[message.state] === undefined ? message.state : $root.google.cloud.aiplatform.v1.JobState[message.state] : message.state;
                             if (message.scheduleState != null && message.hasOwnProperty("scheduleState"))
-                                object.scheduleState = options.enums === String ? $root.google.cloud.aiplatform.v1.ModelDeploymentMonitoringJob.MonitoringScheduleState[message.scheduleState] : message.scheduleState;
+                                object.scheduleState = options.enums === String ? $root.google.cloud.aiplatform.v1.ModelDeploymentMonitoringJob.MonitoringScheduleState[message.scheduleState] === undefined ? message.scheduleState : $root.google.cloud.aiplatform.v1.ModelDeploymentMonitoringJob.MonitoringScheduleState[message.scheduleState] : message.scheduleState;
                             if (message.modelDeploymentMonitoringObjectiveConfigs && message.modelDeploymentMonitoringObjectiveConfigs.length) {
                                 object.modelDeploymentMonitoringObjectiveConfigs = [];
                                 for (var j = 0; j < message.modelDeploymentMonitoringObjectiveConfigs.length; ++j)
@@ -84083,6 +84289,12 @@
                                 return object;
                             var message = new $root.google.cloud.aiplatform.v1.ModelDeploymentMonitoringBigQueryTable();
                             switch (object.logSource) {
+                            default:
+                                if (typeof object.logSource === "number") {
+                                    message.logSource = object.logSource;
+                                    break;
+                                }
+                                break;
                             case "LOG_SOURCE_UNSPECIFIED":
                             case 0:
                                 message.logSource = 0;
@@ -84097,6 +84309,12 @@
                                 break;
                             }
                             switch (object.logType) {
+                            default:
+                                if (typeof object.logType === "number") {
+                                    message.logType = object.logType;
+                                    break;
+                                }
+                                break;
                             case "LOG_TYPE_UNSPECIFIED":
                             case 0:
                                 message.logType = 0;
@@ -84134,9 +84352,9 @@
                                 object.bigqueryTablePath = "";
                             }
                             if (message.logSource != null && message.hasOwnProperty("logSource"))
-                                object.logSource = options.enums === String ? $root.google.cloud.aiplatform.v1.ModelDeploymentMonitoringBigQueryTable.LogSource[message.logSource] : message.logSource;
+                                object.logSource = options.enums === String ? $root.google.cloud.aiplatform.v1.ModelDeploymentMonitoringBigQueryTable.LogSource[message.logSource] === undefined ? message.logSource : $root.google.cloud.aiplatform.v1.ModelDeploymentMonitoringBigQueryTable.LogSource[message.logSource] : message.logSource;
                             if (message.logType != null && message.hasOwnProperty("logType"))
-                                object.logType = options.enums === String ? $root.google.cloud.aiplatform.v1.ModelDeploymentMonitoringBigQueryTable.LogType[message.logType] : message.logType;
+                                object.logType = options.enums === String ? $root.google.cloud.aiplatform.v1.ModelDeploymentMonitoringBigQueryTable.LogType[message.logType] === undefined ? message.logType : $root.google.cloud.aiplatform.v1.ModelDeploymentMonitoringBigQueryTable.LogType[message.logType] : message.logType;
                             if (message.bigqueryTablePath != null && message.hasOwnProperty("bigqueryTablePath"))
                                 object.bigqueryTablePath = message.bigqueryTablePath;
                             return object;
@@ -84894,6 +85112,12 @@
                                 return object;
                             var message = new $root.google.cloud.aiplatform.v1.ModelMonitoringStatsAnomalies();
                             switch (object.objective) {
+                            default:
+                                if (typeof object.objective === "number") {
+                                    message.objective = object.objective;
+                                    break;
+                                }
+                                break;
                             case "MODEL_DEPLOYMENT_MONITORING_OBJECTIVE_TYPE_UNSPECIFIED":
                             case 0:
                                 message.objective = 0;
@@ -84953,7 +85177,7 @@
                                 object.anomalyCount = 0;
                             }
                             if (message.objective != null && message.hasOwnProperty("objective"))
-                                object.objective = options.enums === String ? $root.google.cloud.aiplatform.v1.ModelDeploymentMonitoringObjectiveType[message.objective] : message.objective;
+                                object.objective = options.enums === String ? $root.google.cloud.aiplatform.v1.ModelDeploymentMonitoringObjectiveType[message.objective] === undefined ? message.objective : $root.google.cloud.aiplatform.v1.ModelDeploymentMonitoringObjectiveType[message.objective] : message.objective;
                             if (message.deployedModelId != null && message.hasOwnProperty("deployedModelId"))
                                 object.deployedModelId = message.deployedModelId;
                             if (message.anomalyCount != null && message.hasOwnProperty("anomalyCount"))
@@ -87093,6 +87317,12 @@
                                         message.bigquery = $root.google.cloud.aiplatform.v1.BigQueryDestination.fromObject(object.bigquery);
                                     }
                                     switch (object.predictionFormat) {
+                                    default:
+                                        if (typeof object.predictionFormat === "number") {
+                                            message.predictionFormat = object.predictionFormat;
+                                            break;
+                                        }
+                                        break;
                                     case "PREDICTION_FORMAT_UNSPECIFIED":
                                     case 0:
                                         message.predictionFormat = 0;
@@ -87125,7 +87355,7 @@
                                     if (options.defaults)
                                         object.predictionFormat = options.enums === String ? "PREDICTION_FORMAT_UNSPECIFIED" : 0;
                                     if (message.predictionFormat != null && message.hasOwnProperty("predictionFormat"))
-                                        object.predictionFormat = options.enums === String ? $root.google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.ExplanationConfig.ExplanationBaseline.PredictionFormat[message.predictionFormat] : message.predictionFormat;
+                                        object.predictionFormat = options.enums === String ? $root.google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.ExplanationConfig.ExplanationBaseline.PredictionFormat[message.predictionFormat] === undefined ? message.predictionFormat : $root.google.cloud.aiplatform.v1.ModelMonitoringObjectiveConfig.ExplanationConfig.ExplanationBaseline.PredictionFormat[message.predictionFormat] : message.predictionFormat;
                                     if (message.gcs != null && message.hasOwnProperty("gcs")) {
                                         object.gcs = $root.google.cloud.aiplatform.v1.GcsDestination.toObject(message.gcs, options);
                                         if (options.oneofs)
@@ -88860,6 +89090,12 @@
                             if (object.schema != null)
                                 message.schema = String(object.schema);
                             switch (object.schemaType) {
+                            default:
+                                if (typeof object.schemaType === "number") {
+                                    message.schemaType = object.schemaType;
+                                    break;
+                                }
+                                break;
                             case "METADATA_SCHEMA_TYPE_UNSPECIFIED":
                             case 0:
                                 message.schemaType = 0;
@@ -88915,7 +89151,7 @@
                             if (message.schema != null && message.hasOwnProperty("schema"))
                                 object.schema = message.schema;
                             if (message.schemaType != null && message.hasOwnProperty("schemaType"))
-                                object.schemaType = options.enums === String ? $root.google.cloud.aiplatform.v1.MetadataSchema.MetadataSchemaType[message.schemaType] : message.schemaType;
+                                object.schemaType = options.enums === String ? $root.google.cloud.aiplatform.v1.MetadataSchema.MetadataSchemaType[message.schemaType] === undefined ? message.schemaType : $root.google.cloud.aiplatform.v1.MetadataSchema.MetadataSchemaType[message.schemaType] : message.schemaType;
                             if (message.createTime != null && message.hasOwnProperty("createTime"))
                                 object.createTime = $root.google.protobuf.Timestamp.toObject(message.createTime, options);
                             if (message.description != null && message.hasOwnProperty("description"))
@@ -115815,6 +116051,12 @@
                                 message.pipelineSpec = $root.google.protobuf.Struct.fromObject(object.pipelineSpec);
                             }
                             switch (object.state) {
+                            default:
+                                if (typeof object.state === "number") {
+                                    message.state = object.state;
+                                    break;
+                                }
+                                break;
                             case "PIPELINE_STATE_UNSPECIFIED":
                             case 0:
                                 message.state = 0;
@@ -115941,7 +116183,7 @@
                             if (message.pipelineSpec != null && message.hasOwnProperty("pipelineSpec"))
                                 object.pipelineSpec = $root.google.protobuf.Struct.toObject(message.pipelineSpec, options);
                             if (message.state != null && message.hasOwnProperty("state"))
-                                object.state = options.enums === String ? $root.google.cloud.aiplatform.v1.PipelineState[message.state] : message.state;
+                                object.state = options.enums === String ? $root.google.cloud.aiplatform.v1.PipelineState[message.state] === undefined ? message.state : $root.google.cloud.aiplatform.v1.PipelineState[message.state] : message.state;
                             if (message.jobDetail != null && message.hasOwnProperty("jobDetail"))
                                 object.jobDetail = $root.google.cloud.aiplatform.v1.PipelineJobDetail.toObject(message.jobDetail, options);
                             if (message.error != null && message.hasOwnProperty("error"))
@@ -116333,6 +116575,12 @@
                                     }
                                 }
                                 switch (object.failurePolicy) {
+                                default:
+                                    if (typeof object.failurePolicy === "number") {
+                                        message.failurePolicy = object.failurePolicy;
+                                        break;
+                                    }
+                                    break;
                                 case "PIPELINE_FAILURE_POLICY_UNSPECIFIED":
                                 case 0:
                                     message.failurePolicy = 0;
@@ -116395,7 +116643,7 @@
                                         object.parameterValues[keys2[j]] = $root.google.protobuf.Value.toObject(message.parameterValues[keys2[j]], options);
                                 }
                                 if (message.failurePolicy != null && message.hasOwnProperty("failurePolicy"))
-                                    object.failurePolicy = options.enums === String ? $root.google.cloud.aiplatform.v1.PipelineFailurePolicy[message.failurePolicy] : message.failurePolicy;
+                                    object.failurePolicy = options.enums === String ? $root.google.cloud.aiplatform.v1.PipelineFailurePolicy[message.failurePolicy] === undefined ? message.failurePolicy : $root.google.cloud.aiplatform.v1.PipelineFailurePolicy[message.failurePolicy] : message.failurePolicy;
                                 if (message.inputArtifacts && (keys2 = Object.keys(message.inputArtifacts)).length) {
                                     object.inputArtifacts = {};
                                     for (var j = 0; j < keys2.length; ++j)
@@ -117643,6 +117891,12 @@
                                 message.executorDetail = $root.google.cloud.aiplatform.v1.PipelineTaskExecutorDetail.fromObject(object.executorDetail);
                             }
                             switch (object.state) {
+                            default:
+                                if (typeof object.state === "number") {
+                                    message.state = object.state;
+                                    break;
+                                }
+                                break;
                             case "STATE_UNSPECIFIED":
                             case 0:
                                 message.state = 0;
@@ -117782,7 +118036,7 @@
                             if (message.executorDetail != null && message.hasOwnProperty("executorDetail"))
                                 object.executorDetail = $root.google.cloud.aiplatform.v1.PipelineTaskExecutorDetail.toObject(message.executorDetail, options);
                             if (message.state != null && message.hasOwnProperty("state"))
-                                object.state = options.enums === String ? $root.google.cloud.aiplatform.v1.PipelineTaskDetail.State[message.state] : message.state;
+                                object.state = options.enums === String ? $root.google.cloud.aiplatform.v1.PipelineTaskDetail.State[message.state] === undefined ? message.state : $root.google.cloud.aiplatform.v1.PipelineTaskDetail.State[message.state] : message.state;
                             if (message.execution != null && message.hasOwnProperty("execution"))
                                 object.execution = $root.google.cloud.aiplatform.v1.Execution.toObject(message.execution, options);
                             if (message.error != null && message.hasOwnProperty("error"))
@@ -118045,6 +118299,12 @@
                                     message.updateTime = $root.google.protobuf.Timestamp.fromObject(object.updateTime);
                                 }
                                 switch (object.state) {
+                                default:
+                                    if (typeof object.state === "number") {
+                                        message.state = object.state;
+                                        break;
+                                    }
+                                    break;
                                 case "STATE_UNSPECIFIED":
                                 case 0:
                                     message.state = 0;
@@ -118115,7 +118375,7 @@
                                 if (message.updateTime != null && message.hasOwnProperty("updateTime"))
                                     object.updateTime = $root.google.protobuf.Timestamp.toObject(message.updateTime, options);
                                 if (message.state != null && message.hasOwnProperty("state"))
-                                    object.state = options.enums === String ? $root.google.cloud.aiplatform.v1.PipelineTaskDetail.State[message.state] : message.state;
+                                    object.state = options.enums === String ? $root.google.cloud.aiplatform.v1.PipelineTaskDetail.State[message.state] === undefined ? message.state : $root.google.cloud.aiplatform.v1.PipelineTaskDetail.State[message.state] : message.state;
                                 if (message.error != null && message.hasOwnProperty("error"))
                                     object.error = $root.google.rpc.Status.toObject(message.error, options);
                                 return object;
@@ -123133,6 +123393,12 @@
                             if (object.parentModel != null)
                                 message.parentModel = String(object.parentModel);
                             switch (object.state) {
+                            default:
+                                if (typeof object.state === "number") {
+                                    message.state = object.state;
+                                    break;
+                                }
+                                break;
                             case "PIPELINE_STATE_UNSPECIFIED":
                             case 0:
                                 message.state = 0;
@@ -123258,7 +123524,7 @@
                             if (message.modelToUpload != null && message.hasOwnProperty("modelToUpload"))
                                 object.modelToUpload = $root.google.cloud.aiplatform.v1.Model.toObject(message.modelToUpload, options);
                             if (message.state != null && message.hasOwnProperty("state"))
-                                object.state = options.enums === String ? $root.google.cloud.aiplatform.v1.PipelineState[message.state] : message.state;
+                                object.state = options.enums === String ? $root.google.cloud.aiplatform.v1.PipelineState[message.state] === undefined ? message.state : $root.google.cloud.aiplatform.v1.PipelineState[message.state] : message.state;
                             if (message.error != null && message.hasOwnProperty("error"))
                                 object.error = $root.google.rpc.Status.toObject(message.error, options);
                             if (message.createTime != null && message.hasOwnProperty("createTime"))
@@ -134259,6 +134525,12 @@
                                             return object;
                                         var message = new $root.google.cloud.aiplatform.v1.schema.trainingjob.definition.AutoMlImageClassificationInputs();
                                         switch (object.modelType) {
+                                        default:
+                                            if (typeof object.modelType === "number") {
+                                                message.modelType = object.modelType;
+                                                break;
+                                            }
+                                            break;
                                         case "MODEL_TYPE_UNSPECIFIED":
                                         case 0:
                                             message.modelType = 0;
@@ -134323,7 +134595,7 @@
                                             object.multiLabel = false;
                                         }
                                         if (message.modelType != null && message.hasOwnProperty("modelType"))
-                                            object.modelType = options.enums === String ? $root.google.cloud.aiplatform.v1.schema.trainingjob.definition.AutoMlImageClassificationInputs.ModelType[message.modelType] : message.modelType;
+                                            object.modelType = options.enums === String ? $root.google.cloud.aiplatform.v1.schema.trainingjob.definition.AutoMlImageClassificationInputs.ModelType[message.modelType] === undefined ? message.modelType : $root.google.cloud.aiplatform.v1.schema.trainingjob.definition.AutoMlImageClassificationInputs.ModelType[message.modelType] : message.modelType;
                                         if (message.baseModelId != null && message.hasOwnProperty("baseModelId"))
                                             object.baseModelId = message.baseModelId;
                                         if (message.budgetMilliNodeHours != null && message.hasOwnProperty("budgetMilliNodeHours"))
@@ -134570,6 +134842,12 @@
                                             else if (typeof object.costMilliNodeHours === "object")
                                                 message.costMilliNodeHours = new $util.LongBits(object.costMilliNodeHours.low >>> 0, object.costMilliNodeHours.high >>> 0).toNumber();
                                         switch (object.successfulStopReason) {
+                                        default:
+                                            if (typeof object.successfulStopReason === "number") {
+                                                message.successfulStopReason = object.successfulStopReason;
+                                                break;
+                                            }
+                                            break;
                                         case "SUCCESSFUL_STOP_REASON_UNSPECIFIED":
                                         case 0:
                                             message.successfulStopReason = 0;
@@ -134613,7 +134891,7 @@
                                             else
                                                 object.costMilliNodeHours = options.longs === String ? $util.Long.prototype.toString.call(message.costMilliNodeHours) : options.longs === Number ? new $util.LongBits(message.costMilliNodeHours.low >>> 0, message.costMilliNodeHours.high >>> 0).toNumber() : message.costMilliNodeHours;
                                         if (message.successfulStopReason != null && message.hasOwnProperty("successfulStopReason"))
-                                            object.successfulStopReason = options.enums === String ? $root.google.cloud.aiplatform.v1.schema.trainingjob.definition.AutoMlImageClassificationMetadata.SuccessfulStopReason[message.successfulStopReason] : message.successfulStopReason;
+                                            object.successfulStopReason = options.enums === String ? $root.google.cloud.aiplatform.v1.schema.trainingjob.definition.AutoMlImageClassificationMetadata.SuccessfulStopReason[message.successfulStopReason] === undefined ? message.successfulStopReason : $root.google.cloud.aiplatform.v1.schema.trainingjob.definition.AutoMlImageClassificationMetadata.SuccessfulStopReason[message.successfulStopReason] : message.successfulStopReason;
                                         return object;
                                     };
     
@@ -135094,6 +135372,12 @@
                                             return object;
                                         var message = new $root.google.cloud.aiplatform.v1.schema.trainingjob.definition.AutoMlImageObjectDetectionInputs();
                                         switch (object.modelType) {
+                                        default:
+                                            if (typeof object.modelType === "number") {
+                                                message.modelType = object.modelType;
+                                                break;
+                                            }
+                                            break;
                                         case "MODEL_TYPE_UNSPECIFIED":
                                         case 0:
                                             message.modelType = 0;
@@ -135156,7 +135440,7 @@
                                             object.disableEarlyStopping = false;
                                         }
                                         if (message.modelType != null && message.hasOwnProperty("modelType"))
-                                            object.modelType = options.enums === String ? $root.google.cloud.aiplatform.v1.schema.trainingjob.definition.AutoMlImageObjectDetectionInputs.ModelType[message.modelType] : message.modelType;
+                                            object.modelType = options.enums === String ? $root.google.cloud.aiplatform.v1.schema.trainingjob.definition.AutoMlImageObjectDetectionInputs.ModelType[message.modelType] === undefined ? message.modelType : $root.google.cloud.aiplatform.v1.schema.trainingjob.definition.AutoMlImageObjectDetectionInputs.ModelType[message.modelType] : message.modelType;
                                         if (message.budgetMilliNodeHours != null && message.hasOwnProperty("budgetMilliNodeHours"))
                                             if (typeof message.budgetMilliNodeHours === "number")
                                                 object.budgetMilliNodeHours = options.longs === String ? String(message.budgetMilliNodeHours) : message.budgetMilliNodeHours;
@@ -135401,6 +135685,12 @@
                                             else if (typeof object.costMilliNodeHours === "object")
                                                 message.costMilliNodeHours = new $util.LongBits(object.costMilliNodeHours.low >>> 0, object.costMilliNodeHours.high >>> 0).toNumber();
                                         switch (object.successfulStopReason) {
+                                        default:
+                                            if (typeof object.successfulStopReason === "number") {
+                                                message.successfulStopReason = object.successfulStopReason;
+                                                break;
+                                            }
+                                            break;
                                         case "SUCCESSFUL_STOP_REASON_UNSPECIFIED":
                                         case 0:
                                             message.successfulStopReason = 0;
@@ -135444,7 +135734,7 @@
                                             else
                                                 object.costMilliNodeHours = options.longs === String ? $util.Long.prototype.toString.call(message.costMilliNodeHours) : options.longs === Number ? new $util.LongBits(message.costMilliNodeHours.low >>> 0, message.costMilliNodeHours.high >>> 0).toNumber() : message.costMilliNodeHours;
                                         if (message.successfulStopReason != null && message.hasOwnProperty("successfulStopReason"))
-                                            object.successfulStopReason = options.enums === String ? $root.google.cloud.aiplatform.v1.schema.trainingjob.definition.AutoMlImageObjectDetectionMetadata.SuccessfulStopReason[message.successfulStopReason] : message.successfulStopReason;
+                                            object.successfulStopReason = options.enums === String ? $root.google.cloud.aiplatform.v1.schema.trainingjob.definition.AutoMlImageObjectDetectionMetadata.SuccessfulStopReason[message.successfulStopReason] === undefined ? message.successfulStopReason : $root.google.cloud.aiplatform.v1.schema.trainingjob.definition.AutoMlImageObjectDetectionMetadata.SuccessfulStopReason[message.successfulStopReason] : message.successfulStopReason;
                                         return object;
                                     };
     
@@ -135923,6 +136213,12 @@
                                             return object;
                                         var message = new $root.google.cloud.aiplatform.v1.schema.trainingjob.definition.AutoMlImageSegmentationInputs();
                                         switch (object.modelType) {
+                                        default:
+                                            if (typeof object.modelType === "number") {
+                                                message.modelType = object.modelType;
+                                                break;
+                                            }
+                                            break;
                                         case "MODEL_TYPE_UNSPECIFIED":
                                         case 0:
                                             message.modelType = 0;
@@ -135977,7 +136273,7 @@
                                             object.baseModelId = "";
                                         }
                                         if (message.modelType != null && message.hasOwnProperty("modelType"))
-                                            object.modelType = options.enums === String ? $root.google.cloud.aiplatform.v1.schema.trainingjob.definition.AutoMlImageSegmentationInputs.ModelType[message.modelType] : message.modelType;
+                                            object.modelType = options.enums === String ? $root.google.cloud.aiplatform.v1.schema.trainingjob.definition.AutoMlImageSegmentationInputs.ModelType[message.modelType] === undefined ? message.modelType : $root.google.cloud.aiplatform.v1.schema.trainingjob.definition.AutoMlImageSegmentationInputs.ModelType[message.modelType] : message.modelType;
                                         if (message.budgetMilliNodeHours != null && message.hasOwnProperty("budgetMilliNodeHours"))
                                             if (typeof message.budgetMilliNodeHours === "number")
                                                 object.budgetMilliNodeHours = options.longs === String ? String(message.budgetMilliNodeHours) : message.budgetMilliNodeHours;
@@ -136218,6 +136514,12 @@
                                             else if (typeof object.costMilliNodeHours === "object")
                                                 message.costMilliNodeHours = new $util.LongBits(object.costMilliNodeHours.low >>> 0, object.costMilliNodeHours.high >>> 0).toNumber();
                                         switch (object.successfulStopReason) {
+                                        default:
+                                            if (typeof object.successfulStopReason === "number") {
+                                                message.successfulStopReason = object.successfulStopReason;
+                                                break;
+                                            }
+                                            break;
                                         case "SUCCESSFUL_STOP_REASON_UNSPECIFIED":
                                         case 0:
                                             message.successfulStopReason = 0;
@@ -136261,7 +136563,7 @@
                                             else
                                                 object.costMilliNodeHours = options.longs === String ? $util.Long.prototype.toString.call(message.costMilliNodeHours) : options.longs === Number ? new $util.LongBits(message.costMilliNodeHours.low >>> 0, message.costMilliNodeHours.high >>> 0).toNumber() : message.costMilliNodeHours;
                                         if (message.successfulStopReason != null && message.hasOwnProperty("successfulStopReason"))
-                                            object.successfulStopReason = options.enums === String ? $root.google.cloud.aiplatform.v1.schema.trainingjob.definition.AutoMlImageSegmentationMetadata.SuccessfulStopReason[message.successfulStopReason] : message.successfulStopReason;
+                                            object.successfulStopReason = options.enums === String ? $root.google.cloud.aiplatform.v1.schema.trainingjob.definition.AutoMlImageSegmentationMetadata.SuccessfulStopReason[message.successfulStopReason] === undefined ? message.successfulStopReason : $root.google.cloud.aiplatform.v1.schema.trainingjob.definition.AutoMlImageSegmentationMetadata.SuccessfulStopReason[message.successfulStopReason] : message.successfulStopReason;
                                         return object;
                                     };
     
@@ -141270,6 +141572,12 @@
                                             return object;
                                         var message = new $root.google.cloud.aiplatform.v1.schema.trainingjob.definition.AutoMlVideoActionRecognitionInputs();
                                         switch (object.modelType) {
+                                        default:
+                                            if (typeof object.modelType === "number") {
+                                                message.modelType = object.modelType;
+                                                break;
+                                            }
+                                            break;
                                         case "MODEL_TYPE_UNSPECIFIED":
                                         case 0:
                                             message.modelType = 0;
@@ -141310,7 +141618,7 @@
                                         if (options.defaults)
                                             object.modelType = options.enums === String ? "MODEL_TYPE_UNSPECIFIED" : 0;
                                         if (message.modelType != null && message.hasOwnProperty("modelType"))
-                                            object.modelType = options.enums === String ? $root.google.cloud.aiplatform.v1.schema.trainingjob.definition.AutoMlVideoActionRecognitionInputs.ModelType[message.modelType] : message.modelType;
+                                            object.modelType = options.enums === String ? $root.google.cloud.aiplatform.v1.schema.trainingjob.definition.AutoMlVideoActionRecognitionInputs.ModelType[message.modelType] === undefined ? message.modelType : $root.google.cloud.aiplatform.v1.schema.trainingjob.definition.AutoMlVideoActionRecognitionInputs.ModelType[message.modelType] : message.modelType;
                                         return object;
                                     };
     
@@ -141728,6 +142036,12 @@
                                             return object;
                                         var message = new $root.google.cloud.aiplatform.v1.schema.trainingjob.definition.AutoMlVideoClassificationInputs();
                                         switch (object.modelType) {
+                                        default:
+                                            if (typeof object.modelType === "number") {
+                                                message.modelType = object.modelType;
+                                                break;
+                                            }
+                                            break;
                                         case "MODEL_TYPE_UNSPECIFIED":
                                         case 0:
                                             message.modelType = 0;
@@ -141764,7 +142078,7 @@
                                         if (options.defaults)
                                             object.modelType = options.enums === String ? "MODEL_TYPE_UNSPECIFIED" : 0;
                                         if (message.modelType != null && message.hasOwnProperty("modelType"))
-                                            object.modelType = options.enums === String ? $root.google.cloud.aiplatform.v1.schema.trainingjob.definition.AutoMlVideoClassificationInputs.ModelType[message.modelType] : message.modelType;
+                                            object.modelType = options.enums === String ? $root.google.cloud.aiplatform.v1.schema.trainingjob.definition.AutoMlVideoClassificationInputs.ModelType[message.modelType] === undefined ? message.modelType : $root.google.cloud.aiplatform.v1.schema.trainingjob.definition.AutoMlVideoClassificationInputs.ModelType[message.modelType] : message.modelType;
                                         return object;
                                     };
     
@@ -142183,6 +142497,12 @@
                                             return object;
                                         var message = new $root.google.cloud.aiplatform.v1.schema.trainingjob.definition.AutoMlVideoObjectTrackingInputs();
                                         switch (object.modelType) {
+                                        default:
+                                            if (typeof object.modelType === "number") {
+                                                message.modelType = object.modelType;
+                                                break;
+                                            }
+                                            break;
                                         case "MODEL_TYPE_UNSPECIFIED":
                                         case 0:
                                             message.modelType = 0;
@@ -142231,7 +142551,7 @@
                                         if (options.defaults)
                                             object.modelType = options.enums === String ? "MODEL_TYPE_UNSPECIFIED" : 0;
                                         if (message.modelType != null && message.hasOwnProperty("modelType"))
-                                            object.modelType = options.enums === String ? $root.google.cloud.aiplatform.v1.schema.trainingjob.definition.AutoMlVideoObjectTrackingInputs.ModelType[message.modelType] : message.modelType;
+                                            object.modelType = options.enums === String ? $root.google.cloud.aiplatform.v1.schema.trainingjob.definition.AutoMlVideoObjectTrackingInputs.ModelType[message.modelType] === undefined ? message.modelType : $root.google.cloud.aiplatform.v1.schema.trainingjob.definition.AutoMlVideoObjectTrackingInputs.ModelType[message.modelType] : message.modelType;
                                         return object;
                                     };
     
@@ -145398,6 +145718,12 @@
                             if (object.tensorboardTimeSeriesId != null)
                                 message.tensorboardTimeSeriesId = String(object.tensorboardTimeSeriesId);
                             switch (object.valueType) {
+                            default:
+                                if (typeof object.valueType === "number") {
+                                    message.valueType = object.valueType;
+                                    break;
+                                }
+                                break;
                             case "VALUE_TYPE_UNSPECIFIED":
                             case 0:
                                 message.valueType = 0;
@@ -145450,7 +145776,7 @@
                             if (message.tensorboardTimeSeriesId != null && message.hasOwnProperty("tensorboardTimeSeriesId"))
                                 object.tensorboardTimeSeriesId = message.tensorboardTimeSeriesId;
                             if (message.valueType != null && message.hasOwnProperty("valueType"))
-                                object.valueType = options.enums === String ? $root.google.cloud.aiplatform.v1.TensorboardTimeSeries.ValueType[message.valueType] : message.valueType;
+                                object.valueType = options.enums === String ? $root.google.cloud.aiplatform.v1.TensorboardTimeSeries.ValueType[message.valueType] === undefined ? message.valueType : $root.google.cloud.aiplatform.v1.TensorboardTimeSeries.ValueType[message.valueType] : message.valueType;
                             if (message.values && message.values.length) {
                                 object.values = [];
                                 for (var j = 0; j < message.values.length; ++j)
@@ -147082,6 +147408,12 @@
                             if (object.description != null)
                                 message.description = String(object.description);
                             switch (object.valueType) {
+                            default:
+                                if (typeof object.valueType === "number") {
+                                    message.valueType = object.valueType;
+                                    break;
+                                }
+                                break;
                             case "VALUE_TYPE_UNSPECIFIED":
                             case 0:
                                 message.valueType = 0;
@@ -147164,7 +147496,7 @@
                             if (message.description != null && message.hasOwnProperty("description"))
                                 object.description = message.description;
                             if (message.valueType != null && message.hasOwnProperty("valueType"))
-                                object.valueType = options.enums === String ? $root.google.cloud.aiplatform.v1.TensorboardTimeSeries.ValueType[message.valueType] : message.valueType;
+                                object.valueType = options.enums === String ? $root.google.cloud.aiplatform.v1.TensorboardTimeSeries.ValueType[message.valueType] === undefined ? message.valueType : $root.google.cloud.aiplatform.v1.TensorboardTimeSeries.ValueType[message.valueType] : message.valueType;
                             if (message.createTime != null && message.hasOwnProperty("createTime"))
                                 object.createTime = $root.google.protobuf.Timestamp.toObject(message.createTime, options);
                             if (message.updateTime != null && message.hasOwnProperty("updateTime"))
@@ -161645,6 +161977,12 @@
                                 }
                             }
                             switch (object.studyState) {
+                            default:
+                                if (typeof object.studyState === "number") {
+                                    message.studyState = object.studyState;
+                                    break;
+                                }
+                                break;
                             case "STATE_UNSPECIFIED":
                             case 0:
                                 message.studyState = 0;
@@ -161701,7 +162039,7 @@
                                     object.trials[j] = $root.google.cloud.aiplatform.v1.Trial.toObject(message.trials[j], options);
                             }
                             if (message.studyState != null && message.hasOwnProperty("studyState"))
-                                object.studyState = options.enums === String ? $root.google.cloud.aiplatform.v1.Study.State[message.studyState] : message.studyState;
+                                object.studyState = options.enums === String ? $root.google.cloud.aiplatform.v1.Study.State[message.studyState] === undefined ? message.studyState : $root.google.cloud.aiplatform.v1.Study.State[message.studyState] : message.studyState;
                             if (message.startTime != null && message.hasOwnProperty("startTime"))
                                 object.startTime = $root.google.protobuf.Timestamp.toObject(message.startTime, options);
                             if (message.endTime != null && message.hasOwnProperty("endTime"))
@@ -166359,6 +166697,12 @@
                                 message.updateTime = $root.google.protobuf.Timestamp.fromObject(object.updateTime);
                             }
                             switch (object.state) {
+                            default:
+                                if (typeof object.state === "number") {
+                                    message.state = object.state;
+                                    break;
+                                }
+                                break;
                             case "STATE_UNSPECIFIED":
                             case 0:
                                 message.state = 0;
@@ -166433,7 +166777,7 @@
                             if (message.updateTime != null && message.hasOwnProperty("updateTime"))
                                 object.updateTime = $root.google.protobuf.Timestamp.toObject(message.updateTime, options);
                             if (message.state != null && message.hasOwnProperty("state"))
-                                object.state = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.Artifact.State[message.state] : message.state;
+                                object.state = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.Artifact.State[message.state] === undefined ? message.state : $root.google.cloud.aiplatform.v1beta1.Artifact.State[message.state] : message.state;
                             if (message.schemaTitle != null && message.hasOwnProperty("schemaTitle"))
                                 object.schemaTitle = message.schemaTitle;
                             if (message.schemaVersion != null && message.hasOwnProperty("schemaVersion"))
@@ -167274,6 +167618,12 @@
                                 message.outputInfo = $root.google.cloud.aiplatform.v1beta1.BatchPredictionJob.OutputInfo.fromObject(object.outputInfo);
                             }
                             switch (object.state) {
+                            default:
+                                if (typeof object.state === "number") {
+                                    message.state = object.state;
+                                    break;
+                                }
+                                break;
                             case "JOB_STATE_UNSPECIFIED":
                             case 0:
                                 message.state = 0;
@@ -167464,7 +167814,7 @@
                             if (message.outputInfo != null && message.hasOwnProperty("outputInfo"))
                                 object.outputInfo = $root.google.cloud.aiplatform.v1beta1.BatchPredictionJob.OutputInfo.toObject(message.outputInfo, options);
                             if (message.state != null && message.hasOwnProperty("state"))
-                                object.state = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.JobState[message.state] : message.state;
+                                object.state = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.JobState[message.state] === undefined ? message.state : $root.google.cloud.aiplatform.v1beta1.JobState[message.state] : message.state;
                             if (message.error != null && message.hasOwnProperty("error"))
                                 object.error = $root.google.rpc.Status.toObject(message.error, options);
                             if (message.partialFailures && message.partialFailures.length) {
@@ -172804,6 +173154,12 @@
                                 return object;
                             var message = new $root.google.cloud.aiplatform.v1beta1.Presets();
                             switch (object.query) {
+                            default:
+                                if (typeof object.query === "number") {
+                                    message.query = object.query;
+                                    break;
+                                }
+                                break;
                             case "PRECISE":
                             case 0:
                                 message.query = 0;
@@ -172814,6 +173170,12 @@
                                 break;
                             }
                             switch (object.modality) {
+                            default:
+                                if (typeof object.modality === "number") {
+                                    message.modality = object.modality;
+                                    break;
+                                }
+                                break;
                             case "MODALITY_UNSPECIFIED":
                             case 0:
                                 message.modality = 0;
@@ -172850,12 +173212,12 @@
                             if (options.defaults)
                                 object.modality = options.enums === String ? "MODALITY_UNSPECIFIED" : 0;
                             if (message.query != null && message.hasOwnProperty("query")) {
-                                object.query = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.Presets.Query[message.query] : message.query;
+                                object.query = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.Presets.Query[message.query] === undefined ? message.query : $root.google.cloud.aiplatform.v1beta1.Presets.Query[message.query] : message.query;
                                 if (options.oneofs)
                                     object._query = "query";
                             }
                             if (message.modality != null && message.hasOwnProperty("modality"))
-                                object.modality = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.Presets.Modality[message.modality] : message.modality;
+                                object.modality = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.Presets.Modality[message.modality] === undefined ? message.modality : $root.google.cloud.aiplatform.v1beta1.Presets.Modality[message.modality] : message.modality;
                             return object;
                         };
     
@@ -173908,6 +174270,12 @@
                             if (object.returnEmbeddings != null)
                                 message.returnEmbeddings = Boolean(object.returnEmbeddings);
                             switch (object.dataFormat) {
+                            default:
+                                if (typeof object.dataFormat === "number") {
+                                    message.dataFormat = object.dataFormat;
+                                    break;
+                                }
+                                break;
                             case "DATA_FORMAT_UNSPECIFIED":
                             case 0:
                                 message.dataFormat = 0;
@@ -173957,7 +174325,7 @@
                             if (message.returnEmbeddings != null && message.hasOwnProperty("returnEmbeddings"))
                                 object.returnEmbeddings = message.returnEmbeddings;
                             if (message.dataFormat != null && message.hasOwnProperty("dataFormat"))
-                                object.dataFormat = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.ExamplesOverride.DataFormat[message.dataFormat] : message.dataFormat;
+                                object.dataFormat = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.ExamplesOverride.DataFormat[message.dataFormat] === undefined ? message.dataFormat : $root.google.cloud.aiplatform.v1beta1.ExamplesOverride.DataFormat[message.dataFormat] : message.dataFormat;
                             return object;
                         };
     
@@ -175046,6 +175414,12 @@
                                 if (object.inputTensorName != null)
                                     message.inputTensorName = String(object.inputTensorName);
                                 switch (object.encoding) {
+                                default:
+                                    if (typeof object.encoding === "number") {
+                                        message.encoding = object.encoding;
+                                        break;
+                                    }
+                                    break;
                                 case "ENCODING_UNSPECIFIED":
                                 case 0:
                                     message.encoding = 0;
@@ -175152,7 +175526,7 @@
                                 if (message.inputTensorName != null && message.hasOwnProperty("inputTensorName"))
                                     object.inputTensorName = message.inputTensorName;
                                 if (message.encoding != null && message.hasOwnProperty("encoding"))
-                                    object.encoding = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.ExplanationMetadata.InputMetadata.Encoding[message.encoding] : message.encoding;
+                                    object.encoding = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.ExplanationMetadata.InputMetadata.Encoding[message.encoding] === undefined ? message.encoding : $root.google.cloud.aiplatform.v1beta1.ExplanationMetadata.InputMetadata.Encoding[message.encoding] : message.encoding;
                                 if (message.modality != null && message.hasOwnProperty("modality"))
                                     object.modality = message.modality;
                                 if (message.featureValueDomain != null && message.hasOwnProperty("featureValueDomain"))
@@ -175750,6 +176124,12 @@
                                         return object;
                                     var message = new $root.google.cloud.aiplatform.v1beta1.ExplanationMetadata.InputMetadata.Visualization();
                                     switch (object.type) {
+                                    default:
+                                        if (typeof object.type === "number") {
+                                            message.type = object.type;
+                                            break;
+                                        }
+                                        break;
                                     case "TYPE_UNSPECIFIED":
                                     case 0:
                                         message.type = 0;
@@ -175764,6 +176144,12 @@
                                         break;
                                     }
                                     switch (object.polarity) {
+                                    default:
+                                        if (typeof object.polarity === "number") {
+                                            message.polarity = object.polarity;
+                                            break;
+                                        }
+                                        break;
                                     case "POLARITY_UNSPECIFIED":
                                     case 0:
                                         message.polarity = 0;
@@ -175782,6 +176168,12 @@
                                         break;
                                     }
                                     switch (object.colorMap) {
+                                    default:
+                                        if (typeof object.colorMap === "number") {
+                                            message.colorMap = object.colorMap;
+                                            break;
+                                        }
+                                        break;
                                     case "COLOR_MAP_UNSPECIFIED":
                                     case 0:
                                         message.colorMap = 0;
@@ -175816,6 +176208,12 @@
                                     if (object.clipPercentLowerbound != null)
                                         message.clipPercentLowerbound = Number(object.clipPercentLowerbound);
                                     switch (object.overlayType) {
+                                    default:
+                                        if (typeof object.overlayType === "number") {
+                                            message.overlayType = object.overlayType;
+                                            break;
+                                        }
+                                        break;
                                     case "OVERLAY_TYPE_UNSPECIFIED":
                                     case 0:
                                         message.overlayType = 0;
@@ -175862,17 +176260,17 @@
                                         object.overlayType = options.enums === String ? "OVERLAY_TYPE_UNSPECIFIED" : 0;
                                     }
                                     if (message.type != null && message.hasOwnProperty("type"))
-                                        object.type = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.ExplanationMetadata.InputMetadata.Visualization.Type[message.type] : message.type;
+                                        object.type = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.ExplanationMetadata.InputMetadata.Visualization.Type[message.type] === undefined ? message.type : $root.google.cloud.aiplatform.v1beta1.ExplanationMetadata.InputMetadata.Visualization.Type[message.type] : message.type;
                                     if (message.polarity != null && message.hasOwnProperty("polarity"))
-                                        object.polarity = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.ExplanationMetadata.InputMetadata.Visualization.Polarity[message.polarity] : message.polarity;
+                                        object.polarity = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.ExplanationMetadata.InputMetadata.Visualization.Polarity[message.polarity] === undefined ? message.polarity : $root.google.cloud.aiplatform.v1beta1.ExplanationMetadata.InputMetadata.Visualization.Polarity[message.polarity] : message.polarity;
                                     if (message.colorMap != null && message.hasOwnProperty("colorMap"))
-                                        object.colorMap = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.ExplanationMetadata.InputMetadata.Visualization.ColorMap[message.colorMap] : message.colorMap;
+                                        object.colorMap = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.ExplanationMetadata.InputMetadata.Visualization.ColorMap[message.colorMap] === undefined ? message.colorMap : $root.google.cloud.aiplatform.v1beta1.ExplanationMetadata.InputMetadata.Visualization.ColorMap[message.colorMap] : message.colorMap;
                                     if (message.clipPercentUpperbound != null && message.hasOwnProperty("clipPercentUpperbound"))
                                         object.clipPercentUpperbound = options.json && !isFinite(message.clipPercentUpperbound) ? String(message.clipPercentUpperbound) : message.clipPercentUpperbound;
                                     if (message.clipPercentLowerbound != null && message.hasOwnProperty("clipPercentLowerbound"))
                                         object.clipPercentLowerbound = options.json && !isFinite(message.clipPercentLowerbound) ? String(message.clipPercentLowerbound) : message.clipPercentLowerbound;
                                     if (message.overlayType != null && message.hasOwnProperty("overlayType"))
-                                        object.overlayType = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.ExplanationMetadata.InputMetadata.Visualization.OverlayType[message.overlayType] : message.overlayType;
+                                        object.overlayType = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.ExplanationMetadata.InputMetadata.Visualization.OverlayType[message.overlayType] === undefined ? message.overlayType : $root.google.cloud.aiplatform.v1beta1.ExplanationMetadata.InputMetadata.Visualization.OverlayType[message.overlayType] : message.overlayType;
                                     return object;
                                 };
     
@@ -178388,6 +178786,12 @@
                             if (object.machineType != null)
                                 message.machineType = String(object.machineType);
                             switch (object.acceleratorType) {
+                            default:
+                                if (typeof object.acceleratorType === "number") {
+                                    message.acceleratorType = object.acceleratorType;
+                                    break;
+                                }
+                                break;
                             case "ACCELERATOR_TYPE_UNSPECIFIED":
                             case 0:
                                 message.acceleratorType = 0;
@@ -178451,7 +178855,7 @@
                             if (message.machineType != null && message.hasOwnProperty("machineType"))
                                 object.machineType = message.machineType;
                             if (message.acceleratorType != null && message.hasOwnProperty("acceleratorType"))
-                                object.acceleratorType = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.AcceleratorType[message.acceleratorType] : message.acceleratorType;
+                                object.acceleratorType = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.AcceleratorType[message.acceleratorType] === undefined ? message.acceleratorType : $root.google.cloud.aiplatform.v1beta1.AcceleratorType[message.acceleratorType] : message.acceleratorType;
                             if (message.acceleratorCount != null && message.hasOwnProperty("acceleratorCount"))
                                 object.acceleratorCount = message.acceleratorCount;
                             return object;
@@ -181041,6 +181445,12 @@
                             if (object.endpoint != null)
                                 message.endpoint = String(object.endpoint);
                             switch (object.state) {
+                            default:
+                                if (typeof object.state === "number") {
+                                    message.state = object.state;
+                                    break;
+                                }
+                                break;
                             case "JOB_STATE_UNSPECIFIED":
                             case 0:
                                 message.state = 0;
@@ -181087,6 +181497,12 @@
                                 break;
                             }
                             switch (object.scheduleState) {
+                            default:
+                                if (typeof object.scheduleState === "number") {
+                                    message.scheduleState = object.scheduleState;
+                                    break;
+                                }
+                                break;
                             case "MONITORING_SCHEDULE_STATE_UNSPECIFIED":
                             case 0:
                                 message.scheduleState = 0;
@@ -181248,9 +181664,9 @@
                             if (message.endpoint != null && message.hasOwnProperty("endpoint"))
                                 object.endpoint = message.endpoint;
                             if (message.state != null && message.hasOwnProperty("state"))
-                                object.state = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.JobState[message.state] : message.state;
+                                object.state = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.JobState[message.state] === undefined ? message.state : $root.google.cloud.aiplatform.v1beta1.JobState[message.state] : message.state;
                             if (message.scheduleState != null && message.hasOwnProperty("scheduleState"))
-                                object.scheduleState = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.ModelDeploymentMonitoringJob.MonitoringScheduleState[message.scheduleState] : message.scheduleState;
+                                object.scheduleState = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.ModelDeploymentMonitoringJob.MonitoringScheduleState[message.scheduleState] === undefined ? message.scheduleState : $root.google.cloud.aiplatform.v1beta1.ModelDeploymentMonitoringJob.MonitoringScheduleState[message.scheduleState] : message.scheduleState;
                             if (message.modelDeploymentMonitoringObjectiveConfigs && message.modelDeploymentMonitoringObjectiveConfigs.length) {
                                 object.modelDeploymentMonitoringObjectiveConfigs = [];
                                 for (var j = 0; j < message.modelDeploymentMonitoringObjectiveConfigs.length; ++j)
@@ -181782,6 +182198,12 @@
                                 return object;
                             var message = new $root.google.cloud.aiplatform.v1beta1.ModelDeploymentMonitoringBigQueryTable();
                             switch (object.logSource) {
+                            default:
+                                if (typeof object.logSource === "number") {
+                                    message.logSource = object.logSource;
+                                    break;
+                                }
+                                break;
                             case "LOG_SOURCE_UNSPECIFIED":
                             case 0:
                                 message.logSource = 0;
@@ -181796,6 +182218,12 @@
                                 break;
                             }
                             switch (object.logType) {
+                            default:
+                                if (typeof object.logType === "number") {
+                                    message.logType = object.logType;
+                                    break;
+                                }
+                                break;
                             case "LOG_TYPE_UNSPECIFIED":
                             case 0:
                                 message.logType = 0;
@@ -181833,9 +182261,9 @@
                                 object.bigqueryTablePath = "";
                             }
                             if (message.logSource != null && message.hasOwnProperty("logSource"))
-                                object.logSource = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.ModelDeploymentMonitoringBigQueryTable.LogSource[message.logSource] : message.logSource;
+                                object.logSource = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.ModelDeploymentMonitoringBigQueryTable.LogSource[message.logSource] === undefined ? message.logSource : $root.google.cloud.aiplatform.v1beta1.ModelDeploymentMonitoringBigQueryTable.LogSource[message.logSource] : message.logSource;
                             if (message.logType != null && message.hasOwnProperty("logType"))
-                                object.logType = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.ModelDeploymentMonitoringBigQueryTable.LogType[message.logType] : message.logType;
+                                object.logType = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.ModelDeploymentMonitoringBigQueryTable.LogType[message.logType] === undefined ? message.logType : $root.google.cloud.aiplatform.v1beta1.ModelDeploymentMonitoringBigQueryTable.LogType[message.logType] : message.logType;
                             if (message.bigqueryTablePath != null && message.hasOwnProperty("bigqueryTablePath"))
                                 object.bigqueryTablePath = message.bigqueryTablePath;
                             return object;
@@ -182593,6 +183021,12 @@
                                 return object;
                             var message = new $root.google.cloud.aiplatform.v1beta1.ModelMonitoringStatsAnomalies();
                             switch (object.objective) {
+                            default:
+                                if (typeof object.objective === "number") {
+                                    message.objective = object.objective;
+                                    break;
+                                }
+                                break;
                             case "MODEL_DEPLOYMENT_MONITORING_OBJECTIVE_TYPE_UNSPECIFIED":
                             case 0:
                                 message.objective = 0;
@@ -182652,7 +183086,7 @@
                                 object.anomalyCount = 0;
                             }
                             if (message.objective != null && message.hasOwnProperty("objective"))
-                                object.objective = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.ModelDeploymentMonitoringObjectiveType[message.objective] : message.objective;
+                                object.objective = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.ModelDeploymentMonitoringObjectiveType[message.objective] === undefined ? message.objective : $root.google.cloud.aiplatform.v1beta1.ModelDeploymentMonitoringObjectiveType[message.objective] : message.objective;
                             if (message.deployedModelId != null && message.hasOwnProperty("deployedModelId"))
                                 object.deployedModelId = message.deployedModelId;
                             if (message.anomalyCount != null && message.hasOwnProperty("anomalyCount"))
@@ -185449,6 +185883,12 @@
                                         message.bigquery = $root.google.cloud.aiplatform.v1beta1.BigQueryDestination.fromObject(object.bigquery);
                                     }
                                     switch (object.predictionFormat) {
+                                    default:
+                                        if (typeof object.predictionFormat === "number") {
+                                            message.predictionFormat = object.predictionFormat;
+                                            break;
+                                        }
+                                        break;
                                     case "PREDICTION_FORMAT_UNSPECIFIED":
                                     case 0:
                                         message.predictionFormat = 0;
@@ -185481,7 +185921,7 @@
                                     if (options.defaults)
                                         object.predictionFormat = options.enums === String ? "PREDICTION_FORMAT_UNSPECIFIED" : 0;
                                     if (message.predictionFormat != null && message.hasOwnProperty("predictionFormat"))
-                                        object.predictionFormat = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.ModelMonitoringObjectiveConfig.ExplanationConfig.ExplanationBaseline.PredictionFormat[message.predictionFormat] : message.predictionFormat;
+                                        object.predictionFormat = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.ModelMonitoringObjectiveConfig.ExplanationConfig.ExplanationBaseline.PredictionFormat[message.predictionFormat] === undefined ? message.predictionFormat : $root.google.cloud.aiplatform.v1beta1.ModelMonitoringObjectiveConfig.ExplanationConfig.ExplanationBaseline.PredictionFormat[message.predictionFormat] : message.predictionFormat;
                                     if (message.gcs != null && message.hasOwnProperty("gcs")) {
                                         object.gcs = $root.google.cloud.aiplatform.v1beta1.GcsDestination.toObject(message.gcs, options);
                                         if (options.oneofs)
@@ -187685,6 +188125,10 @@
                                 for (var i = 0; i < object.supportedDeploymentResourcesTypes.length; ++i)
                                     switch (object.supportedDeploymentResourcesTypes[i]) {
                                     default:
+                                        if (typeof object.supportedDeploymentResourcesTypes[i] === "number") {
+                                            message.supportedDeploymentResourcesTypes[i] = object.supportedDeploymentResourcesTypes[i];
+                                            break;
+                                        }
                                     case "DEPLOYMENT_RESOURCES_TYPE_UNSPECIFIED":
                                     case 0:
                                         message.supportedDeploymentResourcesTypes[i] = 0;
@@ -187827,7 +188271,7 @@
                             if (message.supportedDeploymentResourcesTypes && message.supportedDeploymentResourcesTypes.length) {
                                 object.supportedDeploymentResourcesTypes = [];
                                 for (var j = 0; j < message.supportedDeploymentResourcesTypes.length; ++j)
-                                    object.supportedDeploymentResourcesTypes[j] = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.Model.DeploymentResourcesType[message.supportedDeploymentResourcesTypes[j]] : message.supportedDeploymentResourcesTypes[j];
+                                    object.supportedDeploymentResourcesTypes[j] = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.Model.DeploymentResourcesType[message.supportedDeploymentResourcesTypes[j]] === undefined ? message.supportedDeploymentResourcesTypes[j] : $root.google.cloud.aiplatform.v1beta1.Model.DeploymentResourcesType[message.supportedDeploymentResourcesTypes[j]] : message.supportedDeploymentResourcesTypes[j];
                             }
                             if (message.supportedInputStorageFormats && message.supportedInputStorageFormats.length) {
                                 object.supportedInputStorageFormats = [];
@@ -188109,6 +188553,10 @@
                                     for (var i = 0; i < object.exportableContents.length; ++i)
                                         switch (object.exportableContents[i]) {
                                         default:
+                                            if (typeof object.exportableContents[i] === "number") {
+                                                message.exportableContents[i] = object.exportableContents[i];
+                                                break;
+                                            }
                                         case "EXPORTABLE_CONTENT_UNSPECIFIED":
                                         case 0:
                                             message.exportableContents[i] = 0;
@@ -188148,7 +188596,7 @@
                                 if (message.exportableContents && message.exportableContents.length) {
                                     object.exportableContents = [];
                                     for (var j = 0; j < message.exportableContents.length; ++j)
-                                        object.exportableContents[j] = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.Model.ExportFormat.ExportableContent[message.exportableContents[j]] : message.exportableContents[j];
+                                        object.exportableContents[j] = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.Model.ExportFormat.ExportableContent[message.exportableContents[j]] === undefined ? message.exportableContents[j] : $root.google.cloud.aiplatform.v1beta1.Model.ExportFormat.ExportableContent[message.exportableContents[j]] : message.exportableContents[j];
                                 }
                                 return object;
                             };
@@ -189247,6 +189695,12 @@
                                 return object;
                             var message = new $root.google.cloud.aiplatform.v1beta1.ModelSourceInfo();
                             switch (object.sourceType) {
+                            default:
+                                if (typeof object.sourceType === "number") {
+                                    message.sourceType = object.sourceType;
+                                    break;
+                                }
+                                break;
                             case "MODEL_SOURCE_TYPE_UNSPECIFIED":
                             case 0:
                                 message.sourceType = 0;
@@ -189283,7 +189737,7 @@
                             if (options.defaults)
                                 object.sourceType = options.enums === String ? "MODEL_SOURCE_TYPE_UNSPECIFIED" : 0;
                             if (message.sourceType != null && message.hasOwnProperty("sourceType"))
-                                object.sourceType = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.ModelSourceInfo.ModelSourceType[message.sourceType] : message.sourceType;
+                                object.sourceType = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.ModelSourceInfo.ModelSourceType[message.sourceType] === undefined ? message.sourceType : $root.google.cloud.aiplatform.v1beta1.ModelSourceInfo.ModelSourceType[message.sourceType] : message.sourceType;
                             return object;
                         };
     
@@ -190727,6 +191181,12 @@
                                 message.jobSpec = $root.google.cloud.aiplatform.v1beta1.CustomJobSpec.fromObject(object.jobSpec);
                             }
                             switch (object.state) {
+                            default:
+                                if (typeof object.state === "number") {
+                                    message.state = object.state;
+                                    break;
+                                }
+                                break;
                             case "JOB_STATE_UNSPECIFIED":
                             case 0:
                                 message.state = 0;
@@ -190855,7 +191315,7 @@
                             if (message.jobSpec != null && message.hasOwnProperty("jobSpec"))
                                 object.jobSpec = $root.google.cloud.aiplatform.v1beta1.CustomJobSpec.toObject(message.jobSpec, options);
                             if (message.state != null && message.hasOwnProperty("state"))
-                                object.state = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.JobState[message.state] : message.state;
+                                object.state = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.JobState[message.state] === undefined ? message.state : $root.google.cloud.aiplatform.v1beta1.JobState[message.state] : message.state;
                             if (message.createTime != null && message.hasOwnProperty("createTime"))
                                 object.createTime = $root.google.protobuf.Timestamp.toObject(message.createTime, options);
                             if (message.startTime != null && message.hasOwnProperty("startTime"))
@@ -193588,6 +194048,12 @@
                                 message.inputs = $root.google.protobuf.Value.fromObject(object.inputs);
                             }
                             switch (object.state) {
+                            default:
+                                if (typeof object.state === "number") {
+                                    message.state = object.state;
+                                    break;
+                                }
+                                break;
                             case "JOB_STATE_UNSPECIFIED":
                             case 0:
                                 message.state = 0;
@@ -193737,7 +194203,7 @@
                             if (message.inputs != null && message.hasOwnProperty("inputs"))
                                 object.inputs = $root.google.protobuf.Value.toObject(message.inputs, options);
                             if (message.state != null && message.hasOwnProperty("state"))
-                                object.state = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.JobState[message.state] : message.state;
+                                object.state = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.JobState[message.state] === undefined ? message.state : $root.google.cloud.aiplatform.v1beta1.JobState[message.state] : message.state;
                             if (message.createTime != null && message.hasOwnProperty("createTime"))
                                 object.createTime = $root.google.protobuf.Timestamp.toObject(message.createTime, options);
                             if (message.updateTime != null && message.hasOwnProperty("updateTime"))
@@ -194343,6 +194809,12 @@
                             if (object.followingBatchSamplePercentage != null)
                                 message.followingBatchSamplePercentage = object.followingBatchSamplePercentage | 0;
                             switch (object.sampleStrategy) {
+                            default:
+                                if (typeof object.sampleStrategy === "number") {
+                                    message.sampleStrategy = object.sampleStrategy;
+                                    break;
+                                }
+                                break;
                             case "SAMPLE_STRATEGY_UNSPECIFIED":
                             case 0:
                                 message.sampleStrategy = 0;
@@ -194381,7 +194853,7 @@
                                     object.followingBatchSampleSize = "followingBatchSamplePercentage";
                             }
                             if (message.sampleStrategy != null && message.hasOwnProperty("sampleStrategy"))
-                                object.sampleStrategy = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.SampleConfig.SampleStrategy[message.sampleStrategy] : message.sampleStrategy;
+                                object.sampleStrategy = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.SampleConfig.SampleStrategy[message.sampleStrategy] === undefined ? message.sampleStrategy : $root.google.cloud.aiplatform.v1beta1.SampleConfig.SampleStrategy[message.sampleStrategy] : message.sampleStrategy;
                             return object;
                         };
     
@@ -210860,6 +211332,12 @@
                                     return object;
                                 var message = new $root.google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis();
                                 switch (object.state) {
+                                default:
+                                    if (typeof object.state === "number") {
+                                        message.state = object.state;
+                                        break;
+                                    }
+                                    break;
                                 case "STATE_UNSPECIFIED":
                                 case 0:
                                     message.state = 0;
@@ -210878,6 +211356,12 @@
                                     break;
                                 }
                                 switch (object.anomalyDetectionBaseline) {
+                                default:
+                                    if (typeof object.anomalyDetectionBaseline === "number") {
+                                        message.anomalyDetectionBaseline = object.anomalyDetectionBaseline;
+                                        break;
+                                    }
+                                    break;
                                 case "BASELINE_UNSPECIFIED":
                                 case 0:
                                     message.anomalyDetectionBaseline = 0;
@@ -210916,9 +211400,9 @@
                                     object.anomalyDetectionBaseline = options.enums === String ? "BASELINE_UNSPECIFIED" : 0;
                                 }
                                 if (message.state != null && message.hasOwnProperty("state"))
-                                    object.state = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.State[message.state] : message.state;
+                                    object.state = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.State[message.state] === undefined ? message.state : $root.google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.State[message.state] : message.state;
                                 if (message.anomalyDetectionBaseline != null && message.hasOwnProperty("anomalyDetectionBaseline"))
-                                    object.anomalyDetectionBaseline = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.Baseline[message.anomalyDetectionBaseline] : message.anomalyDetectionBaseline;
+                                    object.anomalyDetectionBaseline = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.Baseline[message.anomalyDetectionBaseline] === undefined ? message.anomalyDetectionBaseline : $root.google.cloud.aiplatform.v1beta1.FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.Baseline[message.anomalyDetectionBaseline] : message.anomalyDetectionBaseline;
                                 return object;
                             };
     
@@ -211476,6 +211960,12 @@
                                 message.eventTime = $root.google.protobuf.Timestamp.fromObject(object.eventTime);
                             }
                             switch (object.type) {
+                            default:
+                                if (typeof object.type === "number") {
+                                    message.type = object.type;
+                                    break;
+                                }
+                                break;
                             case "TYPE_UNSPECIFIED":
                             case 0:
                                 message.type = 0;
@@ -211527,7 +212017,7 @@
                             if (message.eventTime != null && message.hasOwnProperty("eventTime"))
                                 object.eventTime = $root.google.protobuf.Timestamp.toObject(message.eventTime, options);
                             if (message.type != null && message.hasOwnProperty("type"))
-                                object.type = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.Event.Type[message.type] : message.type;
+                                object.type = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.Event.Type[message.type] === undefined ? message.type : $root.google.cloud.aiplatform.v1beta1.Event.Type[message.type] : message.type;
                             var keys2;
                             if (message.labels && (keys2 = Object.keys(message.labels)).length) {
                                 object.labels = {};
@@ -211958,6 +212448,12 @@
                             if (object.displayName != null)
                                 message.displayName = String(object.displayName);
                             switch (object.state) {
+                            default:
+                                if (typeof object.state === "number") {
+                                    message.state = object.state;
+                                    break;
+                                }
+                                break;
                             case "STATE_UNSPECIFIED":
                             case 0:
                                 message.state = 0;
@@ -212052,7 +212548,7 @@
                             if (message.displayName != null && message.hasOwnProperty("displayName"))
                                 object.displayName = message.displayName;
                             if (message.state != null && message.hasOwnProperty("state"))
-                                object.state = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.Execution.State[message.state] : message.state;
+                                object.state = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.Execution.State[message.state] === undefined ? message.state : $root.google.cloud.aiplatform.v1beta1.Execution.State[message.state] : message.state;
                             if (message.etag != null && message.hasOwnProperty("etag"))
                                 object.etag = message.etag;
                             var keys2;
@@ -212528,6 +213024,12 @@
                             if (object.description != null)
                                 message.description = String(object.description);
                             switch (object.valueType) {
+                            default:
+                                if (typeof object.valueType === "number") {
+                                    message.valueType = object.valueType;
+                                    break;
+                                }
+                                break;
                             case "VALUE_TYPE_UNSPECIFIED":
                             case 0:
                                 message.valueType = 0;
@@ -212652,7 +213154,7 @@
                             if (message.description != null && message.hasOwnProperty("description"))
                                 object.description = message.description;
                             if (message.valueType != null && message.hasOwnProperty("valueType"))
-                                object.valueType = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.Feature.ValueType[message.valueType] : message.valueType;
+                                object.valueType = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.Feature.ValueType[message.valueType] === undefined ? message.valueType : $root.google.cloud.aiplatform.v1beta1.Feature.ValueType[message.valueType] : message.valueType;
                             if (message.createTime != null && message.hasOwnProperty("createTime"))
                                 object.createTime = $root.google.protobuf.Timestamp.toObject(message.createTime, options);
                             if (message.updateTime != null && message.hasOwnProperty("updateTime"))
@@ -212884,6 +213386,12 @@
                                     return object;
                                 var message = new $root.google.cloud.aiplatform.v1beta1.Feature.MonitoringStatsAnomaly();
                                 switch (object.objective) {
+                                default:
+                                    if (typeof object.objective === "number") {
+                                        message.objective = object.objective;
+                                        break;
+                                    }
+                                    break;
                                 case "OBJECTIVE_UNSPECIFIED":
                                 case 0:
                                     message.objective = 0;
@@ -212923,7 +213431,7 @@
                                     object.featureStatsAnomaly = null;
                                 }
                                 if (message.objective != null && message.hasOwnProperty("objective"))
-                                    object.objective = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.Feature.MonitoringStatsAnomaly.Objective[message.objective] : message.objective;
+                                    object.objective = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.Feature.MonitoringStatsAnomaly.Objective[message.objective] === undefined ? message.objective : $root.google.cloud.aiplatform.v1beta1.Feature.MonitoringStatsAnomaly.Objective[message.objective] : message.objective;
                                 if (message.featureStatsAnomaly != null && message.hasOwnProperty("featureStatsAnomaly"))
                                     object.featureStatsAnomaly = $root.google.cloud.aiplatform.v1beta1.FeatureStatsAnomaly.toObject(message.featureStatsAnomaly, options);
                                 return object;
@@ -213776,6 +214284,12 @@
                                 message.onlineServingConfig = $root.google.cloud.aiplatform.v1beta1.Featurestore.OnlineServingConfig.fromObject(object.onlineServingConfig);
                             }
                             switch (object.state) {
+                            default:
+                                if (typeof object.state === "number") {
+                                    message.state = object.state;
+                                    break;
+                                }
+                                break;
                             case "STATE_UNSPECIFIED":
                             case 0:
                                 message.state = 0;
@@ -213838,7 +214352,7 @@
                             if (message.onlineServingConfig != null && message.hasOwnProperty("onlineServingConfig"))
                                 object.onlineServingConfig = $root.google.cloud.aiplatform.v1beta1.Featurestore.OnlineServingConfig.toObject(message.onlineServingConfig, options);
                             if (message.state != null && message.hasOwnProperty("state"))
-                                object.state = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.Featurestore.State[message.state] : message.state;
+                                object.state = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.Featurestore.State[message.state] === undefined ? message.state : $root.google.cloud.aiplatform.v1beta1.Featurestore.State[message.state] : message.state;
                             if (message.encryptionSpec != null && message.hasOwnProperty("encryptionSpec"))
                                 object.encryptionSpec = $root.google.cloud.aiplatform.v1beta1.EncryptionSpec.toObject(message.encryptionSpec, options);
                             return object;
@@ -232388,6 +232902,12 @@
                                 }
                             }
                             switch (object.state) {
+                            default:
+                                if (typeof object.state === "number") {
+                                    message.state = object.state;
+                                    break;
+                                }
+                                break;
                             case "JOB_STATE_UNSPECIFIED":
                             case 0:
                                 message.state = 0;
@@ -232526,7 +233046,7 @@
                                     object.trials[j] = $root.google.cloud.aiplatform.v1beta1.Trial.toObject(message.trials[j], options);
                             }
                             if (message.state != null && message.hasOwnProperty("state"))
-                                object.state = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.JobState[message.state] : message.state;
+                                object.state = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.JobState[message.state] === undefined ? message.state : $root.google.cloud.aiplatform.v1beta1.JobState[message.state] : message.state;
                             if (message.createTime != null && message.hasOwnProperty("createTime"))
                                 object.createTime = $root.google.protobuf.Timestamp.toObject(message.createTime, options);
                             if (message.startTime != null && message.hasOwnProperty("startTime"))
@@ -232837,6 +233357,12 @@
                                 message.studySpec = $root.google.cloud.aiplatform.v1beta1.StudySpec.fromObject(object.studySpec);
                             }
                             switch (object.state) {
+                            default:
+                                if (typeof object.state === "number") {
+                                    message.state = object.state;
+                                    break;
+                                }
+                                break;
                             case "STATE_UNSPECIFIED":
                             case 0:
                                 message.state = 0;
@@ -232892,7 +233418,7 @@
                             if (message.studySpec != null && message.hasOwnProperty("studySpec"))
                                 object.studySpec = $root.google.cloud.aiplatform.v1beta1.StudySpec.toObject(message.studySpec, options);
                             if (message.state != null && message.hasOwnProperty("state"))
-                                object.state = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.Study.State[message.state] : message.state;
+                                object.state = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.Study.State[message.state] === undefined ? message.state : $root.google.cloud.aiplatform.v1beta1.Study.State[message.state] : message.state;
                             if (message.createTime != null && message.hasOwnProperty("createTime"))
                                 object.createTime = $root.google.protobuf.Timestamp.toObject(message.createTime, options);
                             if (message.inactiveReason != null && message.hasOwnProperty("inactiveReason"))
@@ -233360,6 +233886,12 @@
                             if (object.id != null)
                                 message.id = String(object.id);
                             switch (object.state) {
+                            default:
+                                if (typeof object.state === "number") {
+                                    message.state = object.state;
+                                    break;
+                                }
+                                break;
                             case "STATE_UNSPECIFIED":
                             case 0:
                                 message.state = 0;
@@ -233471,7 +234003,7 @@
                             if (message.id != null && message.hasOwnProperty("id"))
                                 object.id = message.id;
                             if (message.state != null && message.hasOwnProperty("state"))
-                                object.state = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.Trial.State[message.state] : message.state;
+                                object.state = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.Trial.State[message.state] === undefined ? message.state : $root.google.cloud.aiplatform.v1beta1.Trial.State[message.state] : message.state;
                             if (message.parameters && message.parameters.length) {
                                 object.parameters = [];
                                 for (var j = 0; j < message.parameters.length; ++j)
@@ -234219,6 +234751,12 @@
                                 }
                             }
                             switch (object.algorithm) {
+                            default:
+                                if (typeof object.algorithm === "number") {
+                                    message.algorithm = object.algorithm;
+                                    break;
+                                }
+                                break;
                             case "ALGORITHM_UNSPECIFIED":
                             case 0:
                                 message.algorithm = 0;
@@ -234233,6 +234771,12 @@
                                 break;
                             }
                             switch (object.observationNoise) {
+                            default:
+                                if (typeof object.observationNoise === "number") {
+                                    message.observationNoise = object.observationNoise;
+                                    break;
+                                }
+                                break;
                             case "OBSERVATION_NOISE_UNSPECIFIED":
                             case 0:
                                 message.observationNoise = 0;
@@ -234247,6 +234791,12 @@
                                 break;
                             }
                             switch (object.measurementSelectionType) {
+                            default:
+                                if (typeof object.measurementSelectionType === "number") {
+                                    message.measurementSelectionType = object.measurementSelectionType;
+                                    break;
+                                }
+                                break;
                             case "MEASUREMENT_SELECTION_TYPE_UNSPECIFIED":
                             case 0:
                                 message.measurementSelectionType = 0;
@@ -234302,7 +234852,7 @@
                                     object.parameters[j] = $root.google.cloud.aiplatform.v1beta1.StudySpec.ParameterSpec.toObject(message.parameters[j], options);
                             }
                             if (message.algorithm != null && message.hasOwnProperty("algorithm"))
-                                object.algorithm = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.StudySpec.Algorithm[message.algorithm] : message.algorithm;
+                                object.algorithm = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.StudySpec.Algorithm[message.algorithm] === undefined ? message.algorithm : $root.google.cloud.aiplatform.v1beta1.StudySpec.Algorithm[message.algorithm] : message.algorithm;
                             if (message.decayCurveStoppingSpec != null && message.hasOwnProperty("decayCurveStoppingSpec")) {
                                 object.decayCurveStoppingSpec = $root.google.cloud.aiplatform.v1beta1.StudySpec.DecayCurveAutomatedStoppingSpec.toObject(message.decayCurveStoppingSpec, options);
                                 if (options.oneofs)
@@ -234314,9 +234864,9 @@
                                     object.automatedStoppingSpec = "medianAutomatedStoppingSpec";
                             }
                             if (message.observationNoise != null && message.hasOwnProperty("observationNoise"))
-                                object.observationNoise = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.StudySpec.ObservationNoise[message.observationNoise] : message.observationNoise;
+                                object.observationNoise = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.StudySpec.ObservationNoise[message.observationNoise] === undefined ? message.observationNoise : $root.google.cloud.aiplatform.v1beta1.StudySpec.ObservationNoise[message.observationNoise] : message.observationNoise;
                             if (message.measurementSelectionType != null && message.hasOwnProperty("measurementSelectionType"))
-                                object.measurementSelectionType = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.StudySpec.MeasurementSelectionType[message.measurementSelectionType] : message.measurementSelectionType;
+                                object.measurementSelectionType = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.StudySpec.MeasurementSelectionType[message.measurementSelectionType] === undefined ? message.measurementSelectionType : $root.google.cloud.aiplatform.v1beta1.StudySpec.MeasurementSelectionType[message.measurementSelectionType] : message.measurementSelectionType;
                             if (message.convexStopConfig != null && message.hasOwnProperty("convexStopConfig")) {
                                 object.convexStopConfig = $root.google.cloud.aiplatform.v1beta1.StudySpec.ConvexStopConfig.toObject(message.convexStopConfig, options);
                                 if (options.oneofs)
@@ -234534,6 +235084,12 @@
                                 if (object.metricId != null)
                                     message.metricId = String(object.metricId);
                                 switch (object.goal) {
+                                default:
+                                    if (typeof object.goal === "number") {
+                                        message.goal = object.goal;
+                                        break;
+                                    }
+                                    break;
                                 case "GOAL_TYPE_UNSPECIFIED":
                                 case 0:
                                     message.goal = 0;
@@ -234570,7 +235126,7 @@
                                 if (message.metricId != null && message.hasOwnProperty("metricId"))
                                     object.metricId = message.metricId;
                                 if (message.goal != null && message.hasOwnProperty("goal"))
-                                    object.goal = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.StudySpec.MetricSpec.GoalType[message.goal] : message.goal;
+                                    object.goal = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.StudySpec.MetricSpec.GoalType[message.goal] === undefined ? message.goal : $root.google.cloud.aiplatform.v1beta1.StudySpec.MetricSpec.GoalType[message.goal] : message.goal;
                                 return object;
                             };
     
@@ -234957,6 +235513,12 @@
                                 if (object.parameterId != null)
                                     message.parameterId = String(object.parameterId);
                                 switch (object.scaleType) {
+                                default:
+                                    if (typeof object.scaleType === "number") {
+                                        message.scaleType = object.scaleType;
+                                        break;
+                                    }
+                                    break;
                                 case "SCALE_TYPE_UNSPECIFIED":
                                 case 0:
                                     message.scaleType = 0;
@@ -235029,7 +235591,7 @@
                                         object.parameterValueSpec = "discreteValueSpec";
                                 }
                                 if (message.scaleType != null && message.hasOwnProperty("scaleType"))
-                                    object.scaleType = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.StudySpec.ParameterSpec.ScaleType[message.scaleType] : message.scaleType;
+                                    object.scaleType = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.StudySpec.ParameterSpec.ScaleType[message.scaleType] === undefined ? message.scaleType : $root.google.cloud.aiplatform.v1beta1.StudySpec.ParameterSpec.ScaleType[message.scaleType] : message.scaleType;
                                 if (message.conditionalParameterSpecs && message.conditionalParameterSpecs.length) {
                                     object.conditionalParameterSpecs = [];
                                     for (var j = 0; j < message.conditionalParameterSpecs.length; ++j)
@@ -239539,6 +240101,12 @@
                                 message.indexStats = $root.google.cloud.aiplatform.v1beta1.IndexStats.fromObject(object.indexStats);
                             }
                             switch (object.indexUpdateMethod) {
+                            default:
+                                if (typeof object.indexUpdateMethod === "number") {
+                                    message.indexUpdateMethod = object.indexUpdateMethod;
+                                    break;
+                                }
+                                break;
                             case "INDEX_UPDATE_METHOD_UNSPECIFIED":
                             case 0:
                                 message.indexUpdateMethod = 0;
@@ -239614,7 +240182,7 @@
                             if (message.indexStats != null && message.hasOwnProperty("indexStats"))
                                 object.indexStats = $root.google.cloud.aiplatform.v1beta1.IndexStats.toObject(message.indexStats, options);
                             if (message.indexUpdateMethod != null && message.hasOwnProperty("indexUpdateMethod"))
-                                object.indexUpdateMethod = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.Index.IndexUpdateMethod[message.indexUpdateMethod] : message.indexUpdateMethod;
+                                object.indexUpdateMethod = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.Index.IndexUpdateMethod[message.indexUpdateMethod] === undefined ? message.indexUpdateMethod : $root.google.cloud.aiplatform.v1beta1.Index.IndexUpdateMethod[message.indexUpdateMethod] : message.indexUpdateMethod;
                             return object;
                         };
     
@@ -249774,6 +250342,12 @@
                                     return object;
                                 var message = new $root.google.cloud.aiplatform.v1beta1.NearestNeighborSearchOperationMetadata.RecordError();
                                 switch (object.errorType) {
+                                default:
+                                    if (typeof object.errorType === "number") {
+                                        message.errorType = object.errorType;
+                                        break;
+                                    }
+                                    break;
                                 case "ERROR_TYPE_UNSPECIFIED":
                                 case 0:
                                     message.errorType = 0;
@@ -249839,7 +250413,7 @@
                                     object.rawRecord = "";
                                 }
                                 if (message.errorType != null && message.hasOwnProperty("errorType"))
-                                    object.errorType = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.NearestNeighborSearchOperationMetadata.RecordError.RecordErrorType[message.errorType] : message.errorType;
+                                    object.errorType = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.NearestNeighborSearchOperationMetadata.RecordError.RecordErrorType[message.errorType] === undefined ? message.errorType : $root.google.cloud.aiplatform.v1beta1.NearestNeighborSearchOperationMetadata.RecordError.RecordErrorType[message.errorType] : message.errorType;
                                 if (message.errorMessage != null && message.hasOwnProperty("errorMessage"))
                                     object.errorMessage = message.errorMessage;
                                 if (message.sourceGcsUri != null && message.hasOwnProperty("sourceGcsUri"))
@@ -257576,6 +258150,12 @@
                                     return object;
                                 var message = new $root.google.cloud.aiplatform.v1beta1.SearchModelDeploymentMonitoringStatsAnomaliesRequest.StatsAnomaliesObjective();
                                 switch (object.type) {
+                                default:
+                                    if (typeof object.type === "number") {
+                                        message.type = object.type;
+                                        break;
+                                    }
+                                    break;
                                 case "MODEL_DEPLOYMENT_MONITORING_OBJECTIVE_TYPE_UNSPECIFIED":
                                 case 0:
                                     message.type = 0;
@@ -257620,7 +258200,7 @@
                                     object.topFeatureCount = 0;
                                 }
                                 if (message.type != null && message.hasOwnProperty("type"))
-                                    object.type = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.ModelDeploymentMonitoringObjectiveType[message.type] : message.type;
+                                    object.type = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.ModelDeploymentMonitoringObjectiveType[message.type] === undefined ? message.type : $root.google.cloud.aiplatform.v1beta1.ModelDeploymentMonitoringObjectiveType[message.type] : message.type;
                                 if (message.topFeatureCount != null && message.hasOwnProperty("topFeatureCount"))
                                     object.topFeatureCount = message.topFeatureCount;
                                 return object;
@@ -260280,6 +260860,12 @@
                             if (object.schema != null)
                                 message.schema = String(object.schema);
                             switch (object.schemaType) {
+                            default:
+                                if (typeof object.schemaType === "number") {
+                                    message.schemaType = object.schemaType;
+                                    break;
+                                }
+                                break;
                             case "METADATA_SCHEMA_TYPE_UNSPECIFIED":
                             case 0:
                                 message.schemaType = 0;
@@ -260335,7 +260921,7 @@
                             if (message.schema != null && message.hasOwnProperty("schema"))
                                 object.schema = message.schema;
                             if (message.schemaType != null && message.hasOwnProperty("schemaType"))
-                                object.schemaType = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.MetadataSchema.MetadataSchemaType[message.schemaType] : message.schemaType;
+                                object.schemaType = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.MetadataSchema.MetadataSchemaType[message.schemaType] === undefined ? message.schemaType : $root.google.cloud.aiplatform.v1beta1.MetadataSchema.MetadataSchemaType[message.schemaType] : message.schemaType;
                             if (message.createTime != null && message.hasOwnProperty("createTime"))
                                 object.createTime = $root.google.protobuf.Timestamp.toObject(message.createTime, options);
                             if (message.description != null && message.hasOwnProperty("description"))
@@ -287814,6 +288400,12 @@
                                 message.pipelineSpec = $root.google.protobuf.Struct.fromObject(object.pipelineSpec);
                             }
                             switch (object.state) {
+                            default:
+                                if (typeof object.state === "number") {
+                                    message.state = object.state;
+                                    break;
+                                }
+                                break;
                             case "PIPELINE_STATE_UNSPECIFIED":
                             case 0:
                                 message.state = 0;
@@ -287940,7 +288532,7 @@
                             if (message.pipelineSpec != null && message.hasOwnProperty("pipelineSpec"))
                                 object.pipelineSpec = $root.google.protobuf.Struct.toObject(message.pipelineSpec, options);
                             if (message.state != null && message.hasOwnProperty("state"))
-                                object.state = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.PipelineState[message.state] : message.state;
+                                object.state = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.PipelineState[message.state] === undefined ? message.state : $root.google.cloud.aiplatform.v1beta1.PipelineState[message.state] : message.state;
                             if (message.jobDetail != null && message.hasOwnProperty("jobDetail"))
                                 object.jobDetail = $root.google.cloud.aiplatform.v1beta1.PipelineJobDetail.toObject(message.jobDetail, options);
                             if (message.error != null && message.hasOwnProperty("error"))
@@ -288332,6 +288924,12 @@
                                     }
                                 }
                                 switch (object.failurePolicy) {
+                                default:
+                                    if (typeof object.failurePolicy === "number") {
+                                        message.failurePolicy = object.failurePolicy;
+                                        break;
+                                    }
+                                    break;
                                 case "PIPELINE_FAILURE_POLICY_UNSPECIFIED":
                                 case 0:
                                     message.failurePolicy = 0;
@@ -288394,7 +288992,7 @@
                                         object.parameterValues[keys2[j]] = $root.google.protobuf.Value.toObject(message.parameterValues[keys2[j]], options);
                                 }
                                 if (message.failurePolicy != null && message.hasOwnProperty("failurePolicy"))
-                                    object.failurePolicy = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.PipelineFailurePolicy[message.failurePolicy] : message.failurePolicy;
+                                    object.failurePolicy = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.PipelineFailurePolicy[message.failurePolicy] === undefined ? message.failurePolicy : $root.google.cloud.aiplatform.v1beta1.PipelineFailurePolicy[message.failurePolicy] : message.failurePolicy;
                                 if (message.inputArtifacts && (keys2 = Object.keys(message.inputArtifacts)).length) {
                                     object.inputArtifacts = {};
                                     for (var j = 0; j < keys2.length; ++j)
@@ -289642,6 +290240,12 @@
                                 message.executorDetail = $root.google.cloud.aiplatform.v1beta1.PipelineTaskExecutorDetail.fromObject(object.executorDetail);
                             }
                             switch (object.state) {
+                            default:
+                                if (typeof object.state === "number") {
+                                    message.state = object.state;
+                                    break;
+                                }
+                                break;
                             case "STATE_UNSPECIFIED":
                             case 0:
                                 message.state = 0;
@@ -289781,7 +290385,7 @@
                             if (message.executorDetail != null && message.hasOwnProperty("executorDetail"))
                                 object.executorDetail = $root.google.cloud.aiplatform.v1beta1.PipelineTaskExecutorDetail.toObject(message.executorDetail, options);
                             if (message.state != null && message.hasOwnProperty("state"))
-                                object.state = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.PipelineTaskDetail.State[message.state] : message.state;
+                                object.state = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.PipelineTaskDetail.State[message.state] === undefined ? message.state : $root.google.cloud.aiplatform.v1beta1.PipelineTaskDetail.State[message.state] : message.state;
                             if (message.execution != null && message.hasOwnProperty("execution"))
                                 object.execution = $root.google.cloud.aiplatform.v1beta1.Execution.toObject(message.execution, options);
                             if (message.error != null && message.hasOwnProperty("error"))
@@ -290044,6 +290648,12 @@
                                     message.updateTime = $root.google.protobuf.Timestamp.fromObject(object.updateTime);
                                 }
                                 switch (object.state) {
+                                default:
+                                    if (typeof object.state === "number") {
+                                        message.state = object.state;
+                                        break;
+                                    }
+                                    break;
                                 case "STATE_UNSPECIFIED":
                                 case 0:
                                     message.state = 0;
@@ -290114,7 +290724,7 @@
                                 if (message.updateTime != null && message.hasOwnProperty("updateTime"))
                                     object.updateTime = $root.google.protobuf.Timestamp.toObject(message.updateTime, options);
                                 if (message.state != null && message.hasOwnProperty("state"))
-                                    object.state = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.PipelineTaskDetail.State[message.state] : message.state;
+                                    object.state = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.PipelineTaskDetail.State[message.state] === undefined ? message.state : $root.google.cloud.aiplatform.v1beta1.PipelineTaskDetail.State[message.state] : message.state;
                                 if (message.error != null && message.hasOwnProperty("error"))
                                     object.error = $root.google.rpc.Status.toObject(message.error, options);
                                 return object;
@@ -295132,6 +295742,12 @@
                             if (object.parentModel != null)
                                 message.parentModel = String(object.parentModel);
                             switch (object.state) {
+                            default:
+                                if (typeof object.state === "number") {
+                                    message.state = object.state;
+                                    break;
+                                }
+                                break;
                             case "PIPELINE_STATE_UNSPECIFIED":
                             case 0:
                                 message.state = 0;
@@ -295257,7 +295873,7 @@
                             if (message.modelToUpload != null && message.hasOwnProperty("modelToUpload"))
                                 object.modelToUpload = $root.google.cloud.aiplatform.v1beta1.Model.toObject(message.modelToUpload, options);
                             if (message.state != null && message.hasOwnProperty("state"))
-                                object.state = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.PipelineState[message.state] : message.state;
+                                object.state = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.PipelineState[message.state] === undefined ? message.state : $root.google.cloud.aiplatform.v1beta1.PipelineState[message.state] : message.state;
                             if (message.error != null && message.hasOwnProperty("error"))
                                 object.error = $root.google.rpc.Status.toObject(message.error, options);
                             if (message.createTime != null && message.hasOwnProperty("createTime"))
@@ -313911,6 +314527,12 @@
                                             return object;
                                         var message = new $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlImageClassificationInputs();
                                         switch (object.modelType) {
+                                        default:
+                                            if (typeof object.modelType === "number") {
+                                                message.modelType = object.modelType;
+                                                break;
+                                            }
+                                            break;
                                         case "MODEL_TYPE_UNSPECIFIED":
                                         case 0:
                                             message.modelType = 0;
@@ -313975,7 +314597,7 @@
                                             object.multiLabel = false;
                                         }
                                         if (message.modelType != null && message.hasOwnProperty("modelType"))
-                                            object.modelType = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlImageClassificationInputs.ModelType[message.modelType] : message.modelType;
+                                            object.modelType = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlImageClassificationInputs.ModelType[message.modelType] === undefined ? message.modelType : $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlImageClassificationInputs.ModelType[message.modelType] : message.modelType;
                                         if (message.baseModelId != null && message.hasOwnProperty("baseModelId"))
                                             object.baseModelId = message.baseModelId;
                                         if (message.budgetMilliNodeHours != null && message.hasOwnProperty("budgetMilliNodeHours"))
@@ -314222,6 +314844,12 @@
                                             else if (typeof object.costMilliNodeHours === "object")
                                                 message.costMilliNodeHours = new $util.LongBits(object.costMilliNodeHours.low >>> 0, object.costMilliNodeHours.high >>> 0).toNumber();
                                         switch (object.successfulStopReason) {
+                                        default:
+                                            if (typeof object.successfulStopReason === "number") {
+                                                message.successfulStopReason = object.successfulStopReason;
+                                                break;
+                                            }
+                                            break;
                                         case "SUCCESSFUL_STOP_REASON_UNSPECIFIED":
                                         case 0:
                                             message.successfulStopReason = 0;
@@ -314265,7 +314893,7 @@
                                             else
                                                 object.costMilliNodeHours = options.longs === String ? $util.Long.prototype.toString.call(message.costMilliNodeHours) : options.longs === Number ? new $util.LongBits(message.costMilliNodeHours.low >>> 0, message.costMilliNodeHours.high >>> 0).toNumber() : message.costMilliNodeHours;
                                         if (message.successfulStopReason != null && message.hasOwnProperty("successfulStopReason"))
-                                            object.successfulStopReason = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlImageClassificationMetadata.SuccessfulStopReason[message.successfulStopReason] : message.successfulStopReason;
+                                            object.successfulStopReason = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlImageClassificationMetadata.SuccessfulStopReason[message.successfulStopReason] === undefined ? message.successfulStopReason : $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlImageClassificationMetadata.SuccessfulStopReason[message.successfulStopReason] : message.successfulStopReason;
                                         return object;
                                     };
     
@@ -314746,6 +315374,12 @@
                                             return object;
                                         var message = new $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlImageObjectDetectionInputs();
                                         switch (object.modelType) {
+                                        default:
+                                            if (typeof object.modelType === "number") {
+                                                message.modelType = object.modelType;
+                                                break;
+                                            }
+                                            break;
                                         case "MODEL_TYPE_UNSPECIFIED":
                                         case 0:
                                             message.modelType = 0;
@@ -314808,7 +315442,7 @@
                                             object.disableEarlyStopping = false;
                                         }
                                         if (message.modelType != null && message.hasOwnProperty("modelType"))
-                                            object.modelType = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlImageObjectDetectionInputs.ModelType[message.modelType] : message.modelType;
+                                            object.modelType = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlImageObjectDetectionInputs.ModelType[message.modelType] === undefined ? message.modelType : $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlImageObjectDetectionInputs.ModelType[message.modelType] : message.modelType;
                                         if (message.budgetMilliNodeHours != null && message.hasOwnProperty("budgetMilliNodeHours"))
                                             if (typeof message.budgetMilliNodeHours === "number")
                                                 object.budgetMilliNodeHours = options.longs === String ? String(message.budgetMilliNodeHours) : message.budgetMilliNodeHours;
@@ -315053,6 +315687,12 @@
                                             else if (typeof object.costMilliNodeHours === "object")
                                                 message.costMilliNodeHours = new $util.LongBits(object.costMilliNodeHours.low >>> 0, object.costMilliNodeHours.high >>> 0).toNumber();
                                         switch (object.successfulStopReason) {
+                                        default:
+                                            if (typeof object.successfulStopReason === "number") {
+                                                message.successfulStopReason = object.successfulStopReason;
+                                                break;
+                                            }
+                                            break;
                                         case "SUCCESSFUL_STOP_REASON_UNSPECIFIED":
                                         case 0:
                                             message.successfulStopReason = 0;
@@ -315096,7 +315736,7 @@
                                             else
                                                 object.costMilliNodeHours = options.longs === String ? $util.Long.prototype.toString.call(message.costMilliNodeHours) : options.longs === Number ? new $util.LongBits(message.costMilliNodeHours.low >>> 0, message.costMilliNodeHours.high >>> 0).toNumber() : message.costMilliNodeHours;
                                         if (message.successfulStopReason != null && message.hasOwnProperty("successfulStopReason"))
-                                            object.successfulStopReason = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlImageObjectDetectionMetadata.SuccessfulStopReason[message.successfulStopReason] : message.successfulStopReason;
+                                            object.successfulStopReason = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlImageObjectDetectionMetadata.SuccessfulStopReason[message.successfulStopReason] === undefined ? message.successfulStopReason : $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlImageObjectDetectionMetadata.SuccessfulStopReason[message.successfulStopReason] : message.successfulStopReason;
                                         return object;
                                     };
     
@@ -315575,6 +316215,12 @@
                                             return object;
                                         var message = new $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlImageSegmentationInputs();
                                         switch (object.modelType) {
+                                        default:
+                                            if (typeof object.modelType === "number") {
+                                                message.modelType = object.modelType;
+                                                break;
+                                            }
+                                            break;
                                         case "MODEL_TYPE_UNSPECIFIED":
                                         case 0:
                                             message.modelType = 0;
@@ -315629,7 +316275,7 @@
                                             object.baseModelId = "";
                                         }
                                         if (message.modelType != null && message.hasOwnProperty("modelType"))
-                                            object.modelType = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlImageSegmentationInputs.ModelType[message.modelType] : message.modelType;
+                                            object.modelType = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlImageSegmentationInputs.ModelType[message.modelType] === undefined ? message.modelType : $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlImageSegmentationInputs.ModelType[message.modelType] : message.modelType;
                                         if (message.budgetMilliNodeHours != null && message.hasOwnProperty("budgetMilliNodeHours"))
                                             if (typeof message.budgetMilliNodeHours === "number")
                                                 object.budgetMilliNodeHours = options.longs === String ? String(message.budgetMilliNodeHours) : message.budgetMilliNodeHours;
@@ -315870,6 +316516,12 @@
                                             else if (typeof object.costMilliNodeHours === "object")
                                                 message.costMilliNodeHours = new $util.LongBits(object.costMilliNodeHours.low >>> 0, object.costMilliNodeHours.high >>> 0).toNumber();
                                         switch (object.successfulStopReason) {
+                                        default:
+                                            if (typeof object.successfulStopReason === "number") {
+                                                message.successfulStopReason = object.successfulStopReason;
+                                                break;
+                                            }
+                                            break;
                                         case "SUCCESSFUL_STOP_REASON_UNSPECIFIED":
                                         case 0:
                                             message.successfulStopReason = 0;
@@ -315913,7 +316565,7 @@
                                             else
                                                 object.costMilliNodeHours = options.longs === String ? $util.Long.prototype.toString.call(message.costMilliNodeHours) : options.longs === Number ? new $util.LongBits(message.costMilliNodeHours.low >>> 0, message.costMilliNodeHours.high >>> 0).toNumber() : message.costMilliNodeHours;
                                         if (message.successfulStopReason != null && message.hasOwnProperty("successfulStopReason"))
-                                            object.successfulStopReason = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlImageSegmentationMetadata.SuccessfulStopReason[message.successfulStopReason] : message.successfulStopReason;
+                                            object.successfulStopReason = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlImageSegmentationMetadata.SuccessfulStopReason[message.successfulStopReason] === undefined ? message.successfulStopReason : $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlImageSegmentationMetadata.SuccessfulStopReason[message.successfulStopReason] : message.successfulStopReason;
                                         return object;
                                     };
     
@@ -323758,6 +324410,12 @@
                                             return object;
                                         var message = new $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlVideoActionRecognitionInputs();
                                         switch (object.modelType) {
+                                        default:
+                                            if (typeof object.modelType === "number") {
+                                                message.modelType = object.modelType;
+                                                break;
+                                            }
+                                            break;
                                         case "MODEL_TYPE_UNSPECIFIED":
                                         case 0:
                                             message.modelType = 0;
@@ -323798,7 +324456,7 @@
                                         if (options.defaults)
                                             object.modelType = options.enums === String ? "MODEL_TYPE_UNSPECIFIED" : 0;
                                         if (message.modelType != null && message.hasOwnProperty("modelType"))
-                                            object.modelType = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlVideoActionRecognitionInputs.ModelType[message.modelType] : message.modelType;
+                                            object.modelType = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlVideoActionRecognitionInputs.ModelType[message.modelType] === undefined ? message.modelType : $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlVideoActionRecognitionInputs.ModelType[message.modelType] : message.modelType;
                                         return object;
                                     };
     
@@ -324216,6 +324874,12 @@
                                             return object;
                                         var message = new $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlVideoClassificationInputs();
                                         switch (object.modelType) {
+                                        default:
+                                            if (typeof object.modelType === "number") {
+                                                message.modelType = object.modelType;
+                                                break;
+                                            }
+                                            break;
                                         case "MODEL_TYPE_UNSPECIFIED":
                                         case 0:
                                             message.modelType = 0;
@@ -324252,7 +324916,7 @@
                                         if (options.defaults)
                                             object.modelType = options.enums === String ? "MODEL_TYPE_UNSPECIFIED" : 0;
                                         if (message.modelType != null && message.hasOwnProperty("modelType"))
-                                            object.modelType = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlVideoClassificationInputs.ModelType[message.modelType] : message.modelType;
+                                            object.modelType = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlVideoClassificationInputs.ModelType[message.modelType] === undefined ? message.modelType : $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlVideoClassificationInputs.ModelType[message.modelType] : message.modelType;
                                         return object;
                                     };
     
@@ -324671,6 +325335,12 @@
                                             return object;
                                         var message = new $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlVideoObjectTrackingInputs();
                                         switch (object.modelType) {
+                                        default:
+                                            if (typeof object.modelType === "number") {
+                                                message.modelType = object.modelType;
+                                                break;
+                                            }
+                                            break;
                                         case "MODEL_TYPE_UNSPECIFIED":
                                         case 0:
                                             message.modelType = 0;
@@ -324719,7 +325389,7 @@
                                         if (options.defaults)
                                             object.modelType = options.enums === String ? "MODEL_TYPE_UNSPECIFIED" : 0;
                                         if (message.modelType != null && message.hasOwnProperty("modelType"))
-                                            object.modelType = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlVideoObjectTrackingInputs.ModelType[message.modelType] : message.modelType;
+                                            object.modelType = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlVideoObjectTrackingInputs.ModelType[message.modelType] === undefined ? message.modelType : $root.google.cloud.aiplatform.v1beta1.schema.trainingjob.definition.AutoMlVideoObjectTrackingInputs.ModelType[message.modelType] : message.modelType;
                                         return object;
                                     };
     
@@ -327886,6 +328556,12 @@
                             if (object.tensorboardTimeSeriesId != null)
                                 message.tensorboardTimeSeriesId = String(object.tensorboardTimeSeriesId);
                             switch (object.valueType) {
+                            default:
+                                if (typeof object.valueType === "number") {
+                                    message.valueType = object.valueType;
+                                    break;
+                                }
+                                break;
                             case "VALUE_TYPE_UNSPECIFIED":
                             case 0:
                                 message.valueType = 0;
@@ -327938,7 +328614,7 @@
                             if (message.tensorboardTimeSeriesId != null && message.hasOwnProperty("tensorboardTimeSeriesId"))
                                 object.tensorboardTimeSeriesId = message.tensorboardTimeSeriesId;
                             if (message.valueType != null && message.hasOwnProperty("valueType"))
-                                object.valueType = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.TensorboardTimeSeries.ValueType[message.valueType] : message.valueType;
+                                object.valueType = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.TensorboardTimeSeries.ValueType[message.valueType] === undefined ? message.valueType : $root.google.cloud.aiplatform.v1beta1.TensorboardTimeSeries.ValueType[message.valueType] : message.valueType;
                             if (message.values && message.values.length) {
                                 object.values = [];
                                 for (var j = 0; j < message.values.length; ++j)
@@ -329570,6 +330246,12 @@
                             if (object.description != null)
                                 message.description = String(object.description);
                             switch (object.valueType) {
+                            default:
+                                if (typeof object.valueType === "number") {
+                                    message.valueType = object.valueType;
+                                    break;
+                                }
+                                break;
                             case "VALUE_TYPE_UNSPECIFIED":
                             case 0:
                                 message.valueType = 0;
@@ -329652,7 +330334,7 @@
                             if (message.description != null && message.hasOwnProperty("description"))
                                 object.description = message.description;
                             if (message.valueType != null && message.hasOwnProperty("valueType"))
-                                object.valueType = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.TensorboardTimeSeries.ValueType[message.valueType] : message.valueType;
+                                object.valueType = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.TensorboardTimeSeries.ValueType[message.valueType] === undefined ? message.valueType : $root.google.cloud.aiplatform.v1beta1.TensorboardTimeSeries.ValueType[message.valueType] : message.valueType;
                             if (message.createTime != null && message.hasOwnProperty("createTime"))
                                 object.createTime = $root.google.protobuf.Timestamp.toObject(message.createTime, options);
                             if (message.updateTime != null && message.hasOwnProperty("updateTime"))
@@ -344133,6 +344815,12 @@
                                 }
                             }
                             switch (object.studyState) {
+                            default:
+                                if (typeof object.studyState === "number") {
+                                    message.studyState = object.studyState;
+                                    break;
+                                }
+                                break;
                             case "STATE_UNSPECIFIED":
                             case 0:
                                 message.studyState = 0;
@@ -344189,7 +344877,7 @@
                                     object.trials[j] = $root.google.cloud.aiplatform.v1beta1.Trial.toObject(message.trials[j], options);
                             }
                             if (message.studyState != null && message.hasOwnProperty("studyState"))
-                                object.studyState = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.Study.State[message.studyState] : message.studyState;
+                                object.studyState = options.enums === String ? $root.google.cloud.aiplatform.v1beta1.Study.State[message.studyState] === undefined ? message.studyState : $root.google.cloud.aiplatform.v1beta1.Study.State[message.studyState] : message.studyState;
                             if (message.startTime != null && message.hasOwnProperty("startTime"))
                                 object.startTime = $root.google.protobuf.Timestamp.toObject(message.startTime, options);
                             if (message.endTime != null && message.hasOwnProperty("endTime"))
@@ -347743,6 +348431,12 @@
                     if (object.nameField != null)
                         message.nameField = String(object.nameField);
                     switch (object.history) {
+                    default:
+                        if (typeof object.history === "number") {
+                            message.history = object.history;
+                            break;
+                        }
+                        break;
                     case "HISTORY_UNSPECIFIED":
                     case 0:
                         message.history = 0;
@@ -347767,6 +348461,10 @@
                         for (var i = 0; i < object.style.length; ++i)
                             switch (object.style[i]) {
                             default:
+                                if (typeof object.style[i] === "number") {
+                                    message.style[i] = object.style[i];
+                                    break;
+                                }
                             case "STYLE_UNSPECIFIED":
                             case 0:
                                 message.style[i] = 0;
@@ -347814,7 +348512,7 @@
                     if (message.nameField != null && message.hasOwnProperty("nameField"))
                         object.nameField = message.nameField;
                     if (message.history != null && message.hasOwnProperty("history"))
-                        object.history = options.enums === String ? $root.google.api.ResourceDescriptor.History[message.history] : message.history;
+                        object.history = options.enums === String ? $root.google.api.ResourceDescriptor.History[message.history] === undefined ? message.history : $root.google.api.ResourceDescriptor.History[message.history] : message.history;
                     if (message.plural != null && message.hasOwnProperty("plural"))
                         object.plural = message.plural;
                     if (message.singular != null && message.hasOwnProperty("singular"))
@@ -347822,7 +348520,7 @@
                     if (message.style && message.style.length) {
                         object.style = [];
                         for (var j = 0; j < message.style.length; ++j)
-                            object.style[j] = options.enums === String ? $root.google.api.ResourceDescriptor.Style[message.style[j]] : message.style[j];
+                            object.style[j] = options.enums === String ? $root.google.api.ResourceDescriptor.Style[message.style[j]] === undefined ? message.style[j] : $root.google.api.ResourceDescriptor.Style[message.style[j]] : message.style[j];
                     }
                     return object;
                 };
@@ -351877,6 +352575,12 @@
                     if (object.number != null)
                         message.number = object.number | 0;
                     switch (object.label) {
+                    default:
+                        if (typeof object.label === "number") {
+                            message.label = object.label;
+                            break;
+                        }
+                        break;
                     case "LABEL_OPTIONAL":
                     case 1:
                         message.label = 1;
@@ -351891,6 +352595,12 @@
                         break;
                     }
                     switch (object.type) {
+                    default:
+                        if (typeof object.type === "number") {
+                            message.type = object.type;
+                            break;
+                        }
+                        break;
                     case "TYPE_DOUBLE":
                     case 1:
                         message.type = 1;
@@ -352017,9 +352727,9 @@
                     if (message.number != null && message.hasOwnProperty("number"))
                         object.number = message.number;
                     if (message.label != null && message.hasOwnProperty("label"))
-                        object.label = options.enums === String ? $root.google.protobuf.FieldDescriptorProto.Label[message.label] : message.label;
+                        object.label = options.enums === String ? $root.google.protobuf.FieldDescriptorProto.Label[message.label] === undefined ? message.label : $root.google.protobuf.FieldDescriptorProto.Label[message.label] : message.label;
                     if (message.type != null && message.hasOwnProperty("type"))
-                        object.type = options.enums === String ? $root.google.protobuf.FieldDescriptorProto.Type[message.type] : message.type;
+                        object.type = options.enums === String ? $root.google.protobuf.FieldDescriptorProto.Type[message.type] === undefined ? message.type : $root.google.protobuf.FieldDescriptorProto.Type[message.type] : message.type;
                     if (message.typeName != null && message.hasOwnProperty("typeName"))
                         object.typeName = message.typeName;
                     if (message.defaultValue != null && message.hasOwnProperty("defaultValue"))
@@ -354366,6 +355076,12 @@
                     if (object.javaStringCheckUtf8 != null)
                         message.javaStringCheckUtf8 = Boolean(object.javaStringCheckUtf8);
                     switch (object.optimizeFor) {
+                    default:
+                        if (typeof object.optimizeFor === "number") {
+                            message.optimizeFor = object.optimizeFor;
+                            break;
+                        }
+                        break;
                     case "SPEED":
                     case 1:
                         message.optimizeFor = 1;
@@ -354474,7 +355190,7 @@
                     if (message.javaOuterClassname != null && message.hasOwnProperty("javaOuterClassname"))
                         object.javaOuterClassname = message.javaOuterClassname;
                     if (message.optimizeFor != null && message.hasOwnProperty("optimizeFor"))
-                        object.optimizeFor = options.enums === String ? $root.google.protobuf.FileOptions.OptimizeMode[message.optimizeFor] : message.optimizeFor;
+                        object.optimizeFor = options.enums === String ? $root.google.protobuf.FileOptions.OptimizeMode[message.optimizeFor] === undefined ? message.optimizeFor : $root.google.protobuf.FileOptions.OptimizeMode[message.optimizeFor] : message.optimizeFor;
                     if (message.javaMultipleFiles != null && message.hasOwnProperty("javaMultipleFiles"))
                         object.javaMultipleFiles = message.javaMultipleFiles;
                     if (message.goPackage != null && message.hasOwnProperty("goPackage"))
@@ -355276,6 +355992,12 @@
                         return object;
                     var message = new $root.google.protobuf.FieldOptions();
                     switch (object.ctype) {
+                    default:
+                        if (typeof object.ctype === "number") {
+                            message.ctype = object.ctype;
+                            break;
+                        }
+                        break;
                     case "STRING":
                     case 0:
                         message.ctype = 0;
@@ -355292,6 +356014,12 @@
                     if (object.packed != null)
                         message.packed = Boolean(object.packed);
                     switch (object.jstype) {
+                    default:
+                        if (typeof object.jstype === "number") {
+                            message.jstype = object.jstype;
+                            break;
+                        }
+                        break;
                     case "JS_NORMAL":
                     case 0:
                         message.jstype = 0;
@@ -355330,6 +356058,10 @@
                         for (var i = 0; i < object[".google.api.fieldBehavior"].length; ++i)
                             switch (object[".google.api.fieldBehavior"][i]) {
                             default:
+                                if (typeof object[".google.api.fieldBehavior"][i] === "number") {
+                                    message[".google.api.fieldBehavior"][i] = object[".google.api.fieldBehavior"][i];
+                                    break;
+                                }
                             case "FIELD_BEHAVIOR_UNSPECIFIED":
                             case 0:
                                 message[".google.api.fieldBehavior"][i] = 0;
@@ -355400,7 +356132,7 @@
                         object[".google.api.resourceReference"] = null;
                     }
                     if (message.ctype != null && message.hasOwnProperty("ctype"))
-                        object.ctype = options.enums === String ? $root.google.protobuf.FieldOptions.CType[message.ctype] : message.ctype;
+                        object.ctype = options.enums === String ? $root.google.protobuf.FieldOptions.CType[message.ctype] === undefined ? message.ctype : $root.google.protobuf.FieldOptions.CType[message.ctype] : message.ctype;
                     if (message.packed != null && message.hasOwnProperty("packed"))
                         object.packed = message.packed;
                     if (message.deprecated != null && message.hasOwnProperty("deprecated"))
@@ -355408,7 +356140,7 @@
                     if (message.lazy != null && message.hasOwnProperty("lazy"))
                         object.lazy = message.lazy;
                     if (message.jstype != null && message.hasOwnProperty("jstype"))
-                        object.jstype = options.enums === String ? $root.google.protobuf.FieldOptions.JSType[message.jstype] : message.jstype;
+                        object.jstype = options.enums === String ? $root.google.protobuf.FieldOptions.JSType[message.jstype] === undefined ? message.jstype : $root.google.protobuf.FieldOptions.JSType[message.jstype] : message.jstype;
                     if (message.weak != null && message.hasOwnProperty("weak"))
                         object.weak = message.weak;
                     if (message.unverifiedLazy != null && message.hasOwnProperty("unverifiedLazy"))
@@ -355421,7 +356153,7 @@
                     if (message[".google.api.fieldBehavior"] && message[".google.api.fieldBehavior"].length) {
                         object[".google.api.fieldBehavior"] = [];
                         for (var j = 0; j < message[".google.api.fieldBehavior"].length; ++j)
-                            object[".google.api.fieldBehavior"][j] = options.enums === String ? $root.google.api.FieldBehavior[message[".google.api.fieldBehavior"][j]] : message[".google.api.fieldBehavior"][j];
+                            object[".google.api.fieldBehavior"][j] = options.enums === String ? $root.google.api.FieldBehavior[message[".google.api.fieldBehavior"][j]] === undefined ? message[".google.api.fieldBehavior"][j] : $root.google.api.FieldBehavior[message[".google.api.fieldBehavior"][j]] : message[".google.api.fieldBehavior"][j];
                     }
                     if (message[".google.api.resourceReference"] != null && message.hasOwnProperty(".google.api.resourceReference"))
                         object[".google.api.resourceReference"] = $root.google.api.ResourceReference.toObject(message[".google.api.resourceReference"], options);
@@ -356798,6 +357530,12 @@
                     if (object.deprecated != null)
                         message.deprecated = Boolean(object.deprecated);
                     switch (object.idempotencyLevel) {
+                    default:
+                        if (typeof object.idempotencyLevel === "number") {
+                            message.idempotencyLevel = object.idempotencyLevel;
+                            break;
+                        }
+                        break;
                     case "IDEMPOTENCY_UNKNOWN":
                     case 0:
                         message.idempotencyLevel = 0;
@@ -356867,7 +357605,7 @@
                     if (message.deprecated != null && message.hasOwnProperty("deprecated"))
                         object.deprecated = message.deprecated;
                     if (message.idempotencyLevel != null && message.hasOwnProperty("idempotencyLevel"))
-                        object.idempotencyLevel = options.enums === String ? $root.google.protobuf.MethodOptions.IdempotencyLevel[message.idempotencyLevel] : message.idempotencyLevel;
+                        object.idempotencyLevel = options.enums === String ? $root.google.protobuf.MethodOptions.IdempotencyLevel[message.idempotencyLevel] === undefined ? message.idempotencyLevel : $root.google.protobuf.MethodOptions.IdempotencyLevel[message.idempotencyLevel] : message.idempotencyLevel;
                     if (message.uninterpretedOption && message.uninterpretedOption.length) {
                         object.uninterpretedOption = [];
                         for (var j = 0; j < message.uninterpretedOption.length; ++j)
@@ -358622,6 +359360,12 @@
                         if (object.end != null)
                             message.end = object.end | 0;
                         switch (object.semantic) {
+                        default:
+                            if (typeof object.semantic === "number") {
+                                message.semantic = object.semantic;
+                                break;
+                            }
+                            break;
                         case "NONE":
                         case 0:
                             message.semantic = 0;
@@ -358671,7 +359415,7 @@
                         if (message.end != null && message.hasOwnProperty("end"))
                             object.end = message.end;
                         if (message.semantic != null && message.hasOwnProperty("semantic"))
-                            object.semantic = options.enums === String ? $root.google.protobuf.GeneratedCodeInfo.Annotation.Semantic[message.semantic] : message.semantic;
+                            object.semantic = options.enums === String ? $root.google.protobuf.GeneratedCodeInfo.Annotation.Semantic[message.semantic] === undefined ? message.semantic : $root.google.protobuf.GeneratedCodeInfo.Annotation.Semantic[message.semantic] : message.semantic;
                         return object;
                     };
     
@@ -359255,6 +359999,12 @@
                         return object;
                     var message = new $root.google.protobuf.Value();
                     switch (object.nullValue) {
+                    default:
+                        if (typeof object.nullValue === "number") {
+                            message.nullValue = object.nullValue;
+                            break;
+                        }
+                        break;
                     case "NULL_VALUE":
                     case 0:
                         message.nullValue = 0;
@@ -359293,7 +360043,7 @@
                         options = {};
                     var object = {};
                     if (message.nullValue != null && message.hasOwnProperty("nullValue")) {
-                        object.nullValue = options.enums === String ? $root.google.protobuf.NullValue[message.nullValue] : message.nullValue;
+                        object.nullValue = options.enums === String ? $root.google.protobuf.NullValue[message.nullValue] === undefined ? message.nullValue : $root.google.protobuf.NullValue[message.nullValue] : message.nullValue;
                         if (options.oneofs)
                             object.kind = "nullValue";
                     }
